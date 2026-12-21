@@ -4,7 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
 import { ToolLog, type LogEntry } from '../../src/logging.js';
-import { debugTool, resendTool, healthTool, setupTool } from '../../src/tools/system.js';
+import {
+  debugTool,
+  resendTool,
+  healthTool,
+  setupTool,
+  requestTestnetFaucet,
+} from '../../src/tools/system.js';
 import { Outbox } from '../../src/outbox.js';
 import type { Dispatcher } from '../../src/mcp/dispatch.js';
 import type { SdkContext } from '../../src/sdk-client.js';
@@ -221,7 +227,7 @@ interface SetupResult {
   network: string;
   balance_sui: number;
   funded: boolean;
-  faucet?: { ok: boolean; endpoint?: string; status?: number };
+  faucet?: { ok: boolean; endpoint?: string; status?: number; code?: string; digest?: string };
   web_faucet: string;
   next_steps: string;
 }
@@ -232,8 +238,8 @@ describe('system_setup tool', () => {
       async () => ({ balance: { balance: '1000000000' } }),
       SERVERLESS_CONFIG,
     );
-    const fetchImpl = vi.fn();
-    const tool = setupTool(sdk, fetchImpl);
+    const requestFaucet = vi.fn();
+    const tool = setupTool(sdk, requestFaucet);
     expect(tool.name).toBe('system_setup');
     const res = (await tool.handler({})) as SetupResult;
     const address = keypair.toSuiAddress();
@@ -245,44 +251,50 @@ describe('system_setup tool', () => {
       web_faucet: `https://faucet.sui.io/?address=${address}`,
     });
     expect(res.faucet).toBeUndefined();
-    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(requestFaucet).not.toHaveBeenCalled();
   });
 
-  it('falls back from faucet v2 (404) to v1 and re-reads the balance', async () => {
-    const balances = ['0', '10000000000'];
+  it('requests the faucet when under 0.05 SUI and re-reads the balance', async () => {
+    const balances = ['0', '1000000000'];
     const { sdk, keypair } = buildSdkStub(
       async () => ({ balance: { balance: balances.shift() } }),
       SERVERLESS_CONFIG,
     );
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValueOnce({ ok: false, status: 404, text: async () => 'nope' })
-      .mockResolvedValueOnce({ ok: true, status: 201 });
-    const res = (await setupTool(sdk, fetchImpl).handler({})) as SetupResult;
-    expect(fetchImpl.mock.calls.map((c) => c[0])).toEqual([
-      'https://faucet.testnet.sui.io/v2/gas',
-      'https://faucet.testnet.sui.io/gas',
-    ]);
-    const init = fetchImpl.mock.calls[0]![1] as RequestInit;
-    expect(init.method).toBe('POST');
-    expect(JSON.parse(init.body as string)).toEqual({
-      FixedAmountRequest: { recipient: keypair.toSuiAddress() },
-    });
-    expect(res.faucet).toMatchObject({ ok: true, endpoint: 'https://faucet.testnet.sui.io/gas' });
+    const requestFaucet = vi.fn(async () => ({
+      ok: true,
+      endpoint: 'https://faucet.testnet.sui.io/v3/gas',
+      digest: TX_DIGEST,
+      amount_sui: 1,
+    }));
+    const res = (await setupTool(sdk, requestFaucet).handler({})) as SetupResult;
+    expect(requestFaucet).toHaveBeenCalledWith(keypair.toSuiAddress());
+    expect(res.faucet).toMatchObject({ ok: true, digest: TX_DIGEST });
     expect(res.funded).toBe(true);
-    expect(res.balance_sui).toBe(10);
+    expect(res.balance_sui).toBe(1);
   });
 
-  it('reports a rate-limited faucet and points at the web faucet', async () => {
+  it('reports a failed faucet and points at the web faucet', async () => {
     const { sdk } = buildSdkStub(async () => ({ balance: { balance: '0' } }), SERVERLESS_CONFIG);
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue({ ok: false, status: 429, text: async () => 'Too many requests' });
-    const res = (await setupTool(sdk, fetchImpl).handler({})) as SetupResult;
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    const requestFaucet = vi.fn(async () => ({ ok: false, status: 503, code: 'overloaded' }));
+    const res = (await setupTool(sdk, requestFaucet).handler({})) as SetupResult;
+    expect(requestFaucet).toHaveBeenCalledTimes(1);
     expect(res.funded).toBe(false);
-    expect(res.faucet).toMatchObject({ ok: false, status: 429 });
+    expect(res.faucet).toMatchObject({ ok: false, status: 503, code: 'overloaded' });
     expect(res.next_steps).toContain(res.web_faucet);
+  });
+
+  it('asks to check the payout transaction when the faucet returns a digest without success', async () => {
+    const { sdk } = buildSdkStub(async () => ({ balance: { balance: '0' } }), SERVERLESS_CONFIG);
+    const requestFaucet = vi.fn(async () => ({
+      ok: false,
+      status: 502,
+      code: 'payout_status_unknown',
+      digest: TX_DIGEST,
+    }));
+    const res = (await setupTool(sdk, requestFaucet).handler({})) as SetupResult;
+    expect(res.funded).toBe(false);
+    expect(res.next_steps).toContain(TX_DIGEST);
+    expect(res.next_steps).not.toContain(res.web_faucet);
   });
 
   it('never calls the faucet on mainnet', async () => {
@@ -290,9 +302,134 @@ describe('system_setup tool', () => {
       ...SERVERLESS_CONFIG,
       network: 'mainnet',
     });
-    const fetchImpl = vi.fn();
-    const res = (await setupTool(sdk, fetchImpl).handler({})) as SetupResult;
-    expect(fetchImpl).not.toHaveBeenCalled();
+    const requestFaucet = vi.fn();
+    const res = (await setupTool(sdk, requestFaucet).handler({})) as SetupResult;
+    expect(requestFaucet).not.toHaveBeenCalled();
     expect(res.funded).toBe(false);
+  });
+});
+
+// Valid base58 32-byte digests (from the faucet's published PoW conformance vectors).
+const TX_DIGEST = 'GzBdc9tbUe3s2PK1iVJcyQBj5TvdX7bJiAHWbhBDYiYb';
+const CHAIN_ID = '8wWZfv1HjQxjB5ncmC9CQqqRqUMBiEZXnc5FhS9zRe1v';
+
+function challengeFor(recipient: string) {
+  return {
+    version: 1,
+    domain: 'sui-faucet-pow/1',
+    algorithm: 'argon2d',
+    argon2Version: 19,
+    salt: 'sui-faucet-pow-1',
+    memorySize: 8192,
+    iterations: 1,
+    parallelism: 1,
+    hashLength: 32,
+    chainId: CHAIN_ID,
+    checkpointSeq: '1713342',
+    checkpointDigest: TX_DIGEST,
+    randomBytes: 'mJ4ZqDXQasy17GTiGfp0/OYAGCR+7reLM5+Gb39YtoAIaPuh1wj+z5J7po+eSze3',
+    faucetAddress: '0x949cd75a2485cc18b8258634ffd9b849a687e2e2a0b4c2444a21f007fc79adc4',
+    recipient,
+    // Lowest difficulty the protocol allows, so the test solves in a few hashes.
+    difficulty: '2',
+    threshold: '9223372036854775808',
+    windowSeconds: 60,
+    amountMist: '1000000000',
+  };
+}
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+describe('requestTestnetFaucet (v3 proof of work)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('fetches a challenge, solves it and submits the proof once', async () => {
+    const recipient = Ed25519Keypair.generate().toSuiAddress();
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(jsonResponse(challengeFor(recipient)))
+      .mockResolvedValueOnce(
+        jsonResponse({
+          status: 'success',
+          digest: TX_DIGEST,
+          recipient,
+          amountMist: '1000000000',
+          difficulty: '2',
+        }),
+      );
+
+    const res = await requestTestnetFaucet(recipient);
+
+    expect(res).toEqual({
+      ok: true,
+      endpoint: 'https://faucet.testnet.sui.io/v3/gas',
+      digest: TX_DIGEST,
+      amount_sui: 1,
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    const [challengeUrl, challengeInit] = fetchSpy.mock.calls[0]!;
+    expect(challengeUrl).toBe(
+      `https://faucet.testnet.sui.io/v3/challenge?recipient=${encodeURIComponent(recipient)}`,
+    );
+    expect((challengeInit as RequestInit).method).toBe('GET');
+    const [gasUrl, gasInit] = fetchSpy.mock.calls[1]!;
+    expect(gasUrl).toBe('https://faucet.testnet.sui.io/v3/gas');
+    expect((gasInit as RequestInit).method).toBe('POST');
+    const proof = JSON.parse((gasInit as RequestInit).body as string) as Record<string, string>;
+    expect(Object.keys(proof).sort()).toEqual(['checkpointSeq', 'hashHex', 'nonce', 'recipient']);
+    expect(proof.recipient).toBe(recipient);
+    expect(proof.checkpointSeq).toBe('1713342');
+    expect(proof.nonce).toMatch(/^(0|[1-9][0-9]*)$/);
+    expect(proof.hashHex).toMatch(/^[0-9a-f]{64}$/);
+    // The first 8 bytes, big-endian, must be under the challenge's threshold.
+    expect(BigInt(`0x${proof.hashHex!.slice(0, 16)}`) < 9223372036854775808n).toBe(true);
+  });
+
+  it('returns the faucet error code without retrying the payout', async () => {
+    const recipient = Ed25519Keypair.generate().toSuiAddress();
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(jsonResponse(challengeFor(recipient)))
+      .mockResolvedValueOnce(jsonResponse({ code: 'overloaded', error: 'faucet busy' }, 503));
+
+    const res = await requestTestnetFaucet(recipient);
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(res).toMatchObject({ ok: false, status: 503, code: 'overloaded' });
+    expect(res.digest).toBeUndefined();
+  });
+
+  it('keeps the payout digest from an uncertain result', async () => {
+    const recipient = Ed25519Keypair.generate().toSuiAddress();
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(jsonResponse(challengeFor(recipient)))
+      .mockResolvedValueOnce(
+        jsonResponse({ code: 'payout_status_unknown', digest: TX_DIGEST }, 502),
+      );
+
+    const res = await requestTestnetFaucet(recipient);
+
+    expect(res).toMatchObject({
+      ok: false,
+      status: 502,
+      code: 'payout_status_unknown',
+      digest: TX_DIGEST,
+    });
+  });
+
+  it('reports HTTP 429 from the faucet', async () => {
+    const recipient = Ed25519Keypair.generate().toSuiAddress();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(jsonResponse({}, 429));
+
+    const res = await requestTestnetFaucet(recipient);
+
+    expect(res).toMatchObject({ ok: false, status: 429 });
   });
 });

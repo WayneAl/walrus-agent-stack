@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { newWalletEnv, hasIntegrationEnv, type TestEnv } from './helpers/fixture.js';
-import { fundFromFaucet } from './helpers/faucet.js';
+import { FAUCET_HOOK_TIMEOUT_MS, fundFromFaucet } from './helpers/faucet.js';
 
 /**
  * Real-testnet channel roundtrip. Gated on TEST_RELAYER_URL + TEST_SEAL_SERVERS
@@ -13,7 +13,7 @@ describe.skipIf(!hasIntegrationEnv())('channel integration', () => {
   beforeAll(async () => {
     env = newWalletEnv();
     await fundFromFaucet(env.address);
-  }, 30_000);
+  }, FAUCET_HOOK_TIMEOUT_MS);
 
   it('creates a channel and lists self as admin', async () => {
     const created = (await env.dispatcher.invoke('channel_create', {

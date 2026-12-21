@@ -29,7 +29,7 @@ are used. Setting `RELAYER_URL` switches to a self-hosted sui-stack-messaging re
 | Field                        | Value                                                                                 |
 | ---------------------------- | ------------------------------------------------------------------------------------- |
 | Sui RPC (gRPC-Web + JSON-RPC)| `https://fullnode.testnet.sui.io:443`                                                 |
-| Sui faucet (v2)              | `POST https://faucet.testnet.sui.io/v2/gas` (fallback `/gas`)                         |
+| Sui faucet (v3, PoW)         | `GET https://faucet.testnet.sui.io/v3/challenge`, then `POST /v3/gas` with the proof   |
 | Sui faucet web               | <https://faucet.sui.io>                                                               |
 | Walrus publisher             | `https://publisher.walrus-testnet.walrus.space`                                       |
 | Walrus aggregator            | `https://aggregator.walrus-testnet.walrus.space`                                      |

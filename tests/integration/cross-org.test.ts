@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { newWalletEnv, hasIntegrationEnv, type TestEnv } from './helpers/fixture.js';
-import { fundFromFaucet } from './helpers/faucet.js';
+import { FAUCET_HOOK_TIMEOUT_MS, fundFromFaucet } from './helpers/faucet.js';
 
 /**
  * D2-mini cross-org flow: Alice creates a channel, invites Bob, both exchange
@@ -17,7 +17,7 @@ describe.skipIf(!hasIntegrationEnv())('cross-org collaboration (D2 mini)', () =>
     await fundFromFaucet(alice.address);
     bob = newWalletEnv();
     await fundFromFaucet(bob.address);
-  }, 60_000);
+  }, 2 * FAUCET_HOOK_TIMEOUT_MS);
 
   it('Alice creates, invites Bob, Bob joins and sees history', async () => {
     const c = (await alice.dispatcher.invoke('channel_create', {

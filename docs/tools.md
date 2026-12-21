@@ -207,10 +207,13 @@ has no attachment.
 **Args:** `{}`
 **Returns:** `{address, network, balance_sui, funded, faucet?, web_faucet, next_steps}`
 
-First-run check. On testnet with under 0.05 SUI it requests gas from the faucet
-(`faucet: {ok, endpoint?, status?, detail?}`). `web_faucet` is the browser faucet link
-for this address, the fallback when the automatic faucet is rate-limited. `funded` is
-true at 0.05 SUI or more.
+First-run check. On testnet with under 0.05 SUI it requests gas from the faucet's v3
+proof-of-work API, which solves an Argon2d challenge locally first and can take up to a
+minute (`faucet: {ok, endpoint?, status?, code?, digest?, amount_sui?, detail?}`). The
+payout is submitted once. When the faucet answers with a `digest` but no success (for
+example `payout_status_unknown`), check that transaction before requesting again.
+`web_faucet` is the browser faucet link for this address, the fallback when the automatic
+faucet fails. `funded` is true at 0.05 SUI or more.
 
 ## system_health
 

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { newWalletEnv, hasIntegrationEnv, type TestEnv } from './helpers/fixture.js';
-import { fundFromFaucet } from './helpers/faucet.js';
+import { FAUCET_HOOK_TIMEOUT_MS, fundFromFaucet } from './helpers/faucet.js';
 
 /**
  * Real-testnet memory write/read roundtrip. Same gating rationale as
@@ -18,7 +18,7 @@ describe.skipIf(!hasIntegrationEnv())('memory integration', () => {
       name: 'mem-' + Date.now(),
     })) as { channel_id: string };
     cid = created.channel_id;
-  }, 30_000);
+  }, FAUCET_HOOK_TIMEOUT_MS + 30_000);
 
   it('writes and reads memory', async () => {
     const w = (await env.dispatcher.invoke('memory_write', {

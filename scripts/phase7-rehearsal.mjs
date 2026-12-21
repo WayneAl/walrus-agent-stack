@@ -14,7 +14,7 @@
 //   - `pnpm build` (imports dist/cli.js)
 //   - Local relayer reachable at $RELAYER_URL (or $TEST_RELAYER_URL)
 //   - $SEAL_SERVERS set (or $TEST_SEAL_SERVERS), 2+ ids from docs/TESTNET.md
-//   - Testnet faucet reachable (or pass --skip-faucet for pre-funded keys)
+//   - Testnet faucet reachable, v3 proof-of-work API (or pass --skip-faucet for pre-funded keys)
 //
 // Exits 0 if every assertion passes; non-zero on first failure. Always
 // writes <out>/<runId>/{timeline.jsonl,summary.md} regardless of outcome.
@@ -412,16 +412,13 @@ async function main() {
   }
 
   if (!opts.skipFaucet) {
-    console.log('\n[faucet] funding personas (sequenced to avoid 429s)');
+    console.log('\n[faucet] funding personas (v3 proof of work, one at a time)');
     const results = [];
     for (const p of personas) {
-      // Sequence: the testnet faucet rate-limits by source IP. Parallel
-      // requests reliably trip 429 even with retries.
+      // Sequential: each request solves an Argon2d proof of work locally, so
+      // running them in parallel only splits the same CPU.
       const r = await fundPersona(p.address);
       results.push({ persona: p.label, ...r });
-      // Spacing between calls helps the faucet IP bucket refill. The
-      // testnet faucet seems to allow roughly one request per 5-8s per IP.
-      await sleep(8000);
     }
     const failed = results.filter((r) => !r.ok);
     if (failed.length > 0) {
@@ -431,7 +428,7 @@ async function main() {
       for (const f of failed) {
         console.error(`  - ${f.persona}: ${f.status ?? 'no-endpoint'} ${f.body ?? ''}`);
       }
-      console.error('Aborting before any on-chain calls. Wait for faucet cooldown or use --skip-faucet with pre-funded keys.');
+      console.error('Aborting before any on-chain calls. Retry later, or fund the addresses at https://faucet.sui.io and use --skip-faucet.');
       process.exit(3);
     }
     console.log('  waiting 5s for coins to settle on RPC');

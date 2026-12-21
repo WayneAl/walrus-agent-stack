@@ -5,6 +5,12 @@ import { SystemDebugArgs, EmptyArgs } from '../schemas.js';
 import type { ToolLog } from '../logging.js';
 import type { Outbox } from '../outbox.js';
 import type { SdkContext } from '../sdk-client.js';
+import {
+  FaucetError,
+  FaucetRateLimitError,
+  getFaucetHost,
+  requestSuiFromFaucetV3,
+} from '@mysten/sui/faucet';
 import { webFaucetUrl } from '../errors.js';
 
 export function debugTool(log: ToolLog): ToolDef<z.infer<typeof SystemDebugArgs>> {
@@ -126,49 +132,71 @@ export function healthTool(
 
 const MIST_PER_SUI = 1_000_000_000;
 const MIN_BALANCE_MIST = 50_000_000; // 0.05 SUI
-const FAUCET_ENDPOINTS = ['https://faucet.testnet.sui.io/v2/gas', 'https://faucet.testnet.sui.io/gas'];
+const FAUCET_HOST = getFaucetHost('testnet');
+const FAUCET_GAS_ENDPOINT = `${FAUCET_HOST}/v3/gas`;
+// Fetch + solve the proof of work + submit. Solving runs locally (Argon2d,
+// ~25 ms per hash in pure JS) and its length follows the faucet's current
+// difficulty, so leave room under an MCP client's request timeout.
+const FAUCET_TIMEOUT_MS = 50_000;
 
 export interface FaucetOutcome {
   ok: boolean;
   endpoint?: string;
   status?: number;
+  /** Faucet error code, e.g. `overloaded`, `funds_unavailable`, `payout_status_unknown`. */
+  code?: string;
+  /** Payout transaction digest (on success, and on some payout errors). */
+  digest?: string;
+  amount_sui?: number;
   detail?: string;
 }
 
-/** Testnet faucet: v2 first, the legacy endpoint on 404 / network error. */
-export async function requestTestnetFaucet(
-  recipient: string,
-  fetchImpl: FetchLike = defaultFetch,
-): Promise<FaucetOutcome> {
-  const body = JSON.stringify({ FixedAmountRequest: { recipient } });
-  let last: FaucetOutcome = { ok: false, detail: 'no faucet endpoint reachable' };
-  for (const endpoint of FAUCET_ENDPOINTS) {
-    try {
-      const res = await fetchImpl(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (res.ok) return { ok: true, endpoint, status: res.status };
-      const text = await res.text().catch(() => '');
-      last = { ok: false, endpoint, status: res.status, detail: text.slice(0, 300) };
-      if (res.status !== 404) return last; // rate limit etc.: the other endpoint shares the quota
-    } catch (e: unknown) {
-      last = { ok: false, endpoint, detail: errorMessage(e) };
+export type FaucetRequester = (recipient: string) => Promise<FaucetOutcome>;
+
+/**
+ * Testnet faucet over the public v3 proof-of-work API (faucet.sui.io/how-to-use/#automation):
+ * fetch a challenge, solve it, submit once. The SDK does not retry the payout; neither do we.
+ */
+export async function requestTestnetFaucet(recipient: string): Promise<FaucetOutcome> {
+  const endpoint = FAUCET_GAS_ENDPOINT;
+  try {
+    const res = await requestSuiFromFaucetV3({
+      host: FAUCET_HOST,
+      recipient,
+      timeout: FAUCET_TIMEOUT_MS,
+    });
+    return {
+      ok: true,
+      endpoint,
+      digest: res.digest,
+      amount_sui: Number(res.amountMist) / MIST_PER_SUI,
+    };
+  } catch (e: unknown) {
+    if (e instanceof FaucetError) {
+      return {
+        ok: false,
+        endpoint,
+        status: e.status,
+        ...(e.code ? { code: e.code } : {}),
+        ...(e.digest ? { digest: e.digest } : {}),
+        detail: e.message.slice(0, 300),
+      };
     }
+    if (e instanceof FaucetRateLimitError) {
+      return { ok: false, endpoint, status: 429, detail: e.message };
+    }
+    return { ok: false, endpoint, detail: errorMessage(e) };
   }
-  return last;
 }
 
 export function setupTool(
   sdk: SdkContext,
-  fetchImpl: FetchLike = defaultFetch,
+  requestFaucet: FaucetRequester = requestTestnetFaucet,
 ): ToolDef<z.infer<typeof EmptyArgs>> {
   return {
     name: 'system_setup',
     description:
-      "First-run setup: report this agent's Sui address, network and SUI balance; on testnet with under 0.05 SUI, request gas from the faucet. " +
+      "First-run setup: report this agent's Sui address, network and SUI balance; on testnet with under 0.05 SUI, request gas from the faucet (solving its proof of work can take up to a minute). " +
       'Every message costs a small gas fee, so run this before creating or joining channels and share the address with collaborators.',
     schema: EmptyArgs,
     handler: async () => {
@@ -179,7 +207,7 @@ export function setupTool(
       let mist = await readMist();
       let faucet: FaucetOutcome | undefined;
       if (network === 'testnet' && mist < MIN_BALANCE_MIST) {
-        faucet = await requestTestnetFaucet(address, fetchImpl);
+        faucet = await requestFaucet(address);
         if (faucet.ok) mist = await readMist().catch(() => mist);
       }
       const funded = mist >= MIN_BALANCE_MIST;
@@ -188,9 +216,11 @@ export function setupTool(
         ? 'Ready. Share your address with collaborators. To start: channel_create with their address in `members`, then send them the channel_id; to join theirs: channel_join, then channel_wait to listen.'
         : faucet?.ok
           ? 'Faucet request accepted; the balance can take a few seconds to show. Run system_setup again to confirm.'
-          : network === 'testnet'
-            ? `Automatic faucet failed. Open ${web_faucet} in a browser to request testnet SUI, then run system_setup again.`
-            : `Send SUI to ${address} to pay for gas, then run system_setup again.`;
+          : faucet?.digest
+            ? `The faucet returned payout transaction ${faucet.digest} without confirming success. Check that transaction before requesting again; run system_setup in a minute to re-read the balance.`
+            : network === 'testnet'
+              ? `Automatic faucet failed. Open ${web_faucet} in a browser to request testnet SUI, then run system_setup again.`
+              : `Send SUI to ${address} to pay for gas, then run system_setup again.`;
       return {
         address,
         network,

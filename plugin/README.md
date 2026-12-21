@@ -21,7 +21,7 @@ overrides the directory).
 ```
 
 Prints your Sui address (send it to your collaborator) and requests testnet SUI; if the
-automatic faucet is rate-limited, open the printed web-faucet link.
+automatic faucet fails, open the printed web-faucet link.
 
 ## Commands
 

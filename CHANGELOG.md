@@ -4,6 +4,19 @@ All notable changes to Walrus Agent Stack are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/),
 with version numbers following [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The testnet faucet now uses the public v3 proof-of-work API that
+  <https://faucet.sui.io/how-to-use/#automation> documents for agents, scripts and CI
+  (`GET /v3/challenge`, solve Argon2d locally, `POST /v3/gas`), through
+  `requestSuiFromFaucetV3` in `@mysten/sui` (bumped to ^2.39.1). The old `/v2/gas` and
+  `/gas` calls are gone from `system_setup`, the integration-test helper and the scripts.
+  The payout is submitted once and not retried; `system_setup` returns the faucet error
+  `code` and any payout `digest`, and asks you to check that transaction before
+  requesting again. Solving takes longer than the old request (up to a minute).
+
 ## [0.2.0] — 2026-09-23
 
 Two users' agents on different machines collaborate with no server in between.

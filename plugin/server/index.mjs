@@ -11,11 +11,11 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __commonJS = (cb, mod2) => function __require() {
+var __commonJS = (cb, mod3) => function __require() {
   try {
-    return mod2 || (0, cb[__getOwnPropNames(cb)[0]])((mod2 = { exports: {} }).exports, mod2), mod2.exports;
+    return mod3 || (0, cb[__getOwnPropNames(cb)[0]])((mod3 = { exports: {} }).exports, mod3), mod3.exports;
   } catch (e) {
-    throw mod2 = 0, e;
+    throw mod3 = 0, e;
   }
 };
 var __export = (target, all) => {
@@ -30,13 +30,13 @@ var __copyProps = (to, from, except, desc) => {
   }
   return to;
 };
-var __toESM = (mod2, isNodeMode, target) => (target = mod2 != null ? __create(__getProtoOf(mod2)) : {}, __copyProps(
+var __toESM = (mod3, isNodeMode, target) => (target = mod3 != null ? __create(__getProtoOf(mod3)) : {}, __copyProps(
   // If the importer is in node compatibility mode or this is not an ESM
   // file that has been converted to a CommonJS file using a Babel-
   // compatible transform (i.e. "__esModule" has not been set), then set
   // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod2 || !mod2.__esModule ? __defProp(target, "default", { value: mod2, enumerable: true }) : target,
-  mod2
+  isNodeMode || !mod3 || !mod3.__esModule ? __defProp(target, "default", { value: mod3, enumerable: true }) : target,
+  mod3
 ));
 
 // node_modules/.pnpm/ajv@8.20.0/node_modules/ajv/dist/compile/codegen/code.js
@@ -2241,10 +2241,10 @@ var require_resolve = __commonJS({
       }
       return count2;
     }
-    function getFullPath(resolver, id = "", normalize2) {
-      if (normalize2 !== false)
-        id = normalizeId(id);
-      const p = resolver.parse(id);
+    function getFullPath(resolver, id2 = "", normalize3) {
+      if (normalize3 !== false)
+        id2 = normalizeId(id2);
+      const p = resolver.parse(id2);
       return _getFullPath(resolver, p);
     }
     exports.getFullPath = getFullPath;
@@ -2254,13 +2254,13 @@ var require_resolve = __commonJS({
     }
     exports._getFullPath = _getFullPath;
     var TRAILING_SLASH_HASH = /#\/?$/;
-    function normalizeId(id) {
-      return id ? id.replace(TRAILING_SLASH_HASH, "") : "";
+    function normalizeId(id2) {
+      return id2 ? id2.replace(TRAILING_SLASH_HASH, "") : "";
     }
     exports.normalizeId = normalizeId;
-    function resolveUrl(resolver, baseId, id) {
-      id = normalizeId(id);
-      return resolver.resolve(baseId, id);
+    function resolveUrl(resolver, baseId, id2) {
+      id2 = normalizeId(id2);
+      return resolver.resolve(baseId, id2);
     }
     exports.resolveUrl = resolveUrl;
     var ANCHOR = /^[a-z_][-a-z0-9._]*$/i;
@@ -3030,8 +3030,8 @@ var require_compile = __commonJS({
       if (Object.keys(root.schema).length > 0 && refPath === baseId) {
         return getJsonPointer.call(this, p, root);
       }
-      const id = (0, resolve_1.normalizeId)(refPath);
-      const schOrRef = this.refs[id] || this.schemas[id];
+      const id2 = (0, resolve_1.normalizeId)(refPath);
+      const schOrRef = this.refs[id2] || this.schemas[id2];
       if (typeof schOrRef == "string") {
         const sch = resolveSchema.call(this, root, schOrRef);
         if (typeof (sch === null || sch === void 0 ? void 0 : sch.schema) !== "object")
@@ -3042,7 +3042,7 @@ var require_compile = __commonJS({
         return;
       if (!schOrRef.validate)
         compileSchema.call(this, schOrRef);
-      if (id === (0, resolve_1.normalizeId)(ref)) {
+      if (id2 === (0, resolve_1.normalizeId)(ref)) {
         const { schema } = schOrRef;
         const { schemaId } = this.opts;
         const schId = schema[schemaId];
@@ -3638,7 +3638,7 @@ var require_fast_uri = __commonJS({
     "use strict";
     var { normalizeIPv6, removeDotSegments, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, escapePreservingEscapes, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
-    function normalize2(uri, options) {
+    function normalize3(uri, options) {
       if (typeof uri === "string") {
         uri = /** @type {T} */
         normalizeString(uri, options);
@@ -3905,7 +3905,7 @@ var require_fast_uri = __commonJS({
     }
     var fastUri = {
       SCHEMES,
-      normalize: normalize2,
+      normalize: normalize3,
       resolve,
       resolveComponent,
       equal,
@@ -4159,15 +4159,15 @@ var require_core = __commonJS({
             this.addSchema(sch, void 0, _meta, _validateSchema);
           return this;
         }
-        let id;
+        let id2;
         if (typeof schema === "object") {
           const { schemaId } = this.opts;
-          id = schema[schemaId];
-          if (id !== void 0 && typeof id != "string") {
+          id2 = schema[schemaId];
+          if (id2 !== void 0 && typeof id2 != "string") {
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key = (0, resolve_1.normalizeId)(key || id);
+        key = (0, resolve_1.normalizeId)(key || id2);
         this._checkUnique(key);
         this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
         return this;
@@ -4246,11 +4246,11 @@ var require_core = __commonJS({
           case "object": {
             const cacheKey = schemaKeyRef;
             this._cache.delete(cacheKey);
-            let id = schemaKeyRef[this.opts.schemaId];
-            if (id) {
-              id = (0, resolve_1.normalizeId)(id);
-              delete this.schemas[id];
-              delete this.refs[id];
+            let id2 = schemaKeyRef[this.opts.schemaId];
+            if (id2) {
+              id2 = (0, resolve_1.normalizeId)(id2);
+              delete this.schemas[id2];
+              delete this.refs[id2];
             }
             return this;
           }
@@ -4343,10 +4343,10 @@ var require_core = __commonJS({
         }
         return metaSchema;
       }
-      _removeAllSchemas(schemas, regex) {
+      _removeAllSchemas(schemas, regex2) {
         for (const keyRef in schemas) {
           const sch = schemas[keyRef];
-          if (!regex || regex.test(keyRef)) {
+          if (!regex2 || regex2.test(keyRef)) {
             if (typeof sch == "string") {
               delete schemas[keyRef];
             } else if (sch && !sch.meta) {
@@ -4357,10 +4357,10 @@ var require_core = __commonJS({
         }
       }
       _addSchema(schema, meta3, baseId, validateSchema = this.opts.validateSchema, addSchema = this.opts.addUsedSchema) {
-        let id;
+        let id2;
         const { schemaId } = this.opts;
         if (typeof schema == "object") {
-          id = schema[schemaId];
+          id2 = schema[schemaId];
         } else {
           if (this.opts.jtd)
             throw new Error("schema must be object");
@@ -4370,7 +4370,7 @@ var require_core = __commonJS({
         let sch = this._cache.get(schema);
         if (sch !== void 0)
           return sch;
-        baseId = (0, resolve_1.normalizeId)(id || baseId);
+        baseId = (0, resolve_1.normalizeId)(id2 || baseId);
         const localRefs = resolve_1.getSchemaRefs.call(this, schema, baseId);
         sch = new compile_1.SchemaEnv({ schema, schemaId, meta: meta3, baseId, localRefs });
         this._cache.set(sch.schema, sch);
@@ -4383,9 +4383,9 @@ var require_core = __commonJS({
           this.validateSchema(schema, true);
         return sch;
       }
-      _checkUnique(id) {
-        if (this.schemas[id] || this.refs[id]) {
-          throw new Error(`schema with key or id "${id}" already exists`);
+      _checkUnique(id2) {
+        if (this.schemas[id2] || this.refs[id2]) {
+          throw new Error(`schema with key or id "${id2}" already exists`);
         }
       }
       _compileSchemaEnv(sch) {
@@ -4410,11 +4410,11 @@ var require_core = __commonJS({
     Ajv2.ValidationError = validation_error_1.default;
     Ajv2.MissingRefError = ref_error_1.default;
     exports.default = Ajv2;
-    function checkOptions(checkOpts2, options, msg, log = "error") {
-      for (const key in checkOpts2) {
+    function checkOptions(checkOpts4, options, msg, log = "error") {
+      for (const key in checkOpts4) {
         const opt = key;
         if (opt in options)
-          this.logger[log](`${msg}: option ${key}. ${checkOpts2[opt]}`);
+          this.logger[log](`${msg}: option ${key}. ${checkOpts4[opt]}`);
       }
     }
     function getSchEnv(keyRef) {
@@ -5414,7 +5414,7 @@ var require_contains = __commonJS({
           const count2 = gen.let("count", 0);
           validateItems(schValid, () => gen.if(schValid, () => checkLimits(count2)));
         }
-        function validateItems(_valid, block) {
+        function validateItems(_valid, block2) {
           gen.forRange("i", 0, len, (i) => {
             cxt.subschema({
               keyword: "contains",
@@ -5422,7 +5422,7 @@ var require_contains = __commonJS({
               dataPropType: util_1.Type.Num,
               compositeRule: true
             }, _valid);
-            block();
+            block2();
           });
         }
         function checkLimits(count2) {
@@ -6609,7 +6609,7 @@ var require_formats = __commonJS({
       // optimized https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9780596802837/ch07s16.html
       ipv4: /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/,
       ipv6: /^((([0-9a-f]{1,4}:){7}([0-9a-f]{1,4}|:))|(([0-9a-f]{1,4}:){6}(:[0-9a-f]{1,4}|((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9a-f]{1,4}:){5}(((:[0-9a-f]{1,4}){1,2})|:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9a-f]{1,4}:){4}(((:[0-9a-f]{1,4}){1,3})|((:[0-9a-f]{1,4})?:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){3}(((:[0-9a-f]{1,4}){1,4})|((:[0-9a-f]{1,4}){0,2}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){2}(((:[0-9a-f]{1,4}){1,5})|((:[0-9a-f]{1,4}){0,3}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){1}(((:[0-9a-f]{1,4}){1,6})|((:[0-9a-f]{1,4}){0,4}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(:(((:[0-9a-f]{1,4}){1,7})|((:[0-9a-f]{1,4}){0,5}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:)))$/i,
-      regex,
+      regex: regex2,
       // uuid: http://tools.ietf.org/html/rfc4122
       uuid: /^(?:urn:uuid:)?[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,
       // JSON-pointer: https://tools.ietf.org/html/rfc6901
@@ -6768,7 +6768,7 @@ var require_formats = __commonJS({
       return true;
     }
     var Z_ANCHOR = /[^\\]\\Z/;
-    function regex(str) {
+    function regex2(str) {
       if (Z_ANCHOR.test(str))
         return false;
       try {
@@ -8366,8 +8366,8 @@ var require_reflection_type_check = __commonJS({
         }
         return true;
       }
-      mapKeys(map3, type, depth) {
-        let keys = Object.keys(map3);
+      mapKeys(map4, type, depth) {
+        let keys = Object.keys(map4);
         switch (type) {
           case reflection_info_1.ScalarType.INT32:
           case reflection_info_1.ScalarType.FIXED32:
@@ -9554,7 +9554,7 @@ var require_message_type = __commonJS({
     var binary_reader_1 = require_binary_reader();
     var baseDescriptors = Object.getOwnPropertyDescriptors(Object.getPrototypeOf({}));
     var messageTypeDescriptor = baseDescriptors[message_type_contract_1.MESSAGE_TYPE] = {};
-    var MessageType36 = class {
+    var MessageType39 = class {
       constructor(name, fields2, options) {
         this.defaultCheckDepth = 16;
         this.typeName = name;
@@ -9707,7 +9707,7 @@ var require_message_type = __commonJS({
         return message;
       }
     };
-    exports.MessageType = MessageType36;
+    exports.MessageType = MessageType39;
   }
 });
 
@@ -10026,14 +10026,14 @@ var require_service_type = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ServiceType = void 0;
     var reflection_info_1 = require_reflection_info2();
-    var ServiceType8 = class {
+    var ServiceType9 = class {
       constructor(typeName, methods, options) {
         this.typeName = typeName;
         this.methods = methods.map((i) => reflection_info_1.normalizeMethodInfo(i, this));
         this.options = options !== null && options !== void 0 ? options : {};
       }
     };
-    exports.ServiceType = ServiceType8;
+    exports.ServiceType = ServiceType9;
   }
 });
 
@@ -10043,7 +10043,7 @@ var require_rpc_error = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.RpcError = void 0;
-    var RpcError = class extends Error {
+    var RpcError3 = class extends Error {
       constructor(message, code = "UNKNOWN", meta3) {
         super(message);
         this.name = "RpcError";
@@ -10071,7 +10071,7 @@ var require_rpc_error = __commonJS({
         return l.join("\n");
       }
     };
-    exports.RpcError = RpcError;
+    exports.RpcError = RpcError3;
   }
 });
 
@@ -10367,13 +10367,13 @@ var require_rpc_output_stream = __commonJS({
 var require_unary_call = __commonJS({
   "node_modules/.pnpm/@protobuf-ts+runtime-rpc@2.11.1/node_modules/@protobuf-ts/runtime-rpc/build/commonjs/unary-call.js"(exports) {
     "use strict";
-    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P2, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
+        return value instanceof P2 ? value : new P2(function(resolve) {
           resolve(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P2 || (P2 = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -10436,13 +10436,13 @@ var require_unary_call = __commonJS({
 var require_server_streaming_call = __commonJS({
   "node_modules/.pnpm/@protobuf-ts+runtime-rpc@2.11.1/node_modules/@protobuf-ts/runtime-rpc/build/commonjs/server-streaming-call.js"(exports) {
     "use strict";
-    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P2, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
+        return value instanceof P2 ? value : new P2(function(resolve) {
           resolve(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P2 || (P2 = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -10506,13 +10506,13 @@ var require_server_streaming_call = __commonJS({
 var require_client_streaming_call = __commonJS({
   "node_modules/.pnpm/@protobuf-ts+runtime-rpc@2.11.1/node_modules/@protobuf-ts/runtime-rpc/build/commonjs/client-streaming-call.js"(exports) {
     "use strict";
-    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P2, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
+        return value instanceof P2 ? value : new P2(function(resolve) {
           resolve(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P2 || (P2 = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -10575,13 +10575,13 @@ var require_client_streaming_call = __commonJS({
 var require_duplex_streaming_call = __commonJS({
   "node_modules/.pnpm/@protobuf-ts+runtime-rpc@2.11.1/node_modules/@protobuf-ts/runtime-rpc/build/commonjs/duplex-streaming-call.js"(exports) {
     "use strict";
-    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P2, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
+        return value instanceof P2 ? value : new P2(function(resolve) {
           resolve(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P2 || (P2 = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -10643,13 +10643,13 @@ var require_duplex_streaming_call = __commonJS({
 var require_test_transport = __commonJS({
   "node_modules/.pnpm/@protobuf-ts+runtime-rpc@2.11.1/node_modules/@protobuf-ts/runtime-rpc/build/commonjs/test-transport.js"(exports) {
     "use strict";
-    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P2, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
+        return value instanceof P2 ? value : new P2(function(resolve) {
           resolve(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P2 || (P2 = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -10866,10 +10866,10 @@ var require_test_transport = __commonJS({
         if (abort === null || abort === void 0 ? void 0 : abort.aborted) {
           reject(new rpc_error_1.RpcError("user cancel", "CANCELLED"));
         } else {
-          const id = setTimeout(() => resolve(v), ms);
+          const id2 = setTimeout(() => resolve(v), ms);
           if (abort) {
             abort.addEventListener("abort", (ev) => {
-              clearTimeout(id);
+              clearTimeout(id2);
               reject(new rpc_error_1.RpcError("user cancel", "CANCELLED"));
             });
           }
@@ -10918,7 +10918,7 @@ var require_rpc_interceptor = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.stackDuplexStreamingInterceptors = exports.stackClientStreamingInterceptors = exports.stackServerStreamingInterceptors = exports.stackUnaryInterceptors = exports.stackIntercept = void 0;
     var runtime_1 = require_commonjs();
-    function stackIntercept8(kind, transport, method, options, input) {
+    function stackIntercept9(kind, transport, method, options, input) {
       var _a3, _b, _c, _d;
       if (kind == "unary") {
         let tail = (mtd, inp, opt) => transport.unary(mtd, inp, opt);
@@ -10954,21 +10954,21 @@ var require_rpc_interceptor = __commonJS({
       }
       runtime_1.assertNever(kind);
     }
-    exports.stackIntercept = stackIntercept8;
+    exports.stackIntercept = stackIntercept9;
     function stackUnaryInterceptors(transport, method, input, options) {
-      return stackIntercept8("unary", transport, method, options, input);
+      return stackIntercept9("unary", transport, method, options, input);
     }
     exports.stackUnaryInterceptors = stackUnaryInterceptors;
     function stackServerStreamingInterceptors(transport, method, input, options) {
-      return stackIntercept8("serverStreaming", transport, method, options, input);
+      return stackIntercept9("serverStreaming", transport, method, options, input);
     }
     exports.stackServerStreamingInterceptors = stackServerStreamingInterceptors;
     function stackClientStreamingInterceptors(transport, method, options) {
-      return stackIntercept8("clientStreaming", transport, method, options);
+      return stackIntercept9("clientStreaming", transport, method, options);
     }
     exports.stackClientStreamingInterceptors = stackClientStreamingInterceptors;
     function stackDuplexStreamingInterceptors(transport, method, options) {
-      return stackIntercept8("duplex", transport, method, options);
+      return stackIntercept9("duplex", transport, method, options);
     }
     exports.stackDuplexStreamingInterceptors = stackDuplexStreamingInterceptors;
   }
@@ -11127,26 +11127,26 @@ var require_goog_grpc_status_code = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.GrpcStatusCode = void 0;
-    var GrpcStatusCode;
-    (function(GrpcStatusCode2) {
-      GrpcStatusCode2[GrpcStatusCode2["OK"] = 0] = "OK";
-      GrpcStatusCode2[GrpcStatusCode2["CANCELLED"] = 1] = "CANCELLED";
-      GrpcStatusCode2[GrpcStatusCode2["UNKNOWN"] = 2] = "UNKNOWN";
-      GrpcStatusCode2[GrpcStatusCode2["INVALID_ARGUMENT"] = 3] = "INVALID_ARGUMENT";
-      GrpcStatusCode2[GrpcStatusCode2["DEADLINE_EXCEEDED"] = 4] = "DEADLINE_EXCEEDED";
-      GrpcStatusCode2[GrpcStatusCode2["NOT_FOUND"] = 5] = "NOT_FOUND";
-      GrpcStatusCode2[GrpcStatusCode2["ALREADY_EXISTS"] = 6] = "ALREADY_EXISTS";
-      GrpcStatusCode2[GrpcStatusCode2["PERMISSION_DENIED"] = 7] = "PERMISSION_DENIED";
-      GrpcStatusCode2[GrpcStatusCode2["UNAUTHENTICATED"] = 16] = "UNAUTHENTICATED";
-      GrpcStatusCode2[GrpcStatusCode2["RESOURCE_EXHAUSTED"] = 8] = "RESOURCE_EXHAUSTED";
-      GrpcStatusCode2[GrpcStatusCode2["FAILED_PRECONDITION"] = 9] = "FAILED_PRECONDITION";
-      GrpcStatusCode2[GrpcStatusCode2["ABORTED"] = 10] = "ABORTED";
-      GrpcStatusCode2[GrpcStatusCode2["OUT_OF_RANGE"] = 11] = "OUT_OF_RANGE";
-      GrpcStatusCode2[GrpcStatusCode2["UNIMPLEMENTED"] = 12] = "UNIMPLEMENTED";
-      GrpcStatusCode2[GrpcStatusCode2["INTERNAL"] = 13] = "INTERNAL";
-      GrpcStatusCode2[GrpcStatusCode2["UNAVAILABLE"] = 14] = "UNAVAILABLE";
-      GrpcStatusCode2[GrpcStatusCode2["DATA_LOSS"] = 15] = "DATA_LOSS";
-    })(GrpcStatusCode = exports.GrpcStatusCode || (exports.GrpcStatusCode = {}));
+    var GrpcStatusCode3;
+    (function(GrpcStatusCode4) {
+      GrpcStatusCode4[GrpcStatusCode4["OK"] = 0] = "OK";
+      GrpcStatusCode4[GrpcStatusCode4["CANCELLED"] = 1] = "CANCELLED";
+      GrpcStatusCode4[GrpcStatusCode4["UNKNOWN"] = 2] = "UNKNOWN";
+      GrpcStatusCode4[GrpcStatusCode4["INVALID_ARGUMENT"] = 3] = "INVALID_ARGUMENT";
+      GrpcStatusCode4[GrpcStatusCode4["DEADLINE_EXCEEDED"] = 4] = "DEADLINE_EXCEEDED";
+      GrpcStatusCode4[GrpcStatusCode4["NOT_FOUND"] = 5] = "NOT_FOUND";
+      GrpcStatusCode4[GrpcStatusCode4["ALREADY_EXISTS"] = 6] = "ALREADY_EXISTS";
+      GrpcStatusCode4[GrpcStatusCode4["PERMISSION_DENIED"] = 7] = "PERMISSION_DENIED";
+      GrpcStatusCode4[GrpcStatusCode4["UNAUTHENTICATED"] = 16] = "UNAUTHENTICATED";
+      GrpcStatusCode4[GrpcStatusCode4["RESOURCE_EXHAUSTED"] = 8] = "RESOURCE_EXHAUSTED";
+      GrpcStatusCode4[GrpcStatusCode4["FAILED_PRECONDITION"] = 9] = "FAILED_PRECONDITION";
+      GrpcStatusCode4[GrpcStatusCode4["ABORTED"] = 10] = "ABORTED";
+      GrpcStatusCode4[GrpcStatusCode4["OUT_OF_RANGE"] = 11] = "OUT_OF_RANGE";
+      GrpcStatusCode4[GrpcStatusCode4["UNIMPLEMENTED"] = 12] = "UNIMPLEMENTED";
+      GrpcStatusCode4[GrpcStatusCode4["INTERNAL"] = 13] = "INTERNAL";
+      GrpcStatusCode4[GrpcStatusCode4["UNAVAILABLE"] = 14] = "UNAVAILABLE";
+      GrpcStatusCode4[GrpcStatusCode4["DATA_LOSS"] = 15] = "DATA_LOSS";
+    })(GrpcStatusCode3 = exports.GrpcStatusCode || (exports.GrpcStatusCode = {}));
   }
 });
 
@@ -11154,13 +11154,13 @@ var require_goog_grpc_status_code = __commonJS({
 var require_grpc_web_format = __commonJS({
   "node_modules/.pnpm/@protobuf-ts+grpcweb-transport@2.11.1/node_modules/@protobuf-ts/grpcweb-transport/build/commonjs/grpc-web-format.js"(exports) {
     "use strict";
-    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P2, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
+        return value instanceof P2 ? value : new P2(function(resolve) {
           resolve(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P2 || (P2 = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -11284,10 +11284,10 @@ var require_grpc_web_format = __commonJS({
               let safeLen = base64queue.length - base64queue.length % 4;
               if (safeLen === 0)
                 continue;
-              byteQueue = concatBytes3(byteQueue, runtime_1.base64decode(base64queue.substring(0, safeLen)));
+              byteQueue = concatBytes6(byteQueue, runtime_1.base64decode(base64queue.substring(0, safeLen)));
               base64queue = base64queue.substring(safeLen);
             } else {
-              byteQueue = concatBytes3(byteQueue, result.value);
+              byteQueue = concatBytes6(byteQueue, result.value);
             }
             while (byteQueue.length >= 5 && byteQueue[0] === GrpcWebFrame.DATA) {
               let msgLen = 0;
@@ -11315,7 +11315,7 @@ var require_grpc_web_format = __commonJS({
     var isReadableStream = (s) => {
       return typeof s.getReader == "function";
     };
-    function concatBytes3(a, b) {
+    function concatBytes6(a, b) {
       let n = new Uint8Array(a.length + b.length);
       n.set(a);
       n.set(b, a.length);
@@ -12472,8 +12472,8 @@ var allowsEval = /* @__PURE__ */ cached(() => {
     return false;
   }
   try {
-    const F = Function;
-    new F("");
+    const F2 = Function;
+    new F2("");
     return true;
   } catch (_) {
     return false;
@@ -13293,8 +13293,8 @@ var dateSource = `(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][
 var date = /* @__PURE__ */ new RegExp(`^${dateSource}$`);
 function timeSource(args) {
   const hhmm = `(?:[01]\\d|2[0-3]):[0-5]\\d`;
-  const regex = typeof args.precision === "number" ? args.precision === -1 ? `${hhmm}` : args.precision === 0 ? `${hhmm}:[0-5]\\d` : `${hhmm}:[0-5]\\d\\.\\d{${args.precision}}` : `${hhmm}(?::[0-5]\\d(?:\\.\\d+)?)?`;
-  return regex;
+  const regex2 = typeof args.precision === "number" ? args.precision === -1 ? `${hhmm}` : args.precision === 0 ? `${hhmm}:[0-5]\\d` : `${hhmm}:[0-5]\\d\\.\\d{${args.precision}}` : `${hhmm}(?::[0-5]\\d(?:\\.\\d+)?)?`;
+  return regex2;
 }
 function time(args) {
   return new RegExp(`^${timeSource(args)}$`);
@@ -13310,8 +13310,8 @@ function datetime(args) {
   return new RegExp(`^${dateSource}T(?:${timeRegex})$`);
 }
 var string = (params) => {
-  const regex = params ? `[\\s\\S]{${params?.minimum ?? 0},${params?.maximum ?? ""}}` : `[\\s\\S]*`;
-  return new RegExp(`^${regex}$`);
+  const regex2 = params ? `[\\s\\S]{${params?.minimum ?? 0},${params?.maximum ?? ""}}` : `[\\s\\S]*`;
+  return new RegExp(`^${regex2}$`);
 };
 var bigint = /^-?\d+n?$/;
 var integer = /^-?\d+$/;
@@ -13920,11 +13920,11 @@ var Doc = class {
     }
   }
   compile() {
-    const F = Function;
+    const F2 = Function;
     const args = this?.args;
     const content = this?.content ?? [``];
     const lines = [...content.map((x) => `  ${x}`)];
-    return new F(...args, lines.join("\n"));
+    return new F2(...args, lines.join("\n"));
   }
 };
 
@@ -14755,42 +14755,42 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     }
     doc.write(`const newResult = {};`);
     for (const key of normalized.keys) {
-      const id = ids[key];
+      const id2 = ids[key];
       const k = esc(key);
       const schema = shape[key];
       const isOptionalIn = schema?._zod?.optin === "optional";
       const isOptionalOut = schema?._zod?.optout === "optional";
-      doc.write(`const ${id} = ${parseStr(key)};`);
+      doc.write(`const ${id2} = ${parseStr(key)};`);
       if (isOptionalIn && isOptionalOut) {
         doc.write(`
-        if (${id}.issues.length) {
+        if (${id2}.issues.length) {
           if (${k} in input) {
-            payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
+            payload.issues = payload.issues.concat(${id2}.issues.map(iss => ({
               ...iss,
               path: iss.path ? [${k}, ...iss.path] : [${k}]
             })));
           }
         }
         
-        if (${id}.value === undefined) {
+        if (${id2}.value === undefined) {
           if (${k} in input) {
             newResult[${k}] = undefined;
           }
         } else {
-          newResult[${k}] = ${id}.value;
+          newResult[${k}] = ${id2}.value;
         }
         
       `);
       } else if (!isOptionalIn) {
         doc.write(`
-        const ${id}_present = ${k} in input;
-        if (${id}.issues.length) {
-          payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
+        const ${id2}_present = ${k} in input;
+        if (${id2}.issues.length) {
+          payload.issues = payload.issues.concat(${id2}.issues.map(iss => ({
             ...iss,
             path: iss.path ? [${k}, ...iss.path] : [${k}]
           })));
         }
-        if (!${id}_present && !${id}.issues.length) {
+        if (!${id2}_present && !${id2}.issues.length) {
           payload.issues.push({
             code: "invalid_type",
             expected: "nonoptional",
@@ -14799,30 +14799,30 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
           });
         }
 
-        if (${id}_present) {
-          if (${id}.value === undefined) {
+        if (${id2}_present) {
+          if (${id2}.value === undefined) {
             newResult[${k}] = undefined;
           } else {
-            newResult[${k}] = ${id}.value;
+            newResult[${k}] = ${id2}.value;
           }
         }
 
       `);
       } else {
         doc.write(`
-        if (${id}.issues.length) {
-          payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
+        if (${id2}.issues.length) {
+          payload.issues = payload.issues.concat(${id2}.issues.map(iss => ({
             ...iss,
             path: iss.path ? [${k}, ...iss.path] : [${k}]
           })));
         }
         
-        if (${id}.value === undefined) {
+        if (${id2}.value === undefined) {
           if (${k} in input) {
             newResult[${k}] = undefined;
           }
         } else {
-          newResult[${k}] = ${id}.value;
+          newResult[${k}] = ${id2}.value;
         }
         
       `);
@@ -14889,7 +14889,7 @@ var $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
   defineLazy(inst._zod, "optout", () => def.options.some((o) => o._zod.optout === "optional") ? "optional" : void 0);
   defineLazy(inst._zod, "values", () => {
     if (def.options.every((o) => o._zod.values)) {
-      return new Set(def.options.flatMap((option2) => Array.from(option2._zod.values)));
+      return new Set(def.options.flatMap((option3) => Array.from(option3._zod.values)));
     }
     return void 0;
   });
@@ -14907,8 +14907,8 @@ var $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
     }
     let async = false;
     const results = [];
-    for (const option2 of def.options) {
-      const result = option2._zod.run({
+    for (const option3 of def.options) {
+      const result = option3._zod.run({
         value: payload.value,
         issues: []
       }, ctx);
@@ -14962,8 +14962,8 @@ var $ZodXor = /* @__PURE__ */ $constructor("$ZodXor", (inst, def) => {
     }
     let async = false;
     const results = [];
-    for (const option2 of def.options) {
-      const result = option2._zod.run({
+    for (const option3 of def.options) {
+      const result = option3._zod.run({
         value: payload.value,
         issues: []
       }, ctx);
@@ -14987,10 +14987,10 @@ var $ZodDiscriminatedUnion = /* @__PURE__ */ $constructor("$ZodDiscriminatedUnio
   const _super = inst._zod.parse;
   defineLazy(inst._zod, "propValues", () => {
     const propValues = {};
-    for (const option2 of def.options) {
-      const pv = option2._zod.propValues;
+    for (const option3 of def.options) {
+      const pv = option3._zod.propValues;
       if (!pv || Object.keys(pv).length === 0)
-        throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(option2)}"`);
+        throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(option3)}"`);
       for (const [k, v] of Object.entries(pv)) {
         if (!propValues[k])
           propValues[k] = /* @__PURE__ */ new Set();
@@ -15003,19 +15003,19 @@ var $ZodDiscriminatedUnion = /* @__PURE__ */ $constructor("$ZodDiscriminatedUnio
   });
   const disc = cached(() => {
     const opts = def.options;
-    const map3 = /* @__PURE__ */ new Map();
+    const map4 = /* @__PURE__ */ new Map();
     for (const o of opts) {
       const values = o._zod.propValues?.[def.discriminator];
       if (!values || values.size === 0)
         throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(o)}"`);
       for (const v of values) {
-        if (map3.has(v)) {
+        if (map4.has(v)) {
           throw new Error(`Duplicate discriminator value "${String(v)}"`);
         }
-        map3.set(v, o);
+        map4.set(v, o);
       }
     }
-    return map3;
+    return map4;
   });
   inst._zod.parse = (payload, ctx) => {
     const input = payload.value;
@@ -15943,9 +15943,9 @@ var $ZodFunction = /* @__PURE__ */ $constructor("$ZodFunction", (inst, def) => {
     return payload;
   };
   inst.input = (...args) => {
-    const F = inst.constructor;
+    const F2 = inst.constructor;
     if (Array.isArray(args[0])) {
-      return new F({
+      return new F2({
         type: "function",
         input: new $ZodTuple({
           type: "tuple",
@@ -15955,15 +15955,15 @@ var $ZodFunction = /* @__PURE__ */ $constructor("$ZodFunction", (inst, def) => {
         output: inst._def.output
       });
     }
-    return new F({
+    return new F2({
       type: "function",
       input: args[0],
       output: inst._def.output
     });
   };
   inst.output = (output) => {
-    const F = inst.constructor;
-    return new F({
+    const F2 = inst.constructor;
+    return new F2({
       type: "function",
       input: inst._def.input,
       output
@@ -16416,8 +16416,8 @@ var error3 = () => {
         const adj = issue2.inclusive ? ">=" : ">";
         const sizing = getSizing(issue2.origin);
         if (sizing) {
-          const minValue = Number(issue2.minimum);
-          const unit = getBelarusianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+          const minValue2 = Number(issue2.minimum);
+          const unit = getBelarusianPlural(minValue2, sizing.unit.one, sizing.unit.few, sizing.unit.many);
           return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.minimum.toString()} ${unit}`;
         }
         return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 \u0431\u044B\u0446\u044C ${adj}${issue2.minimum.toString()}`;
@@ -18486,8 +18486,8 @@ var error20 = () => {
         const adj = issue2.inclusive ? ">=" : ">";
         const sizing = getSizing(issue2.origin);
         if (sizing) {
-          const minValue = Number(issue2.minimum);
-          const unit = getArmenianPlural(minValue, sizing.unit.one, sizing.unit.many);
+          const minValue2 = Number(issue2.minimum);
+          const unit = getArmenianPlural(minValue2, sizing.unit.one, sizing.unit.many);
           return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.minimum.toString()} ${unit}`;
         }
         return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056C\u056B\u0576\u056B ${adj}${issue2.minimum.toString()}`;
@@ -20624,8 +20624,8 @@ var error38 = () => {
         const adj = issue2.inclusive ? ">=" : ">";
         const sizing = getSizing(issue2.origin);
         if (sizing) {
-          const minValue = Number(issue2.minimum);
-          const unit = getRussianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+          const minValue2 = Number(issue2.minimum);
+          const unit = getRussianPlural(minValue2, sizing.unit.one, sizing.unit.few, sizing.unit.many);
           return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.minimum.toString()} ${unit}`;
         }
         return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 ${adj}${issue2.minimum.toString()}`;
@@ -23154,26 +23154,26 @@ function extractDefs(ctx, schema) {
     throw new Error("Unprocessed schema. This is a bug in Zod.");
   const idToSchema = /* @__PURE__ */ new Map();
   for (const entry of ctx.seen.entries()) {
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
-      const existing = idToSchema.get(id);
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
+      const existing = idToSchema.get(id2);
       if (existing && existing !== entry[0]) {
-        throw new Error(`Duplicate schema id "${id}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+        throw new Error(`Duplicate schema id "${id2}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
       }
-      idToSchema.set(id, entry[0]);
+      idToSchema.set(id2, entry[0]);
     }
   }
   const makeURI = (entry) => {
     const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
     if (ctx.external) {
       const externalId = ctx.external.registry.get(entry[0])?.id;
-      const uriGenerator = ctx.external.uri ?? ((id2) => id2);
+      const uriGenerator = ctx.external.uri ?? ((id3) => id3);
       if (externalId) {
         return { ref: uriGenerator(externalId) };
       }
-      const id = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
-      entry[1].defId = id;
-      return { defId: id, ref: `${uriGenerator("__shared")}#/${defsSegment}/${id}` };
+      const id2 = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
+      entry[1].defId = id2;
+      return { defId: id2, ref: `${uriGenerator("__shared")}#/${defsSegment}/${id2}` };
     }
     if (entry[1] === root) {
       return { ref: "#" };
@@ -23221,8 +23221,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         continue;
       }
     }
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
       extractToDef(entry);
       continue;
     }
@@ -23318,10 +23318,10 @@ function finalize(ctx, schema) {
   } else {
   }
   if (ctx.external?.uri) {
-    const id = ctx.external.registry.get(schema)?.id;
-    if (!id)
+    const id2 = ctx.external.registry.get(schema)?.id;
+    if (!id2)
       throw new Error("Schema is missing an `id` property");
-    result.$id = ctx.external.uri(id);
+    result.$id = ctx.external.uri(id2);
   }
   Object.assign(result, root.def ?? root.schema);
   const rootMetaId = ctx.metadataRegistry.get(schema)?.id;
@@ -23400,8 +23400,8 @@ function isTransforming(_schema, _ctx) {
     return false;
   }
   if (def.type === "union") {
-    for (const option2 of def.options) {
-      if (isTransforming(option2, ctx))
+    for (const option3 of def.options) {
+      if (isTransforming(option3, ctx))
         return true;
     }
     return false;
@@ -23464,9 +23464,9 @@ var stringProcessor = (schema, ctx, _json, _params) => {
       json2.pattern = regexes[0].source;
     else if (regexes.length > 1) {
       json2.allOf = [
-        ...regexes.map((regex) => ({
+        ...regexes.map((regex2) => ({
           ...ctx.target === "draft-07" || ctx.target === "draft-04" || ctx.target === "openapi-3.0" ? { type: "string" } : {},
-          pattern: regex.source
+          pattern: regex2.source
         }))
       ];
     }
@@ -24786,10 +24786,10 @@ function hex2(_params) {
 function hash(alg, params) {
   const enc = params?.enc ?? "hex";
   const format = `${alg}_${enc}`;
-  const regex = regexes_exports[format];
-  if (!regex)
+  const regex2 = regexes_exports[format];
+  if (!regex2)
     throw new Error(`Unrecognized hash format: ${format}`);
-  return _stringFormat(ZodCustomStringFormat, format, regex, params);
+  return _stringFormat(ZodCustomStringFormat, format, regex2, params);
 }
 var ZodNumber = /* @__PURE__ */ $constructor("ZodNumber", (inst, def) => {
   $ZodNumber.init(inst, def);
@@ -25657,9 +25657,9 @@ var ZodIssueCode = {
   invalid_value: "invalid_value",
   custom: "custom"
 };
-function setErrorMap(map3) {
+function setErrorMap(map4) {
   config({
-    customError: map3
+    customError: map4
   });
 }
 function getErrorMap() {
@@ -28898,7 +28898,7 @@ var ExperimentalServerTasks = class {
       if (hasPreviousToolUse) {
         const toolUseIds = new Set(previousContent.filter((c) => c.type === "tool_use").map((c) => c.id));
         const toolResultIds = new Set(lastContent.filter((c) => c.type === "tool_result").map((c) => c.toolUseId));
-        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id) => toolResultIds.has(id))) {
+        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id2) => toolResultIds.has(id2))) {
           throw new Error("ids of tool_result blocks and tool_use blocks from previous message do not match");
         }
       }
@@ -29332,7 +29332,7 @@ var Server = class extends Protocol {
       if (hasPreviousToolUse) {
         const toolUseIds = new Set(previousContent.filter((c) => c.type === "tool_use").map((c) => c.id));
         const toolResultIds = new Set(lastContent.filter((c) => c.type === "tool_result").map((c) => c.toolUseId));
-        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id) => toolResultIds.has(id))) {
+        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id2) => toolResultIds.has(id2))) {
           throw new Error("ids of tool_result blocks and tool_use blocks from previous message do not match");
         }
       }
@@ -29672,22 +29672,24 @@ var Dispatcher = class {
 // src/config.ts
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join as join2 } from "node:path";
+import { join } from "node:path";
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/signature-scheme.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/signature-scheme.mjs
 var SIGNATURE_SCHEME_TO_FLAG = {
   ED25519: 0,
   Secp256k1: 1,
   Secp256r1: 2,
   MultiSig: 3,
   ZkLogin: 5,
-  Passkey: 6
+  Passkey: 6,
+  MLDSA65: 7
 };
 var SIGNATURE_SCHEME_TO_SIZE = {
   ED25519: 32,
   Secp256k1: 33,
   Secp256r1: 33,
-  Passkey: 33
+  Passkey: 33,
+  MLDSA65: 1952
 };
 var SIGNATURE_FLAG_TO_SCHEME = {
   0: "ED25519",
@@ -29695,10 +29697,11 @@ var SIGNATURE_FLAG_TO_SCHEME = {
   2: "Secp256r1",
   3: "MultiSig",
   5: "ZkLogin",
-  6: "Passkey"
+  6: "Passkey",
+  7: "MLDSA65"
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/suins.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/suins.mjs
 var SUI_NS_NAME_REGEX = /^(?!.*(^(?!@)|[-.@])($|[-.@]))(?:[a-z0-9-]{0,63}(?:\.[a-z0-9-]{0,63})*)?@[a-z0-9-]{0,63}$/i;
 var SUI_NS_DOMAIN_REGEX = /^(?!.*(^|[-.])($|[-.]))(?:[a-z0-9-]{0,63}\.)+sui$/i;
 var MAX_SUI_NS_NAME_LENGTH = 235;
@@ -29708,7 +29711,7 @@ function isValidSuiNSName(name) {
   return SUI_NS_DOMAIN_REGEX.test(name);
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/move-registry.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/named-packages.mjs
 var NAME_PATTERN = /^([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 var VERSION_REGEX = /^\d+$/;
 var MAX_APP_SIZE = 64;
@@ -29721,46 +29724,8 @@ var isValidNamedPackage = (name) => {
   if (!isValidSuiNSName(org)) return false;
   return NAME_PATTERN.test(app) && app.length < MAX_APP_SIZE;
 };
-var isValidNamedType = (type) => {
-  const splitType = type.split(/::|<|>|,/);
-  for (const t of splitType) if (t.includes(NAME_SEPARATOR) && !isValidNamedPackage(t)) return false;
-  return isValidStructTag(type);
-};
 
-// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/uleb.mjs
-function ulebEncode(num) {
-  let bigNum = BigInt(num);
-  const arr = [];
-  let len = 0;
-  if (bigNum === 0n) return [0];
-  while (bigNum > 0) {
-    arr[len] = Number(bigNum & 127n);
-    bigNum >>= 7n;
-    if (bigNum > 0n) arr[len] |= 128;
-    len += 1;
-  }
-  return arr;
-}
-function ulebDecode(arr) {
-  let total = 0n;
-  let shift = 0n;
-  let len = 0;
-  while (true) {
-    if (len >= arr.length) throw new Error("ULEB decode error: buffer overflow");
-    const byte = arr[len];
-    len += 1;
-    total += BigInt(byte & 127) << shift;
-    if ((byte & 128) === 0) break;
-    shift += 7n;
-  }
-  if (total > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("ULEB decode error: value exceeds MAX_SAFE_INTEGER");
-  return {
-    value: Number(total),
-    length: len
-  };
-}
-
-// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/reader.mjs
+// node_modules/.pnpm/@mysten+bcs@2.1.4/node_modules/@mysten/bcs/dist/reader.mjs
 var BcsReader = class {
   /**
   * @param {Uint8Array} data Data to use as a buffer.
@@ -29768,6 +29733,7 @@ var BcsReader = class {
   constructor(data) {
     this.bytePosition = 0;
     this.dataView = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    this.bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
   }
   /**
   * Shift current cursor position by `bytes`.
@@ -29784,9 +29750,10 @@ var BcsReader = class {
   * @returns
   */
   read8() {
-    const value = this.dataView.getUint8(this.bytePosition);
-    this.shift(1);
-    return value;
+    const position = this.bytePosition;
+    if (position >= this.bytes.length) throw new RangeError("Offset is outside the bounds of the DataView");
+    this.bytePosition = position + 1;
+    return this.bytes[position];
   }
   /**
   * Read U16 value from the buffer and shift cursor by 2.
@@ -29811,9 +29778,9 @@ var BcsReader = class {
   * @returns
   */
   read64() {
-    const value1 = this.read32();
-    const result = this.read32().toString(16) + value1.toString(16).padStart(8, "0");
-    return BigInt("0x" + result).toString(10);
+    const value = this.dataView.getBigUint64(this.bytePosition, true);
+    this.shift(8);
+    return value.toString(10);
   }
   /**
   * Read U128 value from the buffer and shift cursor by 16.
@@ -29837,6 +29804,7 @@ var BcsReader = class {
   * @param num Number of bytes to read.
   */
   readBytes(num) {
+    if (this.bytePosition + num > this.bytes.length) throw new RangeError("Offset is outside the bounds of the DataView");
     const start = this.bytePosition + this.dataView.byteOffset;
     const value = new Uint8Array(this.dataView.buffer, start, num);
     this.shift(num);
@@ -29848,9 +29816,22 @@ var BcsReader = class {
   * @returns {Number} The ULEB value.
   */
   readULEB() {
-    const start = this.bytePosition + this.dataView.byteOffset;
-    const { value, length } = ulebDecode(new Uint8Array(this.dataView.buffer, start));
-    this.shift(length);
+    const bytes = this.bytes;
+    let position = this.bytePosition;
+    let value = 0;
+    let multiplier = 1;
+    while (true) {
+      if (position >= bytes.length) throw new Error("ULEB decode error: buffer overflow");
+      const byte = bytes[position++];
+      value += (byte & 127) * multiplier;
+      if ((byte & 128) === 0) {
+        if (byte === 0 && position - this.bytePosition > 1) throw new Error("ULEB decode error: non-canonical encoding");
+        break;
+      }
+      multiplier *= 128;
+    }
+    if (!(value <= Number.MAX_SAFE_INTEGER)) throw new Error("ULEB decode error: value exceeds MAX_SAFE_INTEGER");
+    this.bytePosition = position;
     return value;
   }
   /**
@@ -29867,375 +29848,150 @@ var BcsReader = class {
   }
 };
 
-// node_modules/.pnpm/@scure+base@2.2.0/node_modules/@scure/base/index.js
-function isBytes(a) {
-  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+// node_modules/.pnpm/@mysten+utils@0.4.2/node_modules/@mysten/utils/dist/b58.mjs
+var ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+var ALPHABET_CODES = Array.from(ALPHABET, (char) => char.charCodeAt(0));
+var DIGIT_VALUES = new Int8Array(128).fill(-1);
+for (let i = 0; i < 58; i++) DIGIT_VALUES[ALPHABET.charCodeAt(i)] = i;
+var B58_5 = 58 ** 5;
+function isBytes(value) {
+  return value instanceof Uint8Array || ArrayBuffer.isView(value) && value.constructor.name === "Uint8Array" && value.BYTES_PER_ELEMENT === 1;
 }
-function isArrayOf(isString, arr) {
-  if (!Array.isArray(arr))
-    return false;
-  if (arr.length === 0)
-    return true;
-  if (isString) {
-    return arr.every((item) => typeof item === "string");
-  } else {
-    return arr.every((item) => Number.isSafeInteger(item));
+function toBase58(buffer) {
+  if (!isBytes(buffer)) throw new TypeError("toBase58 expects a Uint8Array");
+  const length = buffer.length;
+  let zeros = 0;
+  while (zeros < length && buffer[zeros] === 0) zeros++;
+  const limbs = [];
+  let i = zeros;
+  if ((length - zeros) % 2 === 1) limbs.push(buffer[i++]);
+  for (; i < length; i += 2) {
+    let carry = buffer[i] * 256 + buffer[i + 1];
+    for (let j = 0; j < limbs.length; j++) {
+      const x = limbs[j] * 65536 + carry;
+      carry = Math.floor(x / B58_5);
+      limbs[j] = x - carry * B58_5;
+    }
+    while (carry > 0) {
+      const next = Math.floor(carry / B58_5);
+      limbs.push(carry - next * B58_5);
+      carry = next;
+    }
   }
-}
-function afn(input) {
-  if (typeof input !== "function")
-    throw new TypeError("function expected");
-  return true;
-}
-function astr(label, input) {
-  if (typeof input !== "string")
-    throw new TypeError(`${label}: string expected`);
-  return true;
-}
-function anumber(n) {
-  if (typeof n !== "number")
-    throw new TypeError(`number expected, got ${typeof n}`);
-  if (!Number.isSafeInteger(n))
-    throw new RangeError(`invalid integer: ${n}`);
-}
-function aArr(input) {
-  if (!Array.isArray(input))
-    throw new TypeError("array expected");
-}
-function astrArr(label, input) {
-  if (!isArrayOf(true, input))
-    throw new TypeError(`${label}: array of strings expected`);
-}
-function anumArr(label, input) {
-  if (!isArrayOf(false, input))
-    throw new TypeError(`${label}: array of numbers expected`);
-}
-// @__NO_SIDE_EFFECTS__
-function chain(...args) {
-  const id = (a) => a;
-  const wrap = (a, b) => (c) => a(b(c));
-  const encode3 = args.map((x) => x.encode).reduceRight(wrap, id);
-  const decode3 = args.map((x) => x.decode).reduce(wrap, id);
-  return { encode: encode3, decode: decode3 };
-}
-// @__NO_SIDE_EFFECTS__
-function alphabet(letters) {
-  const lettersA = typeof letters === "string" ? letters.split("") : letters;
-  const len = lettersA.length;
-  astrArr("alphabet", lettersA);
-  const indexes = new Map(lettersA.map((l, i) => [l, i]));
-  return {
-    encode: (digits) => {
-      aArr(digits);
-      return digits.map((i) => {
-        if (!Number.isSafeInteger(i) || i < 0 || i >= len)
-          throw new Error(`alphabet.encode: digit index outside alphabet "${i}". Allowed: ${letters}`);
-        return lettersA[i];
-      });
-    },
-    decode: (input) => {
-      aArr(input);
-      return input.map((letter) => {
-        astr("alphabet.decode", letter);
-        const i = indexes.get(letter);
-        if (i === void 0)
-          throw new Error(`Unknown letter: "${letter}". Allowed: ${letters}`);
-        return i;
-      });
+  const digits = [];
+  for (let k = 0; k < zeros; k++) digits.push(ALPHABET_CODES[0]);
+  for (let j = limbs.length - 1; j >= 0; j--) {
+    let limb = limbs[j];
+    const start = digits.length;
+    const width = j === limbs.length - 1 ? 0 : 5;
+    for (let k = 0; k < 5 && (limb > 0 || k < width); k++) {
+      const next = Math.floor(limb / 58);
+      digits.push(ALPHABET_CODES[limb - next * 58]);
+      limb = next;
     }
-  };
-}
-// @__NO_SIDE_EFFECTS__
-function join(separator = "") {
-  astr("join", separator);
-  return {
-    encode: (from) => {
-      astrArr("join.decode", from);
-      return from.join(separator);
-    },
-    decode: (to) => {
-      astr("join.decode", to);
-      return to.split(separator);
+    for (let a = start, b = digits.length - 1; a < b; a++, b--) {
+      const tmp = digits[a];
+      digits[a] = digits[b];
+      digits[b] = tmp;
     }
-  };
+  }
+  let result = "";
+  for (let start = 0; start < digits.length; start += 8192) result += String.fromCharCode.apply(null, digits.slice(start, start + 8192));
+  return result;
 }
-function convertRadix(data, from, to) {
-  if (from < 2)
-    throw new RangeError(`convertRadix: invalid from=${from}, base cannot be less than 2`);
-  if (to < 2)
-    throw new RangeError(`convertRadix: invalid to=${to}, base cannot be less than 2`);
-  aArr(data);
-  if (!data.length)
-    return [];
-  let pos = 0;
-  const res = [];
-  const digits = Array.from(data, (d) => {
-    anumber(d);
-    if (d < 0 || d >= from)
-      throw new Error(`invalid integer: ${d}`);
-    return d;
-  });
-  const dlen = digits.length;
-  while (true) {
+function fromBase58(str) {
+  if (typeof str !== "string") throw new TypeError("fromBase58 expects a string");
+  const length = str.length;
+  let zeros = 0;
+  while (zeros < length && str.charCodeAt(zeros) === 49) zeros++;
+  const limbs = [];
+  let i = zeros;
+  const head = (length - zeros) % 5;
+  while (i < length) {
+    const chunkLength = i === zeros && head !== 0 ? head : 5;
     let carry = 0;
-    let done = true;
-    for (let i = pos; i < dlen; i++) {
-      const digit = digits[i];
-      const fromCarry = from * carry;
-      const digitBase = fromCarry + digit;
-      if (!Number.isSafeInteger(digitBase) || fromCarry / from !== carry || digitBase - digit !== fromCarry) {
-        throw new Error("convertRadix: carry overflow");
-      }
-      const div = digitBase / to;
-      carry = digitBase % to;
-      const rounded = Math.floor(div);
-      digits[i] = rounded;
-      if (!Number.isSafeInteger(rounded) || rounded * to + carry !== digitBase)
-        throw new Error("convertRadix: carry overflow");
-      if (!done)
-        continue;
-      else if (!rounded)
-        pos = i;
-      else
-        done = false;
+    let multiplier = 1;
+    for (let k = 0; k < chunkLength; k++) {
+      const code = str.charCodeAt(i + k);
+      const digit = code < 128 ? DIGIT_VALUES[code] : -1;
+      if (digit < 0) throw new Error(`Invalid base58 character "${str[i + k]}"`);
+      carry = carry * 58 + digit;
+      multiplier *= 58;
     }
-    res.push(carry);
-    if (done)
-      break;
-  }
-  for (let i = 0; i < data.length - 1 && data[i] === 0; i++)
-    res.push(0);
-  return res.reverse();
-}
-var gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
-var radix2carry = /* @__NO_SIDE_EFFECTS__ */ (from, to) => from + (to - gcd(from, to));
-var powers = /* @__PURE__ */ (() => {
-  let res = [];
-  for (let i = 0; i < 40; i++)
-    res.push(2 ** i);
-  return res;
-})();
-function convertRadix2(data, from, to, padding) {
-  aArr(data);
-  if (from <= 0 || from > 32)
-    throw new RangeError(`convertRadix2: wrong from=${from}`);
-  if (to <= 0 || to > 32)
-    throw new RangeError(`convertRadix2: wrong to=${to}`);
-  if (/* @__PURE__ */ radix2carry(from, to) > 32) {
-    throw new Error(`convertRadix2: carry overflow from=${from} to=${to} carryBits=${/* @__PURE__ */ radix2carry(from, to)}`);
-  }
-  let carry = 0;
-  let pos = 0;
-  const max = powers[from];
-  const mask = powers[to] - 1;
-  const res = [];
-  for (const n of data) {
-    anumber(n);
-    if (n >= max)
-      throw new Error(`convertRadix2: invalid data word=${n} from=${from}`);
-    carry = carry << from | n;
-    if (pos + from > 32)
-      throw new Error(`convertRadix2: carry overflow pos=${pos} from=${from}`);
-    pos += from;
-    for (; pos >= to; pos -= to)
-      res.push((carry >> pos - to & mask) >>> 0);
-    const pow = powers[pos];
-    if (pow === void 0)
-      throw new Error("invalid carry");
-    carry &= pow - 1;
-  }
-  carry = carry << to - pos & mask;
-  if (!padding && pos >= from)
-    throw new Error("Excess padding");
-  if (!padding && carry > 0)
-    throw new Error(`Non-zero padding: ${carry}`);
-  if (padding && pos > 0)
-    res.push(carry >>> 0);
-  return res;
-}
-// @__NO_SIDE_EFFECTS__
-function radix(num) {
-  anumber(num);
-  const _256 = 2 ** 8;
-  return {
-    encode: (bytes) => {
-      if (!isBytes(bytes))
-        throw new TypeError("radix.encode input should be Uint8Array");
-      return convertRadix(Array.from(bytes), _256, num);
-    },
-    decode: (digits) => {
-      anumArr("radix.decode", digits);
-      return Uint8Array.from(convertRadix(digits, num, _256));
+    i += chunkLength;
+    for (let j = 0; j < limbs.length; j++) {
+      const x = limbs[j] * multiplier + carry;
+      carry = Math.floor(x / 65536);
+      limbs[j] = x - carry * 65536;
     }
-  };
-}
-// @__NO_SIDE_EFFECTS__
-function radix2(bits, revPadding = false) {
-  anumber(bits);
-  if (bits <= 0 || bits > 32)
-    throw new RangeError("radix2: bits should be in (0..32]");
-  if (/* @__PURE__ */ radix2carry(8, bits) > 32 || /* @__PURE__ */ radix2carry(bits, 8) > 32)
-    throw new RangeError("radix2: carry overflow");
-  return {
-    encode: (bytes) => {
-      if (!isBytes(bytes))
-        throw new TypeError("radix2.encode input should be Uint8Array");
-      return convertRadix2(Array.from(bytes), 8, bits, !revPadding);
-    },
-    decode: (digits) => {
-      anumArr("radix2.decode", digits);
-      return Uint8Array.from(convertRadix2(digits, bits, 8, revPadding));
+    while (carry > 0) {
+      limbs.push(carry % 65536);
+      carry = Math.floor(carry / 65536);
     }
-  };
+  }
+  let byteLength = limbs.length * 2;
+  if (byteLength > 0 && limbs[limbs.length - 1] < 256) byteLength--;
+  const out = new Uint8Array(zeros + byteLength);
+  let pos = out.length - 1;
+  for (let j = 0; j < limbs.length; j++) {
+    out[pos--] = limbs[j] & 255;
+    if (pos >= zeros) out[pos--] = limbs[j] >> 8;
+  }
+  return out;
 }
-function unsafeWrapper(fn) {
-  afn(fn);
-  return function(...args) {
-    try {
-      return fn.apply(null, args);
-    } catch (e) {
-    }
-  };
-}
-var genBase58 = /* @__NO_SIDE_EFFECTS__ */ (abc) => /* @__PURE__ */ chain(/* @__PURE__ */ radix(58), /* @__PURE__ */ alphabet(abc), /* @__PURE__ */ join(""));
-var base58 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ genBase58("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"));
-var BECH_ALPHABET = /* @__PURE__ */ chain(/* @__PURE__ */ alphabet("qpzry9x8gf2tvdw0s3jn54khce6mua7l"), /* @__PURE__ */ join(""));
-var POLYMOD_GENERATORS = [996825010, 642813549, 513874426, 1027748829, 705979059];
-function bech32Polymod(pre) {
-  const b = pre >> 25;
-  let chk = (pre & 33554431) << 5;
-  for (let i = 0; i < POLYMOD_GENERATORS.length; i++) {
-    if ((b >> i & 1) === 1)
-      chk ^= POLYMOD_GENERATORS[i];
-  }
-  return chk;
-}
-function bechChecksum(prefix, words, encodingConst = 1) {
-  const len = prefix.length;
-  let chk = 1;
-  for (let i = 0; i < len; i++) {
-    const c = prefix.charCodeAt(i);
-    if (c < 33 || c > 126)
-      throw new Error(`Invalid prefix (${prefix})`);
-    chk = bech32Polymod(chk) ^ c >> 5;
-  }
-  chk = bech32Polymod(chk);
-  for (let i = 0; i < len; i++)
-    chk = bech32Polymod(chk) ^ prefix.charCodeAt(i) & 31;
-  for (let v of words)
-    chk = bech32Polymod(chk) ^ v;
-  for (let i = 0; i < 6; i++)
-    chk = bech32Polymod(chk);
-  chk ^= encodingConst;
-  return BECH_ALPHABET.encode(convertRadix2([chk % powers[30]], 30, 5, false));
-}
-// @__NO_SIDE_EFFECTS__
-function genBech32(encoding) {
-  const ENCODING_CONST = encoding === "bech32" ? 1 : 734539939;
-  const _words = /* @__PURE__ */ radix2(5);
-  const fromWords = _words.decode;
-  const toWords = _words.encode;
-  const fromWordsUnsafe = unsafeWrapper(fromWords);
-  function encode3(prefix, words, limit = 90) {
-    astr("bech32.encode prefix", prefix);
-    if (isBytes(words))
-      words = Array.from(words);
-    anumArr("bech32.encode", words);
-    const plen = prefix.length;
-    if (plen === 0)
-      throw new TypeError(`Invalid prefix length ${plen}`);
-    const actualLength = plen + 7 + words.length;
-    if (limit !== false && actualLength > limit)
-      throw new TypeError(`Length ${actualLength} exceeds limit ${limit}`);
-    const lowered = prefix.toLowerCase();
-    const sum = bechChecksum(lowered, words, ENCODING_CONST);
-    return `${lowered}1${BECH_ALPHABET.encode(words)}${sum}`;
-  }
-  function decode3(str, limit = 90) {
-    astr("bech32.decode input", str);
-    const slen = str.length;
-    if (slen < 8 || limit !== false && slen > limit)
-      throw new TypeError(`invalid string length: ${slen} (${str}). Expected (8..${limit})`);
-    const lowered = str.toLowerCase();
-    if (str !== lowered && str !== str.toUpperCase())
-      throw new Error(`String must be lowercase or uppercase`);
-    const sepIndex = lowered.lastIndexOf("1");
-    if (sepIndex === 0 || sepIndex === -1)
-      throw new Error(`Letter "1" must be present between prefix and data only`);
-    const prefix = lowered.slice(0, sepIndex);
-    const data = lowered.slice(sepIndex + 1);
-    if (data.length < 6)
-      throw new Error("Data must be at least 6 characters long");
-    const words = BECH_ALPHABET.decode(data).slice(0, -6);
-    const sum = bechChecksum(prefix, words, ENCODING_CONST);
-    if (!data.endsWith(sum))
-      throw new Error(`Invalid checksum in ${str}: expected "${sum}"`);
-    return { prefix, words };
-  }
-  const decodeUnsafe = unsafeWrapper(decode3);
-  function decodeToBytes(str) {
-    const { prefix, words } = decode3(str, false);
-    return {
-      prefix,
-      words,
-      bytes: fromWords(words)
-    };
-  }
-  function encodeFromBytes(prefix, bytes) {
-    return encode3(prefix, toWords(bytes));
-  }
-  return {
-    encode: encode3,
-    decode: decode3,
-    encodeFromBytes,
-    decodeToBytes,
-    decodeUnsafe,
-    fromWords,
-    fromWordsUnsafe,
-    toWords
-  };
-}
-var bech32 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ genBech32("bech32"));
 
-// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/b58.mjs
-var toBase58 = (buffer) => base58.encode(buffer);
-var fromBase58 = (str) => base58.decode(str);
-
-// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/b64.mjs
+// node_modules/.pnpm/@mysten+utils@0.4.2/node_modules/@mysten/utils/dist/b64.mjs
 function fromBase64(base64String2) {
-  return Uint8Array.from(atob(base64String2), (char) => char.charCodeAt(0));
+  const binary = atob(base64String2);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
 }
 var CHUNK_SIZE = 8192;
 function toBase64(bytes) {
-  if (bytes.length < CHUNK_SIZE) return btoa(String.fromCharCode(...bytes));
+  if (bytes.length <= CHUNK_SIZE) return btoa(String.fromCharCode.apply(null, bytes));
   let output = "";
-  for (var i = 0; i < bytes.length; i += CHUNK_SIZE) {
+  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
     const chunk2 = bytes.slice(i, i + CHUNK_SIZE);
-    output += String.fromCharCode(...chunk2);
+    output += String.fromCharCode.apply(null, chunk2);
   }
   return btoa(output);
 }
 
-// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/hex.mjs
+// node_modules/.pnpm/@mysten+utils@0.4.2/node_modules/@mysten/utils/dist/hex.mjs
 function fromHex(hexStr) {
   const normalized = hexStr.startsWith("0x") ? hexStr.slice(2) : hexStr;
   const padded = normalized.length % 2 === 0 ? normalized : `0${normalized}`;
-  const intArr = padded.match(/[0-9a-fA-F]{2}/g)?.map((byte) => parseInt(byte, 16)) ?? [];
-  if (intArr.length !== padded.length / 2) throw new Error(`Invalid hex string ${hexStr}`);
-  return Uint8Array.from(intArr);
+  const bytes = new Uint8Array(padded.length / 2);
+  for (let i = 0; i < bytes.length; i++) {
+    const high = hexDigit(padded.charCodeAt(i * 2));
+    const low = hexDigit(padded.charCodeAt(i * 2 + 1));
+    if (high < 0 || low < 0) throw new Error(`Invalid hex string ${hexStr}`);
+    bytes[i] = high * 16 + low;
+  }
+  return bytes;
 }
+function hexDigit(code) {
+  if (code >= 48 && code <= 57) return code - 48;
+  if (code >= 97 && code <= 102) return code - 87;
+  if (code >= 65 && code <= 70) return code - 55;
+  return -1;
+}
+var HEX_BYTES = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
 function toHex(bytes) {
-  return bytes.reduce((str, byte) => str + byte.toString(16).padStart(2, "0"), "");
+  let hex3 = "";
+  for (let i = 0; i < bytes.length; i++) hex3 += HEX_BYTES[bytes[i]];
+  return hex3;
 }
 
-// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/chunk.mjs
+// node_modules/.pnpm/@mysten+utils@0.4.2/node_modules/@mysten/utils/dist/chunk.mjs
 function chunk(array3, size) {
   return Array.from({ length: Math.ceil(array3.length / size) }, (_, i) => {
     return array3.slice(i * size, (i + 1) * size);
   });
 }
 
-// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/dataloader.mjs
+// node_modules/.pnpm/@mysten+utils@0.4.2/node_modules/@mysten/utils/dist/dataloader.mjs
 var DataLoader = class {
   constructor(batchLoadFn, options) {
     if (typeof batchLoadFn !== "function") throw new TypeError(`DataLoader must be constructed with a function which accepts Array<key> and returns Promise<Array<value>>, but got: ${batchLoadFn}.`);
@@ -30457,7 +30213,7 @@ function isArrayLike(x) {
   return typeof x === "object" && x !== null && "length" in x && typeof x.length === "number" && (x.length === 0 || x.length > 0 && Object.prototype.hasOwnProperty.call(x, x.length - 1));
 }
 
-// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/utils.mjs
+// node_modules/.pnpm/@mysten+bcs@2.1.4/node_modules/@mysten/bcs/dist/utils.mjs
 function encodeStr(data, encoding) {
   switch (encoding) {
     case "base58":
@@ -30490,7 +30246,23 @@ function splitGenericParameters(str, genericSeparators = ["<", ">"]) {
   return tok;
 }
 
-// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/writer.mjs
+// node_modules/.pnpm/@mysten+bcs@2.1.4/node_modules/@mysten/bcs/dist/uleb.mjs
+function ulebEncode(num) {
+  let bigNum = BigInt(num);
+  const arr = [];
+  let len = 0;
+  if (bigNum < 0n) throw new TypeError(`Invalid ULEB128 value: ${num}. Expected a non-negative integer`);
+  if (bigNum === 0n) return [0];
+  while (bigNum > 0) {
+    arr[len] = Number(bigNum & 127n);
+    bigNum >>= 7n;
+    if (bigNum > 0n) arr[len] |= 128;
+    len += 1;
+  }
+  return arr;
+}
+
+// node_modules/.pnpm/@mysten+bcs@2.1.4/node_modules/@mysten/bcs/dist/writer.mjs
 var BcsWriter = class {
   constructor({ initialSize = 1024, maxSize = Infinity, allocateSize = 1024 } = {}) {
     this.bytePosition = 0;
@@ -30498,6 +30270,7 @@ var BcsWriter = class {
     this.maxSize = maxSize;
     this.allocateSize = allocateSize;
     this.dataView = new DataView(new ArrayBuffer(initialSize));
+    this.bytes = new Uint8Array(this.dataView.buffer);
   }
   ensureSizeOrGrow(bytes) {
     const requiredSize = this.bytePosition + bytes;
@@ -30506,8 +30279,10 @@ var BcsWriter = class {
       if (requiredSize > nextSize) throw new Error(`Attempting to serialize to BCS, but buffer does not have enough size. Allocated size: ${this.size}, Max size: ${this.maxSize}, Required size: ${requiredSize}`);
       this.size = nextSize;
       const nextBuffer = new ArrayBuffer(this.size);
-      new Uint8Array(nextBuffer).set(new Uint8Array(this.dataView.buffer));
+      const nextBytes = new Uint8Array(nextBuffer);
+      nextBytes.set(this.bytes);
       this.dataView = new DataView(nextBuffer);
+      this.bytes = nextBytes;
     }
   }
   /**
@@ -30527,7 +30302,7 @@ var BcsWriter = class {
   */
   write8(value) {
     this.ensureSizeOrGrow(1);
-    this.dataView.setUint8(this.bytePosition, Number(value));
+    this.bytes[this.bytePosition] = Number(value);
     return this.shift(1);
   }
   /**
@@ -30537,7 +30312,7 @@ var BcsWriter = class {
   */
   writeBytes(bytes) {
     this.ensureSizeOrGrow(bytes.length);
-    for (let i = 0; i < bytes.length; i++) this.dataView.setUint8(this.bytePosition + i, bytes[i]);
+    this.bytes.set(bytes, this.bytePosition);
     return this.shift(bytes.length);
   }
   /**
@@ -30566,8 +30341,7 @@ var BcsWriter = class {
   * @returns {this}
   */
   write64(value) {
-    toLittleEndian(BigInt(value), 8).forEach((el) => this.write8(el));
-    return this;
+    return this.writeBigLittleEndian(BigInt(value), 8);
   }
   /**
   * Write a U128 value into a buffer and shift cursor position by 16.
@@ -30576,8 +30350,7 @@ var BcsWriter = class {
   * @returns {this}
   */
   write128(value) {
-    toLittleEndian(BigInt(value), 16).forEach((el) => this.write8(el));
-    return this;
+    return this.writeBigLittleEndian(BigInt(value), 16);
   }
   /**
   * Write a U256 value into a buffer and shift cursor position by 16.
@@ -30586,8 +30359,16 @@ var BcsWriter = class {
   * @returns {this}
   */
   write256(value) {
-    toLittleEndian(BigInt(value), 32).forEach((el) => this.write8(el));
-    return this;
+    return this.writeBigLittleEndian(BigInt(value), 32);
+  }
+  writeBigLittleEndian(value, size) {
+    this.ensureSizeOrGrow(size);
+    let remaining = value > 0n ? value : 0n;
+    for (let offset = 0; offset < size; offset += 8) {
+      this.dataView.setBigUint64(this.bytePosition + offset, BigInt.asUintN(64, remaining), true);
+      remaining >>= 64n;
+    }
+    return this.shift(size);
   }
   /**
   * Write a ULEB value into a buffer and shift cursor position by number of bytes
@@ -30596,6 +30377,14 @@ var BcsWriter = class {
   * @returns {this}
   */
   writeULEB(value) {
+    if (value >= 0 && Number.isSafeInteger(value)) {
+      let remaining = value;
+      while (remaining >= 128) {
+        this.write8(remaining % 128 | 128);
+        remaining = Math.floor(remaining / 128);
+      }
+      return this.write8(remaining);
+    }
     ulebEncode(value).forEach((el) => this.write8(el));
     return this;
   }
@@ -30607,9 +30396,9 @@ var BcsWriter = class {
   * @param {WriteVecCb} cb Callback to call on each element of the vector.
   * @returns {this}
   */
-  writeVec(vector2, cb) {
-    this.writeULEB(vector2.length);
-    Array.from(vector2).forEach((el, i) => cb(this, el, i, vector2.length));
+  writeVec(vector3, cb) {
+    this.writeULEB(vector3.length);
+    Array.from(vector3).forEach((el, i) => cb(this, el, i, vector3.length));
     return this;
   }
   /**
@@ -30635,21 +30424,14 @@ var BcsWriter = class {
     return encodeStr(this.toBytes(), encoding);
   }
 };
-function toLittleEndian(bigint5, size) {
-  const result = new Uint8Array(size);
-  let i = 0;
-  while (bigint5 > 0) {
-    result[i] = Number(bigint5 % BigInt(256));
-    bigint5 = bigint5 / BigInt(256);
-    i += 1;
-  }
-  return result;
-}
 
-// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/bcs-type.mjs
+// node_modules/.pnpm/@mysten+bcs@2.1.4/node_modules/@mysten/bcs/dist/bcs-type.mjs
 var BcsType = class BcsType2 {
   #write;
   #serialize;
+  #validatedWrite = null;
+  #validatedSerialize = null;
+  #transformValidate = null;
   constructor(options) {
     this.name = options.name;
     this.read = options.read;
@@ -30667,10 +30449,15 @@ var BcsType = class BcsType2 {
     });
   }
   write(value, writer) {
+    if (this.#validatedWrite && this.validate === this.#transformValidate) {
+      this.#validatedWrite(value, writer);
+      return;
+    }
     this.validate(value);
     this.#write(value, writer);
   }
   serialize(value, options) {
+    if (this.#validatedSerialize && this.validate === this.#transformValidate) return new SerializedBcs(this, this.#validatedSerialize(value, options));
     this.validate(value);
     return new SerializedBcs(this, this.#serialize(value, options));
   }
@@ -30688,7 +30475,7 @@ var BcsType = class BcsType2 {
     return this.parse(fromBase64(b64));
   }
   transform({ name, input, output, validate: validate2 }) {
-    return new BcsType2({
+    const type = new BcsType2({
       name: name ?? this.name,
       read: (reader) => output ? output(this.read(reader)) : this.read(reader),
       write: (value, writer) => this.#write(input ? input(value) : value, writer),
@@ -30699,6 +30486,20 @@ var BcsType = class BcsType2 {
         this.validate(input ? input(value) : value);
       }
     });
+    type.#transformValidate = type.validate;
+    type.#validatedWrite = (value, writer) => {
+      validate2?.(value);
+      const converted = input ? input(value) : value;
+      this.validate(converted);
+      this.#write(converted, writer);
+    };
+    type.#validatedSerialize = (value, options) => {
+      validate2?.(value);
+      const converted = input ? input(value) : value;
+      this.validate(converted);
+      return this.#serialize(converted, options);
+    };
+    return type;
   }
 };
 var SERIALIZED_BCS_BRAND = /* @__PURE__ */ Symbol.for("@mysten/serialized-bcs");
@@ -30743,7 +30544,7 @@ function uIntBcsType({ readMethod, writeMethod, ...options }) {
     read: (reader) => reader[readMethod](),
     write: (value, writer) => writer[writeMethod](value),
     validate: (value) => {
-      if (value < 0 || value > options.maxValue) throw new TypeError(`Invalid ${options.name} value: ${value}. Expected value in range 0-${options.maxValue}`);
+      if (typeof value === "number" && !Number.isInteger(value) || value < 0 || value > options.maxValue) throw new TypeError(`Invalid ${options.name} value: ${value}. Expected value in range 0-${options.maxValue}`);
       options.validate?.(value);
     }
   });
@@ -30780,7 +30581,7 @@ function stringLikeBcsType({ toBytes: toBytes2, fromBytes, ...options }) {
     write: (hex3, writer) => {
       const bytes = toBytes2(hex3);
       writer.writeULEB(bytes.length);
-      for (let i = 0; i < bytes.length; i++) writer.write8(bytes[i]);
+      writer.writeBytes(bytes);
     },
     serialize: (value) => {
       const bytes = toBytes2(value);
@@ -30812,13 +30613,15 @@ function lazyBcsType(cb) {
 }
 var BcsStruct = class extends BcsType {
   constructor({ name, fields: fields2, ...options }) {
-    const canonicalOrder = Object.entries(fields2);
+    const fieldNames = Object.keys(fields2);
+    const fieldTypes = fieldNames.map((field) => fields2[field]);
+    const fieldCount = fieldNames.length;
     super({
       name,
       serializedSize: (values) => {
         let total = 0;
-        for (const [field, type] of canonicalOrder) {
-          const size = type.serializedSize(values[field]);
+        for (let i = 0; i < fieldCount; i++) {
+          const size = fieldTypes[i].serializedSize(values[fieldNames[i]]);
           if (size == null) return null;
           total += size;
         }
@@ -30826,11 +30629,11 @@ var BcsStruct = class extends BcsType {
       },
       read: (reader) => {
         const result = {};
-        for (const [field, type] of canonicalOrder) result[field] = type.read(reader);
+        for (let i = 0; i < fieldCount; i++) result[fieldNames[i]] = fieldTypes[i].read(reader);
         return result;
       },
       write: (value, writer) => {
-        for (const [field, type] of canonicalOrder) type.write(value[field], writer);
+        for (let i = 0; i < fieldCount; i++) fieldTypes[i].write(value[fieldNames[i]], writer);
       },
       ...options,
       validate: (value) => {
@@ -30843,24 +30646,29 @@ var BcsStruct = class extends BcsType {
 var BcsEnum = class extends BcsType {
   constructor({ fields: fields2, ...options }) {
     const canonicalOrder = Object.entries(fields2);
+    const variantIndex = new Map(canonicalOrder.map(([name], i) => [name, i]));
     super({
       read: (reader) => {
         const index = reader.readULEB();
         const enumEntry = canonicalOrder[index];
         if (!enumEntry) throw new TypeError(`Unknown value ${index} for enum ${options.name}`);
         const [kind, type] = enumEntry;
-        return {
-          [kind]: type?.read(reader) ?? true,
+        const value = type?.read(reader) ?? true;
+        if (kind === "__proto__") return {
+          [kind]: value,
           $kind: kind
         };
+        const result = {};
+        result[kind] = value;
+        result.$kind = kind;
+        return result;
       },
       write: (value, writer) => {
-        const [name, val] = Object.entries(value).filter(([name$1]) => Object.hasOwn(fields2, name$1))[0];
-        for (let i = 0; i < canonicalOrder.length; i++) {
-          const [optionName, optionType] = canonicalOrder[i];
-          if (optionName === name) {
-            writer.writeULEB(i);
-            optionType?.write(val, writer);
+        for (const name of Object.keys(value)) {
+          const index = variantIndex.get(name);
+          if (index !== void 0) {
+            writer.writeULEB(index);
+            canonicalOrder[index][1]?.write(value[name], writer);
             return;
           }
         }
@@ -30869,10 +30677,9 @@ var BcsEnum = class extends BcsType {
       validate: (value) => {
         options?.validate?.(value);
         if (typeof value !== "object" || value == null) throw new TypeError(`Expected object, found ${typeof value}`);
-        const keys = Object.keys(value).filter((k) => value[k] !== void 0 && Object.hasOwn(fields2, k));
-        if (keys.length !== 1) throw new TypeError(`Expected object with one key, but found ${keys.length} for type ${options.name}}`);
-        const [variant] = keys;
-        if (!Object.hasOwn(fields2, variant)) throw new TypeError(`Invalid enum variant ${variant}`);
+        let variantCount = 0;
+        for (const key of Object.keys(value)) if (value[key] !== void 0 && variantIndex.has(key)) variantCount++;
+        if (variantCount !== 1) throw new TypeError(`Expected object with one key, but found ${variantCount} for type ${options.name}}`);
       }
     });
   }
@@ -30908,7 +30715,7 @@ var BcsTuple = class extends BcsType {
   }
 };
 
-// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/bcs.mjs
+// node_modules/.pnpm/@mysten+bcs@2.1.4/node_modules/@mysten/bcs/dist/bcs.mjs
 function fixedArray(size, type, options) {
   return new BcsType({
     read: (reader) => {
@@ -30929,17 +30736,22 @@ function fixedArray(size, type, options) {
   });
 }
 function option(type) {
-  return bcs.enum(`Option<${type.name}>`, {
-    None: null,
-    Some: type
-  }).transform({
-    input: (value) => {
-      if (value == null) return { None: true };
-      return { Some: value };
+  const name = `Option<${type.name}>`;
+  return new BcsType({
+    name,
+    read: (reader) => {
+      const index = reader.readULEB();
+      if (index === 0) return null;
+      if (index === 1) return type.read(reader);
+      throw new TypeError(`Unknown value ${index} for enum ${name}`);
     },
-    output: (value) => {
-      if (value.$kind === "Some") return value.Some;
-      return null;
+    write: (value, writer) => {
+      if (value == null) {
+        writer.write8(0);
+        return;
+      }
+      writer.write8(1);
+      type.write(value, writer);
     }
   });
 }
@@ -30986,6 +30798,27 @@ function map2(keyType, valueType) {
       }
     }
   });
+}
+var utf8Encoder;
+var utf8Decoder;
+function decoder() {
+  return utf8Decoder ??= new TextDecoder("utf-8", {
+    fatal: true,
+    ignoreBOM: true
+  });
+}
+var ASCII_FAST_PATH_MAX_LENGTH = 64;
+function decodeUtf8(bytes) {
+  if (bytes.length <= ASCII_FAST_PATH_MAX_LENGTH) {
+    let result = "";
+    for (let i = 0; i < bytes.length; i++) {
+      const byte = bytes[i];
+      if (byte >= 128) return decoder().decode(bytes);
+      result += String.fromCharCode(byte);
+    }
+    return result;
+  }
+  return decoder().decode(bytes);
 }
 var bcs = {
   u8(options) {
@@ -31051,7 +30884,11 @@ var bcs = {
   bool(options) {
     return fixedSizeBcsType({
       size: 1,
-      read: (reader) => reader.read8() === 1,
+      read: (reader) => {
+        const value = reader.read8();
+        if (value > 1) throw new TypeError(`Invalid bool value: expected 0 or 1, found ${value}`);
+        return value === 1;
+      },
       write: (value, writer) => writer.write8(value ? 1 : 0),
       ...options,
       name: options?.name ?? "bool",
@@ -31076,7 +30913,7 @@ var bcs = {
       size,
       read: (reader) => reader.readBytes(size),
       write: (value, writer) => {
-        writer.writeBytes(new Uint8Array(value));
+        writer.writeBytes(value instanceof Uint8Array ? value : new Uint8Array(value));
       },
       ...options,
       name: options?.name ?? `bytes[${size}]`,
@@ -31094,7 +30931,7 @@ var bcs = {
         return reader.readBytes(length);
       },
       write: (value, writer) => {
-        const array3 = new Uint8Array(value);
+        const array3 = value instanceof Uint8Array ? value : new Uint8Array(value);
         writer.writeULEB(array3.length);
         writer.writeBytes(array3);
       },
@@ -31112,8 +30949,8 @@ var bcs = {
   },
   string(options) {
     return stringLikeBcsType({
-      toBytes: (value) => new TextEncoder().encode(value),
-      fromBytes: (bytes) => new TextDecoder().decode(bytes),
+      toBytes: (value) => (utf8Encoder ??= new TextEncoder()).encode(value),
+      fromBytes: decodeUtf8,
       ...options,
       name: options?.name ?? "string"
     });
@@ -31147,7 +30984,15 @@ var bcs = {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/sui-types.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/sui-types.mjs
+var TX_DIGEST_LENGTH = 32;
+function isValidTransactionDigest(value) {
+  try {
+    return fromBase58(value).length === TX_DIGEST_LENGTH;
+  } catch {
+    return false;
+  }
+}
 var SUI_ADDRESS_LENGTH = 32;
 function isValidSuiAddress(value) {
   return isHex(value) && getHexByteLength(value) === SUI_ADDRESS_LENGTH;
@@ -31242,7 +31087,7 @@ function getHexByteLength(value) {
   return /^(0x|0X)/.test(value) ? (value.length - 2) / 2 : value.length / 2;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/type-tag-serializer.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/type-tag-serializer.mjs
 var VECTOR_REGEX = /^vector<(.+)>$/;
 var STRUCT_REGEX = /^([^:]+)::([^:]+)::([^<]+)(<(.+)>)?/;
 var TypeTagSerializer = class TypeTagSerializer2 {
@@ -31290,7 +31135,7 @@ var TypeTagSerializer = class TypeTagSerializer2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/bcs.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/bcs.mjs
 function unsafe_u64(options) {
   return bcs.u64({
     name: "unsafe_u64",
@@ -31306,21 +31151,55 @@ function optionEnum(type) {
     Some: type
   });
 }
+var HEX_NIBBLES = new Int8Array(128).fill(-1);
+for (let i = 0; i < 16; i++) {
+  HEX_NIBBLES["0123456789abcdef".charCodeAt(i)] = i;
+  HEX_NIBBLES["0123456789ABCDEF".charCodeAt(i)] = i;
+}
+function hexNibble(code) {
+  return code < 128 ? HEX_NIBBLES[code] : -1;
+}
+function decodeAddress(value) {
+  if (!value) return null;
+  const start = value.length >= 2 && value[0] === "0" && (value[1] === "x" || value[1] === "X") ? 2 : 0;
+  if (value.length - start > SUI_ADDRESS_LENGTH * 2) return null;
+  const bytes = new Uint8Array(SUI_ADDRESS_LENGTH);
+  let byteIndex = SUI_ADDRESS_LENGTH - 1;
+  let i = value.length - 1;
+  for (; i >= start + 1; i -= 2) {
+    const low = hexNibble(value.charCodeAt(i));
+    const high = hexNibble(value.charCodeAt(i - 1));
+    if (low < 0 || high < 0) return null;
+    bytes[byteIndex--] = high << 4 | low;
+  }
+  if (i === start) {
+    const low = hexNibble(value.charCodeAt(i));
+    if (low < 0) return null;
+    bytes[byteIndex] = low;
+  }
+  return bytes;
+}
 var Address = bcs.bytes(SUI_ADDRESS_LENGTH).transform({
-  validate: (val) => {
-    const address = typeof val === "string" ? val : toHex(val);
+  input: (val) => {
+    if (typeof val === "string") {
+      const bytes = decodeAddress(val);
+      if (!bytes) throw new Error(`Invalid Sui address ${val}`);
+      return bytes;
+    }
+    const address = toHex(val);
     if (!address || !isValidSuiAddress(normalizeSuiAddress(address))) throw new Error(`Invalid Sui address ${address}`);
+    return val;
   },
-  input: (val) => typeof val === "string" ? fromHex(normalizeSuiAddress(val)) : val,
-  output: (val) => normalizeSuiAddress(toHex(val))
+  output: (val) => `0x${toHex(val)}`
 });
 var ObjectDigest = bcs.byteVector().transform({
   name: "ObjectDigest",
-  input: (value) => fromBase58(value),
-  output: (value) => toBase58(new Uint8Array(value)),
-  validate: (value) => {
-    if (fromBase58(value).length !== 32) throw new Error("ObjectDigest must be 32 bytes");
-  }
+  input: (value) => {
+    const bytes = fromBase58(value);
+    if (bytes.length !== 32) throw new Error("ObjectDigest must be 32 bytes");
+    return bytes;
+  },
+  output: (value) => toBase58(value)
 });
 var SuiObjectRef = bcs.struct("SuiObjectRef", {
   objectId: Address,
@@ -31351,7 +31230,11 @@ var Reservation = bcs.enum("Reservation", { MaxAmountU64: bcs.u64() });
 var WithdrawalType = bcs.enum("WithdrawalType", { Balance: bcs.lazy(() => TypeTag) });
 var WithdrawFrom = bcs.enum("WithdrawFrom", {
   Sender: null,
-  Sponsor: null
+  Sponsor: null,
+  SenderAllowance: bcs.struct("SenderAllowance", {
+    funder: Address,
+    allowance: Address
+  })
 });
 var FundsWithdrawal = bcs.struct("FundsWithdrawal", {
   reservation: Reservation,
@@ -31361,7 +31244,7 @@ var FundsWithdrawal = bcs.struct("FundsWithdrawal", {
 var CallArg = bcs.enum("CallArg", {
   Pure: bcs.struct("Pure", { bytes: bcs.byteVector().transform({
     input: (val) => typeof val === "string" ? fromBase64(val) : val,
-    output: (val) => toBase64(new Uint8Array(val))
+    output: (val) => toBase64(val)
   }) }),
   Object: ObjectArg,
   FundsWithdrawal
@@ -31413,7 +31296,7 @@ var Command = bcs.enum("Command", {
   Publish: bcs.struct("Publish", {
     modules: bcs.vector(bcs.byteVector().transform({
       input: (val) => typeof val === "string" ? fromBase64(val) : val,
-      output: (val) => toBase64(new Uint8Array(val))
+      output: (val) => toBase64(val)
     })),
     dependencies: bcs.vector(Address)
   }),
@@ -31427,7 +31310,7 @@ var Command = bcs.enum("Command", {
   Upgrade: bcs.struct("Upgrade", {
     modules: bcs.vector(bcs.byteVector().transform({
       input: (val) => typeof val === "string" ? fromBase64(val) : val,
-      output: (val) => toBase64(new Uint8Array(val))
+      output: (val) => toBase64(val)
     })),
     dependencies: bcs.vector(Address),
     package: Address,
@@ -31438,12 +31321,6 @@ var ProgrammableTransaction = bcs.struct("ProgrammableTransaction", {
   inputs: bcs.vector(CallArg),
   commands: bcs.vector(Command)
 });
-var TransactionKind = bcs.enum("TransactionKind", {
-  ProgrammableTransaction,
-  ChangeEpoch: null,
-  Genesis: null,
-  ConsensusCommitPrologue: null
-});
 var ValidDuring = bcs.struct("ValidDuring", {
   minEpoch: bcs.option(bcs.u64()),
   maxEpoch: bcs.option(bcs.u64()),
@@ -31452,10 +31329,37 @@ var ValidDuring = bcs.struct("ValidDuring", {
   chain: ObjectDigest,
   nonce: bcs.u32()
 });
+function assertAllowedProposersNotEmpty(proposers) {
+  if (proposers.length === 0) throw new Error("Allowed proposers must not be empty");
+  return proposers;
+}
+function assertAllowedProposersStrictlyIncreasing(proposers) {
+  assertAllowedProposersNotEmpty(proposers);
+  for (let i = 1; i < proposers.length; i++) if (proposers[i] <= proposers[i - 1]) throw new Error("Allowed proposers must be strictly increasing");
+  return proposers;
+}
+var AllowedProposerIndices = bcs.vector(bcs.u32()).transform({
+  input: assertAllowedProposersStrictlyIncreasing,
+  output: assertAllowedProposersNotEmpty
+});
+var AllowedProposers = bcs.struct("AllowedProposers", {
+  epoch: bcs.u64(),
+  proposers: AllowedProposerIndices
+});
+var Validity = bcs.struct("Validity", {
+  minEpoch: bcs.option(bcs.u64()),
+  maxEpoch: bcs.option(bcs.u64()),
+  minTimestamp: bcs.option(bcs.u64()),
+  maxTimestamp: bcs.option(bcs.u64()),
+  chain: ObjectDigest,
+  nonce: bcs.u32(),
+  allowedProposers: bcs.option(AllowedProposers)
+});
 var TransactionExpiration = bcs.enum("TransactionExpiration", {
   None: null,
   Epoch: unsafe_u64(),
-  ValidDuring
+  ValidDuring,
+  Validity
 });
 var StructTag = bcs.struct("StructTag", {
   address: Address,
@@ -31469,13 +31373,6 @@ var GasData = bcs.struct("GasData", {
   price: bcs.u64(),
   budget: bcs.u64()
 });
-var TransactionDataV1 = bcs.struct("TransactionDataV1", {
-  kind: TransactionKind,
-  sender: Address,
-  gasData: GasData,
-  expiration: TransactionExpiration
-});
-var TransactionData = bcs.enum("TransactionData", { V1: TransactionDataV1 });
 var IntentScope = bcs.enum("IntentScope", {
   TransactionData: null,
   TransactionEffects: null,
@@ -31500,14 +31397,16 @@ var CompressedSignature = bcs.enum("CompressedSignature", {
   Secp256k1: bcs.bytes(64),
   Secp256r1: bcs.bytes(64),
   ZkLogin: bcs.byteVector(),
-  Passkey: bcs.byteVector()
+  Passkey: bcs.byteVector(),
+  MLDSA65: bcs.bytes(3309)
 });
 var PublicKey = bcs.enum("PublicKey", {
   ED25519: bcs.bytes(32),
   Secp256k1: bcs.bytes(33),
   Secp256r1: bcs.bytes(33),
   ZkLogin: bcs.byteVector(),
-  Passkey: bcs.bytes(33)
+  Passkey: bcs.bytes(33),
+  MLDSA65: bcs.bytes(1952)
 });
 var MultiSigPkMap = bcs.struct("MultiSigPkMap", {
   pubKey: PublicKey,
@@ -31524,13 +31423,8 @@ var MultiSig = bcs.struct("MultiSig", {
 });
 var base64String = bcs.byteVector().transform({
   input: (val) => typeof val === "string" ? fromBase64(val) : val,
-  output: (val) => toBase64(new Uint8Array(val))
+  output: (val) => toBase64(val)
 });
-var SenderSignedTransaction = bcs.struct("SenderSignedTransaction", {
-  intentMessage: IntentMessage(TransactionData),
-  txSignatures: bcs.vector(base64String)
-});
-var SenderSignedData = bcs.vector(SenderSignedTransaction, { name: "SenderSignedData" });
 var PasskeyAuthenticator = bcs.struct("PasskeyAuthenticator", {
   authenticatorData: bcs.byteVector(),
   clientDataJson: bcs.string(),
@@ -31576,7 +31470,149 @@ var ObjectInner = bcs.struct("ObjectInner", {
   storageRebate: bcs.u64()
 });
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/effects.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/transactions.mjs
+var ChangeEpoch = bcs.struct("ChangeEpoch", {
+  epoch: bcs.u64(),
+  protocolVersion: bcs.u64(),
+  storageCharge: bcs.u64(),
+  computationCharge: bcs.u64(),
+  storageRebate: bcs.u64(),
+  nonRefundableStorageFee: bcs.u64(),
+  epochStartTimestampMs: bcs.u64(),
+  systemPackages: bcs.vector(bcs.tuple([
+    bcs.u64(),
+    bcs.vector(bcs.byteVector()),
+    bcs.vector(Address)
+  ]))
+});
+var GenesisObject = bcs.enum("GenesisObject", { RawObject: bcs.struct("RawObject", {
+  data: Data,
+  owner: Owner
+}) });
+var GenesisTransaction = bcs.struct("GenesisTransaction", { objects: bcs.vector(GenesisObject) });
+var ConsensusCommitPrologue = bcs.struct("ConsensusCommitPrologue", {
+  epoch: bcs.u64(),
+  round: bcs.u64(),
+  commitTimestampMs: bcs.u64()
+});
+var ConsensusCommitPrologueV2 = bcs.struct("ConsensusCommitPrologueV2", {
+  epoch: bcs.u64(),
+  round: bcs.u64(),
+  commitTimestampMs: bcs.u64(),
+  consensusCommitDigest: ObjectDigest
+});
+var ConsensusDeterminedVersionAssignments = bcs.enum("ConsensusDeterminedVersionAssignments", {
+  CancelledTransactions: bcs.vector(bcs.tuple([ObjectDigest, bcs.vector(bcs.tuple([Address, bcs.u64()]))])),
+  CancelledTransactionsV2: bcs.vector(bcs.tuple([ObjectDigest, bcs.vector(bcs.tuple([bcs.tuple([Address, bcs.u64()]), bcs.u64()]))]))
+});
+var ConsensusCommitPrologueV3 = bcs.struct("ConsensusCommitPrologueV3", {
+  epoch: bcs.u64(),
+  round: bcs.u64(),
+  subDagIndex: bcs.option(bcs.u64()),
+  commitTimestampMs: bcs.u64(),
+  consensusCommitDigest: ObjectDigest,
+  consensusDeterminedVersionAssignments: ConsensusDeterminedVersionAssignments
+});
+var ConsensusCommitPrologueV4 = bcs.struct("ConsensusCommitPrologueV4", {
+  epoch: bcs.u64(),
+  round: bcs.u64(),
+  subDagIndex: bcs.option(bcs.u64()),
+  commitTimestampMs: bcs.u64(),
+  consensusCommitDigest: ObjectDigest,
+  consensusDeterminedVersionAssignments: ConsensusDeterminedVersionAssignments,
+  additionalStateDigest: ObjectDigest
+});
+var ActiveJwk = bcs.struct("ActiveJwk", {
+  jwkId: bcs.struct("JwkId", {
+    iss: bcs.string(),
+    kid: bcs.string()
+  }),
+  jwk: bcs.struct("JWK", {
+    kty: bcs.string(),
+    e: bcs.string(),
+    n: bcs.string(),
+    alg: bcs.string()
+  }),
+  epoch: bcs.u64()
+});
+var AuthenticatorStateUpdate = bcs.struct("AuthenticatorStateUpdate", {
+  epoch: bcs.u64(),
+  round: bcs.u64(),
+  newActiveJwks: bcs.vector(ActiveJwk),
+  authenticatorObjInitialSharedVersion: bcs.u64()
+});
+var RandomnessStateUpdate = bcs.struct("RandomnessStateUpdate", {
+  epoch: bcs.u64(),
+  randomnessRound: bcs.u64(),
+  randomBytes: bcs.byteVector(),
+  randomnessObjInitialSharedVersion: bcs.u64()
+});
+var AuthenticatorStateExpire = bcs.struct("AuthenticatorStateExpire", {
+  minEpoch: bcs.u64(),
+  authenticatorObjInitialSharedVersion: bcs.u64()
+});
+var ExecutionTimeObservationKey = bcs.enum("ExecutionTimeObservationKey", {
+  MoveEntryPoint: bcs.struct("MoveEntryPoint", {
+    package: Address,
+    module: bcs.string(),
+    function: bcs.string(),
+    typeArguments: bcs.vector(TypeTag)
+  }),
+  TransferObjects: null,
+  SplitCoins: null,
+  MergeCoins: null,
+  Publish: null,
+  MakeMoveVec: null,
+  Upgrade: null
+});
+var StoredExecutionTimeObservations = bcs.enum("StoredExecutionTimeObservations", { V1: bcs.vector(bcs.tuple([ExecutionTimeObservationKey, bcs.vector(bcs.tuple([bcs.byteVector(), bcs.struct("Duration", {
+  secs: bcs.u64(),
+  nanos: bcs.u32()
+})]))])) });
+var WriteAccumulatorStorageCost = bcs.struct("WriteAccumulatorStorageCost", { storageCost: bcs.u64() });
+var EndOfEpochTransactionKind = bcs.enum("EndOfEpochTransactionKind", {
+  ChangeEpoch,
+  AuthenticatorStateCreate: null,
+  AuthenticatorStateExpire,
+  RandomnessStateCreate: null,
+  DenyListStateCreate: null,
+  BridgeStateCreate: ObjectDigest,
+  BridgeCommitteeInit: bcs.u64(),
+  StoreExecutionTimeObservations: StoredExecutionTimeObservations,
+  AccumulatorRootCreate: null,
+  CoinRegistryCreate: null,
+  DisplayRegistryCreate: null,
+  AddressAliasStateCreate: null,
+  WriteAccumulatorStorageCost,
+  ForwardingAddressRegistryCreate: null
+});
+var TransactionKind = bcs.enum("TransactionKind", {
+  ProgrammableTransaction,
+  ChangeEpoch,
+  Genesis: GenesisTransaction,
+  ConsensusCommitPrologue,
+  AuthenticatorStateUpdate,
+  EndOfEpochTransaction: bcs.vector(EndOfEpochTransactionKind),
+  RandomnessStateUpdate,
+  ConsensusCommitPrologueV2,
+  ConsensusCommitPrologueV3,
+  ConsensusCommitPrologueV4,
+  ProgrammableSystemTransaction: ProgrammableTransaction
+});
+var TransactionDataV1 = bcs.struct("TransactionDataV1", {
+  kind: TransactionKind,
+  sender: Address,
+  gasData: GasData,
+  expiration: TransactionExpiration
+});
+var TransactionData = bcs.enum("TransactionData", { V1: TransactionDataV1 });
+var SenderSignedTransaction = bcs.struct("SenderSignedTransaction", {
+  intentMessage: IntentMessage(TransactionData),
+  txSignatures: bcs.vector(base64String)
+});
+var SenderSignedData = bcs.vector(SenderSignedTransaction, { name: "SenderSignedData" });
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/effects.mjs
 var PackageUpgradeError = bcs.enum("PackageUpgradeError", {
   UnableToFetchPackage: bcs.struct("UnableToFetchPackage", { packageId: Address }),
   NotAPackage: bcs.struct("NotAPackage", { objectId: Address }),
@@ -31620,7 +31656,8 @@ var CommandArgumentError = bcs.enum("CommandArgumentError", {
   ArgumentWithoutValue: null,
   CannotMoveBorrowedValue: null,
   CannotWriteToExtendedReference: null,
-  InvalidReferenceArgument: null
+  InvalidReferenceArgument: null,
+  InvalidTxContext: null
 });
 var TypeArgumentError = bcs.enum("TypeArgumentError", {
   TypeNotFound: null,
@@ -31698,7 +31735,8 @@ var ExecutionFailureStatus = bcs.enum("ExecutionFailureStatus", {
   }),
   InvalidLinkage: null,
   InsufficientBalanceForWithdraw: null,
-  NonExclusiveWriteInputObjectModified: bcs.struct("NonExclusiveWriteInputObjectModified", { id: Address })
+  NonExclusiveWriteInputObjectModified: bcs.struct("NonExclusiveWriteInputObjectModified", { id: Address }),
+  TransactionExpired: null
 });
 var ExecutionStatus = bcs.enum("ExecutionStatus", {
   Success: null,
@@ -31794,7 +31832,7 @@ var TransactionEffects = bcs.enum("TransactionEffects", {
   V2: TransactionEffectsV2
 });
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/pure.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/pure.mjs
 function pureBcsSchemaFromTypeName(name) {
   switch (name) {
     case "u8":
@@ -31826,7 +31864,7 @@ function pureBcsSchemaFromTypeName(name) {
   throw new Error(`Invalid Pure type name: ${name}`);
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/index.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/bcs/index.mjs
 var suiBcs = {
   ...bcs,
   U8: bcs.u8(),
@@ -31879,7 +31917,7 @@ var suiBcs = {
   UpgradeInfo
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/intent.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/intent.mjs
 function messageWithIntent(scope, message) {
   return suiBcs.IntentMessage(suiBcs.bytes(message.length)).serialize({
     intent: {
@@ -31891,57 +31929,84 @@ function messageWithIntent(scope, message) {
   }).toBytes();
 }
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/utils.js
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/utils.js
 function isBytes2(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
 }
-function anumber2(n, title = "") {
-  if (typeof n !== "number") {
-    const prefix = title && `"${title}" `;
-    throw new TypeError(`${prefix}expected number, got ${typeof n}`);
-  }
-  if (!Number.isSafeInteger(n) || n < 0) {
-    const prefix = title && `"${title}" `;
-    throw new RangeError(`${prefix}expected integer >= 0, got ${n}`);
-  }
+var atitle = (title) => title ? `"${title}" ` : "";
+var hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function anumber(n, title = "") {
+  if (typeof n !== "number")
+    throw new TypeError(atitle(title) + "expected number, got " + typeof n);
+  if (!Number.isSafeInteger(n) || n < 0)
+    throw new RangeError(atitle(title) + "expected integer >= 0, got " + n);
+  return n;
+}
+function _checkOutputLength(length, title = "outputLen") {
+  anumber(length, title);
+  if (length >= 2 ** 29)
+    throw new RangeError(atitle(title) + "expected fewer than 2^29 bytes");
+  return length;
+}
+function abool(value, title = "") {
+  if (typeof value !== "boolean")
+    throw new TypeError(atitle(title) + "expected boolean, got type=" + typeof value);
+  return value;
 }
 function abytes(value, length, title = "") {
+  if (isBytes2(value) && (length === void 0 || value.length === length))
+    return value;
+  if (length !== void 0)
+    anumber(length, "length");
   const bytes = isBytes2(value);
-  const len = value?.length;
-  const needsLen = length !== void 0;
-  if (!bytes || needsLen && len !== length) {
-    const prefix = title && `"${title}" `;
-    const ofLen = needsLen ? ` of length ${length}` : "";
-    const got = bytes ? `length=${len}` : `type=${typeof value}`;
-    const message = prefix + "expected Uint8Array" + ofLen + ", got " + got;
-    if (!bytes)
-      throw new TypeError(message);
-    throw new RangeError(message);
-  }
-  return value;
+  const ofLen = length !== void 0 ? ` of length ${length}` : "";
+  const got = bytes ? `length=${value.length}` : `type=${typeof value}`;
+  const message = atitle(title) + "expected Uint8Array" + ofLen + ", got " + got;
+  if (!bytes)
+    throw new TypeError(message);
+  throw new RangeError(message);
+}
+function copyBytes(bytes) {
+  return Uint8Array.from(abytes(bytes));
 }
 function ahash(h) {
   if (typeof h !== "function" || typeof h.create !== "function")
-    throw new TypeError("Hash must wrapped by utils.createHasher");
-  anumber2(h.outputLen);
-  anumber2(h.blockLen);
-  if (h.outputLen < 1)
-    throw new Error('"outputLen" must be >= 1');
-  if (h.blockLen < 1)
-    throw new Error('"blockLen" must be >= 1');
+    throw new TypeError("expected hash wrapped by utils.createHasher");
+  if (Object.prototype.hasOwnProperty.call(h, "tupleMode") && h.tupleMode)
+    throw new TypeError("expected a byte-stream hash");
+  anumber(h.outputLen);
+  anumber(h.blockLen);
+  if (h.outputLen < 1 || h.blockLen < 1)
+    throw new Error("hash blockLen / outputLen must be >= 1");
 }
+var aobject = (value, label) => {
+  if (value === null || typeof value !== "object" || Array.isArray(value) || Object.prototype.toString.call(value) !== "[object Object]")
+    throw new TypeError(atitle(label === "object" ? "" : label) + "expected object, got type=" + typeof value);
+};
+var aopts = (value, label) => {
+  aobject(value, label);
+  if (ArrayBuffer.isView(value))
+    throw new TypeError(`"${label}" expected object, got ArrayBuffer view`);
+  if (hasOwn(value, "__proto__"))
+    throw new TypeError(`"${label}.__proto__" is not allowed`);
+};
 function aexists(instance, checkFinished = true) {
+  if (checkFinished !== true && checkFinished !== false)
+    throw new TypeError('"checkFinished" expected boolean, got type=' + typeof checkFinished);
   if (instance.destroyed)
-    throw new Error("Hash instance has been destroyed");
+    throw new Error("hash was destroyed");
   if (checkFinished && instance.finished)
-    throw new Error("Hash#digest() has already been called");
+    throw new Error("digest() was already called");
 }
 function aoutput(out, instance) {
-  abytes(out, void 0, "digestInto() output");
+  abytes(out, void 0, "output");
   const min = instance.outputLen;
-  if (out.length < min) {
-    throw new RangeError('"digestInto() output" expected to be of length >=' + min);
+  if (!(out.length >= min)) {
+    throw new RangeError('"output" expected length >= ' + min);
   }
+}
+function u8(arr) {
+  return new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
 }
 function u32(arr) {
   return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
@@ -31953,9 +32018,6 @@ function clean(...arrays) {
 }
 function createView(arr) {
   return new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
-}
-function rotr(word, shift) {
-  return word << 32 - shift | word >>> shift;
 }
 var isLE = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
 function byteSwap(word) {
@@ -31978,21 +32040,19 @@ function bytesToHex(bytes) {
   abytes(bytes);
   if (hasHexBuiltin)
     return bytes.toHex();
+  const batch = [];
   let hex3 = "";
-  for (let i = 0; i < bytes.length; i++) {
-    hex3 += hexes[bytes[i]];
+  for (const byte of bytes) {
+    batch.push(hexes[byte]);
+    if (batch.length === 4096) {
+      hex3 += batch.join("");
+      batch.length = 0;
+    }
   }
-  return hex3;
+  return hex3 + batch.join("");
 }
-var asciis = { _0: 48, _9: 57, A: 65, F: 70, a: 97, f: 102 };
 function asciiToBase16(ch) {
-  if (ch >= asciis._0 && ch <= asciis._9)
-    return ch - asciis._0;
-  if (ch >= asciis.A && ch <= asciis.F)
-    return ch - (asciis.A - 10);
-  if (ch >= asciis.a && ch <= asciis.f)
-    return ch - (asciis.a - 10);
-  return;
+  return ch >= 48 && ch <= 57 ? ch - 48 : ch >= 65 && ch <= 70 ? ch - (65 - 10) : ch >= 97 && ch <= 102 ? ch - (97 - 10) : void 0;
 }
 function hexToBytes(hex3) {
   if (typeof hex3 !== "string")
@@ -32022,10 +32082,25 @@ function hexToBytes(hex3) {
   }
   return array3;
 }
+function nextTick(onReject) {
+  const host = globalThis;
+  if (typeof host.scheduler?.yield === "function") {
+    const promise2 = host.scheduler.yield();
+    if (onReject)
+      promise2.catch(onReject);
+    return promise2;
+  }
+  return new Promise((resolve) => host.setTimeout(resolve, 0));
+}
 function utf8ToBytes(str) {
   if (typeof str !== "string")
     throw new TypeError("string expected");
-  return new Uint8Array(new TextEncoder().encode(str));
+  const encoded = new TextEncoder().encode(str);
+  try {
+    return new Uint8Array(encoded);
+  } finally {
+    clean(encoded);
+  }
 }
 function kdfInputToBytes(data, errorTitle = "") {
   if (typeof data === "string")
@@ -32047,24 +32122,92 @@ function concatBytes(...arrays) {
   }
   return res;
 }
-function checkOpts(defaults, opts) {
-  if (opts !== void 0 && {}.toString.call(opts) !== "[object Object]")
-    throw new TypeError("options must be object or undefined");
-  const merged = Object.assign(defaults, opts);
+function checkOpts(defaults, opts, title = "opts", keys = []) {
+  aopts(defaults, "defaults");
+  if (opts !== void 0)
+    aopts(opts, title);
+  const merged = Object.assign(/* @__PURE__ */ Object.create(null), defaults, opts);
+  if (opts === void 0)
+    return merged;
+  const proto = Object.getPrototypeOf(opts);
+  if ((proto === Object.prototype || proto === null) && Object.getOwnPropertyNames(opts).length === Object.keys(opts).length)
+    return merged;
+  for (const k of keys.concat(Object.keys(defaults))) {
+    if (hasOwn(opts, k)) {
+      if (!Object.prototype.propertyIsEnumerable.call(opts, k))
+        merged[k] = opts[k];
+    } else if (k in opts) {
+      for (let p = proto; p !== null; p = Object.getPrototypeOf(p)) {
+        if (!hasOwn(p, k))
+          continue;
+        if (p === Object.prototype)
+          break;
+        throw new TypeError(`"${k}" option must be an own property`);
+      }
+    }
+  }
   return merged;
 }
-function createHasher(hashCons, info = {}) {
-  const hashC = (msg, opts) => hashCons(opts).update(msg).digest();
+function _hashOnce(hash2, message) {
+  try {
+    _checkOutputLength(hash2.outputLen);
+    return hash2.update(message).digest();
+  } catch (error51) {
+    hash2.destroy();
+    throw error51;
+  }
+}
+function _digestOutput(hash2) {
+  let out;
+  try {
+    out = new Uint8Array(_checkOutputLength(hash2.outputLen));
+    hash2.digestInto(out);
+    return out;
+  } catch (error51) {
+    if (out)
+      clean(out);
+    hash2.destroy();
+    throw error51;
+  }
+}
+function _wrapShortHash(stateful, maxLen, direct, onlyDefaultOpts = false) {
+  const U8_PROTOTYPE = Uint8Array.prototype;
+  const GET_PROTOTYPE = Object.getPrototypeOf;
+  const IS_VIEW = ArrayBuffer.isView;
+  const HAS_OWN = Object.prototype.hasOwnProperty;
+  const GET_TAG = Object.getOwnPropertyDescriptor(GET_PROTOTYPE(U8_PROTOTYPE), Symbol.toStringTag).get;
+  const oneShot = (msg, opts) => (
+    // These intrinsic checks cannot invoke input-controlled code: Proxies fail isView before
+    // getPrototypeOf, while subclasses, Buffer, cross-realm views, and forged metadata stay on the
+    // stateful path. Passing all checks guarantees a plain Uint8Array, so abytes(msg) is skipped.
+    onlyDefaultOpts && opts !== void 0 || !IS_VIEW(msg) || GET_PROTOTYPE(msg) !== U8_PROTOTYPE || GET_TAG.call(msg) !== "Uint8Array" || HAS_OWN.call(msg, "length") || HAS_OWN.call(msg, "buffer") || HAS_OWN.call(msg, "byteOffset") || HAS_OWN.call(msg, "byteLength") || msg.length > maxLen ? stateful(msg, opts) : direct(msg, msg.length)
+  );
+  return Object.freeze(Object.assign(oneShot, stateful));
+}
+function _initHasher(hashC, hashCons, info) {
   const tmp = hashCons(void 0);
   hashC.outputLen = tmp.outputLen;
   hashC.blockLen = tmp.blockLen;
   hashC.canXOF = tmp.canXOF;
   hashC.create = (opts) => hashCons(opts);
-  Object.assign(hashC, info);
+  if (info)
+    Object.assign(hashC, info);
   return Object.freeze(hashC);
 }
+function _createHasher(hashCons, info) {
+  const hashC = (msg, opts) => {
+    const h = hashCons(opts);
+    try {
+      return h.update(msg).digest();
+    } catch (error51) {
+      h.destroy();
+      throw error51;
+    }
+  };
+  return _initHasher(hashC, hashCons, info);
+}
 function randomBytes(bytesLength = 32) {
-  anumber2(bytesLength, "bytesLength");
+  anumber(bytesLength, "bytesLength");
   const cr = typeof globalThis === "object" ? globalThis.crypto : null;
   if (typeof cr?.getRandomValues !== "function")
     throw new Error("crypto.getRandomValues must be defined");
@@ -32078,274 +32221,26 @@ var oidNist = (suffix) => ({
   oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
 });
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/_blake.js
-var BSIGMA = /* @__PURE__ */ Uint8Array.from([
-  0,
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  14,
-  10,
-  4,
-  8,
-  9,
-  15,
-  13,
-  6,
-  1,
-  12,
-  0,
-  2,
-  11,
-  7,
-  5,
-  3,
-  11,
-  8,
-  12,
-  0,
-  5,
-  2,
-  15,
-  13,
-  10,
-  14,
-  3,
-  6,
-  7,
-  1,
-  9,
-  4,
-  7,
-  9,
-  3,
-  1,
-  13,
-  12,
-  11,
-  14,
-  2,
-  6,
-  5,
-  10,
-  4,
-  0,
-  15,
-  8,
-  9,
-  0,
-  5,
-  7,
-  2,
-  4,
-  10,
-  15,
-  14,
-  1,
-  11,
-  12,
-  6,
-  8,
-  3,
-  13,
-  2,
-  12,
-  6,
-  10,
-  0,
-  11,
-  8,
-  3,
-  4,
-  13,
-  7,
-  5,
-  15,
-  14,
-  1,
-  9,
-  12,
-  5,
-  1,
-  15,
-  14,
-  13,
-  4,
-  10,
-  0,
-  7,
-  6,
-  3,
-  9,
-  2,
-  8,
-  11,
-  13,
-  11,
-  7,
-  14,
-  12,
-  1,
-  3,
-  9,
-  5,
-  0,
-  15,
-  4,
-  8,
-  6,
-  2,
-  10,
-  6,
-  15,
-  14,
-  9,
-  11,
-  3,
-  0,
-  8,
-  12,
-  2,
-  13,
-  7,
-  1,
-  4,
-  10,
-  5,
-  10,
-  2,
-  8,
-  4,
-  7,
-  6,
-  1,
-  5,
-  15,
-  11,
-  9,
-  14,
-  3,
-  12,
-  13,
-  0,
-  0,
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  14,
-  10,
-  4,
-  8,
-  9,
-  15,
-  13,
-  6,
-  1,
-  12,
-  0,
-  2,
-  11,
-  7,
-  5,
-  3,
-  // Blake1, unused in others
-  11,
-  8,
-  12,
-  0,
-  5,
-  2,
-  15,
-  13,
-  10,
-  14,
-  3,
-  6,
-  7,
-  1,
-  9,
-  4,
-  7,
-  9,
-  3,
-  1,
-  13,
-  12,
-  11,
-  14,
-  2,
-  6,
-  5,
-  10,
-  4,
-  0,
-  15,
-  8,
-  9,
-  0,
-  5,
-  7,
-  2,
-  4,
-  10,
-  15,
-  14,
-  1,
-  11,
-  12,
-  6,
-  8,
-  3,
-  13,
-  2,
-  12,
-  6,
-  10,
-  0,
-  11,
-  8,
-  3,
-  4,
-  13,
-  7,
-  5,
-  15,
-  14,
-  1,
-  9
-]);
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/_blake.js
+var BSIGMA = /* @__PURE__ */ (() => {
+  const hex3 = "0123456789abcdefea489fd61c02b753b8c052fdae3671947931dcbe265a40f8905724afe1bc683d2c6a0b834d75fe19c51fed4a0763928bdb7ec13950f4862a6fe9b308c2d714a5a2847615fb9e3cd0";
+  const t = new Uint8Array(256);
+  for (let i = 0; i < 256; i++)
+    t[i] = parseInt(hex3[i % 160], 16);
+  return t;
+})();
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/_md.js
-function Chi(a, b, c) {
-  return a & b ^ ~a & c;
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/_u64.js
+var fromNumH = (n) => n / 2 ** 32 | 0;
+var fromNumL = (n) => n >>> 0;
+function setU64FromNum(view, byteOffset, n, isLE4) {
+  const h = fromNumH(n);
+  const l = fromNumL(n);
+  view.setUint32(byteOffset, isLE4 ? l : h, isLE4);
+  view.setUint32(byteOffset + 4, isLE4 ? h : l, isLE4);
 }
-function Maj(a, b, c) {
-  return a & b ^ a & c ^ b & c;
-}
+
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/_md.js
 var HashMD = class {
   blockLen;
   outputLen;
@@ -32359,11 +32254,15 @@ var HashMD = class {
   length = 0;
   pos = 0;
   destroyed = false;
-  constructor(blockLen, outputLen, padOffset, isLE2) {
+  constructor(blockLen, outputLen, padOffset, isLE4) {
+    anumber(blockLen, "blockLen");
+    anumber(outputLen, "outputLen");
+    anumber(padOffset, "padOffset");
+    abool(isLE4, "isLE");
     this.blockLen = blockLen;
     this.outputLen = outputLen;
     this.padOffset = padOffset;
-    this.isLE = isLE2;
+    this.isLE = isLE4;
     this.buffer = new Uint8Array(blockLen);
     this.view = createView(this.buffer);
   }
@@ -32372,52 +32271,72 @@ var HashMD = class {
     abytes(data);
     const { view, buffer, blockLen } = this;
     const len = data.length;
+    let processed = false;
     for (let pos = 0; pos < len; ) {
       const take = Math.min(blockLen - this.pos, len - pos);
       if (take === blockLen) {
+        if (len - pos < 2 * blockLen && data.byteLength - pos >= blockLen) {
+          buffer.set(len === blockLen ? data : data.subarray(pos, pos + blockLen));
+          this.process(view, 0);
+          buffer.fill(0);
+          pos += blockLen;
+          processed = true;
+          continue;
+        }
         const dataView = createView(data);
         for (; blockLen <= len - pos; pos += blockLen)
           this.process(dataView, pos);
+        processed = true;
         continue;
       }
-      buffer.set(data.subarray(pos, pos + take), this.pos);
+      buffer.set(pos === 0 && take === len ? data : data.subarray(pos, pos + take), this.pos);
       this.pos += take;
       pos += take;
       if (this.pos === blockLen) {
         this.process(view, 0);
         this.pos = 0;
+        processed = true;
       }
     }
     this.length += data.length;
-    this.roundClean();
+    if (processed)
+      this.roundClean();
     return this;
   }
   digestInto(out) {
     aexists(this);
     aoutput(out, this);
     this.finished = true;
-    const { buffer, view, blockLen, isLE: isLE2 } = this;
+    const { buffer, view, blockLen, isLE: isLE4 } = this;
     let { pos } = this;
     buffer[pos++] = 128;
-    clean(this.buffer.subarray(pos));
+    buffer.fill(0, pos);
     if (this.padOffset > blockLen - pos) {
       this.process(view, 0);
-      pos = 0;
+      buffer.fill(0);
     }
-    for (let i = pos; i < blockLen; i++)
-      buffer[i] = 0;
-    view.setBigUint64(blockLen - 8, BigInt(this.length * 8), isLE2);
+    setU64FromNum(view, blockLen - 8, this.length * 8, isLE4);
     this.process(view, 0);
-    const oview = createView(out);
+    this.roundClean();
     const len = this.outputLen;
-    if (len % 4)
-      throw new Error("_sha2: outputLen must be aligned to 32bit");
     const outLen = len / 4;
     const state = this.get();
-    if (outLen > state.length)
-      throw new Error("_sha2: outputLen bigger than state");
-    for (let i = 0; i < outLen; i++)
-      oview.setUint32(4 * i, state[i], isLE2);
+    if (len % 4 || outLen > state.length)
+      throw new Error("invalid outputLen");
+    for (let i = 0, p = 0; i < outLen; i++, p += 4) {
+      const w = state[i];
+      if (isLE4) {
+        out[p] = w;
+        out[p + 1] = w >>> 8;
+        out[p + 2] = w >>> 16;
+        out[p + 3] = w >>> 24;
+      } else {
+        out[p] = w >>> 24;
+        out[p + 1] = w >>> 16;
+        out[p + 2] = w >>> 8;
+        out[p + 3] = w;
+      }
+    }
   }
   digest() {
     const { buffer, outputLen } = this;
@@ -32426,15 +32345,13 @@ var HashMD = class {
     this.destroy();
     return res;
   }
-  _cloneInto(to) {
-    to ||= new this.constructor();
-    to.set(...this.get());
-    const { blockLen, buffer, length, finished, destroyed, pos } = this;
+  _cloneIntoMeta(to) {
+    const { buffer, length, finished, destroyed, pos } = this;
     to.destroyed = destroyed;
     to.finished = finished;
     to.length = length;
     to.pos = pos;
-    if (length % blockLen)
+    if (pos)
       to.buffer.set(buffer);
     return to;
   }
@@ -32442,16 +32359,27 @@ var HashMD = class {
     return this._cloneInto();
   }
 };
-var SHA256_IV = /* @__PURE__ */ Uint32Array.from([
-  1779033703,
-  3144134277,
-  1013904242,
-  2773480762,
-  1359893119,
-  2600822924,
-  528734635,
-  1541459225
-]);
+function _primeRoots(out, fn, check3) {
+  let h = 0;
+  for (let p = 2, i = 0; i < out.length; p++) {
+    let d = 2;
+    while (p % d)
+      d++;
+    if (d === p) {
+      const w = fn(p) % 1 * 2 ** 32 | 0;
+      out[i++] = w;
+      h = (h << 5) - h + w | 0;
+    }
+  }
+  if (h !== check3)
+    throw new Error("invalid SHA2 constants");
+  return out;
+}
+var SHA256_IV = /* @__PURE__ */ _primeRoots(
+  /* @__PURE__ */ new Uint32Array(8),
+  Math.sqrt,
+  -1516613119
+);
 var SHA512_IV = /* @__PURE__ */ Uint32Array.from([
   1779033703,
   4089235720,
@@ -32471,49 +32399,9 @@ var SHA512_IV = /* @__PURE__ */ Uint32Array.from([
   327033209
 ]);
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/_u64.js
-var U32_MASK64 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
-var _32n = /* @__PURE__ */ BigInt(32);
-function fromBig(n, le = false) {
-  if (le)
-    return { h: Number(n & U32_MASK64), l: Number(n >> _32n & U32_MASK64) };
-  return { h: Number(n >> _32n & U32_MASK64) | 0, l: Number(n & U32_MASK64) | 0 };
-}
-function split(lst, le = false) {
-  const len = lst.length;
-  let Ah = new Uint32Array(len);
-  let Al = new Uint32Array(len);
-  for (let i = 0; i < len; i++) {
-    const { h, l } = fromBig(lst[i], le);
-    [Ah[i], Al[i]] = [h, l];
-  }
-  return [Ah, Al];
-}
-var shrSH = (h, _l, s) => h >>> s;
-var shrSL = (h, l, s) => h << 32 - s | l >>> s;
-var rotrSH = (h, l, s) => h >>> s | l << 32 - s;
-var rotrSL = (h, l, s) => h << 32 - s | l >>> s;
-var rotrBH = (h, l, s) => h << 64 - s | l >>> s - 32;
-var rotrBL = (h, l, s) => h >>> s - 32 | l << 64 - s;
-var rotr32H = (_h, l) => l;
-var rotr32L = (h, _l) => h;
-var rotlSH = (h, l, s) => h << s | l >>> 32 - s;
-var rotlSL = (h, l, s) => l << s | h >>> 32 - s;
-var rotlBH = (h, l, s) => l << s - 32 | h >>> 64 - s;
-var rotlBL = (h, l, s) => h << s - 32 | l >>> 64 - s;
-function add(Ah, Al, Bh, Bl) {
-  const l = (Al >>> 0) + (Bl >>> 0);
-  return { h: Ah + Bh + (l / 2 ** 32 | 0) | 0, l: l | 0 };
-}
-var add3L = (Al, Bl, Cl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0);
-var add3H = (low, Ah, Bh, Ch) => Ah + Bh + Ch + (low / 2 ** 32 | 0) | 0;
-var add4L = (Al, Bl, Cl, Dl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0);
-var add4H = (low, Ah, Bh, Ch, Dh) => Ah + Bh + Ch + Dh + (low / 2 ** 32 | 0) | 0;
-var add5L = (Al, Bl, Cl, Dl, El) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0) + (El >>> 0);
-var add5H = (low, Ah, Bh, Ch, Dh, Eh) => Ah + Bh + Ch + Dh + Eh + (low / 2 ** 32 | 0) | 0;
-
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/blake2.js
-var B2B_IV = /* @__PURE__ */ Uint32Array.from([
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/blake2.js
+var B2_KEYS = ["dkLen", "key", "salt", "personalization"];
+var B2B_IV = /* @__PURE__ */ Int32Array.from([
   4089235720,
   1779033703,
   2227873595,
@@ -32531,60 +32419,33 @@ var B2B_IV = /* @__PURE__ */ Uint32Array.from([
   327033209,
   1541459225
 ]);
-var BBUF = /* @__PURE__ */ new Uint32Array(32);
-function G1b(a, b, c, d, msg, x) {
-  const Xl = msg[x], Xh = msg[x + 1];
-  let Al = BBUF[2 * a], Ah = BBUF[2 * a + 1];
-  let Bl = BBUF[2 * b], Bh = BBUF[2 * b + 1];
-  let Cl = BBUF[2 * c], Ch = BBUF[2 * c + 1];
-  let Dl = BBUF[2 * d], Dh = BBUF[2 * d + 1];
-  let ll = add3L(Al, Bl, Xl);
-  Ah = add3H(ll, Ah, Bh, Xh);
-  Al = ll | 0;
-  ({ Dh, Dl } = { Dh: Dh ^ Ah, Dl: Dl ^ Al });
-  ({ Dh, Dl } = { Dh: rotr32H(Dh, Dl), Dl: rotr32L(Dh, Dl) });
-  ({ h: Ch, l: Cl } = add(Ch, Cl, Dh, Dl));
-  ({ Bh, Bl } = { Bh: Bh ^ Ch, Bl: Bl ^ Cl });
-  ({ Bh, Bl } = { Bh: rotrSH(Bh, Bl, 24), Bl: rotrSL(Bh, Bl, 24) });
-  BBUF[2 * a] = Al, BBUF[2 * a + 1] = Ah;
-  BBUF[2 * b] = Bl, BBUF[2 * b + 1] = Bh;
-  BBUF[2 * c] = Cl, BBUF[2 * c + 1] = Ch;
-  BBUF[2 * d] = Dl, BBUF[2 * d + 1] = Dh;
-}
-function G2b(a, b, c, d, msg, x) {
-  const Xl = msg[x], Xh = msg[x + 1];
-  let Al = BBUF[2 * a], Ah = BBUF[2 * a + 1];
-  let Bl = BBUF[2 * b], Bh = BBUF[2 * b + 1];
-  let Cl = BBUF[2 * c], Ch = BBUF[2 * c + 1];
-  let Dl = BBUF[2 * d], Dh = BBUF[2 * d + 1];
-  let ll = add3L(Al, Bl, Xl);
-  Ah = add3H(ll, Ah, Bh, Xh);
-  Al = ll | 0;
-  ({ Dh, Dl } = { Dh: Dh ^ Ah, Dl: Dl ^ Al });
-  ({ Dh, Dl } = { Dh: rotrSH(Dh, Dl, 16), Dl: rotrSL(Dh, Dl, 16) });
-  ({ h: Ch, l: Cl } = add(Ch, Cl, Dh, Dl));
-  ({ Bh, Bl } = { Bh: Bh ^ Ch, Bl: Bl ^ Cl });
-  ({ Bh, Bl } = { Bh: rotrBH(Bh, Bl, 63), Bl: rotrBL(Bh, Bl, 63) });
-  BBUF[2 * a] = Al, BBUF[2 * a + 1] = Ah;
-  BBUF[2 * b] = Bl, BBUF[2 * b + 1] = Bh;
-  BBUF[2 * c] = Cl, BBUF[2 * c + 1] = Ch;
-  BBUF[2 * d] = Dl, BBUF[2 * d + 1] = Dh;
-}
+var BSIGMA2 = /* @__PURE__ */ (() => {
+  const t = new Uint8Array(192);
+  for (let i = 0; i < 192; i++)
+    t[i] = BSIGMA[i] << 1;
+  return t;
+})();
+var swapWordsIfBE = swap32IfBE;
 function checkBlake2Opts(outputLen, opts = {}, keyLen, saltLen, persLen) {
-  anumber2(keyLen);
+  anumber(keyLen);
   if (outputLen <= 0 || outputLen > keyLen)
-    throw new Error("outputLen bigger than keyLen");
+    throw new Error('"dkLen" must be 1..' + keyLen + ", got " + outputLen);
   const { key, salt, personalization } = opts;
-  if (key !== void 0 && (key.length < 1 || key.length > keyLen))
-    throw new Error('"key" expected to be undefined or of length=1..' + keyLen);
+  if (key !== void 0) {
+    abytes(key, void 0, "key");
+    if (key.length < 1 || key.length > keyLen)
+      throw new Error('"key" expected to be undefined or of length=1..' + keyLen);
+  }
   if (salt !== void 0)
     abytes(salt, saltLen, "salt");
   if (personalization !== void 0)
     abytes(personalization, persLen, "personalization");
 }
 var _BLAKE2 = class {
+  S;
   buffer;
   buffer32;
+  words;
   finished = false;
   destroyed = false;
   length = 0;
@@ -32592,13 +32453,14 @@ var _BLAKE2 = class {
   blockLen;
   outputLen;
   canXOF = false;
-  constructor(blockLen, outputLen) {
-    anumber2(blockLen);
-    anumber2(outputLen);
+  constructor(blockLen, outputLen, words) {
+    anumber(blockLen);
+    anumber(outputLen);
     this.blockLen = blockLen;
     this.outputLen = outputLen;
     this.buffer = new Uint8Array(blockLen);
-    this.buffer32 = u32(this.buffer);
+    this.words = words || Uint32Array;
+    this.buffer32 = new this.words(this.buffer.buffer, 0, blockLen >>> 2);
   }
   update(data) {
     aexists(this);
@@ -32609,24 +32471,22 @@ var _BLAKE2 = class {
     const buf = data.buffer;
     for (let pos = 0; pos < len; ) {
       if (this.pos === blockLen) {
-        swap32IfBE(buffer32);
+        swapWordsIfBE(buffer32);
         this.compress(buffer32, 0, false);
-        swap32IfBE(buffer32);
+        swapWordsIfBE(buffer32);
         this.pos = 0;
       }
       const take = Math.min(blockLen - this.pos, len - pos);
       const dataOffset = offset + pos;
-      if (take === blockLen && !(dataOffset % 4) && pos + take < len) {
-        const data32 = new Uint32Array(buf, dataOffset, Math.floor((len - pos) / 4));
-        swap32IfBE(data32);
+      if (isLE && take === blockLen && !(dataOffset % 4) && pos + take < len) {
+        const data32 = new this.words(buf, dataOffset, Math.floor((len - pos) / 4));
         for (let pos32 = 0; pos + blockLen < len; pos32 += buffer32.length, pos += blockLen) {
           this.length += blockLen;
           this.compress(data32, pos32, false);
         }
-        swap32IfBE(data32);
         continue;
       }
-      buffer.set(data.subarray(pos, pos + take), this.pos);
+      buffer.set(pos === 0 && take === len ? data : data.subarray(pos, pos + take), this.pos);
       this.pos += take;
       this.length += take;
       pos += take;
@@ -32636,16 +32496,16 @@ var _BLAKE2 = class {
   digestInto(out) {
     aexists(this);
     aoutput(out, this);
+    if (out.byteOffset & 3)
+      throw new RangeError('"output" expected 4-byte aligned byteOffset, got ' + out.byteOffset);
     const { pos, buffer32 } = this;
     this.finished = true;
-    clean(this.buffer.subarray(pos));
-    swap32IfBE(buffer32);
+    this.buffer.fill(0, pos);
+    swapWordsIfBE(buffer32);
     this.compress(buffer32, 0, true);
-    swap32IfBE(buffer32);
-    if (out.byteOffset & 3)
-      throw new RangeError('"digestInto() output" expected 4-byte aligned byteOffset, got ' + out.byteOffset);
+    swapWordsIfBE(buffer32);
     const state = this.get();
-    const out32 = u32(out);
+    const out32 = out === this.buffer ? buffer32 : u32(out);
     const full = Math.floor(this.outputLen / 4);
     for (let i = 0; i < full; i++)
       out32[i] = swap8IfBE(state[i]);
@@ -32667,7 +32527,8 @@ var _BLAKE2 = class {
   _cloneInto(to) {
     const { buffer, length, finished, destroyed, outputLen, pos } = this;
     to ||= new this.constructor({ dkLen: outputLen });
-    to.set(...this.get());
+    if (this.S)
+      to.S.set(this.S);
     to.buffer.set(buffer);
     to.destroyed = destroyed;
     to.finished = finished;
@@ -32682,25 +32543,11 @@ var _BLAKE2 = class {
 };
 var _BLAKE2b = class extends _BLAKE2 {
   // Same IV words as SHA-512 / BLAKE2b, encoded as LE u32 low/high halves.
-  v0l = B2B_IV[0] | 0;
-  v0h = B2B_IV[1] | 0;
-  v1l = B2B_IV[2] | 0;
-  v1h = B2B_IV[3] | 0;
-  v2l = B2B_IV[4] | 0;
-  v2h = B2B_IV[5] | 0;
-  v3l = B2B_IV[6] | 0;
-  v3h = B2B_IV[7] | 0;
-  v4l = B2B_IV[8] | 0;
-  v4h = B2B_IV[9] | 0;
-  v5l = B2B_IV[10] | 0;
-  v5h = B2B_IV[11] | 0;
-  v6l = B2B_IV[12] | 0;
-  v6h = B2B_IV[13] | 0;
-  v7l = B2B_IV[14] | 0;
-  v7h = B2B_IV[15] | 0;
+  S = B2B_IV.slice();
   constructor(opts = {}) {
+    opts = checkOpts({}, opts, "opts", B2_KEYS);
     const olen = opts.dkLen === void 0 ? 64 : opts.dkLen;
-    super(128, olen);
+    super(128, olen, Int32Array);
     checkBlake2Opts(olen, opts, 64, 16, 16);
     let { key, personalization, salt } = opts;
     let keyLength = 0;
@@ -32708,110 +32555,353 @@ var _BLAKE2b = class extends _BLAKE2 {
       abytes(key, void 0, "key");
       keyLength = key.length;
     }
-    this.v0l ^= this.outputLen | keyLength << 8 | 1 << 16 | 1 << 24;
+    const H = this.S;
+    H[0] ^= this.outputLen | keyLength << 8 | 1 << 16 | 1 << 24;
     if (salt !== void 0) {
-      abytes(salt, void 0, "salt");
-      const slt = u32(salt);
-      this.v4l ^= swap8IfBE(slt[0]);
-      this.v4h ^= swap8IfBE(slt[1]);
-      this.v5l ^= swap8IfBE(slt[2]);
-      this.v5h ^= swap8IfBE(slt[3]);
+      const slt = u32(copyBytes(salt));
+      for (let i = 0; i < 4; i++)
+        H[8 + i] ^= swap8IfBE(slt[i]);
     }
     if (personalization !== void 0) {
-      abytes(personalization, void 0, "personalization");
-      const pers = u32(personalization);
-      this.v6l ^= swap8IfBE(pers[0]);
-      this.v6h ^= swap8IfBE(pers[1]);
-      this.v7l ^= swap8IfBE(pers[2]);
-      this.v7h ^= swap8IfBE(pers[3]);
+      const pers = u32(copyBytes(personalization));
+      for (let i = 0; i < 4; i++)
+        H[12 + i] ^= swap8IfBE(pers[i]);
     }
     if (key !== void 0) {
       const tmp = new Uint8Array(this.blockLen);
       tmp.set(key);
       this.update(tmp);
+      clean(tmp);
     }
   }
-  // prettier-ignore
   get() {
-    let { v0l, v0h, v1l, v1h, v2l, v2h, v3l, v3h, v4l, v4h, v5l, v5h, v6l, v6h, v7l, v7h } = this;
-    return [v0l, v0h, v1l, v1h, v2l, v2h, v3l, v3h, v4l, v4h, v5l, v5h, v6l, v6h, v7l, v7h];
+    return this.S;
   }
+  // BEGIN generated BLAKE2b compression
+  // Generated by test/misc/unrolled-blake2.js from RFC 7693 SIGMA. Do not edit by hand.
+  // Work vector in 32 scalar locals, one round body looped twelve times with pure int32
+  // unsigned-compare carries and pre-doubled BSIGMA2 (avoids float64 carries and divisions).
   // prettier-ignore
-  set(v0l, v0h, v1l, v1h, v2l, v2h, v3l, v3h, v4l, v4h, v5l, v5h, v6l, v6h, v7l, v7h) {
-    this.v0l = v0l | 0;
-    this.v0h = v0h | 0;
-    this.v1l = v1l | 0;
-    this.v1h = v1h | 0;
-    this.v2l = v2l | 0;
-    this.v2h = v2h | 0;
-    this.v3l = v3l | 0;
-    this.v3h = v3h | 0;
-    this.v4l = v4l | 0;
-    this.v4h = v4h | 0;
-    this.v5l = v5l | 0;
-    this.v5h = v5h | 0;
-    this.v6l = v6l | 0;
-    this.v6h = v6h | 0;
-    this.v7l = v7l | 0;
-    this.v7h = v7h | 0;
-  }
   compress(msg, offset, isLast) {
-    this.get().forEach((v, i) => BBUF[i] = v);
-    BBUF.set(B2B_IV, 16);
-    let { h, l } = fromBig(BigInt(this.length));
-    BBUF[24] = B2B_IV[8] ^ l;
-    BBUF[25] = B2B_IV[9] ^ h;
-    if (isLast) {
-      BBUF[28] = ~BBUF[28];
-      BBUF[29] = ~BBUF[29];
+    const length = this.length, H = this.S;
+    let v0l = H[0], v0h = H[1];
+    let v1l = H[2], v1h = H[3];
+    let v2l = H[4], v2h = H[5];
+    let v3l = H[6], v3h = H[7];
+    let v4l = H[8], v4h = H[9];
+    let v5l = H[10], v5h = H[11];
+    let v6l = H[12], v6h = H[13];
+    let v7l = H[14], v7h = H[15];
+    let v8l = B2B_IV[0], v8h = B2B_IV[1];
+    let v9l = B2B_IV[2], v9h = B2B_IV[3];
+    let v10l = B2B_IV[4], v10h = B2B_IV[5];
+    let v11l = B2B_IV[6], v11h = B2B_IV[7];
+    let v12l = B2B_IV[8] ^ (length | 0), v12h = B2B_IV[9] ^ (length / 4294967296 | 0);
+    let v13l = B2B_IV[10], v13h = B2B_IV[11];
+    let v14l = isLast ? ~B2B_IV[12] : B2B_IV[12], v14h = isLast ? ~B2B_IV[13] : B2B_IV[13];
+    let v15l = B2B_IV[14], v15h = B2B_IV[15];
+    let xh = 0, xl = 0, m = 0;
+    const S = BSIGMA2;
+    for (let j = 0; j < 192; j += 16) {
+      m = S[j];
+      xl = v0l + v4l | 0;
+      xh = +(xl >>> 0 < v0l >>> 0);
+      v0l = xl + msg[offset + m] | 0;
+      xh = xh + +(v0l >>> 0 < xl >>> 0) | 0;
+      v0h = ((v0h + v4h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v12h ^ v0h;
+      xl = v12l ^ v0l;
+      v12h = xl;
+      v12l = xh;
+      xl = v8l + v12l | 0;
+      v8h = (v8h + v12h | 0) + +(xl >>> 0 < v8l >>> 0) | 0;
+      v8l = xl;
+      xh = v4h ^ v8h;
+      xl = v4l ^ v8l;
+      v4h = xh >>> 24 | xl << 8;
+      v4l = xh << 8 | xl >>> 24;
+      m = S[j + 1];
+      xl = v0l + v4l | 0;
+      xh = +(xl >>> 0 < v0l >>> 0);
+      v0l = xl + msg[offset + m] | 0;
+      xh = xh + +(v0l >>> 0 < xl >>> 0) | 0;
+      v0h = ((v0h + v4h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v12h ^ v0h;
+      xl = v12l ^ v0l;
+      v12h = xh >>> 16 | xl << 16;
+      v12l = xh << 16 | xl >>> 16;
+      xl = v8l + v12l | 0;
+      v8h = (v8h + v12h | 0) + +(xl >>> 0 < v8l >>> 0) | 0;
+      v8l = xl;
+      xh = v4h ^ v8h;
+      xl = v4l ^ v8l;
+      v4h = xh << 1 | xl >>> 31;
+      v4l = xh >>> 31 | xl << 1;
+      m = S[j + 2];
+      xl = v1l + v5l | 0;
+      xh = +(xl >>> 0 < v1l >>> 0);
+      v1l = xl + msg[offset + m] | 0;
+      xh = xh + +(v1l >>> 0 < xl >>> 0) | 0;
+      v1h = ((v1h + v5h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v13h ^ v1h;
+      xl = v13l ^ v1l;
+      v13h = xl;
+      v13l = xh;
+      xl = v9l + v13l | 0;
+      v9h = (v9h + v13h | 0) + +(xl >>> 0 < v9l >>> 0) | 0;
+      v9l = xl;
+      xh = v5h ^ v9h;
+      xl = v5l ^ v9l;
+      v5h = xh >>> 24 | xl << 8;
+      v5l = xh << 8 | xl >>> 24;
+      m = S[j + 3];
+      xl = v1l + v5l | 0;
+      xh = +(xl >>> 0 < v1l >>> 0);
+      v1l = xl + msg[offset + m] | 0;
+      xh = xh + +(v1l >>> 0 < xl >>> 0) | 0;
+      v1h = ((v1h + v5h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v13h ^ v1h;
+      xl = v13l ^ v1l;
+      v13h = xh >>> 16 | xl << 16;
+      v13l = xh << 16 | xl >>> 16;
+      xl = v9l + v13l | 0;
+      v9h = (v9h + v13h | 0) + +(xl >>> 0 < v9l >>> 0) | 0;
+      v9l = xl;
+      xh = v5h ^ v9h;
+      xl = v5l ^ v9l;
+      v5h = xh << 1 | xl >>> 31;
+      v5l = xh >>> 31 | xl << 1;
+      m = S[j + 4];
+      xl = v2l + v6l | 0;
+      xh = +(xl >>> 0 < v2l >>> 0);
+      v2l = xl + msg[offset + m] | 0;
+      xh = xh + +(v2l >>> 0 < xl >>> 0) | 0;
+      v2h = ((v2h + v6h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v14h ^ v2h;
+      xl = v14l ^ v2l;
+      v14h = xl;
+      v14l = xh;
+      xl = v10l + v14l | 0;
+      v10h = (v10h + v14h | 0) + +(xl >>> 0 < v10l >>> 0) | 0;
+      v10l = xl;
+      xh = v6h ^ v10h;
+      xl = v6l ^ v10l;
+      v6h = xh >>> 24 | xl << 8;
+      v6l = xh << 8 | xl >>> 24;
+      m = S[j + 5];
+      xl = v2l + v6l | 0;
+      xh = +(xl >>> 0 < v2l >>> 0);
+      v2l = xl + msg[offset + m] | 0;
+      xh = xh + +(v2l >>> 0 < xl >>> 0) | 0;
+      v2h = ((v2h + v6h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v14h ^ v2h;
+      xl = v14l ^ v2l;
+      v14h = xh >>> 16 | xl << 16;
+      v14l = xh << 16 | xl >>> 16;
+      xl = v10l + v14l | 0;
+      v10h = (v10h + v14h | 0) + +(xl >>> 0 < v10l >>> 0) | 0;
+      v10l = xl;
+      xh = v6h ^ v10h;
+      xl = v6l ^ v10l;
+      v6h = xh << 1 | xl >>> 31;
+      v6l = xh >>> 31 | xl << 1;
+      m = S[j + 6];
+      xl = v3l + v7l | 0;
+      xh = +(xl >>> 0 < v3l >>> 0);
+      v3l = xl + msg[offset + m] | 0;
+      xh = xh + +(v3l >>> 0 < xl >>> 0) | 0;
+      v3h = ((v3h + v7h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v15h ^ v3h;
+      xl = v15l ^ v3l;
+      v15h = xl;
+      v15l = xh;
+      xl = v11l + v15l | 0;
+      v11h = (v11h + v15h | 0) + +(xl >>> 0 < v11l >>> 0) | 0;
+      v11l = xl;
+      xh = v7h ^ v11h;
+      xl = v7l ^ v11l;
+      v7h = xh >>> 24 | xl << 8;
+      v7l = xh << 8 | xl >>> 24;
+      m = S[j + 7];
+      xl = v3l + v7l | 0;
+      xh = +(xl >>> 0 < v3l >>> 0);
+      v3l = xl + msg[offset + m] | 0;
+      xh = xh + +(v3l >>> 0 < xl >>> 0) | 0;
+      v3h = ((v3h + v7h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v15h ^ v3h;
+      xl = v15l ^ v3l;
+      v15h = xh >>> 16 | xl << 16;
+      v15l = xh << 16 | xl >>> 16;
+      xl = v11l + v15l | 0;
+      v11h = (v11h + v15h | 0) + +(xl >>> 0 < v11l >>> 0) | 0;
+      v11l = xl;
+      xh = v7h ^ v11h;
+      xl = v7l ^ v11l;
+      v7h = xh << 1 | xl >>> 31;
+      v7l = xh >>> 31 | xl << 1;
+      m = S[j + 8];
+      xl = v0l + v5l | 0;
+      xh = +(xl >>> 0 < v0l >>> 0);
+      v0l = xl + msg[offset + m] | 0;
+      xh = xh + +(v0l >>> 0 < xl >>> 0) | 0;
+      v0h = ((v0h + v5h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v15h ^ v0h;
+      xl = v15l ^ v0l;
+      v15h = xl;
+      v15l = xh;
+      xl = v10l + v15l | 0;
+      v10h = (v10h + v15h | 0) + +(xl >>> 0 < v10l >>> 0) | 0;
+      v10l = xl;
+      xh = v5h ^ v10h;
+      xl = v5l ^ v10l;
+      v5h = xh >>> 24 | xl << 8;
+      v5l = xh << 8 | xl >>> 24;
+      m = S[j + 9];
+      xl = v0l + v5l | 0;
+      xh = +(xl >>> 0 < v0l >>> 0);
+      v0l = xl + msg[offset + m] | 0;
+      xh = xh + +(v0l >>> 0 < xl >>> 0) | 0;
+      v0h = ((v0h + v5h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v15h ^ v0h;
+      xl = v15l ^ v0l;
+      v15h = xh >>> 16 | xl << 16;
+      v15l = xh << 16 | xl >>> 16;
+      xl = v10l + v15l | 0;
+      v10h = (v10h + v15h | 0) + +(xl >>> 0 < v10l >>> 0) | 0;
+      v10l = xl;
+      xh = v5h ^ v10h;
+      xl = v5l ^ v10l;
+      v5h = xh << 1 | xl >>> 31;
+      v5l = xh >>> 31 | xl << 1;
+      m = S[j + 10];
+      xl = v1l + v6l | 0;
+      xh = +(xl >>> 0 < v1l >>> 0);
+      v1l = xl + msg[offset + m] | 0;
+      xh = xh + +(v1l >>> 0 < xl >>> 0) | 0;
+      v1h = ((v1h + v6h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v12h ^ v1h;
+      xl = v12l ^ v1l;
+      v12h = xl;
+      v12l = xh;
+      xl = v11l + v12l | 0;
+      v11h = (v11h + v12h | 0) + +(xl >>> 0 < v11l >>> 0) | 0;
+      v11l = xl;
+      xh = v6h ^ v11h;
+      xl = v6l ^ v11l;
+      v6h = xh >>> 24 | xl << 8;
+      v6l = xh << 8 | xl >>> 24;
+      m = S[j + 11];
+      xl = v1l + v6l | 0;
+      xh = +(xl >>> 0 < v1l >>> 0);
+      v1l = xl + msg[offset + m] | 0;
+      xh = xh + +(v1l >>> 0 < xl >>> 0) | 0;
+      v1h = ((v1h + v6h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v12h ^ v1h;
+      xl = v12l ^ v1l;
+      v12h = xh >>> 16 | xl << 16;
+      v12l = xh << 16 | xl >>> 16;
+      xl = v11l + v12l | 0;
+      v11h = (v11h + v12h | 0) + +(xl >>> 0 < v11l >>> 0) | 0;
+      v11l = xl;
+      xh = v6h ^ v11h;
+      xl = v6l ^ v11l;
+      v6h = xh << 1 | xl >>> 31;
+      v6l = xh >>> 31 | xl << 1;
+      m = S[j + 12];
+      xl = v2l + v7l | 0;
+      xh = +(xl >>> 0 < v2l >>> 0);
+      v2l = xl + msg[offset + m] | 0;
+      xh = xh + +(v2l >>> 0 < xl >>> 0) | 0;
+      v2h = ((v2h + v7h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v13h ^ v2h;
+      xl = v13l ^ v2l;
+      v13h = xl;
+      v13l = xh;
+      xl = v8l + v13l | 0;
+      v8h = (v8h + v13h | 0) + +(xl >>> 0 < v8l >>> 0) | 0;
+      v8l = xl;
+      xh = v7h ^ v8h;
+      xl = v7l ^ v8l;
+      v7h = xh >>> 24 | xl << 8;
+      v7l = xh << 8 | xl >>> 24;
+      m = S[j + 13];
+      xl = v2l + v7l | 0;
+      xh = +(xl >>> 0 < v2l >>> 0);
+      v2l = xl + msg[offset + m] | 0;
+      xh = xh + +(v2l >>> 0 < xl >>> 0) | 0;
+      v2h = ((v2h + v7h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v13h ^ v2h;
+      xl = v13l ^ v2l;
+      v13h = xh >>> 16 | xl << 16;
+      v13l = xh << 16 | xl >>> 16;
+      xl = v8l + v13l | 0;
+      v8h = (v8h + v13h | 0) + +(xl >>> 0 < v8l >>> 0) | 0;
+      v8l = xl;
+      xh = v7h ^ v8h;
+      xl = v7l ^ v8l;
+      v7h = xh << 1 | xl >>> 31;
+      v7l = xh >>> 31 | xl << 1;
+      m = S[j + 14];
+      xl = v3l + v4l | 0;
+      xh = +(xl >>> 0 < v3l >>> 0);
+      v3l = xl + msg[offset + m] | 0;
+      xh = xh + +(v3l >>> 0 < xl >>> 0) | 0;
+      v3h = ((v3h + v4h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v14h ^ v3h;
+      xl = v14l ^ v3l;
+      v14h = xl;
+      v14l = xh;
+      xl = v9l + v14l | 0;
+      v9h = (v9h + v14h | 0) + +(xl >>> 0 < v9l >>> 0) | 0;
+      v9l = xl;
+      xh = v4h ^ v9h;
+      xl = v4l ^ v9l;
+      v4h = xh >>> 24 | xl << 8;
+      v4l = xh << 8 | xl >>> 24;
+      m = S[j + 15];
+      xl = v3l + v4l | 0;
+      xh = +(xl >>> 0 < v3l >>> 0);
+      v3l = xl + msg[offset + m] | 0;
+      xh = xh + +(v3l >>> 0 < xl >>> 0) | 0;
+      v3h = ((v3h + v4h | 0) + msg[offset + m + 1] | 0) + xh | 0;
+      xh = v14h ^ v3h;
+      xl = v14l ^ v3l;
+      v14h = xh >>> 16 | xl << 16;
+      v14l = xh << 16 | xl >>> 16;
+      xl = v9l + v14l | 0;
+      v9h = (v9h + v14h | 0) + +(xl >>> 0 < v9l >>> 0) | 0;
+      v9l = xl;
+      xh = v4h ^ v9h;
+      xl = v4l ^ v9l;
+      v4h = xh << 1 | xl >>> 31;
+      v4l = xh >>> 31 | xl << 1;
     }
-    let j = 0;
-    const s = BSIGMA;
-    for (let i = 0; i < 12; i++) {
-      G1b(0, 4, 8, 12, msg, offset + 2 * s[j++]);
-      G2b(0, 4, 8, 12, msg, offset + 2 * s[j++]);
-      G1b(1, 5, 9, 13, msg, offset + 2 * s[j++]);
-      G2b(1, 5, 9, 13, msg, offset + 2 * s[j++]);
-      G1b(2, 6, 10, 14, msg, offset + 2 * s[j++]);
-      G2b(2, 6, 10, 14, msg, offset + 2 * s[j++]);
-      G1b(3, 7, 11, 15, msg, offset + 2 * s[j++]);
-      G2b(3, 7, 11, 15, msg, offset + 2 * s[j++]);
-      G1b(0, 5, 10, 15, msg, offset + 2 * s[j++]);
-      G2b(0, 5, 10, 15, msg, offset + 2 * s[j++]);
-      G1b(1, 6, 11, 12, msg, offset + 2 * s[j++]);
-      G2b(1, 6, 11, 12, msg, offset + 2 * s[j++]);
-      G1b(2, 7, 8, 13, msg, offset + 2 * s[j++]);
-      G2b(2, 7, 8, 13, msg, offset + 2 * s[j++]);
-      G1b(3, 4, 9, 14, msg, offset + 2 * s[j++]);
-      G2b(3, 4, 9, 14, msg, offset + 2 * s[j++]);
-    }
-    this.v0l ^= BBUF[0] ^ BBUF[16];
-    this.v0h ^= BBUF[1] ^ BBUF[17];
-    this.v1l ^= BBUF[2] ^ BBUF[18];
-    this.v1h ^= BBUF[3] ^ BBUF[19];
-    this.v2l ^= BBUF[4] ^ BBUF[20];
-    this.v2h ^= BBUF[5] ^ BBUF[21];
-    this.v3l ^= BBUF[6] ^ BBUF[22];
-    this.v3h ^= BBUF[7] ^ BBUF[23];
-    this.v4l ^= BBUF[8] ^ BBUF[24];
-    this.v4h ^= BBUF[9] ^ BBUF[25];
-    this.v5l ^= BBUF[10] ^ BBUF[26];
-    this.v5h ^= BBUF[11] ^ BBUF[27];
-    this.v6l ^= BBUF[12] ^ BBUF[28];
-    this.v6h ^= BBUF[13] ^ BBUF[29];
-    this.v7l ^= BBUF[14] ^ BBUF[30];
-    this.v7h ^= BBUF[15] ^ BBUF[31];
-    clean(BBUF);
+    H[0] ^= v0l ^ v8l;
+    H[1] ^= v0h ^ v8h;
+    H[2] ^= v1l ^ v9l;
+    H[3] ^= v1h ^ v9h;
+    H[4] ^= v2l ^ v10l;
+    H[5] ^= v2h ^ v10h;
+    H[6] ^= v3l ^ v11l;
+    H[7] ^= v3h ^ v11h;
+    H[8] ^= v4l ^ v12l;
+    H[9] ^= v4h ^ v12h;
+    H[10] ^= v5l ^ v13l;
+    H[11] ^= v5h ^ v13h;
+    H[12] ^= v6l ^ v14l;
+    H[13] ^= v6h ^ v14h;
+    H[14] ^= v7l ^ v15l;
+    H[15] ^= v7h ^ v15h;
   }
+  // END generated BLAKE2b compression
   destroy() {
     this.destroyed = true;
-    clean(this.buffer32);
-    this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    clean(this.buffer32, this.S);
   }
 };
-var blake2b = /* @__PURE__ */ createHasher((opts) => new _BLAKE2b(opts));
+var blake2b = /* @__PURE__ */ _createHasher((opts) => new _BLAKE2b(opts));
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/publickey.mjs
 function bytesEqual(a, b) {
   if (a === b) return true;
   if (a.length !== b.length) return false;
@@ -32889,6 +32979,7 @@ function parseSerializedKeypairSignature(serializedSignature) {
     case "ED25519":
     case "Secp256k1":
     case "Secp256r1":
+    case "MLDSA65":
       const size = SIGNATURE_SCHEME_TO_SIZE[signatureScheme];
       const signature = bytes.slice(1, bytes.length - size);
       return {
@@ -32903,367 +32994,403 @@ function parseSerializedKeypairSignature(serializedSignature) {
   }
 }
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/sha2.js
-var SHA256_K = /* @__PURE__ */ Uint32Array.from([
-  1116352408,
-  1899447441,
-  3049323471,
-  3921009573,
-  961987163,
-  1508970993,
-  2453635748,
-  2870763221,
-  3624381080,
-  310598401,
-  607225278,
-  1426881987,
-  1925078388,
-  2162078206,
-  2614888103,
-  3248222580,
-  3835390401,
-  4022224774,
-  264347078,
-  604807628,
-  770255983,
-  1249150122,
-  1555081692,
-  1996064986,
-  2554220882,
-  2821834349,
-  2952996808,
-  3210313671,
-  3336571891,
-  3584528711,
-  113926993,
-  338241895,
-  666307205,
-  773529912,
-  1294757372,
-  1396182291,
-  1695183700,
-  1986661051,
-  2177026350,
-  2456956037,
-  2730485921,
-  2820302411,
-  3259730800,
-  3345764771,
-  3516065817,
-  3600352804,
-  4094571909,
-  275423344,
-  430227734,
-  506948616,
-  659060556,
-  883997877,
-  958139571,
-  1322822218,
-  1537002063,
-  1747873779,
-  1955562222,
-  2024104815,
-  2227730452,
-  2361852424,
-  2428436474,
-  2756734187,
-  3204031479,
-  3329325298
-]);
-var SHA256_W = /* @__PURE__ */ new Uint32Array(64);
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/sha2.js
+var SHA256_K = /* @__PURE__ */ _primeRoots(
+  /* @__PURE__ */ new Int32Array(64),
+  Math.cbrt,
+  -366505483
+);
+var SHA256_W = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64));
+var sha256OneShotBusy = false;
+function setBig32(out, pos, word) {
+  out[pos] = word >>> 24;
+  out[pos + 1] = word >>> 16;
+  out[pos + 2] = word >>> 8;
+  out[pos + 3] = word;
+}
+var SHA256_S = /* @__PURE__ */ new Int32Array(8);
+function sha256Compress(S, W) {
+  let A = S[0], B2 = S[1], C = S[2], D2 = S[3], E = S[4], F2 = S[5], G = S[6], H = S[7];
+  let T1 = 0, T2 = 0;
+  for (let i = 0; i < 64; i += 2) {
+    const j = i & 15;
+    let w0 = W[j];
+    if (i >= 16) {
+      const W15 = W[j + 1 & 15], W2 = W[j + 14 & 15];
+      w0 = (w0 + ((W15 >>> 7 | W15 << 25) ^ (W15 >>> 18 | W15 << 14) ^ W15 >>> 3) | 0) + (W[j + 9 & 15] + ((W2 >>> 17 | W2 << 15) ^ (W2 >>> 19 | W2 << 13) ^ W2 >>> 10) | 0) | 0;
+      W[j] = w0;
+    }
+    T1 = ((H + SHA256_K[i] | 0) + w0 | 0) + (G ^ E & (F2 ^ G)) | 0;
+    T1 = T1 + ((E >>> 6 | E << 26) ^ (E >>> 11 | E << 21) ^ (E >>> 25 | E << 7)) | 0;
+    T2 = ((A >>> 2 | A << 30) ^ (A >>> 13 | A << 19) ^ (A >>> 22 | A << 10)) + (A & B2 ^ C & (A ^ B2)) | 0;
+    H = G;
+    G = F2;
+    F2 = E;
+    E = D2 + T1 | 0;
+    D2 = C;
+    C = B2;
+    B2 = A;
+    A = T1 + T2 | 0;
+    const j1 = i + 1 & 15;
+    let w1 = W[j1];
+    if (i >= 16) {
+      const W15 = W[j1 + 1 & 15], W2 = W[j1 + 14 & 15];
+      w1 = (w1 + ((W15 >>> 7 | W15 << 25) ^ (W15 >>> 18 | W15 << 14) ^ W15 >>> 3) | 0) + (W[j1 + 9 & 15] + ((W2 >>> 17 | W2 << 15) ^ (W2 >>> 19 | W2 << 13) ^ W2 >>> 10) | 0) | 0;
+      W[j1] = w1;
+    }
+    T1 = ((H + SHA256_K[i + 1] | 0) + w1 | 0) + (G ^ E & (F2 ^ G)) | 0;
+    T1 = T1 + ((E >>> 6 | E << 26) ^ (E >>> 11 | E << 21) ^ (E >>> 25 | E << 7)) | 0;
+    T2 = ((A >>> 2 | A << 30) ^ (A >>> 13 | A << 19) ^ (A >>> 22 | A << 10)) + (A & B2 ^ C & (A ^ B2)) | 0;
+    H = G;
+    G = F2;
+    F2 = E;
+    E = D2 + T1 | 0;
+    D2 = C;
+    C = B2;
+    B2 = A;
+    A = T1 + T2 | 0;
+  }
+  S[0] = A + S[0] | 0;
+  S[1] = B2 + S[1] | 0;
+  S[2] = C + S[2] | 0;
+  S[3] = D2 + S[3] | 0;
+  S[4] = E + S[4] | 0;
+  S[5] = F2 + S[5] | 0;
+  S[6] = G + S[6] | 0;
+  S[7] = H + S[7] | 0;
+}
+function sha256OneShotCore(input, len, IV, outputLen, W, S) {
+  S.set(IV);
+  for (let start = 0; ; start += 64) {
+    const blockLen = Math.min(64, Math.max(0, len - start));
+    let pos = 0;
+    for (; pos + 4 <= blockLen; pos += 4) {
+      const offset = start + pos;
+      W[pos >>> 2] = input[offset] << 24 | input[offset + 1] << 16 | input[offset + 2] << 8 | input[offset + 3];
+    }
+    for (let i = pos >>> 2; i < 16; i++)
+      W[i] = 0;
+    let word = 0;
+    let shift = 24;
+    for (; pos < blockLen; pos++, shift -= 8)
+      word |= input[start + pos] << shift;
+    if (len >= start && blockLen < 64)
+      W[pos >>> 2] = word | 128 << shift;
+    const last = len - start < 56;
+    if (last)
+      W[15] = len * 8;
+    sha256Compress(S, W);
+    if (last)
+      break;
+  }
+  const out = new Uint8Array(outputLen);
+  for (let pos = 0; pos < outputLen; pos += 4)
+    setBig32(out, pos, S[pos >>> 2]);
+  return out;
+}
+function sha256HashOneShot(input, len, IV, outputLen) {
+  const shared = !sha256OneShotBusy;
+  const W = shared ? SHA256_W : new Int32Array(16);
+  const S = shared ? SHA256_S : new Int32Array(8);
+  if (shared)
+    sha256OneShotBusy = true;
+  try {
+    return sha256OneShotCore(input, len, IV, outputLen, W, S);
+  } finally {
+    for (let i = 0; i < 16; i++)
+      W[i] = 0;
+    for (let i = 0; i < 8; i++)
+      S[i] = 0;
+    if (shared)
+      sha256OneShotBusy = false;
+  }
+}
+function sha256Wrap(stateful, IV) {
+  const outputLen = stateful.outputLen;
+  return _wrapShortHash(stateful, 119, (input, len) => sha256HashOneShot(input, len, IV, outputLen));
+}
 var SHA2_32B = class extends HashMD {
-  constructor(outputLen) {
+  // Chaining value in one Int32Array(8), updated in place by the shared sha256Compress().
+  S;
+  constructor(outputLen, IV) {
     super(64, outputLen, 8, false);
+    const S = new Int32Array(8);
+    S.set(IV);
+    this.S = S;
   }
   get() {
-    const { A, B, C, D, E, F, G, H } = this;
-    return [A, B, C, D, E, F, G, H];
+    return this.S;
   }
-  // prettier-ignore
-  set(A, B, C, D, E, F, G, H) {
-    this.A = A | 0;
-    this.B = B | 0;
-    this.C = C | 0;
-    this.D = D | 0;
-    this.E = E | 0;
-    this.F = F | 0;
-    this.G = G | 0;
-    this.H = H | 0;
+  _cloneInto(to) {
+    (to ||= new this.constructor()).S.set(this.S);
+    return this._cloneIntoMeta(to);
   }
   process(view, offset) {
     for (let i = 0; i < 16; i++, offset += 4)
-      SHA256_W[i] = view.getUint32(offset, false);
-    for (let i = 16; i < 64; i++) {
-      const W15 = SHA256_W[i - 15];
-      const W2 = SHA256_W[i - 2];
-      const s0 = rotr(W15, 7) ^ rotr(W15, 18) ^ W15 >>> 3;
-      const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
-      SHA256_W[i] = s1 + SHA256_W[i - 7] + s0 + SHA256_W[i - 16] | 0;
-    }
-    let { A, B, C, D, E, F, G, H } = this;
-    for (let i = 0; i < 64; i++) {
-      const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
-      const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i] + SHA256_W[i] | 0;
-      const sigma0 = rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22);
-      const T2 = sigma0 + Maj(A, B, C) | 0;
-      H = G;
-      G = F;
-      F = E;
-      E = D + T1 | 0;
-      D = C;
-      C = B;
-      B = A;
-      A = T1 + T2 | 0;
-    }
-    A = A + this.A | 0;
-    B = B + this.B | 0;
-    C = C + this.C | 0;
-    D = D + this.D | 0;
-    E = E + this.E | 0;
-    F = F + this.F | 0;
-    G = G + this.G | 0;
-    H = H + this.H | 0;
-    this.set(A, B, C, D, E, F, G, H);
+      SHA256_W[i] = view.getInt32(offset, false);
+    sha256Compress(this.S, SHA256_W);
   }
   roundClean() {
-    clean(SHA256_W);
+    for (let i = 0; i < 16; i++)
+      SHA256_W[i] = 0;
   }
   destroy() {
     this.destroyed = true;
-    this.set(0, 0, 0, 0, 0, 0, 0, 0);
-    clean(this.buffer);
+    this.buffer.fill(0);
+    for (let i = 0; i < 8; i++)
+      this.S[i] = 0;
   }
 };
 var _SHA256 = class extends SHA2_32B {
-  // We cannot use array here since array allows indexing by variable
-  // which means optimizer/compiler cannot use registers.
-  A = SHA256_IV[0] | 0;
-  B = SHA256_IV[1] | 0;
-  C = SHA256_IV[2] | 0;
-  D = SHA256_IV[3] | 0;
-  E = SHA256_IV[4] | 0;
-  F = SHA256_IV[5] | 0;
-  G = SHA256_IV[6] | 0;
-  H = SHA256_IV[7] | 0;
   constructor() {
-    super(32);
+    super(32, SHA256_IV);
   }
 };
-var K512 = /* @__PURE__ */ (() => split([
-  "0x428a2f98d728ae22",
-  "0x7137449123ef65cd",
-  "0xb5c0fbcfec4d3b2f",
-  "0xe9b5dba58189dbbc",
-  "0x3956c25bf348b538",
-  "0x59f111f1b605d019",
-  "0x923f82a4af194f9b",
-  "0xab1c5ed5da6d8118",
-  "0xd807aa98a3030242",
-  "0x12835b0145706fbe",
-  "0x243185be4ee4b28c",
-  "0x550c7dc3d5ffb4e2",
-  "0x72be5d74f27b896f",
-  "0x80deb1fe3b1696b1",
-  "0x9bdc06a725c71235",
-  "0xc19bf174cf692694",
-  "0xe49b69c19ef14ad2",
-  "0xefbe4786384f25e3",
-  "0x0fc19dc68b8cd5b5",
-  "0x240ca1cc77ac9c65",
-  "0x2de92c6f592b0275",
-  "0x4a7484aa6ea6e483",
-  "0x5cb0a9dcbd41fbd4",
-  "0x76f988da831153b5",
-  "0x983e5152ee66dfab",
-  "0xa831c66d2db43210",
-  "0xb00327c898fb213f",
-  "0xbf597fc7beef0ee4",
-  "0xc6e00bf33da88fc2",
-  "0xd5a79147930aa725",
-  "0x06ca6351e003826f",
-  "0x142929670a0e6e70",
-  "0x27b70a8546d22ffc",
-  "0x2e1b21385c26c926",
-  "0x4d2c6dfc5ac42aed",
-  "0x53380d139d95b3df",
-  "0x650a73548baf63de",
-  "0x766a0abb3c77b2a8",
-  "0x81c2c92e47edaee6",
-  "0x92722c851482353b",
-  "0xa2bfe8a14cf10364",
-  "0xa81a664bbc423001",
-  "0xc24b8b70d0f89791",
-  "0xc76c51a30654be30",
-  "0xd192e819d6ef5218",
-  "0xd69906245565a910",
-  "0xf40e35855771202a",
-  "0x106aa07032bbd1b8",
-  "0x19a4c116b8d2d0c8",
-  "0x1e376c085141ab53",
-  "0x2748774cdf8eeb99",
-  "0x34b0bcb5e19b48a8",
-  "0x391c0cb3c5c95a63",
-  "0x4ed8aa4ae3418acb",
-  "0x5b9cca4f7763e373",
-  "0x682e6ff3d6b2b8a3",
-  "0x748f82ee5defb2fc",
-  "0x78a5636f43172f60",
-  "0x84c87814a1f0ab72",
-  "0x8cc702081a6439ec",
-  "0x90befffa23631e28",
-  "0xa4506cebde82bde9",
-  "0xbef9a3f7b2c67915",
-  "0xc67178f2e372532b",
-  "0xca273eceea26619c",
-  "0xd186b8c721c0c207",
-  "0xeada7dd6cde0eb1e",
-  "0xf57d4f7fee6ed178",
-  "0x06f067aa72176fba",
-  "0x0a637dc5a2c898a6",
-  "0x113f9804bef90dae",
-  "0x1b710b35131c471b",
-  "0x28db77f523047d84",
-  "0x32caab7b40c72493",
-  "0x3c9ebe0a15c9bebc",
-  "0x431d67c49c100d4c",
-  "0x4cc5d4becb3e42b6",
-  "0x597f299cfc657e2a",
-  "0x5fcb6fab3ad6faec",
-  "0x6c44198c4a475817"
-].map((n) => BigInt(n))))();
-var SHA512_Kh = /* @__PURE__ */ (() => K512[0])();
-var SHA512_Kl = /* @__PURE__ */ (() => K512[1])();
-var SHA512_W_H = /* @__PURE__ */ new Uint32Array(80);
-var SHA512_W_L = /* @__PURE__ */ new Uint32Array(80);
+var SHA512_K = /* @__PURE__ */ (() => {
+  const K = new Uint32Array(160);
+  const big = BigInt;
+  const _2n13 = big(2);
+  const _3n8 = big(3);
+  const _2_32n = big(2 ** 32);
+  for (let p = 2, i = 0; i < 160; p++) {
+    let d = 2;
+    while (p % d)
+      d++;
+    if (d < p)
+      continue;
+    const n = big(p) << big(192);
+    let y = big(Math.ceil(Math.cbrt(p) * 2 ** 40)) << big(24);
+    let x;
+    do {
+      x = y;
+      y = (_2n13 * x + n / (x * x)) / _3n8;
+    } while (y < x);
+    K[i++] = Number(x / _2_32n);
+    K[i++] = Number(x % _2_32n);
+  }
+  return K;
+})();
+var SHA512_W_H = /* @__PURE__ */ new Uint32Array(16);
+var SHA512_W_L = /* @__PURE__ */ new Uint32Array(16);
+var SHA512_S = /* @__PURE__ */ new Int32Array(16);
+var sha512OneShotBusy = false;
+function sha512Compress(S, Wh, Wl) {
+  let Ah = S[0] | 0;
+  let Al = S[1] | 0;
+  let Bh = S[2] | 0;
+  let Bl = S[3] | 0;
+  let Ch = S[4] | 0;
+  let Cl = S[5] | 0;
+  let Dh = S[6] | 0;
+  let Dl = S[7] | 0;
+  let Eh = S[8] | 0;
+  let El = S[9] | 0;
+  let Fh = S[10] | 0;
+  let Fl = S[11] | 0;
+  let Gh = S[12] | 0;
+  let Gl = S[13] | 0;
+  let Hh = S[14] | 0;
+  let Hl = S[15] | 0;
+  for (let i = 0; i < 80; i++) {
+    const j = i & 15;
+    if (i >= 16) {
+      const xh = Wh[j + 1 & 15];
+      const xl = Wl[j + 1 & 15];
+      const yh = Wh[j + 14 & 15];
+      const yl = Wl[j + 14 & 15];
+      const s0h = xh >>> 1 ^ xl << 31 ^ xh >>> 8 ^ xl << 24 ^ xh >>> 7;
+      const s0l = xh << 31 ^ xl >>> 1 ^ xh << 24 ^ xl >>> 8 ^ xh << 25 ^ xl >>> 7;
+      const s1h = yh >>> 19 ^ yl << 13 ^ yh << 3 ^ yl >>> 29 ^ yh >>> 6;
+      const s1l = yh << 13 ^ yl >>> 19 ^ yh >>> 29 ^ yl << 3 ^ yh << 26 ^ yl >>> 6;
+      const lo = Wl[j + 9 & 15] + Wl[j] + (s0l >>> 0) + (s1l >>> 0);
+      Wh[j] = Wh[j + 9 & 15] + Wh[j] + s0h + s1h + (lo / 2 ** 32 | 0);
+      Wl[j] = lo;
+    }
+    const S1h = Eh >>> 14 ^ El << 18 ^ Eh >>> 18 ^ El << 14 ^ Eh << 23 ^ El >>> 9;
+    const S1l = Eh << 18 ^ El >>> 14 ^ Eh << 14 ^ El >>> 18 ^ Eh >>> 9 ^ El << 23;
+    const t1l = (Hl >>> 0) + SHA512_K[2 * i + 1] + Wl[j] + ((Gl ^ El & (Fl ^ Gl)) >>> 0) + (S1l >>> 0);
+    const T1h = Hh + SHA512_K[2 * i] + Wh[j] + (Gh ^ Eh & (Fh ^ Gh)) + S1h;
+    const S0h = Ah >>> 28 ^ Al << 4 ^ Ah << 30 ^ Al >>> 2 ^ Ah << 25 ^ Al >>> 7;
+    const S0l = Ah << 4 ^ Al >>> 28 ^ Ah >>> 2 ^ Al << 30 ^ Ah >>> 7 ^ Al << 25;
+    const MAJh = Ah & Bh ^ Ch & (Ah ^ Bh);
+    const MAJl = Al & Bl ^ Cl & (Al ^ Bl);
+    Hh = Gh;
+    Hl = Gl;
+    Gh = Fh;
+    Gl = Fl;
+    Fh = Eh;
+    Fl = El;
+    const el = (Dl >>> 0) + t1l;
+    Eh = Dh + T1h + (el / 2 ** 32 | 0) | 0;
+    El = el | 0;
+    Dh = Ch;
+    Dl = Cl;
+    Ch = Bh;
+    Cl = Bl;
+    Bh = Ah;
+    Bl = Al;
+    const al = t1l + (S0l >>> 0) + (MAJl >>> 0);
+    Ah = T1h + S0h + MAJh + (al / 2 ** 32 | 0) | 0;
+    Al = al | 0;
+  }
+  let l = (S[1] >>> 0) + (Al >>> 0);
+  S[0] += Ah + (l / 2 ** 32 | 0);
+  S[1] = l;
+  l = (S[3] >>> 0) + (Bl >>> 0);
+  S[2] += Bh + (l / 2 ** 32 | 0);
+  S[3] = l;
+  l = (S[5] >>> 0) + (Cl >>> 0);
+  S[4] += Ch + (l / 2 ** 32 | 0);
+  S[5] = l;
+  l = (S[7] >>> 0) + (Dl >>> 0);
+  S[6] += Dh + (l / 2 ** 32 | 0);
+  S[7] = l;
+  l = (S[9] >>> 0) + (El >>> 0);
+  S[8] += Eh + (l / 2 ** 32 | 0);
+  S[9] = l;
+  l = (S[11] >>> 0) + (Fl >>> 0);
+  S[10] += Fh + (l / 2 ** 32 | 0);
+  S[11] = l;
+  l = (S[13] >>> 0) + (Gl >>> 0);
+  S[12] += Gh + (l / 2 ** 32 | 0);
+  S[13] = l;
+  l = (S[15] >>> 0) + (Hl >>> 0);
+  S[14] += Hh + (l / 2 ** 32 | 0);
+  S[15] = l;
+}
+function sha512PaddedWord(input, len, pos) {
+  if (pos + 4 <= len)
+    return input[pos] << 24 | input[pos + 1] << 16 | input[pos + 2] << 8 | input[pos + 3];
+  let word = 0;
+  for (let k = 0; k < 4 && pos + k <= len; k++)
+    word |= (pos + k < len ? input[pos + k] : 128) << 24 - 8 * k;
+  return word;
+}
+function sha512OneShotCore(input, len, IV, outputLen, S, Wh, Wl) {
+  S.set(IV);
+  const end = len < 112 ? 128 : 256;
+  for (let block2 = 0; block2 < end; block2 += 128) {
+    for (let i = 0; i < 16; i++) {
+      Wh[i] = sha512PaddedWord(input, len, block2 + i * 8);
+      Wl[i] = sha512PaddedWord(input, len, block2 + i * 8 + 4);
+    }
+    if (block2 + 128 === end)
+      Wl[15] = len * 8;
+    sha512Compress(S, Wh, Wl);
+  }
+  const out = new Uint8Array(outputLen);
+  for (let pos = 0; pos < outputLen; pos += 4)
+    setBig32(out, pos, S[pos >>> 2]);
+  return out;
+}
+function sha512HashOneShot(input, len, IV, outputLen) {
+  const shared = !sha512OneShotBusy;
+  const S = shared ? SHA512_S : new Int32Array(16);
+  const Wh = shared ? SHA512_W_H : new Uint32Array(16);
+  const Wl = shared ? SHA512_W_L : new Uint32Array(16);
+  if (shared)
+    sha512OneShotBusy = true;
+  try {
+    return sha512OneShotCore(input, len, IV, outputLen, S, Wh, Wl);
+  } finally {
+    clean(S, Wh, Wl);
+    if (shared)
+      sha512OneShotBusy = false;
+  }
+}
+function sha512Wrap(stateful, IV) {
+  const outputLen = stateful.outputLen;
+  return _wrapShortHash(stateful, 239, (input, len) => sha512HashOneShot(input, len, IV, outputLen));
+}
 var SHA2_64B = class extends HashMD {
-  constructor(outputLen) {
+  // Chaining value as sixteen high/low u32 halves: Ah, Al, Bh, Bl, ..., Hh, Hl. The shared
+  // compressor updates it in place, so `process()` copies no state in or out. Int32Array matches
+  // the compressor's other callers (one element type at every call site).
+  S;
+  constructor(outputLen, IV) {
     super(128, outputLen, 16, false);
+    this.S = new Int32Array(IV);
   }
-  // prettier-ignore
   get() {
-    const { Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl } = this;
-    return [Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl];
+    return this.S;
   }
-  // prettier-ignore
-  set(Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl) {
-    this.Ah = Ah | 0;
-    this.Al = Al | 0;
-    this.Bh = Bh | 0;
-    this.Bl = Bl | 0;
-    this.Ch = Ch | 0;
-    this.Cl = Cl | 0;
-    this.Dh = Dh | 0;
-    this.Dl = Dl | 0;
-    this.Eh = Eh | 0;
-    this.El = El | 0;
-    this.Fh = Fh | 0;
-    this.Fl = Fl | 0;
-    this.Gh = Gh | 0;
-    this.Gl = Gl | 0;
-    this.Hh = Hh | 0;
-    this.Hl = Hl | 0;
+  _cloneInto(to) {
+    (to ||= new this.constructor()).S.set(this.S);
+    return this._cloneIntoMeta(to);
   }
   process(view, offset) {
-    for (let i = 0; i < 16; i++, offset += 4) {
+    for (let i = 0; i < 16; i++, offset += 8) {
       SHA512_W_H[i] = view.getUint32(offset);
-      SHA512_W_L[i] = view.getUint32(offset += 4);
+      SHA512_W_L[i] = view.getUint32(offset + 4);
     }
-    for (let i = 16; i < 80; i++) {
-      const W15h = SHA512_W_H[i - 15] | 0;
-      const W15l = SHA512_W_L[i - 15] | 0;
-      const s0h = rotrSH(W15h, W15l, 1) ^ rotrSH(W15h, W15l, 8) ^ shrSH(W15h, W15l, 7);
-      const s0l = rotrSL(W15h, W15l, 1) ^ rotrSL(W15h, W15l, 8) ^ shrSL(W15h, W15l, 7);
-      const W2h = SHA512_W_H[i - 2] | 0;
-      const W2l = SHA512_W_L[i - 2] | 0;
-      const s1h = rotrSH(W2h, W2l, 19) ^ rotrBH(W2h, W2l, 61) ^ shrSH(W2h, W2l, 6);
-      const s1l = rotrSL(W2h, W2l, 19) ^ rotrBL(W2h, W2l, 61) ^ shrSL(W2h, W2l, 6);
-      const SUMl = add4L(s0l, s1l, SHA512_W_L[i - 7], SHA512_W_L[i - 16]);
-      const SUMh = add4H(SUMl, s0h, s1h, SHA512_W_H[i - 7], SHA512_W_H[i - 16]);
-      SHA512_W_H[i] = SUMh | 0;
-      SHA512_W_L[i] = SUMl | 0;
-    }
-    let { Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl } = this;
-    for (let i = 0; i < 80; i++) {
-      const sigma1h = rotrSH(Eh, El, 14) ^ rotrSH(Eh, El, 18) ^ rotrBH(Eh, El, 41);
-      const sigma1l = rotrSL(Eh, El, 14) ^ rotrSL(Eh, El, 18) ^ rotrBL(Eh, El, 41);
-      const CHIh = Eh & Fh ^ ~Eh & Gh;
-      const CHIl = El & Fl ^ ~El & Gl;
-      const T1ll = add5L(Hl, sigma1l, CHIl, SHA512_Kl[i], SHA512_W_L[i]);
-      const T1h = add5H(T1ll, Hh, sigma1h, CHIh, SHA512_Kh[i], SHA512_W_H[i]);
-      const T1l = T1ll | 0;
-      const sigma0h = rotrSH(Ah, Al, 28) ^ rotrBH(Ah, Al, 34) ^ rotrBH(Ah, Al, 39);
-      const sigma0l = rotrSL(Ah, Al, 28) ^ rotrBL(Ah, Al, 34) ^ rotrBL(Ah, Al, 39);
-      const MAJh = Ah & Bh ^ Ah & Ch ^ Bh & Ch;
-      const MAJl = Al & Bl ^ Al & Cl ^ Bl & Cl;
-      Hh = Gh | 0;
-      Hl = Gl | 0;
-      Gh = Fh | 0;
-      Gl = Fl | 0;
-      Fh = Eh | 0;
-      Fl = El | 0;
-      ({ h: Eh, l: El } = add(Dh | 0, Dl | 0, T1h | 0, T1l | 0));
-      Dh = Ch | 0;
-      Dl = Cl | 0;
-      Ch = Bh | 0;
-      Cl = Bl | 0;
-      Bh = Ah | 0;
-      Bl = Al | 0;
-      const All = add3L(T1l, sigma0l, MAJl);
-      Ah = add3H(All, T1h, sigma0h, MAJh);
-      Al = All | 0;
-    }
-    ({ h: Ah, l: Al } = add(this.Ah | 0, this.Al | 0, Ah | 0, Al | 0));
-    ({ h: Bh, l: Bl } = add(this.Bh | 0, this.Bl | 0, Bh | 0, Bl | 0));
-    ({ h: Ch, l: Cl } = add(this.Ch | 0, this.Cl | 0, Ch | 0, Cl | 0));
-    ({ h: Dh, l: Dl } = add(this.Dh | 0, this.Dl | 0, Dh | 0, Dl | 0));
-    ({ h: Eh, l: El } = add(this.Eh | 0, this.El | 0, Eh | 0, El | 0));
-    ({ h: Fh, l: Fl } = add(this.Fh | 0, this.Fl | 0, Fh | 0, Fl | 0));
-    ({ h: Gh, l: Gl } = add(this.Gh | 0, this.Gl | 0, Gh | 0, Gl | 0));
-    ({ h: Hh, l: Hl } = add(this.Hh | 0, this.Hl | 0, Hh | 0, Hl | 0));
-    this.set(Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl);
+    sha512Compress(this.S, SHA512_W_H, SHA512_W_L);
   }
   roundClean() {
     clean(SHA512_W_H, SHA512_W_L);
   }
   destroy() {
     this.destroyed = true;
-    clean(this.buffer);
-    this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    clean(this.buffer, this.S);
   }
 };
 var _SHA512 = class extends SHA2_64B {
-  Ah = SHA512_IV[0] | 0;
-  Al = SHA512_IV[1] | 0;
-  Bh = SHA512_IV[2] | 0;
-  Bl = SHA512_IV[3] | 0;
-  Ch = SHA512_IV[4] | 0;
-  Cl = SHA512_IV[5] | 0;
-  Dh = SHA512_IV[6] | 0;
-  Dl = SHA512_IV[7] | 0;
-  Eh = SHA512_IV[8] | 0;
-  El = SHA512_IV[9] | 0;
-  Fh = SHA512_IV[10] | 0;
-  Fl = SHA512_IV[11] | 0;
-  Gh = SHA512_IV[12] | 0;
-  Gl = SHA512_IV[13] | 0;
-  Hh = SHA512_IV[14] | 0;
-  Hl = SHA512_IV[15] | 0;
   constructor() {
-    super(64);
+    super(64, SHA512_IV);
   }
 };
-var sha256 = /* @__PURE__ */ createHasher(
-  () => new _SHA256(),
-  /* @__PURE__ */ oidNist(1)
+var sha256 = /* @__PURE__ */ sha256Wrap(
+  /* @__PURE__ */ _createHasher(() => new _SHA256(), /* @__PURE__ */ oidNist(1)),
+  SHA256_IV
 );
-var sha512 = /* @__PURE__ */ createHasher(
-  () => new _SHA512(),
-  /* @__PURE__ */ oidNist(3)
+var sha512 = /* @__PURE__ */ sha512Wrap(
+  /* @__PURE__ */ _createHasher(() => new _SHA512(), /* @__PURE__ */ oidNist(3)),
+  SHA512_IV
 );
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/utils.js
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/utils.js
+function aarray(item, title, inner = () => {
+}) {
+  if (!Array.isArray(item))
+    throw new TypeError(`"${title}" expected array, got type=${typeof item}`);
+  for (let i = 0; i < item.length; i++)
+    inner(item[i], `${title}[${i}]`);
+  return item;
+}
 var abytes2 = (value, length, title) => abytes(value, length, title);
-var anumber3 = anumber2;
+var anumber2 = anumber;
+function astring(value, title = "") {
+  if (typeof value !== "string") {
+    const prefix = title && `"${title}" `;
+    throw new TypeError(prefix + "expected string, got type=" + typeof value);
+  }
+  return value;
+}
+function aobject2(value, title = "object") {
+  if (value === null || typeof value !== "object" || Array.isArray(value) || ArrayBuffer.isView(value) || Object.prototype.toString.call(value) !== "[object Object]")
+    throw new TypeError(title === "object" ? "expected valid options object" : `"${title}" expected object, got type=${typeof value}`);
+  return value;
+}
+var hasOwn2 = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function _getOwnOption(options, key) {
+  const o = options;
+  if (hasOwn2(o, key))
+    return options[key];
+  if (!(key in o))
+    return void 0;
+  for (let p = Object.getPrototypeOf(o); p !== null; p = Object.getPrototypeOf(p)) {
+    if (!hasOwn2(p, key))
+      continue;
+    if (p === Object.prototype)
+      return void 0;
+    throw new TypeError(`param "${String(key)}" is invalid: expected own property`);
+  }
+  return void 0;
+}
+function afunction(value, title) {
+  if (typeof value !== "function")
+    throw new TypeError(`"${title}" is invalid: expected function, got ${typeof value}`);
+  return value;
+}
 var bytesToHex2 = bytesToHex;
 var concatBytes2 = (...arrays) => concatBytes(...arrays);
 var hexToBytes2 = (hex3) => hexToBytes(hex3);
@@ -33271,11 +33398,10 @@ var isBytes3 = isBytes2;
 var randomBytes2 = (bytesLength) => randomBytes(bytesLength);
 var _0n = /* @__PURE__ */ BigInt(0);
 var _1n = /* @__PURE__ */ BigInt(1);
-function abool(value, title = "") {
-  if (typeof value !== "boolean") {
-    const prefix = title && `"${title}" `;
-    throw new TypeError(prefix + "expected boolean, got type=" + typeof value);
-  }
+var atitle2 = (title) => title ? `"${title}" ` : "";
+function abool2(value, title = "") {
+  if (typeof value !== "boolean")
+    throw new TypeError(atitle2(title) + "expected boolean, got type=" + typeof value);
   return value;
 }
 function abignumber(n) {
@@ -33283,7 +33409,7 @@ function abignumber(n) {
     if (!isPosBig(n))
       throw new RangeError("positive bigint expected, got " + n);
   } else
-    anumber3(n);
+    anumber2(n);
   return n;
 }
 function asafenumber(value, title = "") {
@@ -33309,46 +33435,28 @@ function bytesToNumberBE(bytes) {
   return hexToNumber(bytesToHex(bytes));
 }
 function bytesToNumberLE(bytes) {
-  return hexToNumber(bytesToHex(copyBytes(abytes(bytes)).reverse()));
+  return hexToNumber(bytesToHex(copyBytes2(abytes(bytes)).reverse()));
 }
 function numberToBytesBE(n, len) {
-  anumber2(len);
+  anumber(len);
   if (len === 0)
-    throw new RangeError("zero length");
+    throw new Error("zero output length is invalid");
   n = abignumber(n);
+  const expectedLen = len * 2;
   const hex3 = n.toString(16);
-  if (hex3.length > len * 2)
-    throw new RangeError("number too large");
-  return hexToBytes(hex3.padStart(len * 2, "0"));
+  if (hex3.length > expectedLen)
+    throw new RangeError("number is too large");
+  return hexToBytes(hex3.padStart(expectedLen, "0"));
 }
 function numberToBytesLE(n, len) {
   return numberToBytesBE(n, len).reverse();
 }
-function equalBytes(a, b) {
-  a = abytes2(a);
-  b = abytes2(b);
-  if (a.length !== b.length)
-    return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++)
-    diff |= a[i] ^ b[i];
-  return diff === 0;
-}
-function copyBytes(bytes) {
+function copyBytes2(bytes) {
   return Uint8Array.from(abytes2(bytes));
 }
-function asciiToBytes(ascii) {
-  if (typeof ascii !== "string")
-    throw new TypeError("ascii string expected, got " + typeof ascii);
-  return Uint8Array.from(ascii, (c, i) => {
-    const charCode = c.charCodeAt(0);
-    if (c.length !== 1 || charCode > 127) {
-      throw new RangeError(`string contains non-ASCII character "${ascii[i]}" with code ${charCode} at position ${i}`);
-    }
-    return charCode;
-  });
+function isPosBig(n) {
+  return typeof n === "bigint" && _0n <= n;
 }
-var isPosBig = (n) => typeof n === "bigint" && _0n <= n;
 function inRange(n, min, max) {
   return isPosBig(n) && isPosBig(min) && isPosBig(max) && min <= n && n < max;
 }
@@ -33359,18 +33467,15 @@ function aInRange(title, n, min, max) {
 function bitLen(n) {
   if (n < _0n)
     throw new Error("expected non-negative bigint, got " + n);
-  let len;
-  for (len = 0; n > _0n; n >>= _1n, len += 1)
-    ;
-  return len;
+  return n === _0n ? 0 : n.toString(2).length;
 }
-function bitGet(n, pos) {
-  return n >> BigInt(pos) & _1n;
-}
-var bitMask = (n) => (_1n << BigInt(n)) - _1n;
+var bitMask = (n) => {
+  anumber2(n, "n");
+  return (_1n << BigInt(n)) - _1n;
+};
 function createHmacDrbg(hashLen, qByteLen, hmacFn) {
-  anumber2(hashLen, "hashLen");
-  anumber2(qByteLen, "qByteLen");
+  anumber(hashLen, "hashLen");
+  anumber(qByteLen, "qByteLen");
   if (typeof hmacFn !== "function")
     throw new TypeError("hmacFn must be a function");
   const u8n = (len) => new Uint8Array(len);
@@ -33419,28 +33524,34 @@ function createHmacDrbg(hashLen, qByteLen, hmacFn) {
   };
   return genUntil;
 }
-function validateObject(object4, fields2 = {}, optFields = {}) {
-  if (Object.prototype.toString.call(object4) !== "[object Object]")
-    throw new TypeError("expected valid options object");
+function validateObject(object4, fields2 = {}, optFields = {}, title = "object") {
+  aobject2(object4, title);
+  aobject2(fields2, "fields");
+  aobject2(optFields, "optFields");
   function checkField(fieldName, expectedType, isOpt) {
-    if (!isOpt && expectedType !== "function" && !Object.hasOwn(object4, fieldName))
-      throw new TypeError(`param "${fieldName}" is invalid: expected own property`);
-    const val = object4[fieldName];
+    const label = title === "object" ? `param "${String(fieldName)}"` : `"${title}.${String(fieldName)}"`;
+    let val;
+    if (!isOpt && expectedType === "function") {
+      val = object4[fieldName];
+    } else {
+      try {
+        val = _getOwnOption(object4, fieldName);
+      } catch {
+        throw new TypeError(`${label} is invalid: expected own property`);
+      }
+    }
     if (isOpt && val === void 0)
       return;
     const current = typeof val;
     if (current !== expectedType || val === null)
-      throw new TypeError(`param "${fieldName}" is invalid: expected ${expectedType}, got ${current}`);
+      throw new TypeError(`${label} is invalid: expected ${expectedType}, got ${current}`);
   }
   const iter = (f, isOpt) => Object.entries(f).forEach(([k, v]) => checkField(k, v, isOpt));
   iter(fields2, false);
   iter(optFields, true);
 }
-var notImplemented = () => {
-  throw new Error("not implemented");
-};
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/modular.js
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/abstract/modular.js
 var _0n2 = /* @__PURE__ */ BigInt(0);
 var _1n2 = /* @__PURE__ */ BigInt(1);
 var _2n = /* @__PURE__ */ BigInt(2);
@@ -33450,14 +33561,64 @@ var _5n = /* @__PURE__ */ BigInt(5);
 var _7n = /* @__PURE__ */ BigInt(7);
 var _8n = /* @__PURE__ */ BigInt(8);
 var _9n = /* @__PURE__ */ BigInt(9);
+var _15n = /* @__PURE__ */ BigInt(15);
 var _16n = /* @__PURE__ */ BigInt(16);
+var POW_WINDOWED_MIN = /* @__PURE__ */ BigInt("0x10000000000000000");
 function mod(a, b) {
   if (b <= _0n2)
     throw new Error("mod: expected positive modulus, got " + b);
   const result = a % b;
   return result >= _0n2 ? result : b + result;
 }
+function pow(num, power, modulo) {
+  if (modulo <= _1n2)
+    throw new Error("pow: expected modulus > 1, got " + modulo);
+  if (typeof power !== "bigint")
+    throw new TypeError("invalid exponent: expected bigint, got " + typeof power);
+  if (power < _0n2)
+    throw new Error("invalid exponent, negatives unsupported");
+  if (power === _0n2)
+    return _1n2;
+  if (power === _1n2)
+    return num;
+  let d = num % modulo;
+  if (d < _0n2)
+    d += modulo;
+  if (power < POW_WINDOWED_MIN) {
+    let p2 = _1n2;
+    while (power > _0n2) {
+      if (power & _1n2)
+        p2 = p2 * d % modulo;
+      d = d * d % modulo;
+      power >>= _1n2;
+    }
+    return p2;
+  }
+  const digits = [];
+  while (power > _0n2) {
+    digits.push(Number(power & _15n));
+    power >>= _4n;
+  }
+  const table = new Array(16);
+  table[0] = _1n2;
+  table[1] = d;
+  for (let i = 2; i < 16; i++)
+    table[i] = table[i - 1] * d % modulo;
+  let p = table[digits[digits.length - 1]];
+  for (let w = digits.length - 2; w >= 0; w--) {
+    p = p * p % modulo;
+    p = p * p % modulo;
+    p = p * p % modulo;
+    p = p * p % modulo;
+    const digit = digits[w];
+    if (digit !== 0)
+      p = p * table[digit] % modulo;
+  }
+  return p;
+}
 function pow2(x, power, modulo) {
+  if (modulo <= _1n2)
+    throw new Error("pow2: expected modulus > 1, got " + modulo);
   if (power < _0n2)
     throw new Error("pow2: expected non-negative exponent, got " + power);
   let res = x;
@@ -33470,127 +33631,143 @@ function pow2(x, power, modulo) {
 function invert(number5, modulo) {
   if (number5 === _0n2)
     throw new Error("invert: expected non-zero number");
-  if (modulo <= _0n2)
-    throw new Error("invert: expected positive modulus, got " + modulo);
+  if (modulo <= _1n2)
+    throw new Error("invert: expected modulus > 1, got " + modulo);
   let a = mod(number5, modulo);
   let b = modulo;
-  let x = _0n2, y = _1n2, u = _1n2, v = _0n2;
+  let x = _0n2, u = _1n2;
   while (a !== _0n2) {
     const q = b / a;
     const r = b - a * q;
     const m = x - u * q;
-    const n = y - v * q;
-    b = a, a = r, x = u, y = v, u = m, v = n;
+    b = a, a = r, x = u, u = m;
   }
-  const gcd2 = b;
-  if (gcd2 !== _1n2)
+  const gcd = b;
+  if (gcd !== _1n2)
     throw new Error("invert: does not exist");
   return mod(x, modulo);
 }
+function invertCt(a, prime) {
+  if (prime <= _1n2)
+    throw new Error("invertCt: expected prime modulus > 1, got " + prime);
+  const an = mod(a, prime);
+  if (an === _0n2)
+    throw new Error("invertCt: expected non-zero number");
+  const inverse = pow(an, prime - _2n, prime);
+  if (mod(an * inverse, prime) !== _1n2)
+    throw new Error("invertCt: does not exist");
+  return inverse;
+}
 function assertIsSquare(Fp3, root, n) {
-  const F = Fp3;
-  if (!F.eql(F.sqr(root), n))
+  const F2 = Fp3;
+  if (!F2.eql(F2.sqr(root), n))
     throw new Error("Cannot find square root");
 }
+function aoddModulus(order, fnName) {
+  if ((order & _1n2) === _0n2)
+    throw new Error(fnName + ": expected odd modulus, got " + order);
+}
 function sqrt3mod4(Fp3, n) {
-  const F = Fp3;
-  const p1div4 = (F.ORDER + _1n2) / _4n;
-  const root = F.pow(n, p1div4);
-  assertIsSquare(F, root, n);
+  const F2 = Fp3;
+  const p1div4 = (F2.ORDER + _1n2) / _4n;
+  const root = F2.pow(n, p1div4);
+  assertIsSquare(F2, root, n);
   return root;
 }
 function sqrt5mod8(Fp3, n) {
-  const F = Fp3;
-  const p5div8 = (F.ORDER - _5n) / _8n;
-  const n2 = F.mul(n, _2n);
-  const v = F.pow(n2, p5div8);
-  const nv = F.mul(n, v);
-  const i = F.mul(F.mul(nv, _2n), v);
-  const root = F.mul(nv, F.sub(i, F.ONE));
-  assertIsSquare(F, root, n);
+  const F2 = Fp3;
+  const p5div8 = (F2.ORDER - _5n) / _8n;
+  const n2 = F2.mul(n, _2n);
+  const v = F2.pow(n2, p5div8);
+  const nv = F2.mul(n, v);
+  const i = F2.mul(F2.mul(nv, _2n), v);
+  const root = F2.mul(nv, F2.sub(i, F2.ONE));
+  assertIsSquare(F2, root, n);
   return root;
 }
-function sqrt9mod16(P) {
-  const Fp_ = Field(P);
-  const tn = tonelliShanks(P);
+function sqrt9mod16(P2) {
+  const Fp_ = Field(P2);
+  const tn = tonelliShanks(P2);
   const c1 = tn(Fp_, Fp_.neg(Fp_.ONE));
   const c2 = tn(Fp_, c1);
   const c3 = tn(Fp_, Fp_.neg(c1));
-  const c4 = (P + _7n) / _16n;
+  const c4 = (P2 + _7n) / _16n;
   return ((Fp3, n) => {
-    const F = Fp3;
-    let tv1 = F.pow(n, c4);
-    let tv2 = F.mul(tv1, c1);
-    const tv3 = F.mul(tv1, c2);
-    const tv4 = F.mul(tv1, c3);
-    const e1 = F.eql(F.sqr(tv2), n);
-    const e2 = F.eql(F.sqr(tv3), n);
-    tv1 = F.cmov(tv1, tv2, e1);
-    tv2 = F.cmov(tv4, tv3, e2);
-    const e3 = F.eql(F.sqr(tv2), n);
-    const root = F.cmov(tv1, tv2, e3);
-    assertIsSquare(F, root, n);
+    const F2 = Fp3;
+    let tv1 = F2.pow(n, c4);
+    let tv2 = F2.mul(tv1, c1);
+    const tv3 = F2.mul(tv1, c2);
+    const tv4 = F2.mul(tv1, c3);
+    const e1 = F2.eql(F2.sqr(tv2), n);
+    const e2 = F2.eql(F2.sqr(tv3), n);
+    tv1 = F2.cmov(tv1, tv2, e1);
+    tv2 = F2.cmov(tv4, tv3, e2);
+    const e3 = F2.eql(F2.sqr(tv2), n);
+    const root = F2.cmov(tv1, tv2, e3);
+    assertIsSquare(F2, root, n);
     return root;
   });
 }
-function tonelliShanks(P) {
-  if (P < _3n)
+function tonelliShanks(P2) {
+  if (P2 < _3n)
     throw new Error("sqrt is not defined for small field");
-  let Q = P - _1n2;
+  aoddModulus(P2, "tonelliShanks");
+  let Q2 = P2 - _1n2;
   let S = 0;
-  while (Q % _2n === _0n2) {
-    Q /= _2n;
+  while (Q2 % _2n === _0n2) {
+    Q2 /= _2n;
     S++;
   }
   let Z = _2n;
-  const _Fp = Field(P);
+  const _Fp = Field(P2);
   while (FpLegendre(_Fp, Z) === 1) {
     if (Z++ > 1e3)
       throw new Error("Cannot find square root: probably non-prime P");
   }
   if (S === 1)
     return sqrt3mod4;
-  let cc = _Fp.pow(Z, Q);
-  const Q1div2 = (Q + _1n2) / _2n;
+  let cc = _Fp.pow(Z, Q2);
+  const Q1div2 = (Q2 + _1n2) / _2n;
   return function tonelliSlow(Fp3, n) {
-    const F = Fp3;
-    if (F.is0(n))
+    const F2 = Fp3;
+    if (F2.is0(n))
       return n;
-    if (FpLegendre(F, n) !== 1)
+    if (FpLegendre(F2, n) !== 1)
       throw new Error("Cannot find square root");
     let M = S;
-    let c = F.mul(F.ONE, cc);
-    let t = F.pow(n, Q);
-    let R = F.pow(n, Q1div2);
-    while (!F.eql(t, F.ONE)) {
-      if (F.is0(t))
-        return F.ZERO;
+    let c = F2.mul(F2.ONE, cc);
+    let t = F2.pow(n, Q2);
+    let R = F2.pow(n, Q1div2);
+    while (!F2.eql(t, F2.ONE)) {
+      if (F2.is0(t))
+        throw new Error("Cannot find square root: probably non-prime P");
       let i = 1;
-      let t_tmp = F.sqr(t);
-      while (!F.eql(t_tmp, F.ONE)) {
+      let t_tmp = F2.sqr(t);
+      while (!F2.eql(t_tmp, F2.ONE)) {
         i++;
-        t_tmp = F.sqr(t_tmp);
+        t_tmp = F2.sqr(t_tmp);
         if (i === M)
           throw new Error("Cannot find square root");
       }
       const exponent = _1n2 << BigInt(M - i - 1);
-      const b = F.pow(c, exponent);
+      const b = F2.pow(c, exponent);
       M = i;
-      c = F.sqr(b);
-      t = F.mul(t, c);
-      R = F.mul(R, b);
+      c = F2.sqr(b);
+      t = F2.mul(t, c);
+      R = F2.mul(R, b);
     }
     return R;
   };
 }
-function FpSqrt(P) {
-  if (P % _4n === _3n)
+function FpSqrt(P2) {
+  aoddModulus(P2, "Fp.sqrt");
+  if (P2 % _4n === _3n)
     return sqrt3mod4;
-  if (P % _8n === _5n)
+  if (P2 % _8n === _5n)
     return sqrt5mod8;
-  if (P % _16n === _9n)
-    return sqrt9mod16(P);
-  return tonelliShanks(P);
+  if (P2 % _16n === _9n)
+    return sqrt9mod16(P2);
+  return tonelliShanks(P2);
 }
 var isNegativeLE = (num, modulo) => (mod(num, modulo) & _1n2) === _1n2;
 var FIELD_FIELDS = [
@@ -33613,85 +33790,63 @@ var FIELD_FIELDS = [
   "sqrN"
 ];
 function validateField(field) {
-  const initial = {
-    ORDER: "bigint",
-    BYTES: "number",
-    BITS: "number"
-  };
-  const opts = FIELD_FIELDS.reduce((map3, val) => {
-    map3[val] = "function";
-    return map3;
-  }, initial);
-  validateObject(field, opts);
+  aobject2(field, "field");
+  if (typeof field.ORDER !== "bigint")
+    throw new TypeError('param "ORDER" is invalid: expected bigint, got ' + typeof field.ORDER);
   asafenumber(field.BYTES, "BYTES");
   asafenumber(field.BITS, "BITS");
+  for (const name of FIELD_FIELDS)
+    afunction(field[name], "field." + name);
   if (field.BYTES < 1 || field.BITS < 1)
     throw new Error("invalid field: expected BYTES/BITS > 0");
   if (field.ORDER <= _1n2)
     throw new Error("invalid field: expected ORDER > 1, got " + field.ORDER);
   return field;
 }
-function FpPow(Fp3, num, power) {
-  const F = Fp3;
-  if (power < _0n2)
-    throw new Error("invalid exponent, negatives unsupported");
-  if (power === _0n2)
-    return F.ONE;
-  if (power === _1n2)
-    return num;
-  let p = F.ONE;
-  let d = num;
-  while (power > _0n2) {
-    if (power & _1n2)
-      p = F.mul(p, d);
-    d = F.sqr(d);
-    power >>= _1n2;
-  }
-  return p;
-}
 function FpInvertBatch(Fp3, nums, passZero = false) {
-  const F = Fp3;
-  const inverted = new Array(nums.length).fill(passZero ? F.ZERO : void 0);
+  validateField(Fp3);
+  aarray(nums, "nums");
+  abool2(passZero, "passZero");
+  const F2 = Fp3;
+  const inverted = new Array(nums.length).fill(passZero ? F2.ZERO : void 0);
   const multipliedAcc = nums.reduce((acc, num, i) => {
-    if (F.is0(num))
+    if (F2.is0(num))
       return acc;
     inverted[i] = acc;
-    return F.mul(acc, num);
-  }, F.ONE);
-  const invertedAcc = F.inv(multipliedAcc);
+    return F2.mul(acc, num);
+  }, F2.ONE);
+  const invertedAcc = F2.inv(multipliedAcc);
   nums.reduceRight((acc, num, i) => {
-    if (F.is0(num))
+    if (F2.is0(num))
       return acc;
-    inverted[i] = F.mul(acc, inverted[i]);
-    return F.mul(acc, num);
+    inverted[i] = F2.mul(acc, inverted[i]);
+    return F2.mul(acc, num);
   }, invertedAcc);
   return inverted;
 }
 function FpLegendre(Fp3, n) {
-  const F = Fp3;
-  const p1mod2 = (F.ORDER - _1n2) / _2n;
-  const powered = F.pow(n, p1mod2);
-  const yes = F.eql(powered, F.ONE);
-  const zero = F.eql(powered, F.ZERO);
-  const no = F.eql(powered, F.neg(F.ONE));
+  validateField(Fp3);
+  const F2 = Fp3;
+  aoddModulus(F2.ORDER, "FpLegendre");
+  const p1mod2 = (F2.ORDER - _1n2) / _2n;
+  const powered = F2.pow(n, p1mod2);
+  const yes = F2.eql(powered, F2.ONE);
+  const zero = F2.eql(powered, F2.ZERO);
+  const no = F2.eql(powered, F2.neg(F2.ONE));
   if (!yes && !zero && !no)
     throw new Error("invalid Legendre symbol result");
   return yes ? 1 : zero ? 0 : -1;
 }
-function FpIsSquare(Fp3, n) {
-  const l = FpLegendre(Fp3, n);
-  return l !== -1;
-}
 function nLength(n, nBitLength) {
   if (nBitLength !== void 0)
-    anumber3(nBitLength);
+    anumber2(nBitLength);
   if (n <= _0n2)
     throw new Error("invalid n length: expected positive n, got " + n);
   if (nBitLength !== void 0 && nBitLength < 1)
     throw new Error("invalid n length: expected positive bit length, got " + nBitLength);
   const bits = bitLen(n);
   if (nBitLength !== void 0 && nBitLength < bits)
-    throw new Error(`invalid n length: expected bit length (${bits}) >= n.length (${nBitLength})`);
+    throw new Error(`invalid n length: expected nBitLength (${nBitLength}) >= bitLen(n) (${bits})`);
   const _nBitLength = nBitLength !== void 0 ? nBitLength : bits;
   const nByteLength = Math.ceil(_nBitLength / 8);
   return { nBitLength: _nBitLength, nByteLength };
@@ -33711,18 +33866,28 @@ var _Field = class {
       throw new Error("invalid field: expected ORDER > 1, got " + ORDER);
     let _nbitLength = void 0;
     this.isLE = false;
-    if (opts != null && typeof opts === "object") {
-      if (typeof opts.BITS === "number")
-        _nbitLength = opts.BITS;
-      if (typeof opts.sqrt === "function")
-        Object.defineProperty(this, "sqrt", { value: opts.sqrt, enumerable: true });
-      if (typeof opts.isLE === "boolean")
-        this.isLE = opts.isLE;
-      if (opts.allowedLengths)
-        this._lengths = Object.freeze(opts.allowedLengths.slice());
-      if (typeof opts.modFromBytes === "boolean")
-        this._mod = opts.modFromBytes;
-    }
+    validateObject(opts, {}, {
+      BITS: "number",
+      sqrt: "function",
+      isLE: "boolean",
+      allowedLengths: "object",
+      modFromBytes: "boolean"
+    });
+    const BITS = _getOwnOption(opts, "BITS");
+    const sqrt = _getOwnOption(opts, "sqrt");
+    const isLE4 = _getOwnOption(opts, "isLE");
+    const allowedLengths = _getOwnOption(opts, "allowedLengths");
+    const modFromBytes = _getOwnOption(opts, "modFromBytes");
+    if (typeof BITS === "number")
+      _nbitLength = BITS;
+    if (typeof sqrt === "function")
+      Object.defineProperty(this, "sqrt", { value: sqrt, enumerable: true });
+    if (typeof isLE4 === "boolean")
+      this.isLE = isLE4;
+    if (allowedLengths)
+      this._lengths = Object.freeze(allowedLengths.slice());
+    if (typeof modFromBytes === "boolean")
+      this._mod = modFromBytes;
     const { nBitLength, nByteLength } = nLength(ORDER, _nbitLength);
     if (nByteLength > 2048)
       throw new Error("invalid field: expected ORDER of <= 2048 bytes");
@@ -33768,7 +33933,7 @@ var _Field = class {
     return mod(lhs * rhs, this.ORDER);
   }
   pow(num, power) {
-    return FpPow(this, num, power);
+    return pow(num, power, this.ORDER);
   }
   div(lhs, rhs) {
     return mod(lhs * invert(rhs, this.ORDER), this.ORDER);
@@ -33800,18 +33965,19 @@ var _Field = class {
   }
   fromBytes(bytes, skipValidation = false) {
     abytes2(bytes);
-    const { _lengths: allowedLengths, BYTES, isLE: isLE2, ORDER, _mod: modFromBytes } = this;
+    abool2(skipValidation, "skipValidation");
+    const { _lengths: allowedLengths, BYTES, isLE: isLE4, ORDER, _mod: modFromBytes } = this;
     if (allowedLengths) {
       if (bytes.length < 1 || !allowedLengths.includes(bytes.length) || bytes.length > BYTES) {
         throw new Error("Field.fromBytes: expected " + allowedLengths + " bytes, got " + bytes.length);
       }
       const padded = new Uint8Array(BYTES);
-      padded.set(bytes, isLE2 ? 0 : padded.length - bytes.length);
+      padded.set(bytes, isLE4 ? 0 : padded.length - bytes.length);
       bytes = padded;
     }
     if (bytes.length !== BYTES)
       throw new Error("Field.fromBytes: expected " + BYTES + " bytes, got " + bytes.length);
-    let scalar = isLE2 ? bytesToNumberLE(bytes) : bytesToNumberBE(bytes);
+    let scalar = isLE4 ? bytesToNumberLE(bytes) : bytesToNumberBE(bytes);
     if (modFromBytes)
       scalar = mod(scalar, ORDER);
     if (!skipValidation) {
@@ -33822,17 +33988,17 @@ var _Field = class {
   }
   // TODO: we don't need it here, move out to separate fn
   invertBatch(lst) {
-    return FpInvertBatch(this, lst);
+    return FpInvertBatch(this, lst, true);
   }
   // We can't move this out because Fp6, Fp12 implement it
   // and it's unclear what to return in there.
   cmov(a, b, condition) {
-    abool(condition, "condition");
+    abool2(condition, "condition");
     return condition ? b : a;
   }
 };
-Object.freeze(_Field.prototype);
 function Field(ORDER, opts = {}) {
+  Object.freeze(_Field.prototype);
   return new _Field(ORDER, opts);
 }
 function getFieldBytesLength(fieldOrder) {
@@ -33847,244 +34013,404 @@ function getMinHashLength(fieldOrder) {
   const length = getFieldBytesLength(fieldOrder);
   return length + Math.ceil(length / 2);
 }
-function mapHashToField(key, fieldOrder, isLE2 = false) {
+function mapHashToField(key, fieldOrder, isLE4 = false) {
   abytes2(key);
+  abool2(isLE4, "isLE");
   const len = key.length;
   const fieldLen = getFieldBytesLength(fieldOrder);
   const minLen = Math.max(getMinHashLength(fieldOrder), 16);
   if (len < minLen || len > 1024)
     throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
-  const num = isLE2 ? bytesToNumberLE(key) : bytesToNumberBE(key);
+  const num = isLE4 ? bytesToNumberLE(key) : bytesToNumberBE(key);
   const reduced = mod(num, fieldOrder - _1n2) + _1n2;
-  return isLE2 ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
+  return isLE4 ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
 }
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/curve.js
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/abstract/curve.js
 var _0n3 = /* @__PURE__ */ BigInt(0);
 var _1n3 = /* @__PURE__ */ BigInt(1);
-function negateCt(condition, item) {
-  const neg = item.negate();
-  return condition ? neg : item;
+var _4n2 = /* @__PURE__ */ BigInt(4);
+var BLIND_BYTES = 16;
+var BLIND_BITS = 128;
+var FW_WINDOW = 5;
+var TABLE_BYTES_MAX = /* @__PURE__ */ (() => 2 ** 31)();
+function validatePointCons(Point) {
+  const pc = Point;
+  if (typeof pc !== "function")
+    throw new TypeError('"Point" expected constructor, got type=' + typeof Point);
+  afunction(pc.fromAffine, "Point.fromAffine");
+  afunction(pc.fromBytes, "Point.fromBytes");
+  afunction(pc.fromHex, "Point.fromHex");
+  aobject2(pc.BASE, "Point.BASE");
+  aobject2(pc.ZERO, "Point.ZERO");
+  validateField(pc.Fp);
+  validateField(pc.Fn);
 }
 function normalizeZ(c, points) {
+  validatePointCons(c);
+  validateMSMPoints(points, c);
   const invertedZs = FpInvertBatch(c.Fp, points.map((p) => p.Z));
   return points.map((p, i) => c.fromAffine(p.toAffine(invertedZs[i])));
 }
-function validateW(W, bits) {
-  if (!Number.isSafeInteger(W) || W <= 0 || W > bits)
-    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W);
+function validateW(W, bits, min = 1) {
+  anumber2(W, "windowSize");
+  if (W < min || W > bits)
+    throw new RangeError("invalid window size, expected [" + min + ".." + bits + "], got W=" + W);
 }
-function calcWOpts(W, scalarBits) {
-  validateW(W, scalarBits);
-  const windows = Math.ceil(scalarBits / W) + 1;
-  const windowSize = 2 ** (W - 1);
-  const maxNumber = 2 ** W;
-  const mask = bitMask(W);
-  const shiftBy = BigInt(W);
-  return { windows, windowSize, mask, maxNumber, shiftBy };
+function validateTableBytes(numPoints, fpBytes) {
+  const bytes = numPoints * (4 * fpBytes + 128);
+  if (bytes > TABLE_BYTES_MAX)
+    throw new RangeError("invalid window size: table would need ~" + Math.ceil(bytes / 2 ** 20) + " MiB, max " + TABLE_BYTES_MAX / 2 ** 20 + " MiB");
 }
-function calcOffsets(n, window, wOpts) {
-  const { windowSize, mask, maxNumber, shiftBy } = wOpts;
-  let wbits = Number(n & mask);
-  let nextN = n >> shiftBy;
-  if (wbits > windowSize) {
-    wbits -= maxNumber;
-    nextN += _1n3;
+function probeRandomBytes(randomBytes7, length) {
+  if (randomBytes7 === void 0)
+    return void 0;
+  afunction(randomBytes7, "randomBytes");
+  try {
+    const probe = randomBytes7(length);
+    if (!isBytes3(probe) || probe.length !== length)
+      return void 0;
+  } catch {
+    return void 0;
   }
-  const offsetStart = window * windowSize;
-  const offset = offsetStart + Math.abs(wbits) - 1;
-  const isZero = wbits === 0;
-  const isNeg = wbits < 0;
-  const isNegF = window % 2 !== 0;
-  const offsetF = offsetStart;
-  return { nextN, offset, isZero, isNeg, isNegF, offsetF };
+  return randomBytes7;
 }
-var pointPrecomputes = /* @__PURE__ */ new WeakMap();
+function validateMSMPoints(points, c) {
+  aarray(points, "points");
+  points.forEach((p, i) => {
+    if (!(p instanceof c))
+      throw new Error("invalid point at index " + i);
+  });
+}
+function validateMSMScalars(scalars, field, maxScalar) {
+  if (!Array.isArray(scalars))
+    throw new Error("array of scalars expected");
+  scalars.forEach((s, i) => {
+    const ok = maxScalar === void 0 ? field.isValid(s) : isPosBig(s) && s < maxScalar;
+    if (!ok)
+      throw new Error("invalid scalar at index " + i);
+  });
+}
 var pointWindowSizes = /* @__PURE__ */ new WeakMap();
-function getW(P) {
-  return pointWindowSizes.get(P) || 1;
+function getWindowSize(P2) {
+  return pointWindowSizes.get(P2) || 1;
 }
-function assert0(n) {
+function oddMultiples(p, size) {
+  const dbl = p.double();
+  const t = [p];
+  for (let j = 1; j < size; j++)
+    t.push(t[j - 1].add(dbl));
+  return t;
+}
+function wnafDigits(n, W) {
+  const size = 2 ** W;
+  const half = size / 2;
+  const mask = BigInt(size - 1);
+  const d = [];
+  while (n > _0n3) {
+    let w = 0;
+    if (n & _1n3) {
+      w = Number(n & mask);
+      if (w >= half)
+        w -= size;
+      n -= BigInt(w);
+    }
+    d.push(w);
+    n >>= _1n3;
+  }
+  return d;
+}
+function signedWindowDigits(n, W, windows) {
+  const size = 2 ** W;
+  const half = size / 2;
+  const mask = BigInt(size - 1);
+  const shiftBy = BigInt(W);
+  const d = [];
+  for (let w = 0; w < windows; w++) {
+    let v = Number(n & mask);
+    n >>= shiftBy;
+    if (v > half) {
+      v -= size;
+      n += _1n3;
+    }
+    d.push(v);
+  }
   if (n !== _0n3)
-    throw new Error("invalid wNAF");
+    throw new Error("invalid wnaf");
+  return d;
 }
-var wNAF = class {
+function wnafWalk(zero, tables, digits) {
+  let max = 0;
+  for (const d of digits)
+    max = Math.max(max, d.length);
+  let acc = zero;
+  for (let bit = max - 1; bit >= 0; bit--) {
+    if (bit !== max - 1)
+      acc = acc.double();
+    for (let i = 0; i < digits.length; i++) {
+      const w = digits[i][bit];
+      if (w) {
+        const item = tables[i][Math.abs(w) - 1 >> 1];
+        acc = acc.add(w < 0 ? item.negate() : item);
+      }
+    }
+  }
+  return acc;
+}
+var ScalarMultiplier = class {
+  Point;
   BASE;
   ZERO;
-  Fn;
+  randomBytes;
+  wnafPrecomputes = /* @__PURE__ */ new WeakMap();
+  baseCanBeBlinded;
   bits;
   // Parametrized with a given Point class (not individual point)
-  constructor(Point, bits) {
+  constructor(Point, randomBytes7) {
+    validatePointCons(Point);
+    this.randomBytes = probeRandomBytes(randomBytes7, BLIND_BYTES);
+    this.Point = Point;
     this.BASE = Point.BASE;
     this.ZERO = Point.ZERO;
-    this.Fn = Point.Fn;
-    this.bits = bits;
-  }
-  // non-const time multiplication ladder
-  _unsafeLadder(elm, n, p = this.ZERO) {
-    let d = elm;
-    while (n > _0n3) {
-      if (n & _1n3)
-        p = p.add(d);
-      d = d.double();
-      n >>= _1n3;
-    }
-    return p;
+    this.bits = Point.Fn.BITS;
   }
   /**
-   * Creates a wNAF precomputation window. Used for caching.
-   * Default window size is set by `utils.precompute()` and is equal to 8.
-   * Number of precomputed points depends on the curve size:
-   * 2^(𝑊−1) * (Math.ceil(𝑛 / 𝑊) + 1), where:
-   * - 𝑊 is the window size
-   * - 𝑛 is the bitlength of the curve order.
-   * For a 256-bit curve and window size 8, the number of precomputed points is 128 * 33 = 4224.
+   * Creates a signed fixed-window wNAF precomputation table: for every window w, the
+   * multiples `[1..2^(W−1)]⋅2^(w⋅W)⋅P`, flattened. All doublings are baked into the table,
+   * so cached multiplication is additions-only. `windows = ceil(bits/W) + 1`: the extra
+   * window absorbs the final carry of signed-digit recoding.
+   * For a 256-bit curve and W=6, the table is 44⋅32 = 1408 points.
    * @param point - Point instance
    * @param W - window size
-   * @returns precomputed point tables flattened to a single array
+   * @param bits - scalar bitlength the table must cover
    */
-  precomputeWindow(point, W) {
-    const { windows, windowSize } = calcWOpts(W, this.bits);
-    const points = [];
-    let p = point;
-    let base = p;
-    for (let window = 0; window < windows; window++) {
-      base = p;
-      points.push(base);
-      for (let i = 1; i < windowSize; i++) {
-        base = base.add(p);
-        points.push(base);
+  buildWnafTable(point, W, bits) {
+    const windows = Math.ceil(bits / W) + 1;
+    const half = 2 ** (W - 1);
+    const comp = [];
+    let base = point;
+    for (let w = 0; w < windows; w++) {
+      let acc = base;
+      for (let i = 0; i < half; i++) {
+        comp.push(acc);
+        acc = acc.add(base);
       }
-      p = base.double();
+      base = comp[comp.length - 1].double();
     }
-    return points;
+    return { W, bits, windows, comp };
   }
   /**
-   * Implements ec multiplication using precomputed tables and w-ary non-adjacent form.
-   * More compact implementation:
-   * https://github.com/paulmillr/noble-secp256k1/blob/47cb1669b6e506ad66b35fe7d76132ae97465da2/index.ts#L502-L541
+   * Implements ec multiplication using precomputed signed fixed-window wNAF tables.
+   * Constant-time: fixed window count with one table addition per window — zero digits feed
+   * the fake accumulator — and no doublings; the lookup scans the whole window slice.
+   * Scalar bounds are validated by the public entry points ({@link ScalarMultiplier.mulCT},
+   * {@link ScalarMultiplier.mulCTBlinded}, {@link ScalarMultiplier.mulUnsafe});
+   * signedWindowDigits throws if `n` exceeds the table.
    * @returns real and fake (for const-time) points
    */
-  wNAF(W, precomputes, n) {
-    if (!this.Fn.isValid(n))
-      throw new Error("invalid scalar");
+  wnafCachedCT(precomputes, n) {
+    const { W, windows, comp } = precomputes;
+    const half = 2 ** (W - 1);
+    const digits = signedWindowDigits(n, W, windows);
     let p = this.ZERO;
     let f = this.BASE;
-    const wo = calcWOpts(W, this.bits);
-    for (let window = 0; window < wo.windows; window++) {
-      const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets(n, window, wo);
-      n = nextN;
-      if (isZero) {
-        f = f.add(negateCt(isNegF, precomputes[offsetF]));
-      } else {
-        p = p.add(negateCt(isNeg, precomputes[offset]));
-      }
+    for (let w = 0; w < windows; w++) {
+      const digit = digits[w];
+      const start = w * half;
+      const idx = Math.abs(digit) - 1;
+      let sel = comp[start];
+      for (let i = 1; i < half; i++)
+        sel = i === idx ? comp[start + i] : sel;
+      const neg = sel.negate();
+      if (digit === 0)
+        f = f.add(comp[start]);
+      else
+        p = p.add(digit < 0 ? neg : sel);
     }
-    assert0(n);
     return { p, f };
   }
-  /**
-   * Implements unsafe EC multiplication using precomputed tables
-   * and w-ary non-adjacent form.
-   * @param acc - accumulator point to add result of multiplication
-   * @returns point
-   */
-  wNAFUnsafe(W, precomputes, n, acc = this.ZERO) {
-    const wo = calcWOpts(W, this.bits);
-    for (let window = 0; window < wo.windows; window++) {
-      if (n === _0n3)
-        break;
-      const { nextN, offset, isZero, isNeg } = calcOffsets(n, window, wo);
-      n = nextN;
-      if (isZero) {
-        continue;
-      } else {
-        const item = precomputes[offset];
-        acc = acc.add(isNeg ? item.negate() : item);
-      }
-    }
-    assert0(n);
-    return acc;
-  }
-  getPrecomputes(W, point, transform3) {
-    let comp = pointPrecomputes.get(point);
+  // Cache key is point identity plus (W, bits); at most two entries exist per point (public-width
+  // `Fn.BITS` and blinded `Fn.BITS + BLIND_BITS`). Callers must not reuse the same point with
+  // incompatible `transform(...)` layouts and expect a separate cache entry.
+  getWnafPrecomputes(W, point, bits, transform3) {
+    let entries = this.wnafPrecomputes.get(point);
+    let comp = entries?.find((entry) => entry.W === W && entry.bits === bits);
     if (!comp) {
-      comp = this.precomputeWindow(point, W);
-      if (W !== 1) {
-        if (typeof transform3 === "function")
-          comp = transform3(comp);
-        pointPrecomputes.set(point, comp);
+      comp = this.buildWnafTable(point, W, bits);
+      if (typeof transform3 === "function")
+        comp = { ...comp, comp: transform3(comp.comp) };
+      if (!entries) {
+        entries = [];
+        this.wnafPrecomputes.set(point, entries);
       }
+      entries.push(comp);
     }
     return comp;
   }
-  cached(point, scalar, transform3) {
-    const W = getW(point);
-    return this.wNAF(W, this.getPrecomputes(W, point, transform3), scalar);
+  assertPoint(point) {
+    if (!(point instanceof this.Point))
+      throw new TypeError('"point" expected Point instance, got type=' + typeof point);
   }
-  unsafe(point, scalar, transform3, prev) {
-    const W = getW(point);
+  // Shared prologue of the constant-time entry points. Rejects scalar 0: in key/signature-style
+  // callers a zero scalar means broken upstream plumbing, and concrete Points already reject it.
+  // Uses inRange instead of Fn.isValidNot0: validateField() only certifies the arithmetic subset.
+  validateMulInput(point, scalar) {
+    this.assertPoint(point);
+    if (!inRange(scalar, _1n3, this.Point.Fn.ORDER))
+      throw new Error("invalid scalar");
+  }
+  // Constant-time dispatch shared by mulCT / mulCTBlinded. Un-precomputed points (W===1, e.g.
+  // ECDH peer keys) skip building a throwaway cached table in favor of a small fixed-window
+  // multiply. `n` must be < 2^bits.
+  runCT(point, n, bits, transform3) {
+    const W = getWindowSize(point);
     if (W === 1)
-      return this._unsafeLadder(point, scalar, prev);
-    return this.wNAFUnsafe(W, this.getPrecomputes(W, point, transform3), scalar, prev);
+      return this.fixedWindowCT(point, n, bits);
+    return this.wnafCachedCT(this.getWnafPrecomputes(W, point, bits, transform3), n);
   }
-  // We calculate precomputes for elliptic curve point multiplication
-  // using windowed method. This specifies window size and
-  // stores precomputed values. Usually only base point would be precomputed.
-  createCache(P, W) {
+  mulCT(point, scalar, transform3) {
+    this.validateMulInput(point, scalar);
+    return this.runCT(point, scalar, this.bits, transform3);
+  }
+  mulCTBlinded(point, scalar, transform3) {
+    this.validateMulInput(point, scalar);
+    if (this.randomBytes === void 0)
+      throw new Error("randomBytes is required for scalar blinding");
+    const bits = this.Point.Fn.BITS + BLIND_BITS;
+    const blind = this.randomBytes(BLIND_BYTES);
+    if (!isBytes3(blind) || blind.length !== BLIND_BYTES)
+      throw new Error("randomBytes returned invalid byte array");
+    blind[0] = blind[0] & 63 | 128;
+    const n = scalar + bytesToNumberBE(blind) * this.Point.Fn.ORDER;
+    return this.runCT(point, n, bits, transform3);
+  }
+  /**
+   * Constant-time multiplication `n*point` for an un-precomputed point, via a small fixed window.
+   * A cached wNAF table only pays off when reused; a flat 2^FW_WINDOW table (`size-1` adds) is
+   * far cheaper to build for a single use. The point-operation sequence is independent of `n`:
+   * build the table, then per window exactly FW_WINDOW doublings, a data-oblivious scan over
+   * every table entry, and one addition (adds the identity when the window digit is 0 — never
+   * skipped).
+   *
+   * `n` must be `< 2^bits`. Assumes complete addition (adding the identity costs the same as any
+   * add), which holds for the Weierstrass/Edwards point types used here. The table is left in
+   * projective form (no normalizeZ): normalizing this small a table costs more than the
+   * mixed-add savings it would buy for a single multiply.
+   * @returns real point `p`; `f` duplicates it only to match {@link wnafCachedCT}'s return shape
+   * (this path needs no fake accumulator — its op-count is already scalar-independent).
+   */
+  fixedWindowCT(point, n, bits) {
+    const W = FW_WINDOW;
+    const size = 1 << W;
+    const mask = bitMask(W);
+    const table = new Array(size);
+    table[0] = this.ZERO;
+    for (let i = 1; i < size; i++)
+      table[i] = table[i - 1].add(point);
+    const windows = Math.ceil(bits / W);
+    let acc = this.ZERO;
+    for (let window = windows - 1; window >= 0; window--) {
+      if (window !== windows - 1)
+        for (let d = 0; d < W; d++)
+          acc = acc.double();
+      const digit = Number(n >> BigInt(window * W) & mask);
+      let sel = table[0];
+      for (let i = 1; i < size; i++)
+        sel = i === digit ? table[i] : sel;
+      acc = acc.add(sel);
+    }
+    return { p: acc, f: acc };
+  }
+  shouldBlind(point, cofactor) {
+    if (this.randomBytes === void 0)
+      return false;
+    if (cofactor === _1n3)
+      return true;
+    if (point !== this.BASE)
+      return false;
+    if (this.baseCanBeBlinded === void 0)
+      this.baseCanBeBlinded = this.mulUnsafe(this.BASE, this.Point.Fn.ORDER).is0();
+    return this.baseCanBeBlinded;
+  }
+  mulSecret(point, scalar, cofactor, transform3) {
+    return this.shouldBlind(point, cofactor) ? this.mulCTBlinded(point, scalar, transform3) : this.mulCT(point, scalar, transform3);
+  }
+  mulUnsafe(point, scalar, transform3) {
+    this.assertPoint(point);
+    if (!isPosBig(scalar))
+      throw new Error("invalid scalar");
+    const W = getWindowSize(point);
+    if (W === 1 || scalar >= this.Point.Fn.ORDER)
+      return mulAddUnsafe(this.Point, [point], [scalar], true);
+    const precomputes = this.getWnafPrecomputes(W, point, this.bits, transform3);
+    return this.wnafCachedCT(precomputes, scalar).p;
+  }
+  // Remembers the window size used for precomputed wNAF multiplication of the given point
+  // and drops any previously built tables. Usually only the base point is precomputed.
+  // W=1 resets the point to the un-precomputed (table-less) paths.
+  // W is additionally capped so tables stay under ~2 GiB ({@link TABLE_BYTES_MAX}).
+  setWindowSize(point, W) {
+    this.assertPoint(point);
     validateW(W, this.bits);
-    pointWindowSizes.set(P, W);
-    pointPrecomputes.delete(P);
+    const windows = Math.ceil((this.bits + BLIND_BITS) / W) + 1;
+    validateTableBytes(windows * 2 ** (W - 1), this.Point.Fp.BYTES);
+    pointWindowSizes.set(point, W);
+    this.wnafPrecomputes.delete(point);
   }
-  hasCache(elm) {
-    return getW(elm) !== 1;
+  // True when a window size is set: tables themselves are built lazily on first multiply.
+  hasWindowSize(point) {
+    return getWindowSize(point) !== 1;
   }
 };
-function mulEndoUnsafe(Point, point, k1, k2) {
-  let acc = point;
-  let p1 = Point.ZERO;
-  let p2 = Point.ZERO;
-  while (k1 > _0n3 || k2 > _0n3) {
-    if (k1 & _1n3)
-      p1 = p1.add(acc);
-    if (k2 & _1n3)
-      p2 = p2.add(acc);
-    acc = acc.double();
-    k1 >>= _1n3;
-    k2 >>= _1n3;
-  }
-  return { p1, p2 };
+function mulAddUnsafe(c, points, scalars, allowOversized = false) {
+  validatePointCons(c);
+  validateMSMPoints(points, c);
+  abool2(allowOversized, "allowOversized");
+  validateMSMScalars(scalars, c.Fn, allowOversized ? c.Fn.ORDER ** _4n2 : void 0);
+  if (points.length !== scalars.length)
+    throw new Error("arrays of points and scalars must have equal length");
+  const tables = points.map((p) => oddMultiples(p, 4));
+  const digits = scalars.map((n) => wnafDigits(n, 4));
+  return wnafWalk(c.ZERO, tables, digits);
 }
-function createField(order, field, isLE2) {
+function createField(order, field, isLE4) {
   if (field) {
     if (field.ORDER !== order)
       throw new Error("Field.ORDER must match order: Fp == p, Fn == n");
     validateField(field);
     return field;
   } else {
-    return Field(order, { isLE: isLE2 });
+    return Field(order, { isLE: isLE4 });
   }
 }
 function createCurveFields(type, CURVE, curveOpts = {}, FpFnLE) {
+  if (type !== "weierstrass" && type !== "edwards")
+    throw new Error('expected curve type "weierstrass" or "edwards"');
   if (FpFnLE === void 0)
     FpFnLE = type === "edwards";
   if (!CURVE || typeof CURVE !== "object")
     throw new Error(`expected valid ${type} CURVE object`);
+  validateObject(curveOpts);
+  const _b = type === "weierstrass" ? "b" : "d";
+  const own = {};
+  for (const p of ["p", "n", "h", "Gx", "Gy", "a", _b]) {
+    const val = _getOwnOption(CURVE, p);
+    if (val !== void 0)
+      own[p] = val;
+  }
   for (const p of ["p", "n", "h"]) {
-    const val = CURVE[p];
-    if (!(typeof val === "bigint" && val > _0n3))
+    const val = own[p];
+    if (!(isPosBig(val) && val !== _0n3))
       throw new Error(`CURVE.${p} must be positive bigint`);
   }
-  const Fp3 = createField(CURVE.p, curveOpts.Fp, FpFnLE);
-  const Fn2 = createField(CURVE.n, curveOpts.Fn, FpFnLE);
-  const _b = type === "weierstrass" ? "b" : "d";
-  const params = ["Gx", "Gy", "a", _b];
-  for (const p of params) {
-    if (!Fp3.isValid(CURVE[p]))
+  const Fp3 = createField(own.p, _getOwnOption(curveOpts, "Fp"), FpFnLE);
+  const Fn = createField(own.n, _getOwnOption(curveOpts, "Fn"), FpFnLE);
+  for (const p of ["Gx", "Gy", "a", _b]) {
+    if (!Fp3.isValid(own[p]))
       throw new Error(`CURVE.${p} must be valid field element of CURVE.Fp`);
   }
-  CURVE = Object.freeze(Object.assign({}, CURVE));
-  return { CURVE, Fp: Fp3, Fn: Fn2 };
+  CURVE = Object.freeze({ ...CURVE, ...own });
+  return { CURVE, Fp: Fp3, Fn };
 }
 function createKeygen(randomSecretKey, getPublicKey) {
   return function keygen(seed) {
@@ -34093,10 +34419,11 @@ function createKeygen(randomSecretKey, getPublicKey) {
   };
 }
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/edwards.js
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/abstract/edwards.js
 var _0n4 = /* @__PURE__ */ BigInt(0);
 var _1n4 = /* @__PURE__ */ BigInt(1);
 var _2n2 = /* @__PURE__ */ BigInt(2);
+var _4n3 = /* @__PURE__ */ BigInt(4);
 var _8n2 = /* @__PURE__ */ BigInt(8);
 function isEdValidXY(Fp3, CURVE, x, y) {
   const x2 = Fp3.sqr(x);
@@ -34106,26 +34433,42 @@ function isEdValidXY(Fp3, CURVE, x, y) {
   return Fp3.eql(left, right);
 }
 function edwards(params, extraOpts = {}) {
+  validateObject(extraOpts, {}, { FpFnLE: "boolean" }, "extraOpts");
   const opts = extraOpts;
-  const validated = createCurveFields("edwards", params, opts, opts.FpFnLE);
-  const { Fp: Fp3, Fn: Fn2 } = validated;
+  const validated = createCurveFields("edwards", params, opts, _getOwnOption(opts, "FpFnLE"));
+  const { Fp: Fp3, Fn } = validated;
   let CURVE = validated.CURVE;
   const { h: cofactor } = CURVE;
-  validateObject(opts, {}, { uvRatio: "function" });
-  const MASK = _2n2 << BigInt(Fn2.BYTES * 8) - _1n4;
-  const modP = (n) => Fp3.create(n);
-  const uvRatio2 = opts.uvRatio === void 0 ? (u, v) => {
+  if (FpLegendre(Fp3, CURVE.a) !== 1)
+    throw new Error("edwards: CURVE.a must be a square in Fp for complete addition formulas");
+  if (FpLegendre(Fp3, CURVE.d) !== -1)
+    throw new Error("edwards: CURVE.d must be a non-square in Fp for complete addition formulas");
+  validateObject(opts, {}, { uvRatio: "function", randomBytes: "function" });
+  const randomBytes7 = _getOwnOption(opts, "randomBytes") ?? randomBytes2;
+  const uvRatioOpt = _getOwnOption(opts, "uvRatio");
+  const MASK = _2n2 << BigInt(Fp3.BYTES * 8) - _1n4;
+  if (!Fp3.isLE)
+    throw new RangeError("edwards: Fp must be little-endian");
+  if (Fp3.ORDER >= MASK >> _1n4)
+    throw new RangeError("edwards: Fp needs a spare top bit for the sign of x, use wider Fp");
+  function isOdd(n) {
+    if (!Fp3.isOdd)
+      throw new Error("Field does not have .isOdd()");
+    return Fp3.isOdd(n);
+  }
+  const uvRatio2 = uvRatioOpt === void 0 ? (u, v) => {
     try {
       return { isValid: true, value: Fp3.sqrt(Fp3.div(u, v)) };
     } catch (e) {
       return { isValid: false, value: _0n4 };
     }
-  } : opts.uvRatio;
+  } : uvRatioOpt;
   if (!isEdValidXY(Fp3, CURVE, CURVE.Gx, CURVE.Gy))
     throw new Error("bad curve params: generator point");
+  const mulA = Fp3.eql(CURVE.a, Fp3.neg(Fp3.ONE)) ? (x) => Fp3.neg(x) : Fp3.eql(CURVE.a, Fp3.ONE) ? (x) => x : (x) => Fp3.mul(CURVE.a, x);
   function acoord(title, n, banZero = false) {
     const min = banZero ? _1n4 : _0n4;
-    aInRange("coordinate " + title, n, min, MASK);
+    aInRange("coordinate " + title, n, min, Fp3.ORDER);
     return n;
   }
   function aedpoint(other) {
@@ -34133,15 +34476,10 @@ function edwards(params, extraOpts = {}) {
       throw new Error("EdwardsPoint expected");
   }
   class Point {
-    // base / generator point
-    static BASE = new Point(CURVE.Gx, CURVE.Gy, _1n4, modP(CURVE.Gx * CURVE.Gy));
-    // zero / infinity / identity point
-    static ZERO = new Point(_0n4, _1n4, _1n4, _0n4);
-    // 0, 1, 1, 0
-    // math field
+    static BASE = new Point(CURVE.Gx, CURVE.Gy, Fp3.ONE, Fp3.mul(CURVE.Gx, CURVE.Gy));
+    static ZERO = new Point(Fp3.ZERO, Fp3.ONE, Fp3.ONE, Fp3.ZERO);
     static Fp = Fp3;
-    // scalar field
-    static Fn = Fn2;
+    static Fn = Fn;
     X;
     Y;
     Z;
@@ -34167,33 +34505,33 @@ function edwards(params, extraOpts = {}) {
       const { x, y } = p || {};
       acoord("x", x);
       acoord("y", y);
-      return new Point(x, y, _1n4, modP(x * y));
+      return new Point(x, y, Fp3.ONE, Fp3.mul(x, y));
     }
     // Uses algo from RFC8032 5.1.3.
     static fromBytes(bytes, zip215 = false) {
       const len = Fp3.BYTES;
       const { a, d } = CURVE;
-      bytes = copyBytes(abytes2(bytes, len, "point"));
-      abool(zip215, "zip215");
-      const normed = copyBytes(bytes);
+      bytes = copyBytes2(abytes2(bytes, len, "point"));
+      abool2(zip215, "zip215");
+      const normed = copyBytes2(bytes);
       const lastByte = bytes[len - 1];
       normed[len - 1] = lastByte & ~128;
       const y = bytesToNumberLE(normed);
       const max = zip215 ? MASK : Fp3.ORDER;
       aInRange("point.y", y, _0n4, max);
-      const y2 = modP(y * y);
-      const u = modP(y2 - _1n4);
-      const v = modP(d * y2 - a);
+      const y2 = Fp3.sqr(y);
+      const u = Fp3.sub(y2, Fp3.ONE);
+      const v = Fp3.sub(Fp3.mulN(d, y2), a);
       let { isValid, value: x } = uvRatio2(u, v);
       if (!isValid)
-        throw new Error("bad point: invalid y coordinate");
-      const isXOdd = (x & _1n4) === _1n4;
+        throw new RangeError("bad point: invalid y coordinate");
+      const isXOdd = isOdd(x);
       const isLastByteOdd = (lastByte & 128) !== 0;
-      if (!zip215 && x === _0n4 && isLastByteOdd)
-        throw new Error("bad point: x=0 and x_0=1");
+      if (!zip215 && Fp3.is0(x) && isLastByteOdd)
+        throw new RangeError("bad point: x=0 and x_0=1");
       if (isLastByteOdd !== isXOdd)
-        x = modP(-x);
-      return Point.fromAffine({ x, y });
+        x = Fp3.neg(x);
+      return Point.fromAffine({ x, y: zip215 ? Fp3.create(y) : y });
     }
     static fromHex(hex3, zip215 = false) {
       return Point.fromBytes(hexToBytes2(hex3), zip215);
@@ -34204,8 +34542,9 @@ function edwards(params, extraOpts = {}) {
     get y() {
       return this.toAffine().y;
     }
-    precompute(windowSize = 8, isLazy = true) {
-      wnaf.createCache(this, windowSize);
+    precompute(windowSize = 6, isLazy = true) {
+      abool2(isLazy, "isLazy");
+      wnaf.setWindowSize(this, windowSize);
       if (!isLazy)
         this.multiply(_2n2);
       return this;
@@ -34215,58 +34554,57 @@ function edwards(params, extraOpts = {}) {
       const p = this;
       const { a, d } = CURVE;
       if (p.is0())
-        throw new Error("bad point: ZERO");
+        throw new RangeError("bad point: ZERO");
       const { X, Y, Z, T } = p;
-      const X2 = modP(X * X);
-      const Y2 = modP(Y * Y);
-      const Z2 = modP(Z * Z);
-      const Z4 = modP(Z2 * Z2);
-      const aX2 = modP(X2 * a);
-      const left = modP(Z2 * modP(aX2 + Y2));
-      const right = modP(Z4 + modP(d * modP(X2 * Y2)));
-      if (left !== right)
-        throw new Error("bad point: equation left != right (1)");
-      const XY = modP(X * Y);
-      const ZT = modP(Z * T);
-      if (XY !== ZT)
-        throw new Error("bad point: equation left != right (2)");
+      const X2 = Fp3.sqr(X);
+      const Y2 = Fp3.sqr(Y);
+      const Z2 = Fp3.sqr(Z);
+      const Z4 = Fp3.sqr(Z2);
+      const aX2 = Fp3.mul(X2, a);
+      const left = Fp3.mul(Fp3.add(aX2, Y2), Z2);
+      const right = Fp3.add(Z4, Fp3.mul(d, Fp3.mul(X2, Y2)));
+      if (!Fp3.eql(left, right))
+        throw new RangeError("bad point: equation left != right (1)");
+      const XY = Fp3.mul(X, Y);
+      const ZT = Fp3.mul(Z, T);
+      if (!Fp3.eql(XY, ZT))
+        throw new RangeError("bad point: equation left != right (2)");
     }
     // Compare one point to another.
     equals(other) {
       aedpoint(other);
       const { X: X1, Y: Y1, Z: Z1 } = this;
       const { X: X2, Y: Y2, Z: Z2 } = other;
-      const X1Z2 = modP(X1 * Z2);
-      const X2Z1 = modP(X2 * Z1);
-      const Y1Z2 = modP(Y1 * Z2);
-      const Y2Z1 = modP(Y2 * Z1);
-      return X1Z2 === X2Z1 && Y1Z2 === Y2Z1;
+      const X1Z2 = Fp3.mul(X1, Z2);
+      const X2Z1 = Fp3.mul(X2, Z1);
+      const Y1Z2 = Fp3.mul(Y1, Z2);
+      const Y2Z1 = Fp3.mul(Y2, Z1);
+      return Fp3.eql(X1Z2, X2Z1) && Fp3.eql(Y1Z2, Y2Z1);
     }
     is0() {
       return this.equals(Point.ZERO);
     }
     negate() {
-      return new Point(modP(-this.X), this.Y, this.Z, modP(-this.T));
+      return new Point(Fp3.neg(this.X), this.Y, this.Z, Fp3.neg(this.T));
     }
     // Fast algo for doubling Extended Point.
     // https://hyperelliptic.org/EFD/g1p/auto-twisted-extended.html#doubling-dbl-2008-hwcd
     // Cost: 4M + 4S + 1*a + 6add + 1*2.
     double() {
-      const { a } = CURVE;
       const { X: X1, Y: Y1, Z: Z1 } = this;
-      const A = modP(X1 * X1);
-      const B = modP(Y1 * Y1);
-      const C = modP(_2n2 * modP(Z1 * Z1));
-      const D = modP(a * A);
-      const x1y1 = X1 + Y1;
-      const E = modP(modP(x1y1 * x1y1) - A - B);
-      const G = D + B;
-      const F = G - C;
-      const H = D - B;
-      const X3 = modP(E * F);
-      const Y3 = modP(G * H);
-      const T3 = modP(E * H);
-      const Z3 = modP(F * G);
+      const A = Fp3.sqr(X1);
+      const B2 = Fp3.sqr(Y1);
+      const C = Fp3.mul(Fp3.sqr(Z1), _2n2);
+      const D2 = mulA(A);
+      const x1y1 = Fp3.addN(X1, Y1);
+      const E = Fp3.sub(Fp3.subN(Fp3.sqr(x1y1), A), B2);
+      const G = Fp3.addN(D2, B2);
+      const F2 = Fp3.subN(G, C);
+      const H = Fp3.subN(D2, B2);
+      const X3 = Fp3.mul(E, F2);
+      const Y3 = Fp3.mul(G, H);
+      const T3 = Fp3.mul(E, H);
+      const Z3 = Fp3.mul(F2, G);
       return new Point(X3, Y3, Z3, T3);
     }
     // Fast algo for adding 2 Extended Points.
@@ -34274,21 +34612,21 @@ function edwards(params, extraOpts = {}) {
     // Cost: 9M + 1*a + 1*d + 7add.
     add(other) {
       aedpoint(other);
-      const { a, d } = CURVE;
+      const { d } = CURVE;
       const { X: X1, Y: Y1, Z: Z1, T: T1 } = this;
       const { X: X2, Y: Y2, Z: Z2, T: T2 } = other;
-      const A = modP(X1 * X2);
-      const B = modP(Y1 * Y2);
-      const C = modP(T1 * d * T2);
-      const D = modP(Z1 * Z2);
-      const E = modP((X1 + Y1) * (X2 + Y2) - A - B);
-      const F = D - C;
-      const G = D + C;
-      const H = modP(B - a * A);
-      const X3 = modP(E * F);
-      const Y3 = modP(G * H);
-      const T3 = modP(E * H);
-      const Z3 = modP(F * G);
+      const A = Fp3.mul(X1, X2);
+      const B2 = Fp3.mul(Y1, Y2);
+      const C = Fp3.mul(Fp3.mulN(T1, d), T2);
+      const D2 = Fp3.mul(Z1, Z2);
+      const E = Fp3.sub(Fp3.subN(Fp3.mulN(Fp3.addN(X1, Y1), Fp3.addN(X2, Y2)), A), B2);
+      const F2 = Fp3.subN(D2, C);
+      const G = Fp3.addN(D2, C);
+      const H = Fp3.sub(B2, mulA(A));
+      const X3 = Fp3.mul(E, F2);
+      const Y3 = Fp3.mul(G, H);
+      const T3 = Fp3.mul(E, H);
+      const Z3 = Fp3.mul(F2, G);
       return new Point(X3, Y3, Z3, T3);
     }
     subtract(other) {
@@ -34297,10 +34635,10 @@ function edwards(params, extraOpts = {}) {
     }
     // Constant-time multiplication.
     multiply(scalar) {
-      if (!Fn2.isValidNot0(scalar))
+      if (!Fn.isValidNot0(scalar))
         throw new RangeError("invalid scalar: expected 1 <= sc < curve.n");
-      const { p, f } = wnaf.cached(this, scalar, (p2) => normalizeZ(Point, p2));
-      return normalizeZ(Point, [p, f])[0];
+      const { p, f } = wnaf.mulSecret(this, scalar, cofactor, normalize3);
+      return normalize3([p, f])[0];
     }
     // Non-constant-time multiplication. Uses double-and-add algorithm.
     // It's faster, but should only be used when you don't care about
@@ -34308,13 +34646,13 @@ function edwards(params, extraOpts = {}) {
     // Keeps the same subgroup-scalar contract: 0 is allowed for public-scalar callers, but
     // n and larger values are rejected instead of being reduced mod n to the identity point.
     multiplyUnsafe(scalar) {
-      if (!Fn2.isValid(scalar))
+      if (!Fn.isValid(scalar))
         throw new RangeError("invalid scalar: expected 0 <= sc < curve.n");
       if (scalar === _0n4)
         return Point.ZERO;
       if (this.is0() || scalar === _1n4)
         return this;
-      return wnaf.unsafe(this, scalar, (p) => normalizeZ(Point, p));
+      return wnaf.mulUnsafe(this, scalar, normalize3);
     }
     // Checks if point is of small order.
     // If you add something to small order point, you will have "dirty"
@@ -34326,35 +34664,43 @@ function edwards(params, extraOpts = {}) {
     // Multiplies point by curve order and checks if the result is 0.
     // Returns `false` is the point is dirty.
     isTorsionFree() {
-      return wnaf.unsafe(this, CURVE.n).is0();
+      return wnaf.mulUnsafe(this, CURVE.n).is0();
     }
     // Converts Extended point to default (x, y) coordinates.
     // Can accept precomputed Z^-1 - for example, from invertBatch.
     toAffine(invertedZ) {
       const p = this;
       let iz = invertedZ;
+      if (iz != null && typeof iz !== "bigint")
+        throw new TypeError('"invertedZ" expected bigint, got type=' + typeof iz);
       const { X, Y, Z } = p;
       const is0 = p.is0();
       if (iz == null)
-        iz = is0 ? _8n2 : Fp3.inv(Z);
-      const x = modP(X * iz);
-      const y = modP(Y * iz);
+        iz = is0 ? Fp3.create(_8n2) : Fp3.inv(Z);
+      const x = Fp3.mul(X, iz);
+      const y = Fp3.mul(Y, iz);
       const zz = Fp3.mul(Z, iz);
       if (is0)
-        return { x: _0n4, y: _1n4 };
-      if (zz !== _1n4)
+        return { x: Fp3.ZERO, y: Fp3.ONE };
+      if (!Fp3.eql(zz, Fp3.ONE))
         throw new Error("invZ was invalid");
       return { x, y };
     }
     clearCofactor() {
       if (cofactor === _1n4)
         return this;
+      if (cofactor === _2n2)
+        return this.double();
+      if (cofactor === _4n3)
+        return this.double().double();
+      if (cofactor === _8n2)
+        return this.double().double().double();
       return this.multiplyUnsafe(cofactor);
     }
     toBytes() {
       const { x, y } = this.toAffine();
       const bytes = Fp3.toBytes(y);
-      bytes[bytes.length - 1] |= x & _1n4 ? 128 : 0;
+      bytes[bytes.length - 1] |= isOdd(x) ? 128 : 0;
       return bytes;
     }
     toHex() {
@@ -34364,94 +34710,16 @@ function edwards(params, extraOpts = {}) {
       return `<Point ${this.is0() ? "ZERO" : this.toHex()}>`;
     }
   }
-  const wnaf = new wNAF(Point, Fn2.BITS);
-  if (Fn2.BITS >= 8)
-    Point.BASE.precompute(8);
+  const normalize3 = (points) => normalizeZ(Point, points);
+  const wnaf = new ScalarMultiplier(Point, randomBytes7);
+  if (wnaf.bits >= 6)
+    Point.BASE.precompute(6);
   Object.freeze(Point.prototype);
   Object.freeze(Point);
   return Point;
 }
-var PrimeEdwardsPoint = class {
-  static BASE;
-  static ZERO;
-  static Fp;
-  static Fn;
-  ep;
-  /**
-   * Wrap one internal Edwards representative directly.
-   * This is not a canonical encoding boundary: alternate Edwards
-   * representatives may still describe the same abstract wrapper element.
-   */
-  constructor(ep) {
-    this.ep = ep;
-  }
-  // Static methods that must be implemented by subclasses
-  static fromBytes(_bytes) {
-    notImplemented();
-  }
-  static fromHex(_hex) {
-    notImplemented();
-  }
-  get x() {
-    return this.toAffine().x;
-  }
-  get y() {
-    return this.toAffine().y;
-  }
-  // Common implementations
-  clearCofactor() {
-    return this;
-  }
-  assertValidity() {
-    this.ep.assertValidity();
-  }
-  /**
-   * Return affine coordinates of the current internal Edwards representative.
-   * This is a convenience helper, not a canonical Ristretto/Decaf encoding.
-   * Equal abstract elements may expose different `x` / `y`; use
-   * `toBytes()` / `fromBytes()` for canonical roundtrips.
-   */
-  toAffine(invertedZ) {
-    return this.ep.toAffine(invertedZ);
-  }
-  toHex() {
-    return bytesToHex2(this.toBytes());
-  }
-  toString() {
-    return this.toHex();
-  }
-  isTorsionFree() {
-    return true;
-  }
-  isSmallOrder() {
-    return false;
-  }
-  add(other) {
-    this.assertSame(other);
-    return this.init(this.ep.add(other.ep));
-  }
-  subtract(other) {
-    this.assertSame(other);
-    return this.init(this.ep.subtract(other.ep));
-  }
-  multiply(scalar) {
-    return this.init(this.ep.multiply(scalar));
-  }
-  multiplyUnsafe(scalar) {
-    return this.init(this.ep.multiplyUnsafe(scalar));
-  }
-  double() {
-    return this.init(this.ep.double());
-  }
-  negate() {
-    return this.init(this.ep.negate());
-  }
-  precompute(windowSize, isLazy) {
-    this.ep.precompute(windowSize, isLazy);
-    return this;
-  }
-};
 function eddsa(Point, cHash, eddsaOpts = {}) {
+  validatePointCons(Point);
   if (typeof cHash !== "function")
     throw new Error('"hash" function param is required');
   const hash2 = cHash;
@@ -34462,10 +34730,14 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     domain: "function",
     prehash: "function",
     zip215: "boolean",
-    mapToCurve: "function"
+    mapToCurve: "function",
+    toMontgomery: "function",
+    toMontgomerySecret: "function"
   });
-  const { prehash } = opts;
-  const { BASE, Fp: Fp3, Fn: Fn2 } = Point;
+  const prehash = _getOwnOption(opts, "prehash");
+  const { BASE, Fp: Fp3, Fn } = Point;
+  if (!Fn.isLE)
+    throw new RangeError("eddsa: Fn must be little-endian");
   const outputLen = hash2.outputLen;
   const expectedLen = 2 * Fp3.BYTES;
   if (outputLen !== void 0) {
@@ -34473,16 +34745,20 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     if (outputLen !== expectedLen)
       throw new Error(`hash.outputLen must be ${expectedLen}, got ${outputLen}`);
   }
-  const randomBytes3 = opts.randomBytes === void 0 ? randomBytes2 : opts.randomBytes;
-  const adjustScalarBytes2 = opts.adjustScalarBytes === void 0 ? (bytes) => bytes : opts.adjustScalarBytes;
-  const domain2 = opts.domain === void 0 ? (data, ctx, phflag) => {
-    abool(phflag, "phflag");
+  const randomBytes7 = _getOwnOption(opts, "randomBytes") ?? randomBytes2;
+  const toMontgomery2 = _getOwnOption(opts, "toMontgomery");
+  const toMontgomerySecret2 = _getOwnOption(opts, "toMontgomerySecret");
+  const adjustScalarBytesOpt = _getOwnOption(opts, "adjustScalarBytes");
+  const adjustScalarBytes2 = adjustScalarBytesOpt === void 0 ? (bytes) => bytes : adjustScalarBytesOpt;
+  const domainOpt = _getOwnOption(opts, "domain");
+  const domain2 = domainOpt === void 0 ? (data, ctx, phflag) => {
+    abool2(phflag, "phflag");
     if (ctx.length || phflag)
       throw new Error("Contexts/pre-hash are not supported");
     return data;
-  } : opts.domain;
+  } : domainOpt;
   function modN_LE(hash3) {
-    return Fn2.create(bytesToNumberLE(hash3));
+    return Fn.create(bytesToNumberLE(hash3));
   }
   function getPrivateScalar(key) {
     const len = lengths.secretKey;
@@ -34507,31 +34783,38 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     return modN_LE(hash2(domain2(msg, abytes2(context, void 0, "context"), !!prehash)));
   }
   function sign(msg, secretKey, options = {}) {
-    msg = abytes2(msg, void 0, "message");
+    validateObject(options, {}, {}, "options");
+    msg = copyBytes2(abytes2(msg, void 0, "message"));
+    let context = _getOwnOption(options, "context");
+    if (context !== void 0)
+      context = copyBytes2(abytes2(context, void 0, "context"));
     if (prehash)
       msg = prehash(msg);
     const { prefix, scalar, pointBytes } = getExtendedPublicKey(secretKey);
-    const r = hashDomainToScalar(options.context, prefix, msg);
+    const r = hashDomainToScalar(context, prefix, msg);
     const R = BASE.multiply(r).toBytes();
-    const k = hashDomainToScalar(options.context, R, pointBytes, msg);
-    const s = Fn2.create(r + k * scalar);
-    if (!Fn2.isValid(s))
+    const k = hashDomainToScalar(context, R, pointBytes, msg);
+    const s = Fn.create(r + k * scalar);
+    if (!Fn.isValid(s))
       throw new Error("sign failed: invalid s");
-    const rs = concatBytes2(R, Fn2.toBytes(s));
+    const rs = concatBytes2(R, Fn.toBytes(s));
     return abytes2(rs, lengths.signature, "result");
   }
   const verifyOpts = {
-    zip215: opts.zip215
+    zip215: _getOwnOption(opts, "zip215")
   };
   function verify(sig, msg, publicKey, options = verifyOpts) {
-    const { context } = options;
-    const zip215 = options.zip215 === void 0 ? !!verifyOpts.zip215 : options.zip215;
+    validateObject(options);
+    const context = _getOwnOption(options, "context");
+    const zip215Option = _getOwnOption(options, "zip215");
+    const zip215 = zip215Option === void 0 ? !!verifyOpts.zip215 : zip215Option;
     const len = lengths.signature;
-    sig = abytes2(sig, len, "signature");
+    sig = copyBytes2(abytes2(sig, len, "signature"));
     msg = abytes2(msg, void 0, "message");
-    publicKey = abytes2(publicKey, lengths.publicKey, "publicKey");
+    publicKey = copyBytes2(abytes2(publicKey, lengths.publicKey, "publicKey"));
     if (zip215 !== void 0)
-      abool(zip215, "zip215");
+      abool2(zip215, "zip215");
+    domain2(Uint8Array.of(), context === void 0 ? Uint8Array.of() : abytes2(context, void 0, "context"), !!prehash);
     if (prehash)
       msg = prehash(msg);
     const mid = len / 2;
@@ -34559,13 +34842,15 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     seed: _size2
   };
   function randomSecretKey(seed) {
-    seed = seed === void 0 ? randomBytes3(lengths.seed) : seed;
+    seed = seed === void 0 ? randomBytes7(lengths.seed) : seed;
     return abytes2(seed, lengths.seed, "seed");
   }
   function isValidSecretKey(key) {
     return isBytes3(key) && key.length === lengths.secretKey;
   }
   function isValidPublicKey(key, zip215) {
+    if (zip215 !== void 0)
+      abool2(zip215, "zip215");
     try {
       return !!Point.fromBytes(key, zip215 === void 0 ? verifyOpts.zip215 : zip215);
     } catch (error51) {
@@ -34577,29 +34862,16 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     randomSecretKey,
     isValidSecretKey,
     isValidPublicKey,
-    /**
-     * Converts ed public key to x public key. Uses formula:
-     * - ed25519:
-     *   - `(u, v) = ((1+y)/(1-y), sqrt(-486664)*u/x)`
-     *   - `(x, y) = (sqrt(-486664)*u/v, (u-1)/(u+1))`
-     * - ed448:
-     *   - `(u, v) = ((y-1)/(y+1), sqrt(156324)*u/x)`
-     *   - `(x, y) = (sqrt(156324)*u/v, (1+u)/(1-u))`
-     */
+    /** Converts an Edwards public key to a companion Montgomery public key. */
     toMontgomery(publicKey) {
-      const { y } = Point.fromBytes(publicKey);
-      const size = lengths.publicKey;
-      const is25519 = size === 32;
-      if (!is25519 && size !== 57)
-        throw new Error("only defined for 25519 and 448");
-      const u = is25519 ? Fp3.div(_1n4 + y, _1n4 - y) : Fp3.div(y - _1n4, y + _1n4);
-      return Fp3.toBytes(u);
+      if (toMontgomery2 === void 0)
+        throw new Error("Montgomery conversion is not supported for this curve");
+      return toMontgomery2(Point.fromBytes(publicKey));
     },
     toMontgomerySecret(secretKey) {
-      const size = lengths.secretKey;
-      abytes2(secretKey, size);
-      const hashed = hash2(secretKey.subarray(0, size));
-      return adjustScalarBytes2(hashed).subarray(0, size);
+      if (toMontgomerySecret2 === void 0)
+        throw new Error("Montgomery conversion is not supported for this curve");
+      return toMontgomerySecret2(secretKey);
     }
   };
   Object.freeze(lengths);
@@ -34615,188 +34887,7 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
   });
 }
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/hash-to-curve.js
-var os2ip = bytesToNumberBE;
-function i2osp(value, length) {
-  asafenumber(value);
-  asafenumber(length);
-  if (length < 0 || length > 4)
-    throw new Error("invalid I2OSP length: " + length);
-  if (value < 0 || value > 2 ** (8 * length) - 1)
-    throw new Error("invalid I2OSP input: " + value);
-  const res = Array.from({ length }).fill(0);
-  for (let i = length - 1; i >= 0; i--) {
-    res[i] = value & 255;
-    value >>>= 8;
-  }
-  return new Uint8Array(res);
-}
-function strxor(a, b) {
-  const arr = new Uint8Array(a.length);
-  for (let i = 0; i < a.length; i++) {
-    arr[i] = a[i] ^ b[i];
-  }
-  return arr;
-}
-function normDST(DST2) {
-  if (!isBytes3(DST2) && typeof DST2 !== "string")
-    throw new Error("DST must be Uint8Array or ascii string");
-  const dst = typeof DST2 === "string" ? asciiToBytes(DST2) : DST2;
-  if (dst.length === 0)
-    throw new Error("DST must be non-empty");
-  return dst;
-}
-function expand_message_xmd(msg, DST2, lenInBytes, H) {
-  abytes2(msg);
-  asafenumber(lenInBytes);
-  DST2 = normDST(DST2);
-  if (DST2.length > 255)
-    DST2 = H(concatBytes2(asciiToBytes("H2C-OVERSIZE-DST-"), DST2));
-  const { outputLen: b_in_bytes, blockLen: r_in_bytes } = H;
-  const ell = Math.ceil(lenInBytes / b_in_bytes);
-  if (lenInBytes > 65535 || ell > 255)
-    throw new Error("expand_message_xmd: invalid lenInBytes");
-  const DST_prime = concatBytes2(DST2, i2osp(DST2.length, 1));
-  const Z_pad = new Uint8Array(r_in_bytes);
-  const l_i_b_str = i2osp(lenInBytes, 2);
-  const b = new Array(ell);
-  const b_0 = H(concatBytes2(Z_pad, msg, l_i_b_str, i2osp(0, 1), DST_prime));
-  b[0] = H(concatBytes2(b_0, i2osp(1, 1), DST_prime));
-  for (let i = 1; i < ell; i++) {
-    const args = [strxor(b_0, b[i - 1]), i2osp(i + 1, 1), DST_prime];
-    b[i] = H(concatBytes2(...args));
-  }
-  const pseudo_random_bytes = concatBytes2(...b);
-  return pseudo_random_bytes.slice(0, lenInBytes);
-}
-function expand_message_xof(msg, DST2, lenInBytes, k, H) {
-  abytes2(msg);
-  asafenumber(lenInBytes);
-  DST2 = normDST(DST2);
-  if (DST2.length > 255) {
-    const dkLen = Math.ceil(2 * k / 8);
-    DST2 = H.create({ dkLen }).update(asciiToBytes("H2C-OVERSIZE-DST-")).update(DST2).digest();
-  }
-  if (lenInBytes > 65535 || DST2.length > 255)
-    throw new Error("expand_message_xof: invalid lenInBytes");
-  return H.create({ dkLen: lenInBytes }).update(msg).update(i2osp(lenInBytes, 2)).update(DST2).update(i2osp(DST2.length, 1)).digest();
-}
-function hash_to_field(msg, count2, options) {
-  validateObject(options, {
-    p: "bigint",
-    m: "number",
-    k: "number",
-    hash: "function"
-  });
-  const { p, k, m, hash: hash2, expand, DST: DST2 } = options;
-  asafenumber(hash2.outputLen, "valid hash");
-  abytes2(msg);
-  asafenumber(count2);
-  if (count2 < 1)
-    throw new Error("hash_to_field: expected count >= 1");
-  if (m < 1)
-    throw new Error("hash_to_field: expected m >= 1");
-  const log2p = p.toString(2).length;
-  const L = Math.ceil((log2p + k) / 8);
-  const len_in_bytes = count2 * m * L;
-  let prb;
-  if (expand === "xmd") {
-    prb = expand_message_xmd(msg, DST2, len_in_bytes, hash2);
-  } else if (expand === "xof") {
-    prb = expand_message_xof(msg, DST2, len_in_bytes, k, hash2);
-  } else if (expand === "_internal_pass") {
-    prb = msg;
-  } else {
-    throw new Error('expand must be "xmd" or "xof"');
-  }
-  const u = new Array(count2);
-  for (let i = 0; i < count2; i++) {
-    const e = new Array(m);
-    for (let j = 0; j < m; j++) {
-      const elm_offset = L * (j + i * m);
-      const tv = prb.subarray(elm_offset, elm_offset + L);
-      e[j] = mod(os2ip(tv), p);
-    }
-    u[i] = e;
-  }
-  return u;
-}
-function isogenyMap(field, map3) {
-  const coeff = map3.map((i) => Array.from(i).reverse());
-  return (x, y) => {
-    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i) => field.add(field.mul(acc, x), i)));
-    const [xd_inv, yd_inv] = FpInvertBatch(field, [xd, yd], true);
-    x = field.mul(xn, xd_inv);
-    y = field.mul(y, field.mul(yn, yd_inv));
-    return { x, y };
-  };
-}
-var _DST_scalar = "HashToScalar-";
-function createHasher2(Point, mapToCurve, defaults) {
-  if (typeof mapToCurve !== "function")
-    throw new Error("mapToCurve() must be defined");
-  const snapshot = (src) => Object.freeze({
-    ...src,
-    DST: isBytes3(src.DST) ? copyBytes(src.DST) : src.DST,
-    ...src.encodeDST === void 0 ? {} : { encodeDST: isBytes3(src.encodeDST) ? copyBytes(src.encodeDST) : src.encodeDST }
-  });
-  const safeDefaults = snapshot(defaults);
-  function map3(num) {
-    return Point.fromAffine(mapToCurve(num));
-  }
-  function clear(initial) {
-    const P = initial.clearCofactor();
-    if (P.equals(Point.ZERO))
-      return Point.ZERO;
-    P.assertValidity();
-    return P;
-  }
-  return Object.freeze({
-    get defaults() {
-      return snapshot(safeDefaults);
-    },
-    Point,
-    hashToCurve(msg, options) {
-      const opts = Object.assign({}, safeDefaults, options);
-      const u = hash_to_field(msg, 2, opts);
-      const u0 = map3(u[0]);
-      const u1 = map3(u[1]);
-      return clear(u0.add(u1));
-    },
-    encodeToCurve(msg, options) {
-      const optsDst = safeDefaults.encodeDST ? { DST: safeDefaults.encodeDST } : {};
-      const opts = Object.assign({}, safeDefaults, optsDst, options);
-      const u = hash_to_field(msg, 1, opts);
-      const u0 = map3(u[0]);
-      return clear(u0);
-    },
-    /** See {@link H2CHasher} */
-    mapToCurve(scalars) {
-      if (safeDefaults.m === 1) {
-        if (typeof scalars !== "bigint")
-          throw new Error("expected bigint (m=1)");
-        return clear(map3([scalars]));
-      }
-      if (!Array.isArray(scalars))
-        throw new Error("expected array of bigints");
-      for (const i of scalars)
-        if (typeof i !== "bigint")
-          throw new Error("expected array of bigints");
-      return clear(map3(scalars));
-    },
-    // hash_to_scalar can produce 0: https://www.rfc-editor.org/errata/eid8393
-    // RFC 9380, draft-irtf-cfrg-bbs-signatures-08. Default scalar DST is the shared generic
-    // `HashToScalar-` prefix above unless the caller overrides it per invocation.
-    hashToScalar(msg, options) {
-      const N = Point.Fn.ORDER;
-      const opts = Object.assign({}, safeDefaults, { p: N, m: 1, DST: _DST_scalar }, options);
-      return hash_to_field(msg, 1, opts)[0][0];
-    }
-  });
-}
-
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/ed25519.js
-var _0n5 = /* @__PURE__ */ BigInt(0);
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/ed25519.js
 var _1n5 = /* @__PURE__ */ BigInt(1);
 var _2n3 = /* @__PURE__ */ BigInt(2);
 var _5n2 = /* @__PURE__ */ BigInt(5);
@@ -34813,19 +34904,19 @@ var ed25519_CURVE = /* @__PURE__ */ (() => ({
 }))();
 function ed25519_pow_2_252_3(x) {
   const _10n = BigInt(10), _20n = BigInt(20), _40n = BigInt(40), _80n = BigInt(80);
-  const P = ed25519_CURVE_p;
-  const x2 = x * x % P;
-  const b2 = x2 * x % P;
-  const b4 = pow2(b2, _2n3, P) * b2 % P;
-  const b5 = pow2(b4, _1n5, P) * x % P;
-  const b10 = pow2(b5, _5n2, P) * b5 % P;
-  const b20 = pow2(b10, _10n, P) * b10 % P;
-  const b40 = pow2(b20, _20n, P) * b20 % P;
-  const b80 = pow2(b40, _40n, P) * b40 % P;
-  const b160 = pow2(b80, _80n, P) * b80 % P;
-  const b240 = pow2(b160, _80n, P) * b80 % P;
-  const b250 = pow2(b240, _10n, P) * b10 % P;
-  const pow_p_5_8 = pow2(b250, _2n3, P) * x % P;
+  const P2 = ed25519_CURVE_p;
+  const x2 = x * x % P2;
+  const b2 = x2 * x % P2;
+  const b4 = pow2(b2, _2n3, P2) * b2 % P2;
+  const b5 = pow2(b4, _1n5, P2) * x % P2;
+  const b10 = pow2(b5, _5n2, P2) * b5 % P2;
+  const b20 = pow2(b10, _10n, P2) * b10 % P2;
+  const b40 = pow2(b20, _20n, P2) * b20 % P2;
+  const b80 = pow2(b40, _40n, P2) * b40 % P2;
+  const b160 = pow2(b80, _80n, P2) * b80 % P2;
+  const b240 = pow2(b160, _80n, P2) * b80 % P2;
+  const b250 = pow2(b240, _10n, P2) * b10 % P2;
+  const pow_p_5_8 = pow2(b250, _2n3, P2) * x % P2;
   return { pow_p_5_8, b2 };
 }
 function adjustScalarBytes(bytes) {
@@ -34836,226 +34927,42 @@ function adjustScalarBytes(bytes) {
 }
 var ED25519_SQRT_M1 = /* @__PURE__ */ BigInt("19681161376707505956807079304988542015446066515923890162744021073123829784752");
 function uvRatio(u, v) {
-  const P = ed25519_CURVE_p;
-  const v3 = mod(v * v * v, P);
-  const v7 = mod(v3 * v3 * v, P);
-  const pow = ed25519_pow_2_252_3(u * v7).pow_p_5_8;
-  let x = mod(u * v3 * pow, P);
-  const vx2 = mod(v * x * x, P);
+  const P2 = ed25519_CURVE_p;
+  const v3 = mod(v * v * v, P2);
+  const v7 = mod(v3 * v3 * v, P2);
+  const pow3 = ed25519_pow_2_252_3(u * v7).pow_p_5_8;
+  let x = mod(u * v3 * pow3, P2);
+  const vx2 = mod(v * x * x, P2);
   const root1 = x;
-  const root2 = mod(x * ED25519_SQRT_M1, P);
+  const root2 = mod(x * ED25519_SQRT_M1, P2);
   const useRoot1 = vx2 === u;
-  const useRoot2 = vx2 === mod(-u, P);
-  const noRoot = vx2 === mod(-u * ED25519_SQRT_M1, P);
+  const useRoot2 = vx2 === mod(-u, P2);
+  const noRoot = vx2 === mod(-u * ED25519_SQRT_M1, P2);
   if (useRoot1)
     x = root1;
   if (useRoot2 || noRoot)
     x = root2;
-  if (isNegativeLE(x, P))
-    x = mod(-x, P);
+  if (isNegativeLE(x, P2))
+    x = mod(-x, P2);
   return { isValid: useRoot1 || useRoot2, value: x };
 }
 var ed25519_Point = /* @__PURE__ */ edwards(ed25519_CURVE, { uvRatio });
 var Fp = /* @__PURE__ */ (() => ed25519_Point.Fp)();
-var Fn = /* @__PURE__ */ (() => ed25519_Point.Fn)();
+function toMontgomery(point) {
+  const { y } = point;
+  return Fp.toBytes(Fp.div(_1n5 + y, _1n5 - y));
+}
+function toMontgomerySecret(secretKey) {
+  const size = ed25519_Point.Fp.BYTES;
+  abytes(secretKey, size);
+  return adjustScalarBytes(sha512(secretKey.subarray(0, size))).slice(0, size);
+}
 function ed(opts) {
-  return eddsa(ed25519_Point, sha512, Object.assign({ adjustScalarBytes, zip215: true }, opts));
+  return eddsa(ed25519_Point, sha512, Object.assign({ adjustScalarBytes, toMontgomery, toMontgomerySecret, zip215: true }, opts));
 }
 var ed25519 = /* @__PURE__ */ ed({});
-var SQRT_M1 = ED25519_SQRT_M1;
-var SQRT_AD_MINUS_ONE = /* @__PURE__ */ BigInt("25063068953384623474111414158702152701244531502492656460079210482610430750235");
-var INVSQRT_A_MINUS_D = /* @__PURE__ */ BigInt("54469307008909316920995813868745141605393597292927456921205312896311721017578");
-var ONE_MINUS_D_SQ = /* @__PURE__ */ BigInt("1159843021668779879193775521855586647937357759715417654439879720876111806838");
-var D_MINUS_ONE_SQ = /* @__PURE__ */ BigInt("40440834346308536858101042469323190826248399146238708352240133220865137265952");
-var invertSqrt = (number5) => uvRatio(_1n5, number5);
-var MAX_255B = /* @__PURE__ */ BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
-var bytes255ToNumberLE = (bytes) => Fp.create(bytesToNumberLE(bytes) & MAX_255B);
-function calcElligatorRistrettoMap(r0) {
-  const { d } = ed25519_CURVE;
-  const P = ed25519_CURVE_p;
-  const mod2 = (n) => Fp.create(n);
-  const r = mod2(SQRT_M1 * r0 * r0);
-  const Ns = mod2((r + _1n5) * ONE_MINUS_D_SQ);
-  let c = BigInt(-1);
-  const D = mod2((c - d * r) * mod2(r + d));
-  let { isValid: Ns_D_is_sq, value: s } = uvRatio(Ns, D);
-  let s_ = mod2(s * r0);
-  if (!isNegativeLE(s_, P))
-    s_ = mod2(-s_);
-  if (!Ns_D_is_sq)
-    s = s_;
-  if (!Ns_D_is_sq)
-    c = r;
-  const Nt = mod2(c * (r - _1n5) * D_MINUS_ONE_SQ - D);
-  const s2 = s * s;
-  const W0 = mod2((s + s) * D);
-  const W1 = mod2(Nt * SQRT_AD_MINUS_ONE);
-  const W2 = mod2(_1n5 - s2);
-  const W3 = mod2(_1n5 + s2);
-  return new ed25519_Point(mod2(W0 * W3), mod2(W2 * W1), mod2(W1 * W3), mod2(W0 * W2));
-}
-var _RistrettoPoint = class __RistrettoPoint extends PrimeEdwardsPoint {
-  // Do NOT change syntax: the following gymnastics is done,
-  // because typescript strips comments, which makes bundlers disable tree-shaking.
-  // prettier-ignore
-  static BASE = /* @__PURE__ */ (() => new __RistrettoPoint(ed25519_Point.BASE))();
-  // prettier-ignore
-  static ZERO = /* @__PURE__ */ (() => new __RistrettoPoint(ed25519_Point.ZERO))();
-  // prettier-ignore
-  static Fp = /* @__PURE__ */ (() => Fp)();
-  // prettier-ignore
-  static Fn = /* @__PURE__ */ (() => Fn)();
-  constructor(ep) {
-    super(ep);
-  }
-  /**
-   * Create one Ristretto255 point from affine Edwards coordinates.
-   * This wraps the internal Edwards representative directly and is not a
-   * canonical ristretto255 decoding path.
-   * Use `toBytes()` / `fromBytes()` if canonical ristretto255 bytes matter.
-   */
-  static fromAffine(ap) {
-    return new __RistrettoPoint(ed25519_Point.fromAffine(ap));
-  }
-  assertSame(other) {
-    if (!(other instanceof __RistrettoPoint))
-      throw new Error("RistrettoPoint expected");
-  }
-  init(ep) {
-    return new __RistrettoPoint(ep);
-  }
-  static fromBytes(bytes) {
-    abytes(bytes, 32);
-    const { a, d } = ed25519_CURVE;
-    const P = ed25519_CURVE_p;
-    const mod2 = (n) => Fp.create(n);
-    const s = bytes255ToNumberLE(bytes);
-    if (!equalBytes(Fp.toBytes(s), bytes) || isNegativeLE(s, P))
-      throw new Error("invalid ristretto255 encoding 1");
-    const s2 = mod2(s * s);
-    const u1 = mod2(_1n5 + a * s2);
-    const u2 = mod2(_1n5 - a * s2);
-    const u1_2 = mod2(u1 * u1);
-    const u2_2 = mod2(u2 * u2);
-    const v = mod2(a * d * u1_2 - u2_2);
-    const { isValid, value: I } = invertSqrt(mod2(v * u2_2));
-    const Dx = mod2(I * u2);
-    const Dy = mod2(I * Dx * v);
-    let x = mod2((s + s) * Dx);
-    if (isNegativeLE(x, P))
-      x = mod2(-x);
-    const y = mod2(u1 * Dy);
-    const t = mod2(x * y);
-    if (!isValid || isNegativeLE(t, P) || y === _0n5)
-      throw new Error("invalid ristretto255 encoding 2");
-    return new __RistrettoPoint(new ed25519_Point(x, y, _1n5, t));
-  }
-  /**
-   * Converts ristretto-encoded string to ristretto point.
-   * Described in [RFC9496](https://www.rfc-editor.org/rfc/rfc9496#name-decode).
-   * @param hex - Ristretto-encoded 32 bytes. Not every 32-byte string is valid ristretto encoding
-   */
-  static fromHex(hex3) {
-    return __RistrettoPoint.fromBytes(hexToBytes(hex3));
-  }
-  /**
-   * Encodes ristretto point to Uint8Array.
-   * Described in [RFC9496](https://www.rfc-editor.org/rfc/rfc9496#name-encode).
-   */
-  toBytes() {
-    let { X, Y, Z, T } = this.ep;
-    const P = ed25519_CURVE_p;
-    const mod2 = (n) => Fp.create(n);
-    const u1 = mod2(mod2(Z + Y) * mod2(Z - Y));
-    const u2 = mod2(X * Y);
-    const u2sq = mod2(u2 * u2);
-    const { value: invsqrt } = invertSqrt(mod2(u1 * u2sq));
-    const D1 = mod2(invsqrt * u1);
-    const D2 = mod2(invsqrt * u2);
-    const zInv = mod2(D1 * D2 * T);
-    let D;
-    if (isNegativeLE(T * zInv, P)) {
-      let _x = mod2(Y * SQRT_M1);
-      let _y = mod2(X * SQRT_M1);
-      X = _x;
-      Y = _y;
-      D = mod2(D1 * INVSQRT_A_MINUS_D);
-    } else {
-      D = D2;
-    }
-    if (isNegativeLE(X * zInv, P))
-      Y = mod2(-Y);
-    let s = mod2((Z - Y) * D);
-    if (isNegativeLE(s, P))
-      s = mod2(-s);
-    return Fp.toBytes(s);
-  }
-  /**
-   * Compares two Ristretto points.
-   * Described in [RFC9496](https://www.rfc-editor.org/rfc/rfc9496#name-equals).
-   */
-  equals(other) {
-    this.assertSame(other);
-    const { X: X1, Y: Y1 } = this.ep;
-    const { X: X2, Y: Y2 } = other.ep;
-    const mod2 = (n) => Fp.create(n);
-    const one = mod2(X1 * Y2) === mod2(Y1 * X2);
-    const two = mod2(Y1 * Y2) === mod2(X1 * X2);
-    return one || two;
-  }
-  is0() {
-    return this.equals(__RistrettoPoint.ZERO);
-  }
-};
-Object.freeze(_RistrettoPoint.BASE);
-Object.freeze(_RistrettoPoint.ZERO);
-Object.freeze(_RistrettoPoint.prototype);
-Object.freeze(_RistrettoPoint);
-var ristretto255_hasher = Object.freeze({
-  Point: _RistrettoPoint,
-  /**
-  * Spec: https://www.rfc-editor.org/rfc/rfc9380.html#name-hashing-to-ristretto255. Caveats:
-  * * There are no test vectors
-  * * encodeToCurve / mapToCurve is undefined
-  * * mapToCurve would be `calcElligatorRistrettoMap(scalars[0])`, not ristretto255_map!
-  * * hashToScalar is undefined too, so we just use OPRF implementation
-  * * We cannot re-use 'createHasher', because ristretto255_map is different algorithm/RFC
-    (os2ip -> bytes255ToNumberLE)
-  * * mapToCurve == calcElligatorRistrettoMap, hashToCurve == ristretto255_map
-  * * hashToScalar is undefined in RFC9380 for ristretto, so we use the OPRF
-    version here. Using `bytes255ToNumblerLE` will create a different result
-    if we use `bytes255ToNumberLE` as os2ip
-  * * current version is closest to spec.
-  */
-  hashToCurve(msg, options) {
-    const DST2 = options?.DST === void 0 ? "ristretto255_XMD:SHA-512_R255MAP_RO_" : options.DST;
-    const xmd = expand_message_xmd(msg, DST2, 64, sha512);
-    return ristretto255_hasher.deriveToCurve(xmd);
-  },
-  hashToScalar(msg, options = { DST: _DST_scalar }) {
-    const xmd = expand_message_xmd(msg, options.DST, 64, sha512);
-    return Fn.create(bytesToNumberLE(xmd));
-  },
-  /**
-   * HashToCurve-like construction based on RFC 9496 (Element Derivation).
-   * Converts 64 uniform random bytes into a curve point.
-   *
-   * WARNING: This represents an older hash-to-curve construction from before
-   * RFC 9380 was finalized.
-   * It was later reused as a component in the newer
-   * `hash_to_ristretto255` function defined in RFC 9380.
-   */
-  deriveToCurve(bytes) {
-    abytes(bytes, 64);
-    const r1 = bytes255ToNumberLE(bytes.subarray(0, 32));
-    const R1 = calcElligatorRistrettoMap(r1);
-    const r2 = bytes255ToNumberLE(bytes.subarray(32, 64));
-    const R2 = calcElligatorRistrettoMap(r2);
-    return new _RistrettoPoint(R1.add(R2));
-  }
-});
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/ed25519/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/ed25519/publickey.mjs
 var PUBLIC_KEY_SIZE = 32;
 var Ed25519PublicKey = class extends PublicKey2 {
   static {
@@ -35105,8 +35012,770 @@ var Ed25519PublicKey = class extends PublicKey2 {
   }
 };
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/hmac.js
+// node_modules/.pnpm/@noble+hashes@2.5.0/node_modules/@noble/hashes/utils.js
+function isBytes4(a) {
+  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+}
+var atitle3 = (title) => title ? `"${title}" ` : "";
+var hasOwn3 = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function anumber3(n, title = "") {
+  if (typeof n !== "number")
+    throw new TypeError(atitle3(title) + "expected number, got " + typeof n);
+  if (!Number.isSafeInteger(n) || n < 0)
+    throw new RangeError(atitle3(title) + "expected integer >= 0, got " + n);
+  return n;
+}
+function _checkOutputLength2(length, title = "outputLen") {
+  anumber3(length, title);
+  if (length >= 2 ** 29)
+    throw new RangeError(atitle3(title) + "expected fewer than 2^29 bytes");
+  return length;
+}
+function abool3(value, title = "") {
+  if (typeof value !== "boolean")
+    throw new TypeError(atitle3(title) + "expected boolean, got type=" + typeof value);
+  return value;
+}
+function abytes3(value, length, title = "") {
+  if (isBytes4(value) && (length === void 0 || value.length === length))
+    return value;
+  if (length !== void 0)
+    anumber3(length, "length");
+  const bytes = isBytes4(value);
+  const ofLen = length !== void 0 ? ` of length ${length}` : "";
+  const got = bytes ? `length=${value.length}` : `type=${typeof value}`;
+  const message = atitle3(title) + "expected Uint8Array" + ofLen + ", got " + got;
+  if (!bytes)
+    throw new TypeError(message);
+  throw new RangeError(message);
+}
+function ahash2(h) {
+  if (typeof h !== "function" || typeof h.create !== "function")
+    throw new TypeError("expected hash wrapped by utils.createHasher");
+  if (Object.prototype.hasOwnProperty.call(h, "tupleMode") && h.tupleMode)
+    throw new TypeError("expected a byte-stream hash");
+  anumber3(h.outputLen);
+  anumber3(h.blockLen);
+  if (h.outputLen < 1 || h.blockLen < 1)
+    throw new Error("hash blockLen / outputLen must be >= 1");
+}
+var aobject3 = (value, label) => {
+  if (value === null || typeof value !== "object" || Array.isArray(value) || Object.prototype.toString.call(value) !== "[object Object]")
+    throw new TypeError(atitle3(label === "object" ? "" : label) + "expected object, got type=" + typeof value);
+};
+var aopts2 = (value, label) => {
+  aobject3(value, label);
+  if (ArrayBuffer.isView(value))
+    throw new TypeError(`"${label}" expected object, got ArrayBuffer view`);
+  if (hasOwn3(value, "__proto__"))
+    throw new TypeError(`"${label}.__proto__" is not allowed`);
+};
+function aexists2(instance, checkFinished = true) {
+  if (checkFinished !== true && checkFinished !== false)
+    throw new TypeError('"checkFinished" expected boolean, got type=' + typeof checkFinished);
+  if (instance.destroyed)
+    throw new Error("hash was destroyed");
+  if (checkFinished && instance.finished)
+    throw new Error("digest() was already called");
+}
+function aoutput2(out, instance) {
+  abytes3(out, void 0, "output");
+  const min = instance.outputLen;
+  if (!(out.length >= min)) {
+    throw new RangeError('"output" expected length >= ' + min);
+  }
+}
+function clean2(...arrays) {
+  for (let i = 0; i < arrays.length; i++) {
+    arrays[i].fill(0);
+  }
+}
+function createView2(arr) {
+  return new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
+}
+function utf8ToBytes2(str) {
+  if (typeof str !== "string")
+    throw new TypeError("string expected");
+  const encoded = new TextEncoder().encode(str);
+  try {
+    return new Uint8Array(encoded);
+  } finally {
+    clean2(encoded);
+  }
+}
+function kdfInputToBytes2(data, errorTitle = "") {
+  if (typeof data === "string")
+    return utf8ToBytes2(data);
+  return abytes3(data, void 0, errorTitle);
+}
+function checkOpts2(defaults, opts, title = "opts", keys = []) {
+  aopts2(defaults, "defaults");
+  if (opts !== void 0)
+    aopts2(opts, title);
+  const merged = Object.assign(/* @__PURE__ */ Object.create(null), defaults, opts);
+  if (opts === void 0)
+    return merged;
+  const proto = Object.getPrototypeOf(opts);
+  if ((proto === Object.prototype || proto === null) && Object.getOwnPropertyNames(opts).length === Object.keys(opts).length)
+    return merged;
+  for (const k of keys.concat(Object.keys(defaults))) {
+    if (hasOwn3(opts, k)) {
+      if (!Object.prototype.propertyIsEnumerable.call(opts, k))
+        merged[k] = opts[k];
+    } else if (k in opts) {
+      for (let p = proto; p !== null; p = Object.getPrototypeOf(p)) {
+        if (!hasOwn3(p, k))
+          continue;
+        if (p === Object.prototype)
+          break;
+        throw new TypeError(`"${k}" option must be an own property`);
+      }
+    }
+  }
+  return merged;
+}
+function _hashOnce2(hash2, message) {
+  try {
+    _checkOutputLength2(hash2.outputLen);
+    return hash2.update(message).digest();
+  } catch (error51) {
+    hash2.destroy();
+    throw error51;
+  }
+}
+function _digestOutput2(hash2) {
+  let out;
+  try {
+    out = new Uint8Array(_checkOutputLength2(hash2.outputLen));
+    hash2.digestInto(out);
+    return out;
+  } catch (error51) {
+    if (out)
+      clean2(out);
+    hash2.destroy();
+    throw error51;
+  }
+}
+function _wrapShortHash2(stateful, maxLen, direct, onlyDefaultOpts = false) {
+  const U8_PROTOTYPE = Uint8Array.prototype;
+  const GET_PROTOTYPE = Object.getPrototypeOf;
+  const IS_VIEW = ArrayBuffer.isView;
+  const HAS_OWN = Object.prototype.hasOwnProperty;
+  const GET_TAG = Object.getOwnPropertyDescriptor(GET_PROTOTYPE(U8_PROTOTYPE), Symbol.toStringTag).get;
+  const oneShot = (msg, opts) => (
+    // These intrinsic checks cannot invoke input-controlled code: Proxies fail isView before
+    // getPrototypeOf, while subclasses, Buffer, cross-realm views, and forged metadata stay on the
+    // stateful path. Passing all checks guarantees a plain Uint8Array, so abytes(msg) is skipped.
+    onlyDefaultOpts && opts !== void 0 || !IS_VIEW(msg) || GET_PROTOTYPE(msg) !== U8_PROTOTYPE || GET_TAG.call(msg) !== "Uint8Array" || HAS_OWN.call(msg, "length") || HAS_OWN.call(msg, "buffer") || HAS_OWN.call(msg, "byteOffset") || HAS_OWN.call(msg, "byteLength") || msg.length > maxLen ? stateful(msg, opts) : direct(msg, msg.length)
+  );
+  return Object.freeze(Object.assign(oneShot, stateful));
+}
+function _initHasher2(hashC, hashCons, info) {
+  const tmp = hashCons(void 0);
+  hashC.outputLen = tmp.outputLen;
+  hashC.blockLen = tmp.blockLen;
+  hashC.canXOF = tmp.canXOF;
+  hashC.create = (opts) => hashCons(opts);
+  if (info)
+    Object.assign(hashC, info);
+  return Object.freeze(hashC);
+}
+function _createHasher2(hashCons, info) {
+  const hashC = (msg, opts) => {
+    const h = hashCons(opts);
+    try {
+      return h.update(msg).digest();
+    } catch (error51) {
+      h.destroy();
+      throw error51;
+    }
+  };
+  return _initHasher2(hashC, hashCons, info);
+}
+var oidNist2 = (suffix) => ({
+  // Current NIST hashAlgs suffixes used here fit in one DER subidentifier octet.
+  // Larger suffix values would need base-128 OID encoding and a different length byte.
+  oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
+});
+
+// node_modules/.pnpm/@noble+hashes@2.5.0/node_modules/@noble/hashes/hmac.js
 var _HMAC = class {
+  oHash;
+  iHash;
+  blockLen;
+  outputLen;
+  canXOF = false;
+  finished = false;
+  destroyed = false;
+  constructor(hash2, key) {
+    ahash2(hash2);
+    abytes3(key, void 0, "key");
+    this.iHash = hash2.create();
+    if (typeof this.iHash.update !== "function")
+      throw new Error("expected Hash instance");
+    this.blockLen = this.iHash.blockLen;
+    this.outputLen = this.iHash.outputLen;
+    const blockLen = this.blockLen;
+    const pad = new Uint8Array(blockLen);
+    let hashedKey;
+    let oHash;
+    try {
+      if (key.length > blockLen) {
+        const keyHash = hash2.create();
+        try {
+          hashedKey = new Uint8Array(_checkOutputLength2(keyHash.outputLen));
+          keyHash.update(key).digestInto(hashedKey);
+        } finally {
+          keyHash.destroy();
+        }
+      }
+      pad.set(hashedKey ?? key);
+      for (let i = 0; i < pad.length; i++)
+        pad[i] ^= 54;
+      this.iHash.update(pad);
+      this.oHash = oHash = hash2.create();
+      for (let i = 0; i < pad.length; i++)
+        pad[i] ^= 54 ^ 92;
+      oHash.update(pad);
+    } catch (error51) {
+      this.iHash.destroy();
+      oHash?.destroy();
+      throw error51;
+    } finally {
+      clean2(pad);
+      if (hashedKey)
+        clean2(hashedKey);
+    }
+  }
+  update(buf) {
+    aexists2(this);
+    this.iHash.update(buf);
+    return this;
+  }
+  digestInto(out) {
+    aexists2(this);
+    aoutput2(out, this);
+    this.finished = true;
+    const buf = out.subarray(0, this.outputLen);
+    this.iHash.digestInto(buf);
+    this.oHash.update(buf);
+    this.oHash.digestInto(buf);
+    this.destroy();
+  }
+  digest() {
+    aexists2(this);
+    return _digestOutput2(this);
+  }
+  _cloneInto(to) {
+    const existing = to;
+    to ||= Object.create(Object.getPrototypeOf(this), {});
+    const { oHash, iHash, finished, destroyed, blockLen, outputLen, canXOF } = this;
+    to = to;
+    to.finished = finished;
+    to.destroyed = destroyed;
+    to.blockLen = blockLen;
+    to.outputLen = outputLen;
+    to.canXOF = canXOF;
+    to.oHash = oHash._cloneInto(existing?.oHash);
+    to.iHash = iHash._cloneInto(existing?.iHash);
+    return to;
+  }
+  clone() {
+    return this._cloneInto();
+  }
+  destroy() {
+    this.destroyed = true;
+    this.oHash.destroy();
+    this.iHash.destroy();
+  }
+};
+var hmac = /* @__PURE__ */ (() => {
+  const hmac_ = ((hash2, key, message) => _hashOnce2(new _HMAC(hash2, key), message));
+  hmac_.create = (hash2, key) => new _HMAC(hash2, key);
+  return hmac_;
+})();
+
+// node_modules/.pnpm/@noble+hashes@2.5.0/node_modules/@noble/hashes/pbkdf2.js
+function pbkdf2Init(hash2, _password, _salt, _opts) {
+  ahash2(hash2);
+  const opts = checkOpts2({ dkLen: 32, asyncTick: 10 }, _opts, "opts", ["c"]);
+  const { c, dkLen, asyncTick } = opts;
+  anumber3(c, "c");
+  anumber3(dkLen, "dkLen");
+  anumber3(asyncTick, "asyncTick");
+  if (c < 1)
+    throw new Error('"c" (iterations) must be >= 1');
+  if (dkLen < 1)
+    throw new RangeError('"dkLen" must be >= 1');
+  if (dkLen > (2 ** 32 - 1) * hash2.outputLen)
+    throw new RangeError("derived key too long");
+  _checkOutputLength2(dkLen, "dkLen");
+  const p = kdfInputToBytes2(_password, "password");
+  try {
+    const s = kdfInputToBytes2(_salt, "salt");
+    try {
+      const DK = new Uint8Array(dkLen);
+      const { iHash, oHash, outputLen } = hmac.create(hash2, p);
+      const u = new Uint8Array(outputLen);
+      const eng = pbkdf2Engine(iHash, oHash, s, u);
+      return { c, dkLen, asyncTick, DK, outputLen, eng };
+    } finally {
+      if (typeof _salt === "string")
+        clean2(s);
+    }
+  } finally {
+    if (typeof _password === "string")
+      clean2(p);
+  }
+}
+function pbkdf2Engine(iHash, oHash, salt, u) {
+  const counter = new Uint8Array(4);
+  const view = createView2(counter);
+  const salted = iHash._cloneInto().update(salt);
+  const work = oHash._cloneInto();
+  const iClone = iHash._cloneInto;
+  const oClone = oHash._cloneInto;
+  return {
+    u1: (ti, Ti) => {
+      view.setInt32(0, ti, false);
+      salted._cloneInto(work).update(counter).digestInto(u);
+      oHash._cloneInto(work).update(u).digestInto(u);
+      Ti.set(u.subarray(0, Ti.length));
+    },
+    // Whole `F` inner loop for the sync variant: one optimized function owns the hot loop.
+    rounds: (c, Ti) => {
+      for (let ui = 1; ui < c; ui++) {
+        iClone.call(iHash, work).update(u).digestInto(u);
+        oClone.call(oHash, work).update(u).digestInto(u);
+        for (let i = 0; i < Ti.length; i++)
+          Ti[i] ^= u[i];
+      }
+    },
+    output: (DK) => {
+      iHash.destroy();
+      oHash.destroy();
+      salted.destroy();
+      work.destroy();
+      clean2(u);
+      return DK;
+    }
+  };
+}
+function pbkdf2(hash2, password, salt, opts) {
+  const { c, dkLen, DK, outputLen, eng } = pbkdf2Init(hash2, password, salt, opts);
+  for (let ti = 1, pos = 0; pos < dkLen; ti++, pos += outputLen) {
+    const Ti = DK.subarray(pos, pos + outputLen);
+    eng.u1(ti, Ti);
+    eng.rounds(c, Ti);
+  }
+  return eng.output(DK);
+}
+
+// node_modules/.pnpm/@noble+hashes@2.5.0/node_modules/@noble/hashes/_u64.js
+var fromNumH2 = (n) => n / 2 ** 32 | 0;
+var fromNumL2 = (n) => n >>> 0;
+function setU64FromNum2(view, byteOffset, n, isLE4) {
+  const h = fromNumH2(n);
+  const l = fromNumL2(n);
+  view.setUint32(byteOffset, isLE4 ? l : h, isLE4);
+  view.setUint32(byteOffset + 4, isLE4 ? h : l, isLE4);
+}
+
+// node_modules/.pnpm/@noble+hashes@2.5.0/node_modules/@noble/hashes/_md.js
+var HashMD2 = class {
+  blockLen;
+  outputLen;
+  canXOF = false;
+  padOffset;
+  isLE;
+  // For partial updates less than block size
+  buffer;
+  view;
+  finished = false;
+  length = 0;
+  pos = 0;
+  destroyed = false;
+  constructor(blockLen, outputLen, padOffset, isLE4) {
+    anumber3(blockLen, "blockLen");
+    anumber3(outputLen, "outputLen");
+    anumber3(padOffset, "padOffset");
+    abool3(isLE4, "isLE");
+    this.blockLen = blockLen;
+    this.outputLen = outputLen;
+    this.padOffset = padOffset;
+    this.isLE = isLE4;
+    this.buffer = new Uint8Array(blockLen);
+    this.view = createView2(this.buffer);
+  }
+  update(data) {
+    aexists2(this);
+    abytes3(data);
+    const { view, buffer, blockLen } = this;
+    const len = data.length;
+    let processed = false;
+    for (let pos = 0; pos < len; ) {
+      const take = Math.min(blockLen - this.pos, len - pos);
+      if (take === blockLen) {
+        if (len - pos < 2 * blockLen && data.byteLength - pos >= blockLen) {
+          buffer.set(len === blockLen ? data : data.subarray(pos, pos + blockLen));
+          this.process(view, 0);
+          buffer.fill(0);
+          pos += blockLen;
+          processed = true;
+          continue;
+        }
+        const dataView = createView2(data);
+        for (; blockLen <= len - pos; pos += blockLen)
+          this.process(dataView, pos);
+        processed = true;
+        continue;
+      }
+      buffer.set(pos === 0 && take === len ? data : data.subarray(pos, pos + take), this.pos);
+      this.pos += take;
+      pos += take;
+      if (this.pos === blockLen) {
+        this.process(view, 0);
+        this.pos = 0;
+        processed = true;
+      }
+    }
+    this.length += data.length;
+    if (processed)
+      this.roundClean();
+    return this;
+  }
+  digestInto(out) {
+    aexists2(this);
+    aoutput2(out, this);
+    this.finished = true;
+    const { buffer, view, blockLen, isLE: isLE4 } = this;
+    let { pos } = this;
+    buffer[pos++] = 128;
+    buffer.fill(0, pos);
+    if (this.padOffset > blockLen - pos) {
+      this.process(view, 0);
+      buffer.fill(0);
+    }
+    setU64FromNum2(view, blockLen - 8, this.length * 8, isLE4);
+    this.process(view, 0);
+    this.roundClean();
+    const len = this.outputLen;
+    const outLen = len / 4;
+    const state = this.get();
+    if (len % 4 || outLen > state.length)
+      throw new Error("invalid outputLen");
+    for (let i = 0, p = 0; i < outLen; i++, p += 4) {
+      const w = state[i];
+      if (isLE4) {
+        out[p] = w;
+        out[p + 1] = w >>> 8;
+        out[p + 2] = w >>> 16;
+        out[p + 3] = w >>> 24;
+      } else {
+        out[p] = w >>> 24;
+        out[p + 1] = w >>> 16;
+        out[p + 2] = w >>> 8;
+        out[p + 3] = w;
+      }
+    }
+  }
+  digest() {
+    const { buffer, outputLen } = this;
+    this.digestInto(buffer);
+    const res = buffer.slice(0, outputLen);
+    this.destroy();
+    return res;
+  }
+  _cloneIntoMeta(to) {
+    const { buffer, length, finished, destroyed, pos } = this;
+    to.destroyed = destroyed;
+    to.finished = finished;
+    to.length = length;
+    to.pos = pos;
+    if (pos)
+      to.buffer.set(buffer);
+    return to;
+  }
+  clone() {
+    return this._cloneInto();
+  }
+};
+var SHA512_IV2 = /* @__PURE__ */ Uint32Array.from([
+  1779033703,
+  4089235720,
+  3144134277,
+  2227873595,
+  1013904242,
+  4271175723,
+  2773480762,
+  1595750129,
+  1359893119,
+  2917565137,
+  2600822924,
+  725511199,
+  528734635,
+  4215389547,
+  1541459225,
+  327033209
+]);
+
+// node_modules/.pnpm/@noble+hashes@2.5.0/node_modules/@noble/hashes/sha2.js
+function setBig322(out, pos, word) {
+  out[pos] = word >>> 24;
+  out[pos + 1] = word >>> 16;
+  out[pos + 2] = word >>> 8;
+  out[pos + 3] = word;
+}
+var SHA512_K2 = /* @__PURE__ */ (() => {
+  const K = new Uint32Array(160);
+  const big = BigInt;
+  const _2n13 = big(2);
+  const _3n8 = big(3);
+  const _2_32n = big(2 ** 32);
+  for (let p = 2, i = 0; i < 160; p++) {
+    let d = 2;
+    while (p % d)
+      d++;
+    if (d < p)
+      continue;
+    const n = big(p) << big(192);
+    let y = big(Math.ceil(Math.cbrt(p) * 2 ** 40)) << big(24);
+    let x;
+    do {
+      x = y;
+      y = (_2n13 * x + n / (x * x)) / _3n8;
+    } while (y < x);
+    K[i++] = Number(x / _2_32n);
+    K[i++] = Number(x % _2_32n);
+  }
+  return K;
+})();
+var SHA512_W_H2 = /* @__PURE__ */ new Uint32Array(16);
+var SHA512_W_L2 = /* @__PURE__ */ new Uint32Array(16);
+var SHA512_S2 = /* @__PURE__ */ new Int32Array(16);
+var sha512OneShotBusy2 = false;
+function sha512Compress2(S, Wh, Wl) {
+  let Ah = S[0] | 0;
+  let Al = S[1] | 0;
+  let Bh = S[2] | 0;
+  let Bl = S[3] | 0;
+  let Ch = S[4] | 0;
+  let Cl = S[5] | 0;
+  let Dh = S[6] | 0;
+  let Dl = S[7] | 0;
+  let Eh = S[8] | 0;
+  let El = S[9] | 0;
+  let Fh = S[10] | 0;
+  let Fl = S[11] | 0;
+  let Gh = S[12] | 0;
+  let Gl = S[13] | 0;
+  let Hh = S[14] | 0;
+  let Hl = S[15] | 0;
+  for (let i = 0; i < 80; i++) {
+    const j = i & 15;
+    if (i >= 16) {
+      const xh = Wh[j + 1 & 15];
+      const xl = Wl[j + 1 & 15];
+      const yh = Wh[j + 14 & 15];
+      const yl = Wl[j + 14 & 15];
+      const s0h = xh >>> 1 ^ xl << 31 ^ xh >>> 8 ^ xl << 24 ^ xh >>> 7;
+      const s0l = xh << 31 ^ xl >>> 1 ^ xh << 24 ^ xl >>> 8 ^ xh << 25 ^ xl >>> 7;
+      const s1h = yh >>> 19 ^ yl << 13 ^ yh << 3 ^ yl >>> 29 ^ yh >>> 6;
+      const s1l = yh << 13 ^ yl >>> 19 ^ yh >>> 29 ^ yl << 3 ^ yh << 26 ^ yl >>> 6;
+      const lo = Wl[j + 9 & 15] + Wl[j] + (s0l >>> 0) + (s1l >>> 0);
+      Wh[j] = Wh[j + 9 & 15] + Wh[j] + s0h + s1h + (lo / 2 ** 32 | 0);
+      Wl[j] = lo;
+    }
+    const S1h = Eh >>> 14 ^ El << 18 ^ Eh >>> 18 ^ El << 14 ^ Eh << 23 ^ El >>> 9;
+    const S1l = Eh << 18 ^ El >>> 14 ^ Eh << 14 ^ El >>> 18 ^ Eh >>> 9 ^ El << 23;
+    const t1l = (Hl >>> 0) + SHA512_K2[2 * i + 1] + Wl[j] + ((Gl ^ El & (Fl ^ Gl)) >>> 0) + (S1l >>> 0);
+    const T1h = Hh + SHA512_K2[2 * i] + Wh[j] + (Gh ^ Eh & (Fh ^ Gh)) + S1h;
+    const S0h = Ah >>> 28 ^ Al << 4 ^ Ah << 30 ^ Al >>> 2 ^ Ah << 25 ^ Al >>> 7;
+    const S0l = Ah << 4 ^ Al >>> 28 ^ Ah >>> 2 ^ Al << 30 ^ Ah >>> 7 ^ Al << 25;
+    const MAJh = Ah & Bh ^ Ch & (Ah ^ Bh);
+    const MAJl = Al & Bl ^ Cl & (Al ^ Bl);
+    Hh = Gh;
+    Hl = Gl;
+    Gh = Fh;
+    Gl = Fl;
+    Fh = Eh;
+    Fl = El;
+    const el = (Dl >>> 0) + t1l;
+    Eh = Dh + T1h + (el / 2 ** 32 | 0) | 0;
+    El = el | 0;
+    Dh = Ch;
+    Dl = Cl;
+    Ch = Bh;
+    Cl = Bl;
+    Bh = Ah;
+    Bl = Al;
+    const al = t1l + (S0l >>> 0) + (MAJl >>> 0);
+    Ah = T1h + S0h + MAJh + (al / 2 ** 32 | 0) | 0;
+    Al = al | 0;
+  }
+  let l = (S[1] >>> 0) + (Al >>> 0);
+  S[0] += Ah + (l / 2 ** 32 | 0);
+  S[1] = l;
+  l = (S[3] >>> 0) + (Bl >>> 0);
+  S[2] += Bh + (l / 2 ** 32 | 0);
+  S[3] = l;
+  l = (S[5] >>> 0) + (Cl >>> 0);
+  S[4] += Ch + (l / 2 ** 32 | 0);
+  S[5] = l;
+  l = (S[7] >>> 0) + (Dl >>> 0);
+  S[6] += Dh + (l / 2 ** 32 | 0);
+  S[7] = l;
+  l = (S[9] >>> 0) + (El >>> 0);
+  S[8] += Eh + (l / 2 ** 32 | 0);
+  S[9] = l;
+  l = (S[11] >>> 0) + (Fl >>> 0);
+  S[10] += Fh + (l / 2 ** 32 | 0);
+  S[11] = l;
+  l = (S[13] >>> 0) + (Gl >>> 0);
+  S[12] += Gh + (l / 2 ** 32 | 0);
+  S[13] = l;
+  l = (S[15] >>> 0) + (Hl >>> 0);
+  S[14] += Hh + (l / 2 ** 32 | 0);
+  S[15] = l;
+}
+function sha512PaddedWord2(input, len, pos) {
+  if (pos + 4 <= len)
+    return input[pos] << 24 | input[pos + 1] << 16 | input[pos + 2] << 8 | input[pos + 3];
+  let word = 0;
+  for (let k = 0; k < 4 && pos + k <= len; k++)
+    word |= (pos + k < len ? input[pos + k] : 128) << 24 - 8 * k;
+  return word;
+}
+function sha512OneShotCore2(input, len, IV, outputLen, S, Wh, Wl) {
+  S.set(IV);
+  const end = len < 112 ? 128 : 256;
+  for (let block2 = 0; block2 < end; block2 += 128) {
+    for (let i = 0; i < 16; i++) {
+      Wh[i] = sha512PaddedWord2(input, len, block2 + i * 8);
+      Wl[i] = sha512PaddedWord2(input, len, block2 + i * 8 + 4);
+    }
+    if (block2 + 128 === end)
+      Wl[15] = len * 8;
+    sha512Compress2(S, Wh, Wl);
+  }
+  const out = new Uint8Array(outputLen);
+  for (let pos = 0; pos < outputLen; pos += 4)
+    setBig322(out, pos, S[pos >>> 2]);
+  return out;
+}
+function sha512HashOneShot2(input, len, IV, outputLen) {
+  const shared = !sha512OneShotBusy2;
+  const S = shared ? SHA512_S2 : new Int32Array(16);
+  const Wh = shared ? SHA512_W_H2 : new Uint32Array(16);
+  const Wl = shared ? SHA512_W_L2 : new Uint32Array(16);
+  if (shared)
+    sha512OneShotBusy2 = true;
+  try {
+    return sha512OneShotCore2(input, len, IV, outputLen, S, Wh, Wl);
+  } finally {
+    clean2(S, Wh, Wl);
+    if (shared)
+      sha512OneShotBusy2 = false;
+  }
+}
+function sha512Wrap2(stateful, IV) {
+  const outputLen = stateful.outputLen;
+  return _wrapShortHash2(stateful, 239, (input, len) => sha512HashOneShot2(input, len, IV, outputLen));
+}
+var SHA2_64B2 = class extends HashMD2 {
+  // Chaining value as sixteen high/low u32 halves: Ah, Al, Bh, Bl, ..., Hh, Hl. The shared
+  // compressor updates it in place, so `process()` copies no state in or out. Int32Array matches
+  // the compressor's other callers (one element type at every call site).
+  S;
+  constructor(outputLen, IV) {
+    super(128, outputLen, 16, false);
+    this.S = new Int32Array(IV);
+  }
+  get() {
+    return this.S;
+  }
+  _cloneInto(to) {
+    (to ||= new this.constructor()).S.set(this.S);
+    return this._cloneIntoMeta(to);
+  }
+  process(view, offset) {
+    for (let i = 0; i < 16; i++, offset += 8) {
+      SHA512_W_H2[i] = view.getUint32(offset);
+      SHA512_W_L2[i] = view.getUint32(offset + 4);
+    }
+    sha512Compress2(this.S, SHA512_W_H2, SHA512_W_L2);
+  }
+  roundClean() {
+    clean2(SHA512_W_H2, SHA512_W_L2);
+  }
+  destroy() {
+    this.destroyed = true;
+    clean2(this.buffer, this.S);
+  }
+};
+var _SHA5122 = class extends SHA2_64B2 {
+  constructor() {
+    super(64, SHA512_IV2);
+  }
+};
+var sha5122 = /* @__PURE__ */ sha512Wrap2(
+  /* @__PURE__ */ _createHasher2(() => new _SHA5122(), /* @__PURE__ */ oidNist2(3)),
+  SHA512_IV2
+);
+
+// node_modules/.pnpm/@scure+bip39@2.5.0/node_modules/@scure/bip39/index.js
+function isWellFormedUnicode(value) {
+  for (let i = 0; i < value.length; i++) {
+    const current = value.charCodeAt(i);
+    if (current >= 55296 && current <= 56319) {
+      if (i + 1 >= value.length)
+        return false;
+      const next = value.charCodeAt(++i);
+      if (next < 56320 || next > 57343)
+        return false;
+    } else if (current >= 56320 && current <= 57343) {
+      return false;
+    }
+  }
+  return true;
+}
+function nfkd(str) {
+  if (typeof str !== "string")
+    throw new TypeError("invalid mnemonic type: " + typeof str);
+  if (!isWellFormedUnicode(str))
+    throw new TypeError("expected well-formed Unicode string");
+  return str.normalize("NFKD");
+}
+function normalize(str) {
+  const norm = nfkd(str);
+  const words = norm.split(" ");
+  if (![12, 15, 18, 21, 24].includes(words.length))
+    throw new Error("Invalid mnemonic");
+  return { nfkd: norm, words };
+}
+var psalt = (passphrase) => {
+  if (typeof passphrase !== "string")
+    throw new TypeError("invalid passphrase type: " + typeof passphrase);
+  return nfkd("mnemonic" + passphrase);
+};
+function mnemonicToSeedSync(mnemonic, passphrase = "") {
+  return pbkdf2(sha5122, normalize(mnemonic).nfkd, psalt(passphrase), {
+    c: 2048,
+    dkLen: 64
+  });
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/mnemonics.mjs
+function isValidHardenedPath(path2, purpose = 44) {
+  if (!(/* @__PURE__ */ new RegExp(`^m\\/${purpose}'\\/784'\\/[0-9]+'\\/[0-9]+'\\/[0-9]+'+$`)).test(path2)) return false;
+  return true;
+}
+function mnemonicToSeed(mnemonics) {
+  return mnemonicToSeedSync(mnemonics, "");
+}
+
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/hmac.js
+var _HMAC2 = class {
   oHash;
   iHash;
   blockLen;
@@ -35119,20 +35788,40 @@ var _HMAC = class {
     abytes(key, void 0, "key");
     this.iHash = hash2.create();
     if (typeof this.iHash.update !== "function")
-      throw new Error("Expected instance of class which extends utils.Hash");
+      throw new Error("expected Hash instance");
     this.blockLen = this.iHash.blockLen;
     this.outputLen = this.iHash.outputLen;
     const blockLen = this.blockLen;
     const pad = new Uint8Array(blockLen);
-    pad.set(key.length > blockLen ? hash2.create().update(key).digest() : key);
-    for (let i = 0; i < pad.length; i++)
-      pad[i] ^= 54;
-    this.iHash.update(pad);
-    this.oHash = hash2.create();
-    for (let i = 0; i < pad.length; i++)
-      pad[i] ^= 54 ^ 92;
-    this.oHash.update(pad);
-    clean(pad);
+    let hashedKey;
+    let oHash;
+    try {
+      if (key.length > blockLen) {
+        const keyHash = hash2.create();
+        try {
+          hashedKey = new Uint8Array(_checkOutputLength(keyHash.outputLen));
+          keyHash.update(key).digestInto(hashedKey);
+        } finally {
+          keyHash.destroy();
+        }
+      }
+      pad.set(hashedKey ?? key);
+      for (let i = 0; i < pad.length; i++)
+        pad[i] ^= 54;
+      this.iHash.update(pad);
+      this.oHash = oHash = hash2.create();
+      for (let i = 0; i < pad.length; i++)
+        pad[i] ^= 54 ^ 92;
+      oHash.update(pad);
+    } catch (error51) {
+      this.iHash.destroy();
+      oHash?.destroy();
+      throw error51;
+    } finally {
+      clean(pad);
+      if (hashedKey)
+        clean(hashedKey);
+    }
   }
   update(buf) {
     aexists(this);
@@ -35150,20 +35839,21 @@ var _HMAC = class {
     this.destroy();
   }
   digest() {
-    const out = new Uint8Array(this.oHash.outputLen);
-    this.digestInto(out);
-    return out;
+    aexists(this);
+    return _digestOutput(this);
   }
   _cloneInto(to) {
+    const existing = to;
     to ||= Object.create(Object.getPrototypeOf(this), {});
-    const { oHash, iHash, finished, destroyed, blockLen, outputLen } = this;
+    const { oHash, iHash, finished, destroyed, blockLen, outputLen, canXOF } = this;
     to = to;
     to.finished = finished;
     to.destroyed = destroyed;
     to.blockLen = blockLen;
     to.outputLen = outputLen;
-    to.oHash = oHash._cloneInto(to.oHash);
-    to.iHash = iHash._cloneInto(to.iHash);
+    to.canXOF = canXOF;
+    to.oHash = oHash._cloneInto(existing?.oHash);
+    to.iHash = iHash._cloneInto(existing?.iHash);
     return to;
   }
   clone() {
@@ -35175,149 +35865,30 @@ var _HMAC = class {
     this.iHash.destroy();
   }
 };
-var hmac = /* @__PURE__ */ (() => {
-  const hmac_ = ((hash2, key, message) => new _HMAC(hash2, key).update(message).digest());
-  hmac_.create = (hash2, key) => new _HMAC(hash2, key);
+var hmac2 = /* @__PURE__ */ (() => {
+  const hmac_ = ((hash2, key, message) => _hashOnce(new _HMAC2(hash2, key), message));
+  hmac_.create = (hash2, key) => new _HMAC2(hash2, key);
   return hmac_;
 })();
 
-// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/pbkdf2.js
-function pbkdf2Init(hash2, _password, _salt, _opts) {
-  ahash(hash2);
-  const opts = checkOpts({ dkLen: 32, asyncTick: 10 }, _opts);
-  const { c, dkLen, asyncTick } = opts;
-  anumber2(c, "c");
-  anumber2(dkLen, "dkLen");
-  anumber2(asyncTick, "asyncTick");
-  if (c < 1)
-    throw new Error("iterations (c) must be >= 1");
-  if (dkLen < 1)
-    throw new Error('"dkLen" must be >= 1');
-  if (dkLen > (2 ** 32 - 1) * hash2.outputLen)
-    throw new Error("derived key too long");
-  const password = kdfInputToBytes(_password, "password");
-  const salt = kdfInputToBytes(_salt, "salt");
-  const DK = new Uint8Array(dkLen);
-  const PRF = hmac.create(hash2, password);
-  const PRFSalt = PRF._cloneInto().update(salt);
-  return { c, dkLen, asyncTick, DK, PRF, PRFSalt };
-}
-function pbkdf2Output(PRF, PRFSalt, DK, prfW, u) {
-  PRF.destroy();
-  PRFSalt.destroy();
-  if (prfW)
-    prfW.destroy();
-  clean(u);
-  return DK;
-}
-function pbkdf2(hash2, password, salt, opts) {
-  const { c, dkLen, DK, PRF, PRFSalt } = pbkdf2Init(hash2, password, salt, opts);
-  let prfW;
-  const arr = new Uint8Array(4);
-  const view = createView(arr);
-  const u = new Uint8Array(PRF.outputLen);
-  for (let ti = 1, pos = 0; pos < dkLen; ti++, pos += PRF.outputLen) {
-    const Ti = DK.subarray(pos, pos + PRF.outputLen);
-    view.setInt32(0, ti, false);
-    (prfW = PRFSalt._cloneInto(prfW)).update(arr).digestInto(u);
-    Ti.set(u.subarray(0, Ti.length));
-    for (let ui = 1; ui < c; ui++) {
-      PRF._cloneInto(prfW).update(u).digestInto(u);
-      for (let i = 0; i < Ti.length; i++)
-        Ti[i] ^= u[i];
-    }
-  }
-  return pbkdf2Output(PRF, PRFSalt, DK, prfW, u);
-}
-
-// node_modules/.pnpm/@scure+bip39@2.2.0/node_modules/@scure/bip39/index.js
-function nfkd(str) {
-  if (typeof str !== "string")
-    throw new TypeError("invalid mnemonic type: " + typeof str);
-  return str.normalize("NFKD");
-}
-function normalize(str) {
-  const norm = nfkd(str);
-  const words = norm.split(" ");
-  if (![12, 15, 18, 21, 24].includes(words.length))
-    throw new Error("Invalid mnemonic");
-  return { nfkd: norm, words };
-}
-var psalt = (passphrase) => nfkd("mnemonic" + passphrase);
-function mnemonicToSeedSync(mnemonic, passphrase = "") {
-  return pbkdf2(sha512, normalize(mnemonic).nfkd, psalt(passphrase), {
-    c: 2048,
-    dkLen: 64
-  });
-}
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/mnemonics.mjs
-function isValidHardenedPath(path2) {
-  if (!(/* @__PURE__ */ new RegExp("^m\\/44'\\/784'\\/[0-9]+'\\/[0-9]+'\\/[0-9]+'+$")).test(path2)) return false;
-  return true;
-}
-function mnemonicToSeed(mnemonics) {
-  return mnemonicToSeedSync(mnemonics, "");
-}
-function mnemonicToSeedHex(mnemonics) {
-  return toHex(mnemonicToSeed(mnemonics));
-}
-
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/weierstrass.js
-var divNearest = (num, den) => (num + (num >= 0 ? den : -den) / _2n4) / den;
-function _splitEndoScalar(k, basis, n) {
-  aInRange("scalar", k, _0n6, n);
-  const [[a1, b1], [a2, b2]] = basis;
-  const c1 = divNearest(b2 * k, n);
-  const c2 = divNearest(-b1 * k, n);
-  let k1 = k - c1 * a1 - c2 * a2;
-  let k2 = -c1 * b1 - c2 * b2;
-  const k1neg = k1 < _0n6;
-  const k2neg = k2 < _0n6;
-  if (k1neg)
-    k1 = -k1;
-  if (k2neg)
-    k2 = -k2;
-  const MAX_NUM = bitMask(Math.ceil(bitLen(n) / 2)) + _1n6;
-  if (k1 < _0n6 || k1 >= MAX_NUM || k2 < _0n6 || k2 >= MAX_NUM) {
-    throw new Error("splitScalar (endomorphism): failed for k");
-  }
-  return { k1neg, k1, k2neg, k2 };
-}
-function validateSigFormat(format) {
-  if (!["compact", "recovered", "der"].includes(format))
-    throw new Error('Signature format must be "compact", "recovered", or "der"');
-  return format;
-}
-function validateSigOpts(opts, def) {
-  validateObject(opts);
-  const optsn = {};
-  for (let optName of Object.keys(def)) {
-    optsn[optName] = opts[optName] === void 0 ? def[optName] : opts[optName];
-  }
-  abool(optsn.lowS, "lowS");
-  abool(optsn.prehash, "prehash");
-  if (optsn.format !== void 0)
-    validateSigFormat(optsn.format);
-  return optsn;
-}
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/abstract/der.js
+var _0n5 = /* @__PURE__ */ BigInt(0);
 var DERErr = class extends Error {
   constructor(m = "") {
     super(m);
   }
 };
-var DER = {
+var _DER = {
   // asn.1 DER encoding utils
   Err: DERErr,
   // Basic building block is TLV (Tag-Length-Value)
   _tlv: {
     encode: (tag2, data) => {
-      const { Err: E } = DER;
+      const { Err: E } = _DER;
       asafenumber(tag2, "tag");
       if (tag2 < 0 || tag2 > 255)
         throw new E("tlv.encode: wrong tag");
-      if (typeof data !== "string")
-        throw new TypeError('"data" expected string, got type=' + typeof data);
+      astring(data, "data");
       if (data.length & 1)
         throw new E("tlv.encode: unpadded data");
       const dataLen = data.length / 2;
@@ -35330,11 +35901,11 @@ var DER = {
     },
     // v - value, l - left bytes (unparsed)
     decode(tag2, data) {
-      const { Err: E } = DER;
+      const { Err: E } = _DER;
       data = abytes2(data, void 0, "DER data");
       let pos = 0;
       if (tag2 < 0 || tag2 > 255)
-        throw new E("tlv.encode: wrong tag");
+        throw new E("tlv.decode: wrong tag");
       if (data.length < 2 || data[pos++] !== tag2)
         throw new E("tlv.decode: wrong tlv");
       const first = data[pos++];
@@ -35371,9 +35942,9 @@ var DER = {
   // - if next byte doesn't have a flag, leading zero is not allowed (minimal encoding)
   _int: {
     encode(num) {
-      const { Err: E } = DER;
+      const { Err: E } = _DER;
       abignumber(num);
-      if (num < _0n6)
+      if (num < _0n5)
         throw new E("integer: negative integers are not allowed");
       let hex3 = numberToHexUnpadded(num);
       if (Number.parseInt(hex3[0], 16) & 8)
@@ -35383,7 +35954,7 @@ var DER = {
       return hex3;
     },
     decode(data) {
-      const { Err: E } = DER;
+      const { Err: E } = _DER;
       if (data.length < 1)
         throw new E("invalid signature integer: empty");
       if (data[0] & 128)
@@ -35393,8 +35964,13 @@ var DER = {
       return bytesToNumberBE(data);
     }
   },
-  toSig(bytes) {
-    const { Err: E, _int: int2, _tlv: tlv } = DER;
+  toSig(bytes, maxScalarBytes) {
+    const { Err: E, _int: int2, _tlv: tlv } = _DER;
+    if (maxScalarBytes !== void 0) {
+      anumber2(maxScalarBytes, "maxScalarBytes");
+      if (maxScalarBytes < 1)
+        throw new E("invalid signature: maxScalarBytes must be positive");
+    }
     const data = abytes2(bytes, void 0, "signature");
     const { v: seqBytes, l: seqLeftBytes } = tlv.decode(48, data);
     if (seqLeftBytes.length)
@@ -35403,28 +35979,75 @@ var DER = {
     const { v: sBytes, l: sLeftBytes } = tlv.decode(2, rLeftBytes);
     if (sLeftBytes.length)
       throw new E("invalid signature: left bytes after parsing");
+    if (maxScalarBytes !== void 0 && (rBytes.length > maxScalarBytes || sBytes.length > maxScalarBytes))
+      throw new E("invalid signature: integer too large");
     return { r: int2.decode(rBytes), s: int2.decode(sBytes) };
   },
   hexFromSig(sig) {
-    const { _tlv: tlv, _int: int2 } = DER;
+    const { _tlv: tlv, _int: int2 } = _DER;
+    validateObject(sig, { r: "bigint", s: "bigint" }, {}, "sig");
     const rs = tlv.encode(2, int2.encode(sig.r));
     const ss = tlv.encode(2, int2.encode(sig.s));
     const seq = rs + ss;
     return tlv.encode(48, seq);
   }
 };
-Object.freeze(DER._tlv);
-Object.freeze(DER._int);
-Object.freeze(DER);
+var DER = /* @__PURE__ */ (() => {
+  Object.freeze(_DER._tlv);
+  Object.freeze(_DER._int);
+  return Object.freeze(_DER);
+})();
+
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/abstract/weierstrass.js
+var divNearest = (num, den) => (num + (num >= 0 ? den : -den) / _2n4) / den;
+function _splitEndoScalar(k, basis, n) {
+  aInRange("scalar", k, _0n6, n);
+  const [[a1, b1], [a2, b2]] = basis;
+  const c1 = divNearest(b2 * k, n);
+  const c2 = divNearest(-b1 * k, n);
+  let k1 = k - c1 * a1 - c2 * a2;
+  let k2 = -c1 * b1 - c2 * b2;
+  const k1neg = k1 < _0n6;
+  const k2neg = k2 < _0n6;
+  if (k1neg)
+    k1 = -k1;
+  if (k2neg)
+    k2 = -k2;
+  const MAX_NUM = bitMask(Math.ceil(bitLen(n) / 2)) + _1n6;
+  if (k1 < _0n6 || k1 >= MAX_NUM || k2 < _0n6 || k2 >= MAX_NUM) {
+    throw new Error("splitScalar (endomorphism): failed for k");
+  }
+  return { k1neg, k1, k2neg, k2 };
+}
+function validateSigFormat(format) {
+  if (typeof format !== "string")
+    throw new TypeError("Signature format must be a string, got type=" + typeof format);
+  if (!["compact", "recovered", "der"].includes(format))
+    throw new RangeError('Signature format must be "compact", "recovered", or "der"');
+  return format;
+}
+function validateSigOpts(opts, def) {
+  validateObject(opts);
+  const optsn = {};
+  for (let optName of Object.keys(def)) {
+    const value = _getOwnOption(opts, optName);
+    optsn[optName] = value === void 0 ? def[optName] : value;
+  }
+  abool2(optsn.lowS, "lowS");
+  abool2(optsn.prehash, "prehash");
+  if (optsn.format !== void 0)
+    validateSigFormat(optsn.format);
+  return optsn;
+}
 var _0n6 = /* @__PURE__ */ BigInt(0);
 var _1n6 = /* @__PURE__ */ BigInt(1);
 var _2n4 = /* @__PURE__ */ BigInt(2);
 var _3n2 = /* @__PURE__ */ BigInt(3);
-var _4n2 = /* @__PURE__ */ BigInt(4);
+var _4n4 = /* @__PURE__ */ BigInt(4);
 function weierstrass(params, extraOpts = {}) {
   const validated = createCurveFields("weierstrass", params, extraOpts);
   const Fp3 = validated.Fp;
-  const Fn2 = validated.Fn;
+  const Fn = validated.Fn;
   let CURVE = validated.CURVE;
   const { h: cofactor, n: CURVE_ORDER } = CURVE;
   validateObject(extraOpts, {}, {
@@ -35433,25 +36056,39 @@ function weierstrass(params, extraOpts = {}) {
     isTorsionFree: "function",
     fromBytes: "function",
     toBytes: "function",
-    endo: "object"
+    endo: "object",
+    randomBytes: "function"
   });
-  const { endo, allowInfinityPoint } = extraOpts;
-  if (endo) {
-    if (!Fp3.is0(CURVE.a) || typeof endo.beta !== "bigint" || !Array.isArray(endo.basises)) {
+  const endoOpts = _getOwnOption(extraOpts, "endo");
+  const allowInfinityPoint = _getOwnOption(extraOpts, "allowInfinityPoint");
+  const clearCofactor = _getOwnOption(extraOpts, "clearCofactor");
+  const isTorsionFree = _getOwnOption(extraOpts, "isTorsionFree");
+  const fromBytes = _getOwnOption(extraOpts, "fromBytes");
+  const toBytes2 = _getOwnOption(extraOpts, "toBytes");
+  const randomBytes7 = _getOwnOption(extraOpts, "randomBytes") ?? randomBytes2;
+  let endo;
+  if (endoOpts) {
+    const beta = _getOwnOption(endoOpts, "beta");
+    const basises = _getOwnOption(endoOpts, "basises");
+    if (!Fp3.is0(CURVE.a) || typeof beta !== "bigint" || !Array.isArray(basises)) {
       throw new Error('invalid endo: expected "beta": bigint and "basises": array');
     }
+    endo = { beta, basises: basises.map((basis) => [...basis]) };
   }
-  const lengths = getWLengths(Fp3, Fn2);
+  const lengths = getWLengths(Fp3, Fn);
   function assertCompressionIsSupported() {
     if (!Fp3.isOdd)
       throw new Error("compression is not supported: Field does not have .isOdd()");
   }
   function pointToBytes(_c, point, isCompressed) {
-    if (allowInfinityPoint && point.is0())
+    if (point.is0()) {
+      if (!allowInfinityPoint)
+        throw new RangeError("bad point: ZERO");
       return Uint8Array.of(0);
+    }
     const { x, y } = point.toAffine();
     const bx = Fp3.toBytes(x);
-    abool(isCompressed, "isCompressed");
+    abool2(isCompressed, "isCompressed");
     if (isCompressed) {
       assertCompressionIsSupported();
       const hasEvenY = !Fp3.isOdd(y);
@@ -35471,15 +36108,17 @@ function weierstrass(params, extraOpts = {}) {
     if (length === comp && (head === 2 || head === 3)) {
       const x = Fp3.fromBytes(tail);
       if (!Fp3.isValid(x))
-        throw new Error("bad point: is not on curve, wrong x");
+        throw new RangeError("bad point: is not on curve, wrong x");
       const y2 = weierstrassEquation(x);
       let y;
       try {
         y = Fp3.sqrt(y2);
       } catch (sqrtError) {
         const err = sqrtError instanceof Error ? ": " + sqrtError.message : "";
-        throw new Error("bad point: is not on curve, sqrt error" + err);
+        throw new RangeError("bad point: is not on curve, sqrt error" + err);
       }
+      if (Fp3.is0(y))
+        throw new RangeError("bad point: y=0");
       assertCompressionIsSupported();
       const evenY = Fp3.isOdd(y);
       const evenH = (head & 1) === 1;
@@ -35491,14 +36130,20 @@ function weierstrass(params, extraOpts = {}) {
       const x = Fp3.fromBytes(tail.subarray(0, L));
       const y = Fp3.fromBytes(tail.subarray(L, L * 2));
       if (!isValidXY(x, y))
-        throw new Error("bad point: is not on curve");
+        throw new RangeError("bad point: is not on curve");
+      if (Fp3.is0(y))
+        throw new RangeError("bad point: y=0");
       return { x, y };
     } else {
-      throw new Error(`bad point: got length ${length}, expected compressed=${comp} or uncompressed=${uncomp}`);
+      throw new RangeError(`bad point: got length ${length}, expected compressed=${comp} or uncompressed=${uncomp}`);
     }
   }
-  const encodePoint = extraOpts.toBytes === void 0 ? pointToBytes : extraOpts.toBytes;
-  const decodePoint = extraOpts.fromBytes === void 0 ? pointFromBytes : extraOpts.fromBytes;
+  const encodePoint = toBytes2 === void 0 ? pointToBytes : toBytes2;
+  const decodePoint = fromBytes === void 0 ? pointFromBytes : fromBytes;
+  const b3 = Fp3.mul(CURVE.b, _3n2);
+  const mulA = Fp3.is0(CURVE.a) ? (_) => Fp3.ZERO : (x) => Fp3.mul(CURVE.a, x);
+  const isAm3 = Fp3.eql(CURVE.a, Fp3.neg(Fp3.mul(Fp3.ONE, _3n2)));
+  const B2 = CURVE.b;
   function weierstrassEquation(x) {
     const x2 = Fp3.sqr(x);
     const x3 = Fp3.mul(x2, x);
@@ -35511,14 +36156,14 @@ function weierstrass(params, extraOpts = {}) {
   }
   if (!isValidXY(CURVE.Gx, CURVE.Gy))
     throw new Error("bad curve params: generator point");
-  const _4a3 = Fp3.mul(Fp3.pow(CURVE.a, _3n2), _4n2);
+  const _4a3 = Fp3.mul(Fp3.pow(CURVE.a, _3n2), _4n4);
   const _27b2 = Fp3.mul(Fp3.sqr(CURVE.b), BigInt(27));
   if (Fp3.is0(Fp3.add(_4a3, _27b2)))
     throw new Error("bad curve params: a or b");
   function acoord(title, n, banZero = false) {
     if (!Fp3.isValid(n) || banZero && Fp3.is0(n))
-      throw new Error(`bad point coordinate ${title}`);
-    return n;
+      throw new RangeError(`bad point coordinate ${title}`);
+    return typeof n === "object" && n !== null ? Fp3.create(n) : n;
   }
   function aprjpoint(other) {
     if (!(other instanceof Point))
@@ -35527,24 +36172,27 @@ function weierstrass(params, extraOpts = {}) {
   function splitEndoScalarN(k) {
     if (!endo || !endo.basises)
       throw new Error("no endo");
-    return _splitEndoScalar(k, endo.basises, Fn2.ORDER);
+    return _splitEndoScalar(k, endo.basises, Fn.ORDER);
   }
-  function finishEndo(endoBeta, k1p, k2p, k1neg, k2neg) {
-    k2p = new Point(Fp3.mul(k2p.X, endoBeta), k2p.Y, k2p.Z);
-    k1p = negateCt(k1neg, k1p);
-    k2p = negateCt(k2neg, k2p);
-    return k1p.add(k2p);
+  function pushWnafPair(points, scalars, p, k) {
+    if (!Fn.isValid(k))
+      throw new RangeError("invalid scalar: out of range");
+    if (endo) {
+      const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(k);
+      const psi = new Point(Fp3.mul(p.X, endo.beta), p.Y, p.Z);
+      points.push(k1neg ? p.negate() : p, k2neg ? psi.negate() : psi);
+      scalars.push(k1, k2);
+    } else {
+      points.push(p);
+      scalars.push(k);
+    }
   }
+  const validityCache = /* @__PURE__ */ new WeakSet();
   class Point {
-    // base / generator point
     static BASE = new Point(CURVE.Gx, CURVE.Gy, Fp3.ONE);
-    // zero / infinity / identity point
     static ZERO = new Point(Fp3.ZERO, Fp3.ONE, Fp3.ZERO);
-    // 0, 1, 0
-    // math field
     static Fp = Fp3;
-    // scalar field
-    static Fn = Fn2;
+    static Fn = Fn;
     X;
     Y;
     Z;
@@ -35570,9 +36218,9 @@ function weierstrass(params, extraOpts = {}) {
       return new Point(x, y, Fp3.ONE);
     }
     static fromBytes(bytes) {
-      const P = Point.fromAffine(decodePoint(abytes2(bytes, void 0, "point")));
-      P.assertValidity();
-      return P;
+      const P2 = Point.fromAffine(decodePoint(abytes2(bytes, void 0, "point")));
+      P2.assertValidity();
+      return P2;
     }
     static fromHex(hex3) {
       return Point.fromBytes(hexToBytes2(hex3));
@@ -35584,13 +36232,11 @@ function weierstrass(params, extraOpts = {}) {
       return this.toAffine().y;
     }
     /**
-     *
-     * @param windowSize
      * @param isLazy - true will defer table computation until the first multiplication
-     * @returns
      */
-    precompute(windowSize = 8, isLazy = true) {
-      wnaf.createCache(this, windowSize);
+    precompute(windowSize = 6, isLazy = true) {
+      abool2(isLazy, "isLazy");
+      wnaf.setWindowSize(this, windowSize);
       if (!isLazy)
         this.multiply(_3n2);
       return this;
@@ -35600,17 +36246,22 @@ function weierstrass(params, extraOpts = {}) {
     assertValidity() {
       const p = this;
       if (p.is0()) {
-        if (extraOpts.allowInfinityPoint && Fp3.is0(p.X) && Fp3.eql(p.Y, Fp3.ONE) && Fp3.is0(p.Z))
+        if (allowInfinityPoint && Fp3.is0(p.X) && Fp3.is0(p.Z))
           return;
-        throw new Error("bad point: ZERO");
+        throw new RangeError("bad point: ZERO");
       }
-      const { x, y } = p.toAffine();
-      if (!Fp3.isValid(x) || !Fp3.isValid(y))
-        throw new Error("bad point: x or y not field elements");
-      if (!isValidXY(x, y))
-        throw new Error("bad point: equation left != right");
+      if (validityCache.has(p))
+        return;
+      const { X, Y, Z } = p;
+      const Z2 = Fp3.sqr(Z);
+      const left = Fp3.mul(Fp3.sqr(Y), Z);
+      const X3 = Fp3.mul(Fp3.sqr(X), X);
+      const right = Fp3.add(Fp3.add(X3, mulA(Fp3.mul(X, Z2))), Fp3.mul(CURVE.b, Fp3.mul(Z2, Z)));
+      if (!Fp3.eql(left, right))
+        throw new RangeError("bad point: equation left != right");
       if (!p.isTorsionFree())
-        throw new Error("bad point: not in prime-order subgroup");
+        throw new RangeError("bad point: not in prime-order subgroup");
+      validityCache.add(p);
     }
     hasEvenY() {
       const { y } = this.toAffine();
@@ -35636,9 +36287,42 @@ function weierstrass(params, extraOpts = {}) {
     // https://eprint.iacr.org/2015/1060, algorithm 3
     // Cost: 8M + 3S + 3*a + 2*b3 + 15add.
     double() {
-      const { a, b } = CURVE;
-      const b3 = Fp3.mul(b, _3n2);
       const { X: X1, Y: Y1, Z: Z1 } = this;
+      if (isAm3) {
+        let t02 = Fp3.sqr(X1), t12 = Fp3.sqr(Y1), t22 = Fp3.sqr(Z1);
+        let t32 = Fp3.mul(X1, Y1);
+        t32 = Fp3.addN(t32, t32);
+        let Z32 = Fp3.mul(X1, Z1);
+        Z32 = Fp3.addN(Z32, Z32);
+        let Y32 = Fp3.mul(B2, t22);
+        Y32 = Fp3.subN(Y32, Z32);
+        let X32 = Fp3.addN(Y32, Y32);
+        Y32 = Fp3.addN(X32, Y32);
+        X32 = Fp3.subN(t12, Y32);
+        Y32 = Fp3.addN(t12, Y32);
+        Y32 = Fp3.mul(X32, Y32);
+        X32 = Fp3.mul(X32, t32);
+        t32 = Fp3.addN(t22, t22);
+        t22 = Fp3.addN(t22, t32);
+        Z32 = Fp3.mul(B2, Z32);
+        Z32 = Fp3.subN(Z32, t22);
+        Z32 = Fp3.subN(Z32, t02);
+        t32 = Fp3.addN(Z32, Z32);
+        Z32 = Fp3.addN(Z32, t32);
+        t32 = Fp3.addN(t02, t02);
+        t02 = Fp3.addN(t32, t02);
+        t02 = Fp3.subN(t02, t22);
+        t02 = Fp3.mul(t02, Z32);
+        Y32 = Fp3.add(Y32, t02);
+        t02 = Fp3.mul(Y1, Z1);
+        t02 = Fp3.addN(t02, t02);
+        Z32 = Fp3.mul(t02, Z32);
+        X32 = Fp3.sub(X32, Z32);
+        Z32 = Fp3.mul(t02, t12);
+        Z32 = Fp3.add(Z32, Z32);
+        Z32 = Fp3.add(Z32, Z32);
+        return new Point(X32, Y32, Z32);
+      }
       let X3 = Fp3.ZERO, Y3 = Fp3.ZERO, Z3 = Fp3.ZERO;
       let t0 = Fp3.mul(X1, X1);
       let t1 = Fp3.mul(Y1, Y1);
@@ -35647,7 +36331,7 @@ function weierstrass(params, extraOpts = {}) {
       t3 = Fp3.add(t3, t3);
       Z3 = Fp3.mul(X1, Z1);
       Z3 = Fp3.add(Z3, Z3);
-      X3 = Fp3.mul(a, Z3);
+      X3 = mulA(Z3);
       Y3 = Fp3.mul(b3, t2);
       Y3 = Fp3.add(X3, Y3);
       X3 = Fp3.sub(t1, Y3);
@@ -35655,9 +36339,9 @@ function weierstrass(params, extraOpts = {}) {
       Y3 = Fp3.mul(X3, Y3);
       X3 = Fp3.mul(t3, X3);
       Z3 = Fp3.mul(b3, Z3);
-      t2 = Fp3.mul(a, t2);
+      t2 = mulA(t2);
       t3 = Fp3.sub(t0, t2);
-      t3 = Fp3.mul(a, t3);
+      t3 = mulA(t3);
       t3 = Fp3.add(t3, Z3);
       Z3 = Fp3.add(t0, t0);
       t0 = Fp3.add(Z3, t0);
@@ -35681,9 +36365,51 @@ function weierstrass(params, extraOpts = {}) {
       aprjpoint(other);
       const { X: X1, Y: Y1, Z: Z1 } = this;
       const { X: X2, Y: Y2, Z: Z2 } = other;
+      if (isAm3) {
+        let t02 = Fp3.mul(X1, X2), t12 = Fp3.mul(Y1, Y2), t22 = Fp3.mul(Z1, Z2);
+        let t32 = Fp3.addN(X1, Y1);
+        let t42 = Fp3.addN(X2, Y2);
+        t32 = Fp3.mul(t32, t42);
+        t42 = Fp3.addN(t02, t12);
+        t32 = Fp3.subN(t32, t42);
+        t42 = Fp3.addN(Y1, Z1);
+        let X32 = Fp3.addN(Y2, Z2);
+        t42 = Fp3.mul(t42, X32);
+        X32 = Fp3.addN(t12, t22);
+        t42 = Fp3.subN(t42, X32);
+        X32 = Fp3.addN(X1, Z1);
+        let Y32 = Fp3.addN(X2, Z2);
+        X32 = Fp3.mul(X32, Y32);
+        Y32 = Fp3.addN(t02, t22);
+        Y32 = Fp3.subN(X32, Y32);
+        let Z32 = Fp3.mul(B2, t22);
+        X32 = Fp3.subN(Y32, Z32);
+        Z32 = Fp3.addN(X32, X32);
+        X32 = Fp3.addN(X32, Z32);
+        Z32 = Fp3.subN(t12, X32);
+        X32 = Fp3.addN(t12, X32);
+        Y32 = Fp3.mul(B2, Y32);
+        t12 = Fp3.addN(t22, t22);
+        t22 = Fp3.addN(t12, t22);
+        Y32 = Fp3.subN(Y32, t22);
+        Y32 = Fp3.subN(Y32, t02);
+        t12 = Fp3.addN(Y32, Y32);
+        Y32 = Fp3.addN(t12, Y32);
+        t12 = Fp3.addN(t02, t02);
+        t02 = Fp3.addN(t12, t02);
+        t02 = Fp3.subN(t02, t22);
+        t12 = Fp3.mul(t42, Y32);
+        t22 = Fp3.mul(t02, Y32);
+        Y32 = Fp3.mul(X32, Z32);
+        Y32 = Fp3.add(Y32, t22);
+        X32 = Fp3.mul(t32, X32);
+        X32 = Fp3.sub(X32, t12);
+        Z32 = Fp3.mul(t42, Z32);
+        t12 = Fp3.mul(t32, t02);
+        Z32 = Fp3.add(Z32, t12);
+        return new Point(X32, Y32, Z32);
+      }
       let X3 = Fp3.ZERO, Y3 = Fp3.ZERO, Z3 = Fp3.ZERO;
-      const a = CURVE.a;
-      const b3 = Fp3.mul(CURVE.b, _3n2);
       let t0 = Fp3.mul(X1, X2);
       let t1 = Fp3.mul(Y1, Y2);
       let t2 = Fp3.mul(Z1, Z2);
@@ -35702,7 +36428,7 @@ function weierstrass(params, extraOpts = {}) {
       t5 = Fp3.mul(t5, X3);
       X3 = Fp3.add(t1, t2);
       t5 = Fp3.sub(t5, X3);
-      Z3 = Fp3.mul(a, t4);
+      Z3 = mulA(t4);
       X3 = Fp3.mul(b3, t2);
       Z3 = Fp3.add(X3, Z3);
       X3 = Fp3.sub(t1, Z3);
@@ -35710,11 +36436,11 @@ function weierstrass(params, extraOpts = {}) {
       Y3 = Fp3.mul(X3, Z3);
       t1 = Fp3.add(t0, t0);
       t1 = Fp3.add(t1, t0);
-      t2 = Fp3.mul(a, t2);
+      t2 = mulA(t2);
       t4 = Fp3.mul(b3, t4);
       t1 = Fp3.add(t1, t2);
       t2 = Fp3.sub(t0, t2);
-      t2 = Fp3.mul(a, t2);
+      t2 = mulA(t2);
       t4 = Fp3.add(t4, t2);
       t0 = Fp3.mul(t1, t4);
       Y3 = Fp3.add(Y3, t0);
@@ -35735,56 +36461,53 @@ function weierstrass(params, extraOpts = {}) {
     }
     /**
      * Constant time multiplication.
-     * Uses wNAF method. Windowed method may be 10% faster,
-     * but takes 2x longer to generate and consumes 2x memory.
-     * Uses precomputes when available.
-     * Uses endomorphism for Koblitz curves.
+     * Uses precomputed tables (signed fixed-window wNAF) when available.
+     * Uses scalar blinding and avoids endomorphism splitting in the secret-scalar path.
      * @param scalar - by which the point would be multiplied
      * @returns New point
      */
     multiply(scalar) {
-      const { endo: endo2 } = extraOpts;
-      if (!Fn2.isValidNot0(scalar))
+      if (!Fn.isValidNot0(scalar))
         throw new RangeError("invalid scalar: out of range");
-      let point, fake;
-      const mul = (n) => wnaf.cached(this, n, (p) => normalizeZ(Point, p));
-      if (endo2) {
-        const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(scalar);
-        const { p: k1p, f: k1f } = mul(k1);
-        const { p: k2p, f: k2f } = mul(k2);
-        fake = k1f.add(k2f);
-        point = finishEndo(endo2.beta, k1p, k2p, k1neg, k2neg);
-      } else {
-        const { p, f } = mul(scalar);
-        point = p;
-        fake = f;
-      }
-      return normalizeZ(Point, [point, fake])[0];
+      const { p, f } = wnaf.mulSecret(this, scalar, cofactor, normalize3);
+      return normalize3([p, f])[0];
     }
     /**
-     * Non-constant-time multiplication. Uses double-and-add algorithm.
+     * Non-constant-time multiplication. Uses width-4 wNAF with GLV endomorphism splitting
+     * when available (two half-width scalars sharing one halved doubling chain).
      * It's faster, but should only be used when you don't care about
      * an exposed secret key e.g. sig verification, which works over *public* keys.
      */
     multiplyUnsafe(scalar) {
-      const { endo: endo2 } = extraOpts;
       const p = this;
       const sc = scalar;
-      if (!Fn2.isValid(sc))
+      if (!Fn.isValid(sc))
         throw new RangeError("invalid scalar: out of range");
       if (sc === _0n6 || p.is0())
         return Point.ZERO;
       if (sc === _1n6)
         return p;
-      if (wnaf.hasCache(this))
-        return this.multiply(sc);
-      if (endo2) {
-        const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(sc);
-        const { p1, p2 } = mulEndoUnsafe(Point, p, k1, k2);
-        return finishEndo(endo2.beta, p1, p2, k1neg, k2neg);
-      } else {
-        return wnaf.unsafe(p, sc);
-      }
+      if (wnaf.hasWindowSize(this))
+        return wnaf.mulUnsafe(p, sc, normalize3);
+      const points = [];
+      const scalars = [];
+      pushWnafPair(points, scalars, p, sc);
+      return mulAddUnsafe(Point, points, scalars);
+    }
+    /**
+     * Non-constant-time double-scalar multiplication `a⋅this + b⋅other` (Strauss–Shamir).
+     * Both walks share one doubling chain via {@link mulAddUnsafe}, and GLV endomorphism
+     * (when available) halves the chain again by splitting each scalar into two half-width
+     * parts. Used by ECDSA verification and public-key recovery for `R = u1⋅G + u2⋅P`.
+     * Only for public scalars.
+     */
+    mulAddUnsafe(a, other, b) {
+      aprjpoint(other);
+      const points = [];
+      const scalars = [];
+      pushWnafPair(points, scalars, this, a);
+      pushWnafPair(points, scalars, other, b);
+      return mulAddUnsafe(Point, points, scalars);
     }
     /**
      * Converts Projective point to affine (x, y) coordinates.
@@ -35794,6 +36517,8 @@ function weierstrass(params, extraOpts = {}) {
     toAffine(invertedZ) {
       const p = this;
       let iz = invertedZ;
+      if (iz != null && !Fp3.isValid(iz))
+        throw new RangeError('"invertedZ" expected valid field element');
       const { X, Y, Z } = p;
       if (Fp3.eql(Z, Fp3.ONE))
         return { x: X, y: Y };
@@ -35814,20 +36539,18 @@ function weierstrass(params, extraOpts = {}) {
      * Always torsion-free for cofactor=1 curves.
      */
     isTorsionFree() {
-      const { isTorsionFree } = extraOpts;
       if (cofactor === _1n6)
         return true;
       if (isTorsionFree)
         return isTorsionFree(Point, this);
-      return wnaf.unsafe(this, CURVE_ORDER).is0();
+      return wnaf.mulUnsafe(this, CURVE_ORDER).is0();
     }
     clearCofactor() {
-      const { clearCofactor } = extraOpts;
       if (cofactor === _1n6)
         return this;
       if (clearCofactor)
         return clearCofactor(Point, this);
-      return this.multiplyUnsafe(cofactor);
+      return cofactor < Fn.ORDER ? this.multiplyUnsafe(cofactor) : wnaf.mulUnsafe(this, cofactor, normalize3);
     }
     isSmallOrder() {
       if (cofactor === _1n6)
@@ -35835,7 +36558,7 @@ function weierstrass(params, extraOpts = {}) {
       return this.clearCofactor().is0();
     }
     toBytes(isCompressed = true) {
-      abool(isCompressed, "isCompressed");
+      abool2(isCompressed, "isCompressed");
       this.assertValidity();
       return encodePoint(Point, this, isCompressed);
     }
@@ -35846,10 +36569,10 @@ function weierstrass(params, extraOpts = {}) {
       return `<Point ${this.is0() ? "ZERO" : this.toHex()}>`;
     }
   }
-  const bits = Fn2.BITS;
-  const wnaf = new wNAF(Point, extraOpts.endo ? Math.ceil(bits / 2) : bits);
-  if (bits >= 8)
-    Point.BASE.precompute(8);
+  const normalize3 = (points) => normalizeZ(Point, points);
+  const wnaf = new ScalarMultiplier(Point, randomBytes7);
+  if (wnaf.bits >= 6)
+    Point.BASE.precompute(6);
   Object.freeze(Point.prototype);
   Object.freeze(Point);
   return Point;
@@ -35857,162 +36580,58 @@ function weierstrass(params, extraOpts = {}) {
 function pprefix(hasEvenY) {
   return Uint8Array.of(hasEvenY ? 2 : 3);
 }
-function SWUFpSqrtRatio(Fp3, Z) {
-  const F = validateField(Fp3);
-  const q = F.ORDER;
-  let l = _0n6;
-  for (let o = q - _1n6; o % _2n4 === _0n6; o /= _2n4)
-    l += _1n6;
-  const c1 = l;
-  const _2n_pow_c1_1 = _2n4 << c1 - _1n6 - _1n6;
-  const _2n_pow_c1 = _2n_pow_c1_1 * _2n4;
-  const c2 = (q - _1n6) / _2n_pow_c1;
-  const c3 = (c2 - _1n6) / _2n4;
-  const c4 = _2n_pow_c1 - _1n6;
-  const c5 = _2n_pow_c1_1;
-  const c6 = F.pow(Z, c2);
-  const c7 = F.pow(Z, (c2 + _1n6) / _2n4);
-  let sqrtRatio = (u, v) => {
-    let tv1 = c6;
-    let tv2 = F.pow(v, c4);
-    let tv3 = F.sqr(tv2);
-    tv3 = F.mul(tv3, v);
-    let tv5 = F.mul(u, tv3);
-    tv5 = F.pow(tv5, c3);
-    tv5 = F.mul(tv5, tv2);
-    tv2 = F.mul(tv5, v);
-    tv3 = F.mul(tv5, u);
-    let tv4 = F.mul(tv3, tv2);
-    tv5 = F.pow(tv4, c5);
-    let isQR = F.eql(tv5, F.ONE);
-    tv2 = F.mul(tv3, c7);
-    tv5 = F.mul(tv4, tv1);
-    tv3 = F.cmov(tv2, tv3, isQR);
-    tv4 = F.cmov(tv5, tv4, isQR);
-    for (let i = c1; i > _1n6; i--) {
-      let tv52 = i - _2n4;
-      tv52 = _2n4 << tv52 - _1n6;
-      let tvv5 = F.pow(tv4, tv52);
-      const e1 = F.eql(tvv5, F.ONE);
-      tv2 = F.mul(tv3, tv1);
-      tv1 = F.mul(tv1, tv1);
-      tvv5 = F.mul(tv4, tv1);
-      tv3 = F.cmov(tv2, tv3, e1);
-      tv4 = F.cmov(tvv5, tv4, e1);
-    }
-    return { isValid: !F.is0(v) && (isQR || F.is0(u)), value: tv3 };
-  };
-  if (F.ORDER % _4n2 === _3n2) {
-    const c12 = (F.ORDER - _3n2) / _4n2;
-    const c22 = F.sqrt(F.neg(Z));
-    sqrtRatio = (u, v) => {
-      let tv1 = F.sqr(v);
-      const tv2 = F.mul(u, v);
-      tv1 = F.mul(tv1, tv2);
-      let y1 = F.pow(tv1, c12);
-      y1 = F.mul(y1, tv2);
-      const y2 = F.mul(y1, c22);
-      const tv3 = F.mul(F.sqr(y1), v);
-      const isQR = F.eql(tv3, u);
-      let y = F.cmov(y2, y1, isQR);
-      return { isValid: !F.is0(v) && isQR, value: y };
-    };
-  }
-  return sqrtRatio;
-}
-function mapToCurveSimpleSWU(Fp3, opts) {
-  const F = validateField(Fp3);
-  const { A, B, Z } = opts;
-  if (!F.isValidNot0(A) || !F.isValidNot0(B) || !F.isValid(Z))
-    throw new Error("mapToCurveSimpleSWU: invalid opts");
-  if (F.eql(Z, F.neg(F.ONE)) || FpIsSquare(F, Z))
-    throw new Error("mapToCurveSimpleSWU: invalid opts");
-  const x = F.mul(B, F.inv(F.mul(Z, A)));
-  const gx = F.add(F.add(F.mul(F.sqr(x), x), F.mul(A, x)), B);
-  if (!FpIsSquare(F, gx))
-    throw new Error("mapToCurveSimpleSWU: invalid opts");
-  const sqrtRatio = SWUFpSqrtRatio(F, Z);
-  if (!F.isOdd)
-    throw new Error("Field does not have .isOdd()");
-  return (u) => {
-    let tv1, tv2, tv3, tv4, tv5, tv6, x2, y;
-    tv1 = F.sqr(u);
-    tv1 = F.mul(tv1, Z);
-    tv2 = F.sqr(tv1);
-    tv2 = F.add(tv2, tv1);
-    tv3 = F.add(tv2, F.ONE);
-    tv3 = F.mul(tv3, B);
-    tv4 = F.cmov(Z, F.neg(tv2), !F.eql(tv2, F.ZERO));
-    tv4 = F.mul(tv4, A);
-    tv2 = F.sqr(tv3);
-    tv6 = F.sqr(tv4);
-    tv5 = F.mul(tv6, A);
-    tv2 = F.add(tv2, tv5);
-    tv2 = F.mul(tv2, tv3);
-    tv6 = F.mul(tv6, tv4);
-    tv5 = F.mul(tv6, B);
-    tv2 = F.add(tv2, tv5);
-    x2 = F.mul(tv1, tv3);
-    const { isValid, value } = sqrtRatio(tv2, tv6);
-    y = F.mul(tv1, u);
-    y = F.mul(y, value);
-    x2 = F.cmov(x2, tv3, isValid);
-    y = F.cmov(y, value, isValid);
-    const e1 = F.isOdd(u) === F.isOdd(y);
-    y = F.cmov(F.neg(y), y, e1);
-    const tv4_inv = FpInvertBatch(F, [tv4], true)[0];
-    x2 = F.mul(x2, tv4_inv);
-    return { x: x2, y };
-  };
-}
-function getWLengths(Fp3, Fn2) {
+function getWLengths(Fp3, Fn) {
   return {
-    secretKey: Fn2.BYTES,
+    secretKey: Fn.BYTES,
     publicKey: 1 + Fp3.BYTES,
     publicKeyUncompressed: 1 + 2 * Fp3.BYTES,
     publicKeyHasPrefix: true,
     // Raw compact `(r || s)` signature width; DER and recovered signatures use
     // different lengths outside this helper.
-    signature: 2 * Fn2.BYTES
+    signature: 2 * Fn.BYTES
   };
 }
 function ecdh(Point, ecdhOpts = {}) {
-  const { Fn: Fn2 } = Point;
-  const randomBytes_ = ecdhOpts.randomBytes === void 0 ? randomBytes2 : ecdhOpts.randomBytes;
-  const lengths = Object.assign(getWLengths(Point.Fp, Fn2), {
-    seed: Math.max(getMinHashLength(Fn2.ORDER), 16)
+  validatePointCons(Point);
+  validateObject(ecdhOpts, {}, { randomBytes: "function" });
+  const { Fn } = Point;
+  const randomBytes_ = _getOwnOption(ecdhOpts, "randomBytes") ?? randomBytes2;
+  const lengths = Object.assign(getWLengths(Point.Fp, Fn), {
+    seed: Math.max(getMinHashLength(Fn.ORDER), 16)
   });
   function isValidSecretKey(secretKey) {
     try {
-      const num = Fn2.fromBytes(secretKey);
-      return Fn2.isValidNot0(num);
+      const num = Fn.fromBytes(secretKey);
+      return Fn.isValidNot0(num);
     } catch (error51) {
       return false;
     }
   }
   function isValidPublicKey(publicKey, isCompressed) {
     const { publicKey: comp, publicKeyUncompressed } = lengths;
+    if (isCompressed !== void 0)
+      abool2(isCompressed, "isCompressed");
     try {
       const l = publicKey.length;
       if (isCompressed === true && l !== comp)
         return false;
       if (isCompressed === false && l !== publicKeyUncompressed)
         return false;
-      return !!Point.fromBytes(publicKey);
+      return !Point.fromBytes(publicKey).is0();
     } catch (error51) {
       return false;
     }
   }
   function randomSecretKey(seed) {
     seed = seed === void 0 ? randomBytes_(lengths.seed) : seed;
-    return mapHashToField(abytes2(seed, lengths.seed, "seed"), Fn2.ORDER);
+    return mapHashToField(abytes2(seed, lengths.seed, "seed"), Fn.ORDER);
   }
   function getPublicKey(secretKey, isCompressed = true) {
-    return Point.BASE.multiply(Fn2.fromBytes(secretKey)).toBytes(isCompressed);
+    return Point.BASE.multiply(Fn.fromBytes(secretKey)).toBytes(isCompressed);
   }
   function isProbPub(item) {
     const { secretKey, publicKey, publicKeyUncompressed } = lengths;
-    const allowedLengths = Fn2._lengths;
+    const allowedLengths = Fn._lengths;
     if (!isBytes3(item))
       return void 0;
     const l = abytes2(item, void 0, "key").length;
@@ -36027,8 +36646,10 @@ function ecdh(Point, ecdhOpts = {}) {
       throw new Error("first arg must be private key");
     if (isProbPub(publicKeyB) === false)
       throw new Error("second arg must be public key");
-    const s = Fn2.fromBytes(secretKeyA);
+    const s = Fn.fromBytes(secretKeyA);
     const b = Point.fromBytes(publicKeyB);
+    if (b.is0())
+      throw new Error("invalid public key: point at infinity");
     return b.multiply(s).toBytes(isCompressed);
   }
   const utils = {
@@ -36042,6 +36663,7 @@ function ecdh(Point, ecdhOpts = {}) {
   return Object.freeze({ getPublicKey, getSharedSecret, keygen, Point, utils, lengths });
 }
 function ecdsa(Point, hash2, ecdsaOpts = {}) {
+  validatePointCons(Point);
   const hash_ = hash2;
   ahash(hash_);
   validateObject(ecdsaOpts, {}, {
@@ -36051,15 +36673,22 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
     bits2int: "function",
     bits2int_modN: "function"
   });
-  ecdsaOpts = Object.assign({}, ecdsaOpts);
-  const randomBytes3 = ecdsaOpts.randomBytes === void 0 ? randomBytes2 : ecdsaOpts.randomBytes;
-  const hmac2 = ecdsaOpts.hmac === void 0 ? (key, msg) => hmac(hash_, key, msg) : ecdsaOpts.hmac;
-  const { Fp: Fp3, Fn: Fn2 } = Point;
-  const { ORDER: CURVE_ORDER, BITS: fnBits } = Fn2;
-  const { keygen, getPublicKey, getSharedSecret, utils, lengths } = ecdh(Point, ecdsaOpts);
+  const opts = /* @__PURE__ */ Object.create(null);
+  for (const k of ["hmac", "lowS", "randomBytes", "bits2int", "bits2int_modN"]) {
+    const v = _getOwnOption(ecdsaOpts, k);
+    if (v !== void 0)
+      opts[k] = v;
+  }
+  const randomBytes7 = opts.randomBytes === void 0 ? randomBytes2 : opts.randomBytes;
+  const hmac4 = opts.hmac === void 0 ? (key, msg) => hmac2(hash_, key, msg) : opts.hmac;
+  const { Fp: Fp3, Fn } = Point;
+  const { ORDER: CURVE_ORDER, BITS: fnBits } = Fn;
+  const blindLength = getMinHashLength(CURVE_ORDER);
+  const csprng = probeRandomBytes(randomBytes7, blindLength);
+  const { keygen, getPublicKey, getSharedSecret, utils, lengths } = ecdh(Point, opts);
   const defaultSigOpts = {
     prehash: true,
-    lowS: typeof ecdsaOpts.lowS === "boolean" ? ecdsaOpts.lowS : true,
+    lowS: typeof opts.lowS === "boolean" ? opts.lowS : true,
     format: "compact",
     extraEntropy: false
   };
@@ -36069,9 +36698,17 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
     return number5 > HALF;
   }
   function validateRS(title, num) {
-    if (!Fn2.isValidNot0(num))
+    if (!Fn.isValidNot0(num))
       throw new Error(`invalid signature ${title}: out of range 1..Point.Fn.ORDER`);
     return num;
+  }
+  function assertFieldSignIsSupported() {
+    if (!Fp3.isOdd)
+      throw new Error("Field doesn't support isOdd");
+  }
+  function getRecoveryBit(x, y, r) {
+    assertFieldSignIsSupported();
+    return (x === r ? 0 : 2) | Number(Fp3.isOdd(y));
   }
   function assertRecoverableCurve() {
     if (hasLargeRecoveryLifts)
@@ -36102,7 +36739,9 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
       validateSigLength(bytes, format);
       let recid;
       if (format === "der") {
-        const { r: r2, s: s2 } = DER.toSig(abytes2(bytes));
+        if (bytes.length > 2 * Fn.BYTES + 16)
+          throw new DER.Err("invalid signature: DER signature too long");
+        const { r: r2, s: s2 } = DER.toSig(abytes2(bytes), Fn.BYTES + 1);
         return new Signature(r2, s2);
       }
       if (format === "recovered") {
@@ -36113,7 +36752,7 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
       const L = lengths.signature / 2;
       const r = bytes.subarray(0, L);
       const s = bytes.subarray(L, L * 2);
-      return new Signature(Fn2.fromBytes(r), Fn2.fromBytes(s), recid);
+      return new Signature(Fn.fromBytes(r), Fn.fromBytes(s), recid);
     }
     static fromHex(hex3, format) {
       return this.fromBytes(hexToBytes2(hex3), format);
@@ -36137,15 +36776,15 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
         throw new Error("invalid recovery id: sig.r+curve.n != R.x");
       const x = Fp3.toBytes(radj);
       const R = Point.fromBytes(concatBytes2(pprefix((recovery & 1) === 0), x));
-      const ir = Fn2.inv(radj);
+      const ir = Fn.inv(radj);
       const h = bits2int_modN(abytes2(messageHash, void 0, "msgHash"));
-      const u1 = Fn2.create(-h * ir);
-      const u2 = Fn2.create(s * ir);
-      const Q = Point.BASE.multiplyUnsafe(u1).add(R.multiplyUnsafe(u2));
-      if (Q.is0())
+      const u1 = Fn.create(-h * ir);
+      const u2 = Fn.create(s * ir);
+      const Q2 = Point.BASE.mulAddUnsafe(u1, R, u2);
+      if (Q2.is0())
         throw new Error("invalid recovery: point at infinify");
-      Q.assertValidity();
-      return Q;
+      Q2.assertValidity();
+      return Q2;
     }
     // Signatures should be low-s, to prevent malleability.
     hasHighS() {
@@ -36156,8 +36795,8 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
       if (format === "der")
         return hexToBytes2(DER.hexFromSig(this));
       const { r, s } = this;
-      const rb = Fn2.toBytes(r);
-      const sb = Fn2.toBytes(s);
+      const rb = Fn.toBytes(r);
+      const sb = Fn.toBytes(s);
       if (format === "recovered") {
         assertRecoverableCurve();
         return concatBytes2(Uint8Array.of(this.assertRecovery()), rb, sb);
@@ -36170,97 +36809,136 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
   }
   Object.freeze(Signature.prototype);
   Object.freeze(Signature);
-  const bits2int = ecdsaOpts.bits2int === void 0 ? function bits2int_def(bytes) {
+  const bits2int = opts.bits2int === void 0 ? function bits2int_def(bytes) {
     if (bytes.length > 8192)
       throw new Error("input is too large");
     const num = bytesToNumberBE(bytes);
     const delta = bytes.length * 8 - fnBits;
     return delta > 0 ? num >> BigInt(delta) : num;
-  } : ecdsaOpts.bits2int;
-  const bits2int_modN = ecdsaOpts.bits2int_modN === void 0 ? function bits2int_modN_def(bytes) {
-    return Fn2.create(bits2int(bytes));
-  } : ecdsaOpts.bits2int_modN;
+  } : opts.bits2int;
+  const bits2int_modN = opts.bits2int_modN === void 0 ? function bits2int_modN_def(bytes) {
+    return Fn.create(bits2int(bytes));
+  } : opts.bits2int_modN;
   const ORDER_MASK = bitMask(fnBits);
   function int2octets(num) {
     aInRange("num < 2^" + fnBits, num, _0n6, ORDER_MASK);
-    return Fn2.toBytes(num);
+    return Fn.toBytes(num);
   }
   function validateMsgAndHash(message, prehash) {
     abytes2(message, void 0, "message");
     return prehash ? abytes2(hash_(message), void 0, "prehashed message") : message;
   }
-  function prepSig(message, secretKey, opts) {
-    const { lowS, prehash, extraEntropy } = validateSigOpts(opts, defaultSigOpts);
+  function prepSig(message, secretKey, opts2) {
+    const { lowS, prehash, extraEntropy, format } = validateSigOpts(opts2, defaultSigOpts);
     message = validateMsgAndHash(message, prehash);
     const h1int = bits2int_modN(message);
-    const d = Fn2.fromBytes(secretKey);
-    if (!Fn2.isValidNot0(d))
+    const d = Fn.fromBytes(secretKey);
+    if (!Fn.isValidNot0(d))
       throw new Error("invalid private key");
     const seedArgs = [int2octets(d), int2octets(h1int)];
-    if (extraEntropy != null && extraEntropy !== false) {
-      const e = extraEntropy === true ? randomBytes3(lengths.secretKey) : extraEntropy;
+    if (extraEntropy !== false) {
+      const e = extraEntropy === true ? randomBytes7(lengths.secretKey) : extraEntropy;
       seedArgs.push(abytes2(e, void 0, "extraEntropy"));
     }
     const seed = concatBytes2(...seedArgs);
     const m = h1int;
     function k2sig(kBytes) {
       const k = bits2int(kBytes);
-      if (!Fn2.isValidNot0(k))
+      if (!Fn.isValidNot0(k))
         return;
-      const ik = Fn2.inv(k);
       const q = Point.BASE.multiply(k).toAffine();
-      const r = Fn2.create(q.x);
+      const r = Fn.create(q.x);
       if (r === _0n6)
         return;
-      const s = Fn2.create(ik * Fn2.create(m + r * d));
+      let s;
+      if (csprng !== void 0) {
+        const b = bytesToNumberBE(mapHashToField(csprng(blindLength), CURVE_ORDER));
+        const ibk = Fn.inv(Fn.mul(b, k));
+        const bm = Fn.mul(b, m);
+        const bd = Fn.mul(b, d);
+        s = Fn.create(ibk * Fn.create(bm + bd * r));
+      } else {
+        const ik = invertCt(k, CURVE_ORDER);
+        s = Fn.create(ik * Fn.create(m + r * d));
+      }
       if (s === _0n6)
         return;
-      let recovery = (q.x === r ? 0 : 2) | Number(q.y & _1n6);
+      let recovery = getRecoveryBit(q.x, q.y, r);
       let normS = s;
       if (lowS && isBiggerThanHalfOrder(s)) {
-        normS = Fn2.neg(s);
+        normS = Fn.neg(s);
         recovery ^= 1;
       }
       return new Signature(r, normS, hasLargeRecoveryLifts ? void 0 : recovery);
     }
-    return { seed, k2sig };
+    return { seed, k2sig, format };
   }
-  function sign(message, secretKey, opts = {}) {
-    const { seed, k2sig } = prepSig(message, secretKey, opts);
-    const drbg = createHmacDrbg(hash_.outputLen, Fn2.BYTES, hmac2);
+  function sign(message, secretKey, opts2 = {}) {
+    const { seed, k2sig, format } = prepSig(message, secretKey, opts2);
+    const drbg = createHmacDrbg(hash_.outputLen, Fn.BYTES, hmac4);
     const sig = drbg(seed, k2sig);
-    return sig.toBytes(opts.format);
+    return sig.toBytes(format);
   }
-  function verify(signature, message, publicKey, opts = {}) {
-    const { lowS, prehash, format } = validateSigOpts(opts, defaultSigOpts);
+  let publicKeyLengths;
+  function getPublicKeyLengths() {
+    if (publicKeyLengths !== void 0)
+      return publicKeyLengths;
+    const res = [];
+    const encodings = [
+      [Point.BASE, true],
+      [Point.BASE, false],
+      [Point.ZERO, true]
+    ];
+    for (const [p, isCompressed] of encodings) {
+      try {
+        const len = p.toBytes(isCompressed).length;
+        if (!res.includes(len))
+          res.push(len);
+      } catch {
+      }
+    }
+    return publicKeyLengths = res;
+  }
+  function verify(signature, message, publicKey, opts2 = {}) {
+    const { lowS, prehash, format } = validateSigOpts(opts2, defaultSigOpts);
     publicKey = abytes2(publicKey, void 0, "publicKey");
+    const pubLens = getPublicKeyLengths();
+    if (!pubLens.includes(publicKey.length))
+      throw new RangeError(`"publicKey" expected Uint8Array of length ${pubLens.join(" or ")}, got length=${publicKey.length}`);
     message = validateMsgAndHash(message, prehash);
     if (!isBytes3(signature)) {
       const end = signature instanceof Signature ? ", use sig.toBytes()" : "";
-      throw new Error("verify expects Uint8Array signature" + end);
+      throw new TypeError("verify expects Uint8Array signature" + end);
     }
     validateSigLength(signature, format);
     try {
       const sig = Signature.fromBytes(signature, format);
-      const P = Point.fromBytes(publicKey);
+      const P2 = Point.fromBytes(publicKey);
+      if (P2.is0())
+        return false;
       if (lowS && sig.hasHighS())
         return false;
       const { r, s } = sig;
       const h = bits2int_modN(message);
-      const is2 = Fn2.inv(s);
-      const u1 = Fn2.create(h * is2);
-      const u2 = Fn2.create(r * is2);
-      const R = Point.BASE.multiplyUnsafe(u1).add(P.multiplyUnsafe(u2));
+      const is2 = Fn.inv(s);
+      const u1 = Fn.create(h * is2);
+      const u2 = Fn.create(r * is2);
+      const R = Point.BASE.mulAddUnsafe(u1, P2, u2);
       if (R.is0())
         return false;
-      const v = Fn2.create(R.x);
-      return v === r;
+      const q = R.toAffine();
+      const v = Fn.create(q.x);
+      if (v !== r)
+        return false;
+      if (format === "recovered" && sig.recovery !== getRecoveryBit(q.x, q.y, r))
+        return false;
+      return true;
     } catch (e) {
       return false;
     }
   }
-  function recoverPublicKey(signature, message, opts = {}) {
-    const { prehash } = validateSigOpts(opts, defaultSigOpts);
+  function recoverPublicKey(signature, message, opts2 = {}) {
+    const { prehash } = validateSigOpts(opts2, defaultSigOpts);
     message = validateMsgAndHash(message, prehash);
     return Signature.fromBytes(signature, "recovered").recoverPublicKey(message).toBytes();
   }
@@ -36279,7 +36957,7 @@ function ecdsa(Point, hash2, ecdsaOpts = {}) {
   });
 }
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/nist.js
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/nist.js
 var p256_CURVE = /* @__PURE__ */ (() => ({
   p: BigInt("0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff"),
   n: BigInt("0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551"),
@@ -36292,7 +36970,7 @@ var p256_CURVE = /* @__PURE__ */ (() => ({
 var p256_Point = /* @__PURE__ */ weierstrass(p256_CURVE);
 var p256 = /* @__PURE__ */ ecdsa(p256_Point, sha256);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/passkey/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/passkey/publickey.mjs
 var PASSKEY_PUBLIC_KEY_SIZE = 33;
 var PASSKEY_SIGNATURE_SIZE = 64;
 var SECP256R1_SPKI_HEADER = new Uint8Array([
@@ -36386,7 +37064,7 @@ function parseSerializedPasskeySignature(signature) {
   };
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/utils.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/utils.mjs
 function findFirstNonZeroIndex(bytes) {
   for (let i = 0; i < bytes.length; i++) if (bytes[i] !== 0) return i;
   return -1;
@@ -36405,7 +37083,7 @@ function normalizeZkLoginIssuer(iss) {
   return iss;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/jwt-utils.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/jwt-utils.mjs
 function base64UrlCharTo6Bits(base64UrlChar) {
   if (base64UrlChar.length !== 1) throw new Error("Invalid base64Url character: " + base64UrlChar);
   const index = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".indexOf(base64UrlChar);
@@ -36457,7 +37135,7 @@ function extractClaimValue(claim, claimName) {
   return value;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/bcs.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/bcs.mjs
 var zkLoginSignature = bcs.struct("ZkLoginSignature", {
   inputs: bcs.struct("ZkLoginSignatureInputs", {
     proofPoints: bcs.struct("ZkLoginSignatureInputsProofPoints", {
@@ -36476,12 +37154,12 @@ var zkLoginSignature = bcs.struct("ZkLoginSignature", {
   userSignature: bcs.byteVector()
 });
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/signature.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/signature.mjs
 function parseZkLoginSignature(signature) {
   return zkLoginSignature.parse(typeof signature === "string" ? fromBase64(signature) : signature);
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/zklogin/publickey.mjs
 var ZkLoginPublicIdentifier = class ZkLoginPublicIdentifier2 extends PublicKey2 {
   #data;
   #client;
@@ -36498,6 +37176,12 @@ var ZkLoginPublicIdentifier = class ZkLoginPublicIdentifier2 extends PublicKey2 
     else this.#data = Uint8Array.from(value);
     this.#legacyAddress = this.#data.length !== this.#data[0] + 1 + 32;
     if (this.#legacyAddress) this.#data = normalizeZkLoginPublicKeyBytes(this.#data, false);
+  }
+  /**
+  * Whether this identifier resolves to the deprecated legacy address derivation.
+  */
+  get legacyAddress() {
+    return this.#legacyAddress;
   }
   static fromBytes(bytes, { client, address, legacyAddress } = {}) {
     let publicKey;
@@ -36560,7 +37244,7 @@ var ZkLoginPublicIdentifier = class ZkLoginPublicIdentifier2 extends PublicKey2 
   verifyPersonalMessage(message, signature) {
     const parsedSignature = parseSerializedZkLoginSignature(signature);
     return graphqlVerifyZkLoginSignature({
-      address: new ZkLoginPublicIdentifier2(parsedSignature.publicKey).toSuiAddress(),
+      address: this.toSuiAddress(),
       bytes: toBase64(message),
       signature: parsedSignature.serializedSignature,
       intentScope: "PersonalMessage",
@@ -36573,7 +37257,7 @@ var ZkLoginPublicIdentifier = class ZkLoginPublicIdentifier2 extends PublicKey2 
   verifyTransaction(transaction, signature) {
     const parsedSignature = parseSerializedZkLoginSignature(signature);
     return graphqlVerifyZkLoginSignature({
-      address: new ZkLoginPublicIdentifier2(parsedSignature.publicKey).toSuiAddress(),
+      address: this.toSuiAddress(),
       bytes: toBase64(transaction),
       signature: parsedSignature.serializedSignature,
       intentScope: "TransactionData",
@@ -36638,7 +37322,7 @@ function parseSerializedZkLoginSignature(signature) {
   };
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/signature.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/signature.mjs
 function toSerializedSignature({ signature, signatureScheme, publicKey }) {
   if (!publicKey) throw new Error("`publicKey` is required");
   const pubKeyBytes = publicKey.toRawBytes();
@@ -36667,13 +37351,355 @@ function parseSerializedSignature(serializedSignature) {
     case "ED25519":
     case "Secp256k1":
     case "Secp256r1":
+    case "MLDSA65":
       return parseSerializedKeypairSignature(serializedSignature);
     default:
       throw new Error("Unsupported signature scheme");
   }
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/keypair.mjs
+// node_modules/.pnpm/@scure+base@2.5.1/node_modules/@scure/base/index.js
+var freeze = (fn) => Object.freeze(fn());
+function isBytes5(a) {
+  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+}
+function abytes4(b) {
+  if (!isBytes5(b))
+    throw new TypeError("Uint8Array expected");
+}
+function isArrayOf(isString, arr) {
+  if (!Array.isArray(arr))
+    return false;
+  if (arr.length === 0)
+    return true;
+  if (isString) {
+    return arr.every((item) => typeof item === "string");
+  } else {
+    return arr.every((item) => Number.isSafeInteger(item));
+  }
+}
+function afn(input) {
+  if (typeof input !== "function")
+    throw new TypeError("function expected");
+  return true;
+}
+function astr(label, input) {
+  if (typeof input !== "string")
+    throw new TypeError(`${label}: string expected`);
+  return true;
+}
+function anumber4(n, title = "number") {
+  if (typeof n !== "number")
+    throw new TypeError(`${title}: expected number, got ${typeof n}`);
+  if (!Number.isSafeInteger(n))
+    throw new RangeError(`${title}: expected safe integer, got ${n}`);
+}
+function anumArr(label, input) {
+  if (!isArrayOf(false, input))
+    throw new TypeError(`${label}: array of numbers expected`);
+}
+var powers = /* @__PURE__ */ (() => {
+  let res = [];
+  for (let i = 0; i < 40; i++)
+    res.push(2 ** i);
+  return res;
+})();
+function u8ToNumArr(u82, len = u82.length) {
+  const res = new Array(len);
+  for (let i = 0; i < len; i++)
+    res[i] = u82[i];
+  return res;
+}
+var asciiDecoder = /* @__PURE__ */ (() => {
+  try {
+    const decoder2 = new TextDecoder();
+    return decoder2.decode(Uint8Array.of(65, 48, 43, 127)) === "A0+\x7F" ? decoder2 : void 0;
+  } catch (e) {
+    return void 0;
+  }
+})();
+var B2S_CHUNK = 8192;
+function charcodesToString(codes) {
+  const len = codes.length;
+  if (asciiDecoder !== void 0 && len >= 12)
+    return asciiDecoder.decode(codes);
+  if (len <= B2S_CHUNK)
+    return String.fromCharCode.apply(null, codes);
+  let res = "";
+  for (let i = 0; i < len; i += B2S_CHUNK)
+    res += String.fromCharCode.apply(null, codes.subarray(i, i + B2S_CHUNK));
+  return res;
+}
+function radix2(bits) {
+  anumber4(bits);
+  if (bits <= 0 || bits > 8)
+    throw new RangeError("radix2: bits should be in (0..8]");
+  const mask = powers[bits] - 1;
+  return {
+    encode: (bytes) => {
+      abytes4(bytes);
+      const len = bytes.length;
+      const res = new Uint8Array(Math.ceil(len * 8 / bits));
+      let carry = 0;
+      let pos = 0;
+      let j = 0;
+      for (let i = 0; i < len; ) {
+        if (i + 2 < len) {
+          carry = carry << 24 | bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+          pos += 24;
+          i += 3;
+        } else {
+          carry = (carry << 8 | bytes[i]) & 65535;
+          pos += 8;
+          i++;
+        }
+        for (; ; ) {
+          pos -= bits;
+          res[j++] = carry >> pos & mask;
+          if (pos < bits)
+            break;
+        }
+      }
+      if (pos > 0)
+        res[j] = carry << bits - pos & mask;
+      return res;
+    },
+    decode: (digits) => {
+      const len = digits.length;
+      const res = new Uint8Array(Math.floor(len * bits / 8));
+      let carry = 0;
+      let pos = 0;
+      let j = 0;
+      for (let i = 0; i < len; i++) {
+        carry = (carry << bits | digits[i]) & 65535;
+        pos += bits;
+        for (; pos >= 8; pos -= 8)
+          res[j++] = carry >> pos - 8 & 255;
+      }
+      carry = carry << 8 - pos & 255;
+      if (pos >= bits)
+        throw new Error("Excess padding");
+      if (carry > 0)
+        throw new Error(`Non-zero padding: ${carry}`);
+      return res;
+    }
+  };
+}
+function alphabet(letters, aliases) {
+  const len = letters.length;
+  if (len > 128)
+    throw new Error("alphabet: max 128 letters");
+  const encTable = new Uint8Array(len);
+  const decTable = new Int8Array(128).fill(-1);
+  for (let i = 0; i < len; i++) {
+    const code = letters.charCodeAt(i);
+    if (letters.codePointAt(i) !== code || code > 127)
+      throw new Error("alphabet: single-char ASCII letters only");
+    encTable[i] = code;
+    decTable[code] = i;
+  }
+  if (aliases !== void 0) {
+    for (const alias of Object.keys(aliases)) {
+      const code = alias.charCodeAt(0);
+      const target = decTable[aliases[alias].charCodeAt(0)];
+      if (alias.length !== 1 || code > 127 || target === void 0 || target === -1)
+        throw new Error(`alphabet: invalid alias ${alias}`);
+      decTable[code] = target;
+    }
+  }
+  return {
+    encode: (digits) => {
+      const codes = new Uint8Array(digits.length);
+      for (let i = 0; i < digits.length; i++) {
+        const d = digits[i];
+        const code = encTable[d];
+        if (code === void 0)
+          throw new Error(`alphabet.encode: invalid digit ${d}`);
+        codes[i] = code;
+      }
+      return charcodesToString(codes);
+    },
+    decode: (input) => {
+      astr("decode", input);
+      const slen = input.length;
+      const digits = new Uint8Array(slen);
+      for (let i = 0; i < slen; i++) {
+        const code = input.charCodeAt(i);
+        const digit = code < 128 ? decTable[code] : -1;
+        if (digit === -1)
+          throw new Error(`Unknown letter "${input[i]}". Allowed: ${letters}`);
+        digits[i] = digit;
+      }
+      return digits;
+    }
+  };
+}
+function unsafeWrapper(fn) {
+  afn(fn);
+  return function(...args) {
+    try {
+      return fn.apply(null, args);
+    } catch (e) {
+    }
+  };
+}
+var BECH_ALPHABET = /* @__PURE__ */ alphabet("qpzry9x8gf2tvdw0s3jn54khce6mua7l");
+var BECH_UPPERCASE_PRINTABLE = /^[\x21-\x60\x7b-\x7e]+$/;
+function assertBech32Printable(label, value) {
+  for (let i = 0; i < value.length; i++) {
+    const c = value.charCodeAt(i);
+    if (c < 33 || c > 126)
+      throw new Error(`${label}: printable ASCII expected`);
+  }
+}
+function wordsToU8(words) {
+  const len = words.length;
+  const res = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    const w = words[i];
+    if (w < 0 || w >= 32)
+      throw new Error(`alphabet.encode: invalid digit ${w}`);
+    res[i] = w;
+  }
+  return res;
+}
+var POLYMOD_GENERATORS = [996825010, 642813549, 513874426, 1027748829, 705979059];
+function bech32Polymod(pre) {
+  const b = pre >> 25;
+  let chk = (pre & 33554431) << 5;
+  for (let i = 0; i < POLYMOD_GENERATORS.length; i++) {
+    if ((b >> i & 1) === 1)
+      chk ^= POLYMOD_GENERATORS[i];
+  }
+  return chk;
+}
+function bechChecksum(prefix, words, encodingConst = 1) {
+  const len = prefix.length;
+  let chk = 1;
+  for (let i = 0; i < len; i++) {
+    const c = prefix.charCodeAt(i);
+    if (c < 33 || c > 126)
+      throw new Error(`Invalid prefix (${prefix})`);
+    chk = bech32Polymod(chk) ^ c >> 5;
+  }
+  chk = bech32Polymod(chk);
+  for (let i = 0; i < len; i++)
+    chk = bech32Polymod(chk) ^ prefix.charCodeAt(i) & 31;
+  for (let v of words)
+    chk = bech32Polymod(chk) ^ v;
+  for (let i = 0; i < 6; i++)
+    chk = bech32Polymod(chk);
+  chk ^= encodingConst;
+  const sum = new Uint8Array(6);
+  for (let i = 0; i < 6; i++)
+    sum[i] = chk >>> 5 * (5 - i) & 31;
+  return BECH_ALPHABET.encode(sum);
+}
+function genBech32(encoding) {
+  const ENCODING_CONST = encoding === "bech32" ? 1 : 734539939;
+  const _words = radix2(5);
+  const toWords = (from) => {
+    abytes4(from);
+    const len = from.length;
+    const res = new Array(Math.ceil(len * 8 / 5));
+    let carry = 0;
+    let pos = 0;
+    let j = 0;
+    for (let i = 0; i < len; i++) {
+      carry = carry << 8 | from[i];
+      pos += 8;
+      for (; pos >= 5; pos -= 5)
+        res[j++] = carry >> pos - 5 & 31;
+    }
+    if (pos > 0)
+      res[j] = carry << 5 - pos & 31;
+    return res;
+  };
+  const fromWords = (to) => {
+    anumArr("radix2.decode", to);
+    const len = to.length;
+    const digits = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      const w = to[i];
+      if (w < 0 || w >= 32)
+        throw new Error(`convertRadix2: invalid word=${w}`);
+      digits[i] = w;
+    }
+    return _words.decode(digits);
+  };
+  const fromWordsUnsafe = unsafeWrapper(fromWords);
+  function encode3(prefix, words, limit = 90) {
+    astr("bech32.encode prefix", prefix);
+    if (limit !== false)
+      anumber4(limit, "limit");
+    if (isBytes5(words))
+      words = u8ToNumArr(words);
+    anumArr("bech32.encode", words);
+    const plen = prefix.length;
+    if (plen === 0)
+      throw new TypeError(`Invalid prefix length ${plen}`);
+    const actualLength = plen + 7 + words.length;
+    if (limit !== false && actualLength > limit)
+      throw new TypeError(`Length ${actualLength} exceeds limit ${limit}`);
+    assertBech32Printable("bech32.encode prefix", prefix);
+    const lowered = prefix.toLowerCase();
+    const sum = bechChecksum(lowered, words, ENCODING_CONST);
+    return `${lowered}1${BECH_ALPHABET.encode(wordsToU8(words))}${sum}`;
+  }
+  function decode3(str, limit = 90) {
+    astr("bech32.decode input", str);
+    if (limit !== false)
+      anumber4(limit, "limit");
+    const slen = str.length;
+    if (slen < 8 || limit !== false && slen > limit)
+      throw new TypeError(`invalid string length ${slen}, expected (8..${limit})`);
+    const lowered = str.toLowerCase();
+    if (str !== lowered) {
+      if (!BECH_UPPERCASE_PRINTABLE.test(str)) {
+        assertBech32Printable("bech32.decode input", str);
+        throw new Error(`mixed-case string not allowed`);
+      }
+    }
+    const sepIndex = lowered.lastIndexOf("1");
+    if (sepIndex === 0 || sepIndex === -1)
+      throw new Error(`invalid separator "1"`);
+    const prefix = lowered.slice(0, sepIndex);
+    const data = lowered.slice(sepIndex + 1);
+    if (data.length < 6)
+      throw new Error("invalid data length");
+    const digits = BECH_ALPHABET.decode(data);
+    const words = u8ToNumArr(digits, digits.length - 6);
+    const sum = bechChecksum(prefix, words, ENCODING_CONST);
+    if (!data.endsWith(sum))
+      throw new Error(`Invalid checksum in ${str}`);
+    return { prefix, words };
+  }
+  const decodeUnsafe = unsafeWrapper(decode3);
+  function decodeToBytes(str, limit = 90) {
+    const { prefix, words } = decode3(str, limit);
+    return {
+      prefix,
+      words,
+      bytes: fromWords(words)
+    };
+  }
+  function encodeFromBytes(prefix, bytes) {
+    return encode3(prefix, toWords(bytes));
+  }
+  return {
+    encode: encode3,
+    decode: decode3,
+    encodeFromBytes,
+    decodeToBytes,
+    decodeUnsafe,
+    fromWords,
+    fromWordsUnsafe,
+    toWords
+  };
+}
+var bech32 = /* @__PURE__ */ freeze(() => genBech32("bech32"));
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/keypair.mjs
 var PRIVATE_KEY_SIZE = 32;
 var SUI_PRIVATE_KEY_PREFIX = "suiprivkey";
 var Signer = class {
@@ -36746,45 +37772,50 @@ function encodeSuiPrivateKey(bytes, scheme) {
   return bech32.encode(SUI_PRIVATE_KEY_PREFIX, bech32.toWords(privKeyBytes));
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/ed25519/ed25519-hd-key.mjs
-var ED25519_CURVE = "ed25519 seed";
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/cryptography/slip10.mjs
+var ED25519_SLIP10_MASTER_KEY = "ed25519 seed";
 var HARDENED_OFFSET = 2147483648;
-var pathRegex = /* @__PURE__ */ new RegExp("^m(\\/[0-9]+')+$");
-var replaceDerive = (val) => val.replace("'", "");
-var getMasterKeyFromSeed = (seed) => {
-  const I = hmac.create(sha512, new TextEncoder().encode(ED25519_CURVE)).update(fromHex(seed)).digest();
-  return {
-    key: I.slice(0, 32),
-    chainCode: I.slice(32)
-  };
+var MIN_SEED_LENGTH = 16;
+var MAX_SEED_LENGTH = 64;
+var pathRegex = /^m(\/(0|[1-9][0-9]*)')+$/;
+var getMasterKeyFromSeed = (masterKey, seed) => {
+  return split(hmac2(sha512, new TextEncoder().encode(masterKey), seed));
 };
 var CKDPriv = ({ key, chainCode }, index) => {
-  const indexBuffer = /* @__PURE__ */ new ArrayBuffer(4);
-  new DataView(indexBuffer).setUint32(0, index);
-  const data = new Uint8Array(1 + key.length + indexBuffer.byteLength);
-  data.set(new Uint8Array(1).fill(0));
+  const data = new Uint8Array(1 + key.length + 4);
   data.set(key, 1);
-  data.set(new Uint8Array(indexBuffer, 0, indexBuffer.byteLength), key.length + 1);
-  const I = hmac.create(sha512, chainCode).update(data).digest();
-  return {
+  new DataView(data.buffer).setUint32(1 + key.length, index);
+  const I = hmac2(sha512, chainCode, data);
+  data.fill(0);
+  return split(I);
+};
+var split = (I) => {
+  const node = {
     key: I.slice(0, 32),
     chainCode: I.slice(32)
   };
+  I.fill(0);
+  return node;
 };
-var isValidPath = (path2) => {
-  if (!pathRegex.test(path2)) return false;
-  return !path2.split("/").slice(1).map(replaceDerive).some(isNaN);
+var wipe = ({ key, chainCode }) => {
+  key.fill(0);
+  chainCode.fill(0);
 };
-var derivePath = (path2, seed, offset = HARDENED_OFFSET) => {
-  if (!isValidPath(path2)) throw new Error("Invalid derivation path");
-  const { key, chainCode } = getMasterKeyFromSeed(seed);
-  return path2.split("/").slice(1).map(replaceDerive).map((el) => parseInt(el, 10)).reduce((parentKeys, segment) => CKDPriv(parentKeys, segment + offset), {
-    key,
-    chainCode
-  });
+var derivePath = (masterKey, path2, seed) => {
+  if (!pathRegex.test(path2)) throw new Error("Invalid derivation path");
+  if (seed.length < MIN_SEED_LENGTH || seed.length > MAX_SEED_LENGTH) throw new Error(`Invalid seed length: expected ${MIN_SEED_LENGTH} to ${MAX_SEED_LENGTH} bytes`);
+  const segments = path2.split("/").slice(1).map((el) => parseInt(el.slice(0, -1), 10));
+  if (segments.some((segment) => segment >= HARDENED_OFFSET)) throw new Error("Invalid derivation path");
+  let node = getMasterKeyFromSeed(masterKey, seed);
+  for (const segment of segments) {
+    const child = CKDPriv(node, (segment | HARDENED_OFFSET) >>> 0);
+    wipe(node);
+    node = child;
+  }
+  return node;
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/ed25519/keypair.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/ed25519/keypair.mjs
 var DEFAULT_ED25519_DERIVATION_PATH = "m/44'/784'/0'/0'/0'";
 var Ed25519Keypair = class Ed25519Keypair2 extends Keypair {
   /**
@@ -36878,10 +37909,7 @@ var Ed25519Keypair = class Ed25519Keypair2 extends Keypair {
   * be compliant to SLIP-0010 in form m/44'/784'/{account_index}'/{change_index}'/{address_index}'.
   */
   static deriveKeypair(mnemonics, path2) {
-    if (path2 == null) path2 = DEFAULT_ED25519_DERIVATION_PATH;
-    if (!isValidHardenedPath(path2)) throw new Error("Invalid derivation path");
-    const { key } = derivePath(path2, mnemonicToSeedHex(mnemonics));
-    return Ed25519Keypair2.fromSecretKey(key);
+    return Ed25519Keypair2.deriveKeypairFromSeed(mnemonicToSeed(mnemonics), path2);
   }
   /**
   * Derive Ed25519 keypair from mnemonicSeed and path.
@@ -36894,8 +37922,8 @@ var Ed25519Keypair = class Ed25519Keypair2 extends Keypair {
   static deriveKeypairFromSeed(seed, path2) {
     if (path2 == null) path2 = DEFAULT_ED25519_DERIVATION_PATH;
     if (!isValidHardenedPath(path2)) throw new Error("Invalid derivation path");
-    const seedHex = typeof seed === "string" ? seed : toHex(seed);
-    const { key } = derivePath(path2, seedHex);
+    const { key, chainCode } = derivePath(ED25519_SLIP10_MASTER_KEY, path2, typeof seed === "string" ? fromHex(seed) : seed);
+    chainCode.fill(0);
     return Ed25519Keypair2.fromSecretKey(key);
   }
 };
@@ -36937,7 +37965,7 @@ var KNOWN_SEAL_SERVERS_TESTNET = {
   "natsai": "0x3c93ec1474454e1b47cf485a4e5361a5878d722b9492daf10ef626a76adc3dad"
 };
 function wasHome(env = process.env) {
-  return env.WAS_HOME ?? join2(homedir(), ".walrus-agent-stack");
+  return env.WAS_HOME ?? join(homedir(), ".walrus-agent-stack");
 }
 function parseEnvFile(text) {
   const out = {};
@@ -36954,7 +37982,7 @@ function parseEnvFile(text) {
 }
 function bootstrapConfig(env = process.env) {
   const home = wasHome(env);
-  const configFile = join2(home, "config.env");
+  const configFile = join(home, "config.env");
   const fromFile = existsSync(configFile) ? parseEnvFile(readFileSync(configFile, "utf-8")) : {};
   const merged = { ...fromFile };
   for (const [k, v] of Object.entries(env)) if (v !== void 0) merged[k] = v;
@@ -36993,7 +38021,7 @@ function bootstrapConfig(env = process.env) {
     sealServers: merged.SEAL_SERVERS ? merged.SEAL_SERVERS.split(",").filter(Boolean) : network === "testnet" ? [KNOWN_SEAL_SERVERS_TESTNET["mysten-testnet-1"], KNOWN_SEAL_SERVERS_TESTNET["mysten-testnet-2"]] : [],
     rpcUrls: (merged.SUI_RPC_URLS ?? (network === "mainnet" ? DEFAULT_RPC_MAINNET : DEFAULT_RPC_TESTNET)).split(","),
     home,
-    logDir: merged.LOG_DIR ?? join2(home, "log"),
+    logDir: merged.LOG_DIR ?? join(home, "log"),
     walrusPublisherUrl: merged.WALRUS_PUBLISHER_URL ?? (network === "mainnet" ? DEFAULT_WALRUS_PUBLISHER_MAINNET : DEFAULT_WALRUS_PUBLISHER_TESTNET),
     walrusAggregatorUrl: merged.WALRUS_AGGREGATOR_URL ?? (network === "mainnet" ? DEFAULT_WALRUS_AGGREGATOR_MAINNET : DEFAULT_WALRUS_AGGREGATOR_TESTNET),
     walrusStorageEpochs: merged.WALRUS_STORAGE_EPOCHS ? Number(merged.WALRUS_STORAGE_EPOCHS) : 30
@@ -37004,94 +38032,134 @@ function loadConfig(env = process.env) {
   return bootstrapConfig(env).config;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/cache.mjs
-var ClientCache = class ClientCache2 {
-  #prefix;
-  #cache;
-  constructor({ prefix, cache } = {}) {
-    this.#prefix = prefix ?? [];
-    this.#cache = cache ?? /* @__PURE__ */ new Map();
-  }
-  read(key, load) {
-    const cacheKey = [this.#prefix, ...key].join(":");
-    if (this.#cache.has(cacheKey)) return this.#cache.get(cacheKey);
-    const result = load();
-    this.#cache.set(cacheKey, result);
-    if (typeof result === "object" && result !== null && "then" in result) return Promise.resolve(result).then((v) => {
-      this.#cache.set(cacheKey, v);
-      return v;
-    }).catch((err) => {
-      this.#cache.delete(cacheKey);
-      throw err;
-    });
-    return result;
-  }
-  readSync(key, load) {
-    const cacheKey = [this.#prefix, ...key].join(":");
-    if (this.#cache.has(cacheKey)) return this.#cache.get(cacheKey);
-    const result = load();
-    this.#cache.set(cacheKey, result);
-    return result;
-  }
-  clear(prefix) {
-    const prefixKey = [...this.#prefix, ...prefix ?? []].join(":");
-    if (!prefixKey) {
-      this.#cache.clear();
-      return;
-    }
-    for (const key of this.#cache.keys()) if (key.startsWith(prefixKey)) this.#cache.delete(key);
-  }
-  scope(prefix) {
-    return new ClientCache2({
-      prefix: [...this.#prefix, ...Array.isArray(prefix) ? prefix : [prefix]],
-      cache: this.#cache
-    });
-  }
-};
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/protocol-version.mjs
+var CLIENT_PROTOCOL_VERSION_HEADER = "x-sui-client-protocol-version";
+var MAX_PROTOCOL_VERSION = 141;
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/client.mjs
-var BaseClient = class {
-  constructor({ network, base, cache = base?.cache ?? new ClientCache() }) {
-    this.network = network;
-    this.base = base ?? this;
-    this.cache = cache;
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/transport.mjs
+var import_runtime_rpc = __toESM(require_commonjs2(), 1);
+var import_grpcweb_transport = __toESM(require_commonjs3(), 1);
+var MESSAGE_DECODED = /* @__PURE__ */ Symbol.for("@mysten/sui/grpc/decoded-status-message");
+function decodeGrpcStatusMessage(message) {
+  if (!message.includes("%")) return message;
+  try {
+    return decodeURIComponent(message);
+  } catch {
+    return message;
   }
-  $extend(...registrations) {
-    const extensions = Object.fromEntries(registrations.map((registration) => {
-      return [registration.name, registration.register(this)];
-    }));
-    const methodCache = /* @__PURE__ */ new Map();
-    return new Proxy(this, { get(target, prop, receiver) {
-      if (typeof prop === "string" && prop in extensions) return extensions[prop];
-      const value = Reflect.get(target, prop, receiver);
-      if (typeof value === "function") {
-        if (prop === "$extend") return value.bind(receiver);
-        if (!methodCache.has(prop)) methodCache.set(prop, value.bind(target));
-        return methodCache.get(prop);
+}
+function markStatusMessageRead(error51) {
+  if (MESSAGE_DECODED in error51) return false;
+  Object.defineProperty(error51, MESSAGE_DECODED, {
+    value: true,
+    configurable: true
+  });
+  return true;
+}
+function decodeStatusMessageOnce(error51) {
+  if (markStatusMessageRead(error51)) error51.message = decodeGrpcStatusMessage(error51.message);
+}
+function hasDecodedStatusMessage(error51) {
+  return MESSAGE_DECODED in error51;
+}
+function readProperty(value, key) {
+  if (typeof value !== "object" || value === null) return void 0;
+  try {
+    return value[key];
+  } catch {
+    return;
+  }
+}
+function abortStatus(reason) {
+  const code = readProperty(reason, "code");
+  if (typeof code === "string" && typeof import_grpcweb_transport.GrpcStatusCode[code] === "number") return code;
+  return readProperty(reason, "name") === "TimeoutError" ? import_grpcweb_transport.GrpcStatusCode[import_grpcweb_transport.GrpcStatusCode.DEADLINE_EXCEEDED] : import_grpcweb_transport.GrpcStatusCode[import_grpcweb_transport.GrpcStatusCode.CANCELLED];
+}
+function isAbortReasonText(message, reason) {
+  if (typeof reason === "string") return message === reason;
+  const reasonMessage = readProperty(reason, "message");
+  return typeof reasonMessage === "string" && message === reasonMessage;
+}
+function normalizeGrpcError(error51, signal) {
+  try {
+    normalize2(error51, signal);
+  } catch {
+  }
+}
+function normalize2(error51, signal) {
+  if (!(error51 instanceof import_runtime_rpc.RpcError)) return;
+  if (signal?.aborted && (error51.code === import_grpcweb_transport.GrpcStatusCode[import_grpcweb_transport.GrpcStatusCode.INTERNAL] || error51.code === import_grpcweb_transport.GrpcStatusCode[import_grpcweb_transport.GrpcStatusCode.CANCELLED])) {
+    error51.code = abortStatus(signal.reason);
+    if (isAbortReasonText(error51.message, signal.reason)) markStatusMessageRead(error51);
+    else decodeStatusMessageOnce(error51);
+    return;
+  }
+  decodeStatusMessageOnce(error51);
+}
+function normalizeRejections(promises, signal) {
+  for (const promise2 of promises) promise2.then(void 0, (error51) => normalizeGrpcError(error51, signal));
+}
+var GrpcWebFetchTransport$1 = class extends import_grpcweb_transport.GrpcWebFetchTransport {
+  constructor(options) {
+    super({
+      ...options,
+      meta: {
+        [CLIENT_PROTOCOL_VERSION_HEADER]: String(MAX_PROTOCOL_VERSION),
+        ...options.meta
       }
-      return value;
-    } });
+    });
+  }
+  unary(method, input, options) {
+    const call = super.unary(method, input, options);
+    normalizeRejections([
+      call.headers,
+      call.response,
+      call.status,
+      call.trailers
+    ], options.abort);
+    return call;
+  }
+  serverStreaming(method, input, options) {
+    const call = super.serverStreaming(method, input, options);
+    call.responses.onError((error51) => normalizeGrpcError(error51, options.abort));
+    normalizeRejections([
+      call.headers,
+      call.status,
+      call.trailers
+    ], options.abort);
+    return call;
   }
 };
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/dynamic-fields.mjs
-function deriveDynamicFieldID(parentId, typeTag, key) {
-  const address = suiBcs.Address.serialize(parentId).toBytes();
-  const tag2 = suiBcs.TypeTag.serialize(typeTag).toBytes();
-  const keyLength = suiBcs.u64().serialize(key.length).toBytes();
-  const hash2 = blake2b.create({ dkLen: 32 });
-  hash2.update(new Uint8Array([240]));
-  hash2.update(address);
-  hash2.update(keyLength);
-  hash2.update(key);
-  hash2.update(tag2);
-  return `0x${toHex(hash2.digest().slice(0, 32))}`;
+function withClientProtocolVersion(transport) {
+  return {
+    mergeOptions(options) {
+      const merged = transport.mergeOptions(options);
+      return {
+        ...merged,
+        meta: {
+          [CLIENT_PROTOCOL_VERSION_HEADER]: String(MAX_PROTOCOL_VERSION),
+          ...merged.meta
+        }
+      };
+    },
+    unary: transport.unary.bind(transport),
+    serverStreaming: transport.serverStreaming.bind(transport),
+    clientStreaming: transport.clientStreaming.bind(transport),
+    duplex: transport.duplex.bind(transport)
+  };
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/version.mjs
-var PACKAGE_VERSION = "2.16.3";
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/move-registry.mjs
+var isValidNamedType = (type) => {
+  const splitType = type.split(/::|<|>|,/);
+  for (const t of splitType) if (t.includes(NAME_SEPARATOR) && !isValidNamedPackage(t)) return false;
+  return isValidStructTag(type);
+};
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/mvr.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/version.mjs
+var PACKAGE_VERSION = "2.39.1";
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/mvr.mjs
 var NAME_SEPARATOR2 = "/";
 var MVR_API_HEADER = { "Mvr-Source": `@mysten/sui@${PACKAGE_VERSION}` };
 var MvrClient = class {
@@ -37117,7 +38185,7 @@ var MvrClient = class {
         return packages.map((pkg) => resolved[pkg] ?? /* @__PURE__ */ new Error(`Failed to resolve package: ${pkg}`));
       });
       const overrides = this.#overrides?.packages;
-      if (overrides) for (const [pkg, id] of Object.entries(overrides)) loader.prime(pkg, id);
+      if (overrides) for (const [pkg, id2] of Object.entries(overrides)) loader.prime(pkg, id2);
       return loader;
     });
   }
@@ -37129,7 +38197,7 @@ var MvrClient = class {
         return types.map((type) => resolved[type] ?? /* @__PURE__ */ new Error(`Failed to resolve type: ${type}`));
       });
       const overrides = this.#overrides?.types;
-      if (overrides) for (const [type, id] of Object.entries(overrides)) loader.prime(type, id);
+      if (overrides) for (const [type, id2] of Object.entries(overrides)) loader.prime(type, id2);
       return loader;
     });
   }
@@ -37179,14 +38247,16 @@ var MvrClient = class {
     }
     return response.json();
   }
-  async resolvePackage({ package: name }) {
+  async resolvePackage({ package: name, signal }) {
+    signal?.throwIfAborted();
     if (!hasMvrName(name)) return { package: name };
-    return { package: await this.#mvrPackageDataLoader.load(name) };
+    return { package: await raceSignal(this.#mvrPackageDataLoader.load(name), signal) };
   }
-  async resolveType({ type }) {
+  async resolveType({ type, signal }) {
+    signal?.throwIfAborted();
     if (!hasMvrName(type)) return { type };
     const mvrTypes = [...extractMvrTypes(type)];
-    const resolvedTypes = await this.#mvrTypeDataLoader.loadMany(mvrTypes);
+    const resolvedTypes = await raceSignal(this.#mvrTypeDataLoader.loadMany(mvrTypes), signal);
     const typeMap = {};
     for (let i = 0; i < mvrTypes.length; i++) {
       const resolvedType = resolvedTypes[i];
@@ -37195,11 +38265,12 @@ var MvrClient = class {
     }
     return { type: replaceMvrNames(type, typeMap) };
   }
-  async resolve({ types = [], packages = [] }) {
+  async resolve({ types = [], packages = [], signal }) {
+    signal?.throwIfAborted();
     const mvrTypes = /* @__PURE__ */ new Set();
     for (const type of types ?? []) extractMvrTypes(type, mvrTypes);
     const typesArray = [...mvrTypes];
-    const [resolvedTypes, resolvedPackages] = await Promise.all([typesArray.length > 0 ? this.#mvrTypeDataLoader.loadMany(typesArray) : [], packages.length > 0 ? this.#mvrPackageDataLoader.loadMany(packages) : []]);
+    const [resolvedTypes, resolvedPackages] = await raceSignal(Promise.all([typesArray.length > 0 ? this.#mvrTypeDataLoader.loadMany(typesArray) : [], packages.length > 0 ? this.#mvrPackageDataLoader.loadMany(packages) : []]), signal);
     const typeMap = { ...this.#overrides?.types };
     for (const [i, type] of typesArray.entries()) {
       const resolvedType = resolvedTypes[i];
@@ -37221,9 +38292,9 @@ var MvrClient = class {
   }
 };
 function validateOverrides(overrides) {
-  if (overrides?.packages) for (const [pkg, id] of Object.entries(overrides.packages)) {
+  if (overrides?.packages) for (const [pkg, id2] of Object.entries(overrides.packages)) {
     if (!isValidNamedPackage(pkg)) throw new Error(`Invalid package name: ${pkg}`);
-    if (!isValidSuiAddress(normalizeSuiAddress(id))) throw new Error(`Invalid package ID: ${id}`);
+    if (!isValidSuiAddress(normalizeSuiAddress(id2))) throw new Error(`Invalid package ID: ${id2}`);
   }
   if (overrides?.types) for (const [type, val] of Object.entries(overrides.types)) {
     if (parseStructTag(type).typeParams.length > 0) throw new Error("Type overrides must be first-level only. If you want to supply generic types, just pass each type individually.");
@@ -37251,6 +38322,17 @@ function replaceMvrNames(tag2, typeCache) {
 }
 function hasMvrName(nameOrType) {
   return nameOrType.includes(NAME_SEPARATOR2) || nameOrType.includes("@") || nameOrType.includes(".sui");
+}
+function raceSignal(promise2, signal) {
+  if (!signal) return promise2;
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise2.then(resolve, reject).finally(() => {
+      signal.removeEventListener("abort", onAbort);
+    });
+  });
 }
 function isStructTag(type) {
   return typeof type === "object" && "address" in type && "module" in type && "name" in type && "typeParams" in type;
@@ -37318,7 +38400,91 @@ function getNamesFromTypeList(types) {
   return names;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/core.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/cache.mjs
+var ClientCache = class ClientCache2 {
+  #prefix;
+  #cache;
+  constructor({ prefix, cache } = {}) {
+    this.#prefix = prefix ?? [];
+    this.#cache = cache ?? /* @__PURE__ */ new Map();
+  }
+  read(key, load) {
+    const cacheKey = [this.#prefix, ...key].join(":");
+    if (this.#cache.has(cacheKey)) return this.#cache.get(cacheKey);
+    const result = load();
+    this.#cache.set(cacheKey, result);
+    if (typeof result === "object" && result !== null && "then" in result) return Promise.resolve(result).then((v) => {
+      this.#cache.set(cacheKey, v);
+      return v;
+    }).catch((err) => {
+      this.#cache.delete(cacheKey);
+      throw err;
+    });
+    return result;
+  }
+  readSync(key, load) {
+    const cacheKey = [this.#prefix, ...key].join(":");
+    if (this.#cache.has(cacheKey)) return this.#cache.get(cacheKey);
+    const result = load();
+    this.#cache.set(cacheKey, result);
+    return result;
+  }
+  clear(prefix) {
+    const prefixKey = [...this.#prefix, ...prefix ?? []].join(":");
+    if (!prefixKey) {
+      this.#cache.clear();
+      return;
+    }
+    for (const key of this.#cache.keys()) if (key.startsWith(prefixKey)) this.#cache.delete(key);
+  }
+  scope(prefix) {
+    return new ClientCache2({
+      prefix: [...this.#prefix, ...Array.isArray(prefix) ? prefix : [prefix]],
+      cache: this.#cache
+    });
+  }
+};
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/client.mjs
+var BaseClient = class {
+  constructor({ network, base, cache = base?.cache ?? new ClientCache() }) {
+    this.network = network;
+    this.base = base ?? this;
+    this.cache = cache;
+  }
+  $extend(...registrations) {
+    const extensions = Object.fromEntries(registrations.map((registration) => {
+      return [registration.name, registration.register(this)];
+    }));
+    const methodCache = /* @__PURE__ */ new Map();
+    return new Proxy(this, { get(target, prop, receiver) {
+      if (typeof prop === "string" && prop in extensions) return extensions[prop];
+      const value = Reflect.get(target, prop, receiver);
+      if (typeof value === "function") {
+        if (prop === "$extend") return value.bind(receiver);
+        if (!methodCache.has(prop)) methodCache.set(prop, value.bind(target));
+        return methodCache.get(prop);
+      }
+      return value;
+    } });
+  }
+};
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/dynamic-fields.mjs
+function deriveDynamicFieldID(parentId, typeTag, key) {
+  const address = suiBcs.Address.serialize(parentId).toBytes();
+  const tag2 = suiBcs.TypeTag.serialize(typeTag).toBytes();
+  const keyLength = suiBcs.u64().serialize(key.length).toBytes();
+  const hash2 = blake2b.create({ dkLen: 32 });
+  hash2.update(new Uint8Array([240]));
+  hash2.update(address);
+  hash2.update(keyLength);
+  hash2.update(key);
+  hash2.update(tag2);
+  return `0x${toHex(hash2.digest().slice(0, 32))}`;
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/core.mjs
 var DEFAULT_MVR_URLS = {
   mainnet: "https://mainnet.mvr.mystenlabs.com",
   testnet: "https://testnet.mvr.mystenlabs.com"
@@ -37345,7 +38511,10 @@ var CoreClient = class extends BaseClient {
     return { object: result };
   }
   async getDynamicField(options) {
-    const normalizedNameType = TypeTagSerializer.parseFromStr((await this.core.mvr.resolveType({ type: options.name.type })).type);
+    const normalizedNameType = TypeTagSerializer.parseFromStr((await this.core.mvr.resolveType({
+      type: options.name.type,
+      signal: options.signal
+    })).type);
     const fieldId = deriveDynamicFieldID(options.parentId, normalizedNameType, options.name.bcs);
     const { objects: [fieldObject] } = await this.getObjects({
       objectIds: [fieldId],
@@ -37381,7 +38550,10 @@ var CoreClient = class extends BaseClient {
     } };
   }
   async getDynamicObjectField(options) {
-    const wrappedType = `0x2::dynamic_object_field::Wrapper<${(await this.core.mvr.resolveType({ type: options.name.type })).type}>`;
+    const wrappedType = `0x2::dynamic_object_field::Wrapper<${(await this.core.mvr.resolveType({
+      type: options.name.type,
+      signal: options.signal
+    })).type}>`;
     const { dynamicField } = await this.getDynamicField({
       parentId: options.parentId,
       name: {
@@ -37449,7 +38621,18 @@ var CoreClient = class extends BaseClient {
   }
 };
 
-// node_modules/.pnpm/valibot@1.4.0_typescript@6.0.3/node_modules/valibot/dist/index.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/constants.mjs
+var MIST_PER_SUI = BigInt(1e9);
+var MOVE_STDLIB_ADDRESS = "0x0000000000000000000000000000000000000000000000000000000000000001";
+var SUI_FRAMEWORK_ADDRESS = "0x0000000000000000000000000000000000000000000000000000000000000002";
+var SUI_CLOCK_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000006";
+var SUI_TYPE_ARG = `${SUI_FRAMEWORK_ADDRESS}::sui::SUI`;
+var SUI_SYSTEM_STATE_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000005";
+var SUI_RANDOM_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000008";
+var SUI_DENY_LIST_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000403";
+var MOCKED_GAS_OBJECT_ID = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff";
+
+// node_modules/.pnpm/valibot@1.6.0_typescript@6.0.3/node_modules/valibot/dist/index.mjs
 var store$4;
 var DEFAULT_CONFIG = {
   lang: void 0,
@@ -37515,21 +38698,9 @@ function _addIssue(context, label, dataset, config$1, other) {
   if (dataset.issues) dataset.issues.push(issue2);
   else dataset.issues = [issue2];
 }
-var _standardCache = /* @__PURE__ */ new WeakMap();
 // @__NO_SIDE_EFFECTS__
-function _getStandardProps(context) {
-  let cached3 = _standardCache.get(context);
-  if (!cached3) {
-    cached3 = {
-      version: 1,
-      vendor: "valibot",
-      validate(value$1) {
-        return context["~run"]({ value: value$1 }, /* @__PURE__ */ getGlobalConfig());
-      }
-    };
-    _standardCache.set(context, cached3);
-  }
-  return cached3;
+function _isSameValueZero(value1, value2) {
+  return value1 === value2 || Number.isNaN(value1) && Number.isNaN(value2);
 }
 // @__NO_SIDE_EFFECTS__
 function _isValidObjectKey(object$1, key) {
@@ -37540,6 +38711,14 @@ function _joinExpects(values$1, separator) {
   const list = [...new Set(values$1)];
   if (list.length > 1) return `(${list.join(` ${separator} `)})`;
   return list[0] ?? "never";
+}
+function _standardSchema(schema) {
+  schema["~standard"] = {
+    version: 1,
+    vendor: "valibot",
+    validate: (value$1) => schema["~run"]({ value: value$1 }, /* @__PURE__ */ getGlobalConfig())
+  };
+  return schema;
 }
 var ValiError = class extends Error {
   /**
@@ -37587,6 +38766,54 @@ function integer2(message$1) {
   };
 }
 // @__NO_SIDE_EFFECTS__
+function maxLength(requirement, message$1) {
+  return {
+    kind: "validation",
+    type: "max_length",
+    reference: maxLength,
+    async: false,
+    expects: `<=${requirement}`,
+    requirement,
+    message: message$1,
+    "~run"(dataset, config$1) {
+      if (dataset.typed && dataset.value.length > this.requirement) _addIssue(this, "length", dataset, config$1, { received: `${dataset.value.length}` });
+      return dataset;
+    }
+  };
+}
+// @__NO_SIDE_EFFECTS__
+function minValue(requirement, message$1) {
+  return {
+    kind: "validation",
+    type: "min_value",
+    reference: minValue,
+    async: false,
+    expects: `>=${requirement instanceof Date ? requirement.toJSON() : /* @__PURE__ */ _stringify(requirement)}`,
+    requirement,
+    message: message$1,
+    "~run"(dataset, config$1) {
+      if (dataset.typed && !(dataset.value >= this.requirement)) _addIssue(this, "value", dataset, config$1, { received: dataset.value instanceof Date ? dataset.value.toJSON() : /* @__PURE__ */ _stringify(dataset.value) });
+      return dataset;
+    }
+  };
+}
+// @__NO_SIDE_EFFECTS__
+function regex(requirement, message$1) {
+  return {
+    kind: "validation",
+    type: "regex",
+    reference: regex,
+    async: false,
+    expects: `${requirement}`,
+    requirement,
+    message: message$1,
+    "~run"(dataset, config$1) {
+      if (dataset.typed && !this.requirement.test(dataset.value)) _addIssue(this, "format", dataset, config$1);
+      return dataset;
+    }
+  };
+}
+// @__NO_SIDE_EFFECTS__
 function transform2(operation) {
   return {
     kind: "transformation",
@@ -37615,7 +38842,7 @@ function is(schema, input) {
 }
 // @__NO_SIDE_EFFECTS__
 function array2(item, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "array",
     reference: array2,
@@ -37623,9 +38850,6 @@ function array2(item, message$1) {
     async: false,
     item,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       const input = dataset.value;
       if (Array.isArray(input)) {
@@ -37659,66 +38883,57 @@ function array2(item, message$1) {
       } else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function bigint4(message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "bigint",
     reference: bigint4,
     expects: "bigint",
     async: false,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (typeof dataset.value === "bigint") dataset.typed = true;
       else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function boolean4(message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "boolean",
     reference: boolean4,
     expects: "boolean",
     async: false,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (typeof dataset.value === "boolean") dataset.typed = true;
       else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function lazy2(getter) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "lazy",
     reference: lazy2,
     expects: "unknown",
     async: false,
     getter,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       return this.getter(dataset.value)["~run"](dataset, config$1);
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function literal2(literal_, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "literal",
     reference: literal2,
@@ -37726,19 +38941,16 @@ function literal2(literal_, message$1) {
     async: false,
     literal: literal_,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
-      if (dataset.value === this.literal) dataset.typed = true;
+      if (/* @__PURE__ */ _isSameValueZero(dataset.value, this.literal)) dataset.typed = true;
       else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function nullable2(wrapped, default_) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "nullable",
     reference: nullable2,
@@ -37746,9 +38958,6 @@ function nullable2(wrapped, default_) {
     async: false,
     wrapped,
     default: default_,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (dataset.value === null) {
         if (this.default !== void 0) dataset.value = /* @__PURE__ */ getDefault(this, dataset, config$1);
@@ -37759,11 +38968,11 @@ function nullable2(wrapped, default_) {
       }
       return this.wrapped["~run"](dataset, config$1);
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function nullish3(wrapped, default_) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "nullish",
     reference: nullish3,
@@ -37771,9 +38980,6 @@ function nullish3(wrapped, default_) {
     async: false,
     wrapped,
     default: default_,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (dataset.value === null || dataset.value === void 0) {
         if (this.default !== void 0) dataset.value = /* @__PURE__ */ getDefault(this, dataset, config$1);
@@ -37784,30 +38990,27 @@ function nullish3(wrapped, default_) {
       }
       return this.wrapped["~run"](dataset, config$1);
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function number4(message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "number",
     reference: number4,
     expects: "number",
     async: false,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (typeof dataset.value === "number" && !isNaN(dataset.value)) dataset.typed = true;
       else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function object3(entries$1, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "object",
     reference: object3,
@@ -37815,9 +39018,6 @@ function object3(entries$1, message$1) {
     async: false,
     entries: entries$1,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       const input = dataset.value;
       if (input && typeof input === "object") {
@@ -37825,8 +39025,9 @@ function object3(entries$1, message$1) {
         dataset.value = {};
         for (const key in this.entries) {
           const valueSchema = this.entries[key];
-          if (key in input || (valueSchema.type === "exact_optional" || valueSchema.type === "optional" || valueSchema.type === "nullish") && valueSchema.default !== void 0) {
-            const value$1 = key in input ? input[key] : /* @__PURE__ */ getDefault(valueSchema);
+          const isKeyPresent = key in input;
+          if (isKeyPresent || (valueSchema.type === "exact_optional" || valueSchema.type === "optional" || valueSchema.type === "nullish") && valueSchema.default !== void 0) {
+            const value$1 = isKeyPresent ? input[key] : /* @__PURE__ */ getDefault(valueSchema);
             const valueDataset = valueSchema["~run"]({ value: value$1 }, config$1);
             if (valueDataset.issues) {
               const pathItem = {
@@ -37868,11 +39069,11 @@ function object3(entries$1, message$1) {
       } else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function optional2(wrapped, default_) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "optional",
     reference: optional2,
@@ -37880,9 +39081,6 @@ function optional2(wrapped, default_) {
     async: false,
     wrapped,
     default: default_,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (dataset.value === void 0) {
         if (this.default !== void 0) dataset.value = /* @__PURE__ */ getDefault(this, dataset, config$1);
@@ -37893,11 +39091,11 @@ function optional2(wrapped, default_) {
       }
       return this.wrapped["~run"](dataset, config$1);
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function picklist(options, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "picklist",
     reference: picklist,
@@ -37905,19 +39103,16 @@ function picklist(options, message$1) {
     async: false,
     options,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (this.options.includes(dataset.value)) dataset.typed = true;
       else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function record2(key, value$1, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "record",
     reference: record2,
@@ -37926,9 +39121,6 @@ function record2(key, value$1, message$1) {
     key,
     value: value$1,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       const input = dataset.value;
       if (input && typeof input === "object") {
@@ -37981,30 +39173,27 @@ function record2(key, value$1, message$1) {
       } else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function string4(message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "string",
     reference: string4,
     expects: "string",
     async: false,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       if (typeof dataset.value === "string") dataset.typed = true;
       else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function tuple2(items, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "tuple",
     reference: tuple2,
@@ -38012,9 +39201,6 @@ function tuple2(items, message$1) {
     async: false,
     items,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       const input = dataset.value;
       if (Array.isArray(input)) {
@@ -38048,7 +39234,7 @@ function tuple2(items, message$1) {
       } else _addIssue(this, "type", dataset, config$1);
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function _subIssues(datasets) {
@@ -38059,17 +39245,14 @@ function _subIssues(datasets) {
 }
 // @__NO_SIDE_EFFECTS__
 function union2(options, message$1) {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "union",
     reference: union2,
-    expects: /* @__PURE__ */ _joinExpects(options.map((option2) => option2.expects), "|"),
+    expects: /* @__PURE__ */ _joinExpects(options.map((option3) => option3.expects), "|"),
     async: false,
     options,
     message: message$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       let validDataset;
       let typedDatasets;
@@ -38094,24 +39277,88 @@ function union2(options, message$1) {
       else _addIssue(this, "type", dataset, config$1, { issues: /* @__PURE__ */ _subIssues(untypedDatasets) });
       return dataset;
     }
-  };
+  });
 }
 // @__NO_SIDE_EFFECTS__
 function unknown2() {
-  return {
+  return _standardSchema({
     kind: "schema",
     type: "unknown",
     reference: unknown2,
     expects: "unknown",
     async: false,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset) {
       dataset.typed = true;
       return dataset;
     }
-  };
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function variant(key, options, message$1) {
+  return _standardSchema({
+    kind: "schema",
+    type: "variant",
+    reference: variant,
+    expects: "Object",
+    async: false,
+    key,
+    options,
+    message: message$1,
+    "~run"(dataset, config$1) {
+      const input = dataset.value;
+      if (input && typeof input === "object") {
+        let outputDataset;
+        let maxDiscriminatorPriority = 0;
+        let invalidDiscriminatorKey = this.key;
+        let expectedDiscriminators = [];
+        const parseOptions = (variant$1, allKeys) => {
+          for (const schema of variant$1.options) {
+            if (schema.type === "variant") parseOptions(schema, new Set(allKeys).add(schema.key));
+            else {
+              let keysAreValid = true;
+              let currentPriority = 0;
+              for (const currentKey of allKeys) {
+                const discriminatorSchema = schema.entries[currentKey];
+                if (currentKey in input ? discriminatorSchema["~run"]({
+                  typed: false,
+                  value: input[currentKey]
+                }, ABORT_EARLY_CONFIG).issues : discriminatorSchema.type !== "exact_optional" && discriminatorSchema.type !== "optional" && discriminatorSchema.type !== "nullish") {
+                  keysAreValid = false;
+                  if (invalidDiscriminatorKey !== currentKey && (maxDiscriminatorPriority < currentPriority || maxDiscriminatorPriority === currentPriority && currentKey in input && !(invalidDiscriminatorKey in input))) {
+                    maxDiscriminatorPriority = currentPriority;
+                    invalidDiscriminatorKey = currentKey;
+                    expectedDiscriminators = [];
+                  }
+                  if (invalidDiscriminatorKey === currentKey) expectedDiscriminators.push(schema.entries[currentKey].expects);
+                  break;
+                }
+                currentPriority++;
+              }
+              if (keysAreValid) {
+                const optionDataset = schema["~run"]({ value: input }, config$1);
+                if (!outputDataset || !outputDataset.typed && optionDataset.typed) outputDataset = optionDataset;
+              }
+            }
+            if (outputDataset && !outputDataset.issues) break;
+          }
+        };
+        parseOptions(this, /* @__PURE__ */ new Set([this.key]));
+        if (outputDataset) return outputDataset;
+        _addIssue(this, "type", dataset, config$1, {
+          input: input[invalidDiscriminatorKey],
+          expected: /* @__PURE__ */ _joinExpects(expectedDiscriminators, "|"),
+          path: [{
+            type: "object",
+            origin: "value",
+            input,
+            key: invalidDiscriminatorKey,
+            value: input[invalidDiscriminatorKey]
+          }]
+        });
+      } else _addIssue(this, "type", dataset, config$1);
+      return dataset;
+    }
+  });
 }
 function parse3(schema, input, config$1) {
   const dataset = schema["~run"]({ value: input }, /* @__PURE__ */ getGlobalConfig(config$1));
@@ -38120,12 +39367,9 @@ function parse3(schema, input, config$1) {
 }
 // @__NO_SIDE_EFFECTS__
 function pipe2(...pipe$1) {
-  return {
+  return _standardSchema({
     ...pipe$1[0],
     pipe: pipe$1,
-    get "~standard"() {
-      return /* @__PURE__ */ _getStandardProps(this);
-    },
     "~run"(dataset, config$1) {
       for (const item of pipe$1) if (item.kind !== "metadata") {
         if (dataset.issues && (item.kind === "schema" || item.kind === "transformation")) {
@@ -38136,12 +39380,34 @@ function pipe2(...pipe$1) {
       }
       return dataset;
     }
-  };
+  });
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/data/internal.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/data/internal.mjs
 function safeEnum(options) {
-  return union2(Object.keys(options).map((key) => withKind(key, object3({ [key]: options[key] }))));
+  const schemas = Object.keys(options).map((key) => object3({
+    [key]: options[key],
+    $kind: literal2(key)
+  }));
+  return pipe2(unknown2(), check2((input) => unsupportedEnumVariantMessage(input, options) === void 0, ({ input, message }) => unsupportedEnumVariantMessage(input, options) ?? message), transform2(addMissingEnumKind), variant("$kind", schemas));
+}
+function getEnumKind(input) {
+  if (typeof input !== "object" || input === null) return null;
+  if ("$kind" in input && typeof input.$kind === "string") return input.$kind;
+  return Object.keys(input).find((key) => key !== "$kind") ?? null;
+}
+function addMissingEnumKind(input) {
+  if (typeof input !== "object" || input === null || "$kind" in input) return input;
+  const kind = getEnumKind(input);
+  return kind === null ? input : {
+    ...input,
+    $kind: kind
+  };
+}
+function unsupportedEnumVariantMessage(input, options) {
+  const kind = getEnumKind(input);
+  if (kind === null || Object.hasOwn(options, kind)) return void 0;
+  return `Unsupported enum variant "${kind}". Expected one of: ${Object.keys(options).map((key) => `"${key}"`).join(", ")}.`;
 }
 function withKind(key, schema) {
   return pipe2(object3({
@@ -38284,7 +39550,11 @@ var ReservationSchema = safeEnum({ MaxAmountU64: JsonU64 });
 var WithdrawalTypeArgSchema = safeEnum({ Balance: string4() });
 var WithdrawFromSchema = safeEnum({
   Sender: literal2(true),
-  Sponsor: literal2(true)
+  Sponsor: literal2(true),
+  SenderAllowance: object3({
+    funder: SuiAddress,
+    allowance: ObjectID
+  })
 });
 var FundsWithdrawalArgSchema = object3({
   reservation: ReservationSchema,
@@ -38316,10 +39586,19 @@ var ValidDuringSchema = object3({
   chain: string4(),
   nonce: U32
 });
+var AllowedProposersSchema = object3({
+  epoch: JsonU64,
+  proposers: pipe2(array2(U32), check2((proposers) => proposers.length > 0, "Allowed proposers must not be empty"))
+});
+var ValiditySchema = object3({
+  ...ValidDuringSchema.entries,
+  allowedProposers: nullable2(AllowedProposersSchema)
+});
 var TransactionExpiration2 = safeEnum({
   None: literal2(true),
   Epoch: JsonU64,
-  ValidDuring: ValidDuringSchema
+  ValidDuring: ValidDuringSchema,
+  Validity: ValiditySchema
 });
 var TransactionDataSchema = object3({
   version: literal2(2),
@@ -38330,7 +39609,7 @@ var TransactionDataSchema = object3({
   commands: array2(CommandSchema)
 });
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/data/v1.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/data/v1.mjs
 var ObjectRef = object3({
   digest: string4(),
   objectId: string4(),
@@ -38364,7 +39643,35 @@ var TransactionInput = union2([object3({
   value: unknown2(),
   type: literal2("pure")
 })]);
-var TransactionExpiration3 = union2([object3({ Epoch: pipe2(number4(), integer2()) }), object3({ None: nullable2(literal2(true)) })]);
+var TransactionExpiration3 = union2([
+  object3({ Epoch: pipe2(number4(), integer2()) }),
+  object3({ None: nullable2(literal2(true)) }),
+  object3({ ValidDuring: ValidDuringSchema }),
+  object3({ Validity: ValiditySchema })
+]);
+function expirationToV1(expiration) {
+  if (!expiration) return null;
+  switch (expiration.$kind) {
+    case "Epoch":
+      return { Epoch: Number(expiration.Epoch) };
+    case "ValidDuring":
+      return { ValidDuring: expiration.ValidDuring };
+    case "Validity":
+      return { Validity: expiration.Validity };
+    case "None":
+      return { None: true };
+    default:
+      throw new Error(`Unknown transaction expiration: ${JSON.stringify(expiration)}`);
+  }
+}
+function expirationFromV1(expiration) {
+  if (!expiration) return null;
+  if ("Epoch" in expiration) return { Epoch: expiration.Epoch };
+  if ("ValidDuring" in expiration) return { ValidDuring: expiration.ValidDuring };
+  if ("Validity" in expiration) return { Validity: expiration.Validity };
+  if ("None" in expiration) return { None: true };
+  throw new Error(`Unknown transaction expiration in v1 transaction data: ${Object.keys(expiration).join(", ")}`);
+}
 var StringEncodedBigint = pipe2(union2([
   number4(),
   string4(),
@@ -38513,7 +39820,7 @@ function serializeV1TransactionData(transactionData) {
   return {
     version: 1,
     sender: transactionData.sender ?? void 0,
-    expiration: transactionData.expiration?.$kind === "Epoch" ? { Epoch: Number(transactionData.expiration.Epoch) } : transactionData.expiration ? { None: true } : null,
+    expiration: expirationToV1(transactionData.expiration),
     gasConfig: {
       owner: transactionData.gasData.owner ?? void 0,
       budget: transactionData.gasData.budget ?? void 0,
@@ -38540,7 +39847,7 @@ function serializeV1TransactionData(transactionData) {
       };
       if (command.Publish) return {
         kind: "Publish",
-        modules: command.Publish.modules.map((mod2) => Array.from(fromBase64(mod2))),
+        modules: command.Publish.modules.map((mod3) => Array.from(fromBase64(mod3))),
         dependencies: command.Publish.dependencies
       };
       if (command.SplitCoins) return {
@@ -38555,7 +39862,7 @@ function serializeV1TransactionData(transactionData) {
       };
       if (command.Upgrade) return {
         kind: "Upgrade",
-        modules: command.Upgrade.modules.map((mod2) => Array.from(fromBase64(mod2))),
+        modules: command.Upgrade.modules.map((mod3) => Array.from(fromBase64(mod3))),
         dependencies: command.Upgrade.dependencies,
         packageId: command.Upgrade.package,
         ticket: convertTransactionArgument(command.Upgrade.ticket, inputs)
@@ -38582,7 +39889,7 @@ function transactionDataFromV1(data) {
   return parse3(TransactionDataSchema, {
     version: 2,
     sender: data.sender ?? null,
-    expiration: data.expiration ? "Epoch" in data.expiration ? { Epoch: data.expiration.Epoch } : { None: true } : null,
+    expiration: expirationFromV1(data.expiration),
     gasData: {
       owner: data.gasConfig.owner ?? null,
       budget: data.gasConfig.budget?.toString() ?? null,
@@ -38635,10 +39942,10 @@ function transactionDataFromV1(data) {
             sources: transaction.sources.map((arg) => parseV1TransactionArgument(arg))
           } };
         case "MoveCall": {
-          const [pkg, mod2, fn] = transaction.target.split("::");
+          const [pkg, mod3, fn] = transaction.target.split("::");
           return { MoveCall: {
             package: pkg,
-            module: mod2,
+            module: mod3,
             function: fn,
             typeArguments: transaction.typeArguments,
             arguments: transaction.arguments.map((arg) => parseV1TransactionArgument(arg))
@@ -38646,7 +39953,7 @@ function transactionDataFromV1(data) {
         }
         case "Publish":
           return { Publish: {
-            modules: transaction.modules.map((mod2) => toBase64(Uint8Array.from(mod2))),
+            modules: transaction.modules.map((mod3) => toBase64(Uint8Array.from(mod3))),
             dependencies: transaction.dependencies
           } };
         case "SplitCoins":
@@ -38661,7 +39968,7 @@ function transactionDataFromV1(data) {
           } };
         case "Upgrade":
           return { Upgrade: {
-            modules: transaction.modules.map((mod2) => toBase64(Uint8Array.from(mod2))),
+            modules: transaction.modules.map((mod3) => toBase64(Uint8Array.from(mod3))),
             dependencies: transaction.dependencies,
             package: transaction.packageId,
             ticket: parseV1TransactionArgument(transaction.ticket)
@@ -38684,7 +39991,7 @@ function parseV1TransactionArgument(arg) {
   }
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/hash.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/hash.mjs
 function hashTypedData(typeTag, data) {
   const typeTagBytes = Array.from(`${typeTag}::`).map((e) => e.charCodeAt(0));
   const dataWithTag = new Uint8Array(typeTagBytes.length + data.length);
@@ -38693,7 +40000,7 @@ function hashTypedData(typeTag, data) {
   return blake2b(dataWithTag, { dkLen: 32 });
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/utils.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/utils.mjs
 function getIdFromCallArg(arg) {
   if (typeof arg === "string") return normalizeSuiAddress(arg);
   if (arg.Object) {
@@ -38770,7 +40077,7 @@ function remapCommandArguments(command, inputMapping, commandMapping) {
   }
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/TransactionData.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/TransactionData.mjs
 function prepareSuiAddress(address) {
   return normalizeSuiAddress(address).replace("0x", "");
 }
@@ -38957,10 +40264,10 @@ var TransactionDataBuilder = class TransactionDataBuilder2 {
     const commandMapping = /* @__PURE__ */ new Map();
     for (let i = 0; i < otherTransaction.inputs.length; i++) {
       const otherInput = otherTransaction.inputs[i];
-      const id = getIdFromCallArg(otherInput);
+      const id2 = getIdFromCallArg(otherInput);
       let existingIndex = -1;
-      if (id !== void 0) {
-        existingIndex = this.inputs.findIndex((input) => getIdFromCallArg(input) === id);
+      if (id2 !== void 0) {
+        existingIndex = this.inputs.findIndex((input) => getIdFromCallArg(input) === id2);
         if (existingIndex !== -1 && this.inputs[existingIndex].Object?.SharedObject && otherInput.Object?.SharedObject) this.inputs[existingIndex].Object.SharedObject.mutable = this.inputs[existingIndex].Object.SharedObject.mutable || otherInput.Object.SharedObject.mutable;
       }
       if (existingIndex !== -1) inputMapping.set(i, existingIndex);
@@ -38998,6 +40305,9 @@ var TransactionDataBuilder = class TransactionDataBuilder2 {
   }
   snapshot() {
     return parse3(TransactionDataSchema, this);
+  }
+  getData() {
+    return this.snapshot();
   }
   shallowClone() {
     return new TransactionDataBuilder2({
@@ -39042,7 +40352,7 @@ var TransactionDataBuilder = class TransactionDataBuilder2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/utils.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/utils.mjs
 var ordinalRules = new Intl.PluralRules("en-US", { type: "ordinal" });
 var ordinalSuffixes = /* @__PURE__ */ new Map([
   ["one", "st"],
@@ -39088,8 +40398,18 @@ var MinimalTransactionEffectsNoError = suiBcs.enum("MinimalTransactionEffectsNoE
   V1: MinimalEffectsNoError,
   V2: MinimalEffectsNoError
 });
+function transactionBytesHaveEmptyGasPayment(bytes) {
+  try {
+    return suiBcs.TransactionData.parse(bytes).V1?.gasData.payment?.length === 0;
+  } catch {
+    return false;
+  }
+}
+function isMockedGasObjectId(objectId) {
+  return objectId != null && normalizeSuiAddress(objectId) === MOCKED_GAS_OBJECT_ID;
+}
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/errors.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/errors.mjs
 var SuiClientError = class extends Error {
 };
 var SimulationError = class extends SuiClientError {
@@ -39098,18 +40418,24 @@ var SimulationError = class extends SuiClientError {
     this.executionError = options?.executionError;
   }
 };
+var ObjectError = class extends SuiClientError {
+  constructor(code, message, options) {
+    super(message, { cause: options?.cause });
+    this.code = code;
+    this.reason = options?.reason ?? "unknown";
+    this.objectId = options?.objectId;
+  }
+};
+var TRANSACTION_ERROR_MESSAGES = { notFound: (digest) => `Transaction ${digest} not found` };
+var TransactionError = class extends SuiClientError {
+  constructor(reason, digest, options) {
+    super(TRANSACTION_ERROR_MESSAGES[reason](digest), options);
+    this.reason = reason;
+    this.digest = digest;
+  }
+};
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/constants.mjs
-var MIST_PER_SUI = BigInt(1e9);
-var MOVE_STDLIB_ADDRESS = "0x0000000000000000000000000000000000000000000000000000000000000001";
-var SUI_FRAMEWORK_ADDRESS = "0x0000000000000000000000000000000000000000000000000000000000000002";
-var SUI_CLOCK_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000006";
-var SUI_TYPE_ARG = `${SUI_FRAMEWORK_ADDRESS}::sui::SUI`;
-var SUI_SYSTEM_STATE_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000005";
-var SUI_RANDOM_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000008";
-var SUI_DENY_LIST_OBJECT_ID = "0x0000000000000000000000000000000000000000000000000000000000000403";
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/struct.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/struct.mjs
 var import_runtime = __toESM(require_commonjs(), 1);
 var NullValue = /* @__PURE__ */ (function(NullValue$1) {
   NullValue$1[NullValue$1["NULL_VALUE"] = 0] = "NULL_VALUE";
@@ -39273,7 +40599,7 @@ var ListValue$Type = class extends import_runtime.MessageType {
       no: 1,
       name: "values",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Value
     }]);
   }
@@ -39296,7 +40622,7 @@ var ListValue$Type = class extends import_runtime.MessageType {
 };
 var ListValue = new ListValue$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/move_package.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/move_package.mjs
 var import_runtime2 = __toESM(require_commonjs(), 1);
 var DatatypeDescriptor_DatatypeKind = /* @__PURE__ */ (function(DatatypeDescriptor_DatatypeKind$1) {
   DatatypeDescriptor_DatatypeKind$1[DatatypeDescriptor_DatatypeKind$1["DATATYPE_KIND_UNKNOWN"] = 0] = "DATATYPE_KIND_UNKNOWN";
@@ -39369,21 +40695,21 @@ var Package$Type = class extends import_runtime2.MessageType {
         no: 4,
         name: "modules",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => Module
       },
       {
         no: 5,
         name: "type_origins",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => TypeOrigin2
       },
       {
         no: 6,
         name: "linkage",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => Linkage
       }
     ]);
@@ -39411,14 +40737,14 @@ var Module$Type = class extends import_runtime2.MessageType {
         no: 3,
         name: "datatypes",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => DatatypeDescriptor
       },
       {
         no: 4,
         name: "functions",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => FunctionDescriptor
       }
     ]);
@@ -39467,7 +40793,7 @@ var DatatypeDescriptor$Type = class extends import_runtime2.MessageType {
         no: 6,
         name: "type_parameters",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => TypeParameter
       },
       {
@@ -39481,14 +40807,14 @@ var DatatypeDescriptor$Type = class extends import_runtime2.MessageType {
         no: 8,
         name: "fields",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => FieldDescriptor
       },
       {
         no: 9,
         name: "variants",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => VariantDescriptor
       }
     ]);
@@ -39561,7 +40887,7 @@ var VariantDescriptor$Type = class extends import_runtime2.MessageType {
         no: 3,
         name: "fields",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => FieldDescriptor
       }
     ]);
@@ -39589,7 +40915,7 @@ var OpenSignatureBody$Type = class extends import_runtime2.MessageType {
         no: 3,
         name: "type_parameter_instantiation",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => OpenSignatureBody
       },
       {
@@ -39631,21 +40957,21 @@ var FunctionDescriptor$Type = class extends import_runtime2.MessageType {
         no: 7,
         name: "type_parameters",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => TypeParameter
       },
       {
         no: 8,
         name: "parameters",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => OpenSignature
       },
       {
         no: 9,
         name: "returns",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => OpenSignature
       }
     ]);
@@ -39727,7 +41053,7 @@ var Linkage$Type = class extends import_runtime2.MessageType {
 };
 var Linkage = new Linkage$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/owner.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/owner.mjs
 var import_runtime3 = __toESM(require_commonjs(), 1);
 var Owner_OwnerKind = /* @__PURE__ */ (function(Owner_OwnerKind$1) {
   Owner_OwnerKind$1[Owner_OwnerKind$1["OWNER_KIND_UNKNOWN"] = 0] = "OWNER_KIND_UNKNOWN";
@@ -39768,7 +41094,7 @@ var Owner$Type = class extends import_runtime3.MessageType {
 };
 var Owner2 = new Owner$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/argument.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/argument.mjs
 var import_runtime4 = __toESM(require_commonjs(), 1);
 var Argument_ArgumentKind = /* @__PURE__ */ (function(Argument_ArgumentKind$1) {
   Argument_ArgumentKind$1[Argument_ArgumentKind$1["ARGUMENT_KIND_UNKNOWN"] = 0] = "ARGUMENT_KIND_UNKNOWN";
@@ -39813,7 +41139,7 @@ var Argument$Type = class extends import_runtime4.MessageType {
 };
 var Argument2 = new Argument$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/input.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/input.mjs
 var import_runtime5 = __toESM(require_commonjs(), 1);
 var Input_InputKind = /* @__PURE__ */ (function(Input_InputKind$1) {
   Input_InputKind$1[Input_InputKind$1["INPUT_KIND_UNKNOWN"] = 0] = "INPUT_KIND_UNKNOWN";
@@ -39835,6 +41161,7 @@ var FundsWithdrawal_Source = /* @__PURE__ */ (function(FundsWithdrawal_Source$1)
   FundsWithdrawal_Source$1[FundsWithdrawal_Source$1["SOURCE_UNKNOWN"] = 0] = "SOURCE_UNKNOWN";
   FundsWithdrawal_Source$1[FundsWithdrawal_Source$1["SENDER"] = 1] = "SENDER";
   FundsWithdrawal_Source$1[FundsWithdrawal_Source$1["SPONSOR"] = 2] = "SPONSOR";
+  FundsWithdrawal_Source$1[FundsWithdrawal_Source$1["SENDER_ALLOWANCE"] = 3] = "SENDER_ALLOWANCE";
   return FundsWithdrawal_Source$1;
 })({});
 var Input$Type = class extends import_runtime5.MessageType {
@@ -39930,13 +41257,27 @@ var FundsWithdrawal$Type = class extends import_runtime5.MessageType {
         kind: "enum",
         opt: true,
         T: () => ["sui.rpc.v2.FundsWithdrawal.Source", FundsWithdrawal_Source]
+      },
+      {
+        no: 4,
+        name: "funder",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 5,
+        name: "allowance",
+        kind: "scalar",
+        opt: true,
+        T: 9
       }
     ]);
   }
 };
 var FundsWithdrawal2 = new FundsWithdrawal$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/duration.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/duration.mjs
 var import_runtime6 = __toESM(require_commonjs(), 1);
 var Duration$Type = class extends import_runtime6.MessageType {
   constructor() {
@@ -39991,7 +41332,7 @@ var Duration$Type = class extends import_runtime6.MessageType {
 };
 var Duration = new Duration$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/jwk.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/jwk.mjs
 var import_runtime7 = __toESM(require_commonjs(), 1);
 var JwkId$Type = class extends import_runtime7.MessageType {
   constructor() {
@@ -40047,7 +41388,7 @@ var Jwk$Type = class extends import_runtime7.MessageType {
 };
 var Jwk = new Jwk$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/bcs.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/bcs.mjs
 var import_runtime8 = __toESM(require_commonjs(), 1);
 var Bcs$Type = class extends import_runtime8.MessageType {
   constructor() {
@@ -40068,7 +41409,7 @@ var Bcs$Type = class extends import_runtime8.MessageType {
 };
 var Bcs = new Bcs$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/object.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/object.mjs
 var import_runtime9 = __toESM(require_commonjs(), 1);
 var Object$Type = class extends import_runtime9.MessageType {
   constructor() {
@@ -40178,7 +41519,7 @@ var ObjectSet$Type = class extends import_runtime9.MessageType {
       no: 1,
       name: "objects",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Object$1
     }]);
   }
@@ -40201,7 +41542,7 @@ var Display$Type = class extends import_runtime9.MessageType {
 };
 var Display = new Display$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/timestamp.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/timestamp.mjs
 var import_runtime10 = __toESM(require_commonjs(), 1);
 var Timestamp$Type = class extends import_runtime10.MessageType {
   constructor() {
@@ -40281,7 +41622,7 @@ var Timestamp$Type = class extends import_runtime10.MessageType {
 };
 var Timestamp = new Timestamp$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/object_reference.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/object_reference.mjs
 var import_runtime11 = __toESM(require_commonjs(), 1);
 var ObjectReference$Type = class extends import_runtime11.MessageType {
   constructor() {
@@ -40313,13 +41654,14 @@ var ObjectReference$Type = class extends import_runtime11.MessageType {
 };
 var ObjectReference = new ObjectReference$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/transaction.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/transaction.mjs
 var import_runtime12 = __toESM(require_commonjs(), 1);
 var TransactionExpiration_TransactionExpirationKind = /* @__PURE__ */ (function(TransactionExpiration_TransactionExpirationKind$1) {
   TransactionExpiration_TransactionExpirationKind$1[TransactionExpiration_TransactionExpirationKind$1["TRANSACTION_EXPIRATION_KIND_UNKNOWN"] = 0] = "TRANSACTION_EXPIRATION_KIND_UNKNOWN";
   TransactionExpiration_TransactionExpirationKind$1[TransactionExpiration_TransactionExpirationKind$1["NONE"] = 1] = "NONE";
   TransactionExpiration_TransactionExpirationKind$1[TransactionExpiration_TransactionExpirationKind$1["EPOCH"] = 2] = "EPOCH";
   TransactionExpiration_TransactionExpirationKind$1[TransactionExpiration_TransactionExpirationKind$1["VALID_DURING"] = 3] = "VALID_DURING";
+  TransactionExpiration_TransactionExpirationKind$1[TransactionExpiration_TransactionExpirationKind$1["VALIDITY"] = 4] = "VALIDITY";
   return TransactionExpiration_TransactionExpirationKind$1;
 })({});
 var TransactionKind_Kind = /* @__PURE__ */ (function(TransactionKind_Kind$1) {
@@ -40424,7 +41766,7 @@ var GasPayment$Type = class extends import_runtime12.MessageType {
         no: 1,
         name: "objects",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ObjectReference
       },
       {
@@ -40505,11 +41847,36 @@ var TransactionExpiration$Type = class extends import_runtime12.MessageType {
         kind: "scalar",
         opt: true,
         T: 13
+      },
+      {
+        no: 8,
+        name: "allowed_proposers",
+        kind: "message",
+        T: () => AllowedProposers2
       }
     ]);
   }
 };
 var TransactionExpiration4 = new TransactionExpiration$Type();
+var AllowedProposers$Type = class extends import_runtime12.MessageType {
+  constructor() {
+    super("sui.rpc.v2.AllowedProposers", [{
+      no: 1,
+      name: "epoch",
+      kind: "scalar",
+      opt: true,
+      T: 4,
+      L: 0
+    }, {
+      no: 2,
+      name: "proposers",
+      kind: "scalar",
+      repeat: 1,
+      T: 13
+    }]);
+  }
+};
+var AllowedProposers2 = new AllowedProposers$Type();
 var TransactionKind$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.TransactionKind", [
@@ -40532,28 +41899,28 @@ var TransactionKind$Type = class extends import_runtime12.MessageType {
         name: "change_epoch",
         kind: "message",
         oneof: "data",
-        T: () => ChangeEpoch
+        T: () => ChangeEpoch2
       },
       {
         no: 4,
         name: "genesis",
         kind: "message",
         oneof: "data",
-        T: () => GenesisTransaction
+        T: () => GenesisTransaction2
       },
       {
         no: 5,
         name: "consensus_commit_prologue",
         kind: "message",
         oneof: "data",
-        T: () => ConsensusCommitPrologue
+        T: () => ConsensusCommitPrologue2
       },
       {
         no: 6,
         name: "authenticator_state_update",
         kind: "message",
         oneof: "data",
-        T: () => AuthenticatorStateUpdate
+        T: () => AuthenticatorStateUpdate2
       },
       {
         no: 7,
@@ -40567,7 +41934,7 @@ var TransactionKind$Type = class extends import_runtime12.MessageType {
         name: "randomness_state_update",
         kind: "message",
         oneof: "data",
-        T: () => RandomnessStateUpdate
+        T: () => RandomnessStateUpdate2
       }
     ]);
   }
@@ -40579,13 +41946,13 @@ var ProgrammableTransaction$Type = class extends import_runtime12.MessageType {
       no: 1,
       name: "inputs",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Input
     }, {
       no: 2,
       name: "commands",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Command2
     }]);
   }
@@ -40682,7 +42049,7 @@ var MoveCall$Type = class extends import_runtime12.MessageType {
         no: 5,
         name: "arguments",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => Argument2
       }
     ]);
@@ -40695,7 +42062,7 @@ var TransferObjects$Type = class extends import_runtime12.MessageType {
       no: 1,
       name: "objects",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Argument2
     }, {
       no: 2,
@@ -40717,7 +42084,7 @@ var SplitCoins$Type = class extends import_runtime12.MessageType {
       no: 2,
       name: "amounts",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Argument2
     }]);
   }
@@ -40734,7 +42101,7 @@ var MergeCoins$Type = class extends import_runtime12.MessageType {
       no: 2,
       name: "coins_to_merge",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Argument2
     }]);
   }
@@ -40770,7 +42137,7 @@ var MakeMoveVector$Type = class extends import_runtime12.MessageType {
       no: 2,
       name: "elements",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Argument2
     }]);
   }
@@ -40847,7 +42214,7 @@ var RandomnessStateUpdate$Type = class extends import_runtime12.MessageType {
     ]);
   }
 };
-var RandomnessStateUpdate = new RandomnessStateUpdate$Type();
+var RandomnessStateUpdate2 = new RandomnessStateUpdate$Type();
 var ChangeEpoch$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.ChangeEpoch", [
@@ -40909,13 +42276,13 @@ var ChangeEpoch$Type = class extends import_runtime12.MessageType {
         no: 8,
         name: "system_packages",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => SystemPackage
       }
     ]);
   }
 };
-var ChangeEpoch = new ChangeEpoch$Type();
+var ChangeEpoch2 = new ChangeEpoch$Type();
 var SystemPackage$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.SystemPackage", [
@@ -40951,12 +42318,12 @@ var GenesisTransaction$Type = class extends import_runtime12.MessageType {
       no: 1,
       name: "objects",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Object$1
     }]);
   }
 };
-var GenesisTransaction = new GenesisTransaction$Type();
+var GenesisTransaction2 = new GenesisTransaction$Type();
 var ConsensusCommitPrologue$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.ConsensusCommitPrologue", [
@@ -41001,7 +42368,7 @@ var ConsensusCommitPrologue$Type = class extends import_runtime12.MessageType {
         no: 6,
         name: "consensus_determined_version_assignments",
         kind: "message",
-        T: () => ConsensusDeterminedVersionAssignments
+        T: () => ConsensusDeterminedVersionAssignments2
       },
       {
         no: 7,
@@ -41013,7 +42380,7 @@ var ConsensusCommitPrologue$Type = class extends import_runtime12.MessageType {
     ]);
   }
 };
-var ConsensusCommitPrologue = new ConsensusCommitPrologue$Type();
+var ConsensusCommitPrologue2 = new ConsensusCommitPrologue$Type();
 var VersionAssignment$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.VersionAssignment", [
@@ -41056,7 +42423,7 @@ var CanceledTransaction$Type = class extends import_runtime12.MessageType {
       no: 2,
       name: "version_assignments",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => VersionAssignment
     }]);
   }
@@ -41074,12 +42441,12 @@ var ConsensusDeterminedVersionAssignments$Type = class extends import_runtime12.
       no: 3,
       name: "canceled_transactions",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => CanceledTransaction
     }]);
   }
 };
-var ConsensusDeterminedVersionAssignments = new ConsensusDeterminedVersionAssignments$Type();
+var ConsensusDeterminedVersionAssignments2 = new ConsensusDeterminedVersionAssignments$Type();
 var AuthenticatorStateUpdate$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.AuthenticatorStateUpdate", [
@@ -41103,8 +42470,8 @@ var AuthenticatorStateUpdate$Type = class extends import_runtime12.MessageType {
         no: 3,
         name: "new_active_jwks",
         kind: "message",
-        repeat: 1,
-        T: () => ActiveJwk
+        repeat: 2,
+        T: () => ActiveJwk2
       },
       {
         no: 4,
@@ -41117,7 +42484,7 @@ var AuthenticatorStateUpdate$Type = class extends import_runtime12.MessageType {
     ]);
   }
 };
-var AuthenticatorStateUpdate = new AuthenticatorStateUpdate$Type();
+var AuthenticatorStateUpdate2 = new AuthenticatorStateUpdate$Type();
 var ActiveJwk$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.ActiveJwk", [
@@ -41144,15 +42511,15 @@ var ActiveJwk$Type = class extends import_runtime12.MessageType {
     ]);
   }
 };
-var ActiveJwk = new ActiveJwk$Type();
+var ActiveJwk2 = new ActiveJwk$Type();
 var EndOfEpochTransaction$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.EndOfEpochTransaction", [{
       no: 1,
       name: "transactions",
       kind: "message",
-      repeat: 1,
-      T: () => EndOfEpochTransactionKind
+      repeat: 2,
+      T: () => EndOfEpochTransactionKind2
     }]);
   }
 };
@@ -41172,14 +42539,14 @@ var EndOfEpochTransactionKind$Type = class extends import_runtime12.MessageType 
         name: "change_epoch",
         kind: "message",
         oneof: "data",
-        T: () => ChangeEpoch
+        T: () => ChangeEpoch2
       },
       {
         no: 3,
         name: "authenticator_state_expire",
         kind: "message",
         oneof: "data",
-        T: () => AuthenticatorStateExpire
+        T: () => AuthenticatorStateExpire2
       },
       {
         no: 4,
@@ -41214,7 +42581,7 @@ var EndOfEpochTransactionKind$Type = class extends import_runtime12.MessageType 
     ]);
   }
 };
-var EndOfEpochTransactionKind = new EndOfEpochTransactionKind$Type();
+var EndOfEpochTransactionKind2 = new EndOfEpochTransactionKind$Type();
 var AuthenticatorStateExpire$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.AuthenticatorStateExpire", [{
@@ -41234,7 +42601,7 @@ var AuthenticatorStateExpire$Type = class extends import_runtime12.MessageType {
     }]);
   }
 };
-var AuthenticatorStateExpire = new AuthenticatorStateExpire$Type();
+var AuthenticatorStateExpire2 = new AuthenticatorStateExpire$Type();
 var ExecutionTimeObservations$Type = class extends import_runtime12.MessageType {
   constructor() {
     super("sui.rpc.v2.ExecutionTimeObservations", [{
@@ -41247,7 +42614,7 @@ var ExecutionTimeObservations$Type = class extends import_runtime12.MessageType 
       no: 2,
       name: "observations",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => ExecutionTimeObservation
     }]);
   }
@@ -41273,7 +42640,7 @@ var ExecutionTimeObservation$Type = class extends import_runtime12.MessageType {
         no: 3,
         name: "validator_observations",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ValidatorExecutionTimeObservation
       }
     ]);
@@ -41298,7 +42665,17 @@ var ValidatorExecutionTimeObservation$Type = class extends import_runtime12.Mess
 };
 var ValidatorExecutionTimeObservation = new ValidatorExecutionTimeObservation$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/transaction-resolver.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/transaction-resolver.mjs
+function millisecondsToGrpcTimestamp(value) {
+  const milliseconds = BigInt(value);
+  return {
+    seconds: milliseconds / 1000n,
+    nanos: Number(milliseconds % 1000n) * 1e6
+  };
+}
+function grpcTimestampToMilliseconds(timestamp) {
+  return (timestamp.seconds * 1000n + BigInt(Math.floor(timestamp.nanos / 1e6))).toString();
+}
 function callArgToGrpcInput(arg) {
   switch (arg.$kind) {
     case "Pure":
@@ -41343,12 +42720,51 @@ function callArgToGrpcInput(arg) {
         fundsWithdrawal: {
           amount: withdrawal.reservation.$kind === "MaxAmountU64" ? BigInt(withdrawal.reservation.MaxAmountU64) : void 0,
           coinType: withdrawal.typeArg.$kind === "Balance" ? withdrawal.typeArg.Balance : void 0,
-          source: withdrawal.withdrawFrom.$kind === "Sponsor" ? FundsWithdrawal_Source.SPONSOR : FundsWithdrawal_Source.SENDER
+          ...tsWithdrawFromToGrpc(withdrawal.withdrawFrom)
         }
       };
     }
     default:
       throw new Error(`Unknown CallArg kind: ${JSON.stringify(arg)}`);
+  }
+}
+function tsWithdrawFromToGrpc(withdrawFrom) {
+  switch (withdrawFrom.$kind) {
+    case "Sender":
+      return { source: FundsWithdrawal_Source.SENDER };
+    case "Sponsor":
+      return { source: FundsWithdrawal_Source.SPONSOR };
+    case "SenderAllowance":
+      return {
+        source: FundsWithdrawal_Source.SENDER_ALLOWANCE,
+        funder: withdrawFrom.SenderAllowance.funder,
+        allowance: withdrawFrom.SenderAllowance.allowance
+      };
+    default:
+      throw new Error(`Unknown WithdrawFrom kind: ${JSON.stringify(withdrawFrom)}`);
+  }
+}
+function grpcWithdrawFromToTs(withdrawal) {
+  switch (withdrawal?.source) {
+    case FundsWithdrawal_Source.SPONSOR:
+      return {
+        $kind: "Sponsor",
+        Sponsor: true
+      };
+    case FundsWithdrawal_Source.SENDER_ALLOWANCE:
+      if (!withdrawal.funder || !withdrawal.allowance) throw new Error(`SENDER_ALLOWANCE withdrawal is missing funder or allowance: ${JSON.stringify(withdrawal)}`);
+      return {
+        $kind: "SenderAllowance",
+        SenderAllowance: {
+          funder: withdrawal.funder,
+          allowance: withdrawal.allowance
+        }
+      };
+    default:
+      return {
+        $kind: "Sender",
+        Sender: true
+      };
   }
 }
 function tsArgumentToGrpcArgument(arg) {
@@ -41464,14 +42880,21 @@ function transactionDataToGrpcTransaction(data) {
       kind: TransactionExpiration_TransactionExpirationKind.EPOCH,
       epoch: BigInt(data.expiration.Epoch)
     };
-    else if (data.expiration.$kind === "ValidDuring") {
-      const validDuring = data.expiration.ValidDuring;
+    else if (data.expiration.$kind === "ValidDuring" || data.expiration.$kind === "Validity") {
+      const validity = data.expiration.$kind === "ValidDuring" ? data.expiration.ValidDuring : data.expiration.Validity;
+      const allowedProposers = data.expiration.$kind === "Validity" ? data.expiration.Validity.allowedProposers : null;
       transaction.expiration = {
-        kind: TransactionExpiration_TransactionExpirationKind.VALID_DURING,
-        minEpoch: validDuring.minEpoch != null ? BigInt(validDuring.minEpoch) : void 0,
-        epoch: validDuring.maxEpoch != null ? BigInt(validDuring.maxEpoch) : void 0,
-        chain: validDuring.chain,
-        nonce: validDuring.nonce
+        kind: data.expiration.$kind === "ValidDuring" ? TransactionExpiration_TransactionExpirationKind.VALID_DURING : TransactionExpiration_TransactionExpirationKind.VALIDITY,
+        minEpoch: validity.minEpoch != null ? BigInt(validity.minEpoch) : void 0,
+        epoch: validity.maxEpoch != null ? BigInt(validity.maxEpoch) : void 0,
+        minTimestamp: validity.minTimestamp != null ? millisecondsToGrpcTimestamp(validity.minTimestamp) : void 0,
+        maxTimestamp: validity.maxTimestamp != null ? millisecondsToGrpcTimestamp(validity.maxTimestamp) : void 0,
+        chain: validity.chain,
+        nonce: validity.nonce,
+        allowedProposers: allowedProposers ? {
+          epoch: BigInt(allowedProposers.epoch),
+          proposers: assertAllowedProposersStrictlyIncreasing(allowedProposers.proposers)
+        } : void 0
       };
     }
   }
@@ -41481,6 +42904,7 @@ function applyGrpcResolvedTransaction(transactionData, resolvedTransaction, opti
   const resolved = grpcTransactionToTransactionData(resolvedTransaction);
   if (options?.onlyTransactionKind) transactionData.applyResolvedData({
     ...resolved,
+    sender: null,
     gasData: {
       budget: null,
       owner: null,
@@ -41551,13 +42975,7 @@ function grpcInputToCallArg(input) {
             $kind: "Balance",
             Balance: input.fundsWithdrawal?.coinType ?? "0x2::sui::SUI"
           },
-          withdrawFrom: input.fundsWithdrawal?.source === FundsWithdrawal_Source.SPONSOR ? {
-            $kind: "Sponsor",
-            Sponsor: true
-          } : {
-            $kind: "Sender",
-            Sender: true
-          }
+          withdrawFrom: grpcWithdrawFromToTs(input.fundsWithdrawal)
         }
       };
     default:
@@ -41683,13 +43101,32 @@ function grpcTransactionToTransactionData(grpcTx) {
         ValidDuring: {
           minEpoch: grpcTx.expiration.minEpoch?.toString() ?? null,
           maxEpoch: grpcTx.expiration.epoch?.toString() ?? null,
-          minTimestamp: null,
-          maxTimestamp: null,
+          minTimestamp: grpcTx.expiration.minTimestamp ? grpcTimestampToMilliseconds(grpcTx.expiration.minTimestamp) : null,
+          maxTimestamp: grpcTx.expiration.maxTimestamp ? grpcTimestampToMilliseconds(grpcTx.expiration.maxTimestamp) : null,
           chain: grpcTx.expiration.chain ?? "",
           nonce: grpcTx.expiration.nonce ?? 0
         }
       };
       break;
+    case TransactionExpiration_TransactionExpirationKind.VALIDITY:
+      expiration = {
+        $kind: "Validity",
+        Validity: {
+          minEpoch: grpcTx.expiration.minEpoch?.toString() ?? null,
+          maxEpoch: grpcTx.expiration.epoch?.toString() ?? null,
+          minTimestamp: grpcTx.expiration.minTimestamp ? grpcTimestampToMilliseconds(grpcTx.expiration.minTimestamp) : null,
+          maxTimestamp: grpcTx.expiration.maxTimestamp ? grpcTimestampToMilliseconds(grpcTx.expiration.maxTimestamp) : null,
+          chain: grpcTx.expiration.chain ?? "",
+          nonce: grpcTx.expiration.nonce ?? 0,
+          allowedProposers: grpcTx.expiration.allowedProposers ? {
+            epoch: grpcTx.expiration.allowedProposers.epoch?.toString() ?? "0",
+            proposers: assertAllowedProposersNotEmpty(grpcTx.expiration.allowedProposers.proposers)
+          } : null
+        }
+      };
+      break;
+    default:
+      throw new Error(`Unknown transaction expiration kind: ${grpcTx.expiration.kind}`);
   }
   return {
     version: 2,
@@ -41710,7 +43147,26 @@ function grpcTransactionToTransactionData(grpcTx) {
   };
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/execution_status.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/address-balance-transaction-expiration.mjs
+async function setAddressBalanceTransactionExpirationFromSimulatedEpoch({ transactionData, client, epoch, originalTransactionData, isTransactionKindOnly, doGasSelection }) {
+  if (isTransactionKindOnly || doGasSelection || originalTransactionData.expiration || originalTransactionData.gasData.payment?.length !== 0) return;
+  if (transactionData.expiration && transactionData.expiration.$kind !== "None") return;
+  const [{ chainIdentifier }, systemStateResult] = await Promise.all([client.core.getChainIdentifier(), epoch == null ? client.core.getCurrentSystemState() : null]);
+  const currentEpoch = BigInt(epoch ?? systemStateResult.systemState.epoch);
+  transactionData.expiration = {
+    $kind: "ValidDuring",
+    ValidDuring: {
+      minEpoch: String(currentEpoch),
+      maxEpoch: String(currentEpoch + 1n),
+      minTimestamp: null,
+      maxTimestamp: null,
+      chain: chainIdentifier,
+      nonce: Math.random() * 4294967296 >>> 0
+    }
+  };
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/execution_status.mjs
 var import_runtime13 = __toESM(require_commonjs(), 1);
 var ExecutionError_ExecutionErrorKind = /* @__PURE__ */ (function(ExecutionError_ExecutionErrorKind$1) {
   ExecutionError_ExecutionErrorKind$1[ExecutionError_ExecutionErrorKind$1["EXECUTION_ERROR_KIND_UNKNOWN"] = 0] = "EXECUTION_ERROR_KIND_UNKNOWN";
@@ -41756,6 +43212,7 @@ var ExecutionError_ExecutionErrorKind = /* @__PURE__ */ (function(ExecutionError
   ExecutionError_ExecutionErrorKind$1[ExecutionError_ExecutionErrorKind$1["INVALID_LINKAGE"] = 40] = "INVALID_LINKAGE";
   ExecutionError_ExecutionErrorKind$1[ExecutionError_ExecutionErrorKind$1["INSUFFICIENT_FUNDS_FOR_WITHDRAW"] = 41] = "INSUFFICIENT_FUNDS_FOR_WITHDRAW";
   ExecutionError_ExecutionErrorKind$1[ExecutionError_ExecutionErrorKind$1["NON_EXCLUSIVE_WRITE_INPUT_OBJECT_MODIFIED"] = 42] = "NON_EXCLUSIVE_WRITE_INPUT_OBJECT_MODIFIED";
+  ExecutionError_ExecutionErrorKind$1[ExecutionError_ExecutionErrorKind$1["TRANSACTION_EXPIRED"] = 43] = "TRANSACTION_EXPIRED";
   return ExecutionError_ExecutionErrorKind$1;
 })({});
 var CommandArgumentError_CommandArgumentErrorKind = /* @__PURE__ */ (function(CommandArgumentError_CommandArgumentErrorKind$1) {
@@ -41779,6 +43236,7 @@ var CommandArgumentError_CommandArgumentErrorKind = /* @__PURE__ */ (function(Co
   CommandArgumentError_CommandArgumentErrorKind$1[CommandArgumentError_CommandArgumentErrorKind$1["CANNOT_MOVE_BORROWED_VALUE"] = 17] = "CANNOT_MOVE_BORROWED_VALUE";
   CommandArgumentError_CommandArgumentErrorKind$1[CommandArgumentError_CommandArgumentErrorKind$1["CANNOT_WRITE_TO_EXTENDED_REFERENCE"] = 18] = "CANNOT_WRITE_TO_EXTENDED_REFERENCE";
   CommandArgumentError_CommandArgumentErrorKind$1[CommandArgumentError_CommandArgumentErrorKind$1["INVALID_REFERENCE_ARGUMENT"] = 19] = "INVALID_REFERENCE_ARGUMENT";
+  CommandArgumentError_CommandArgumentErrorKind$1[CommandArgumentError_CommandArgumentErrorKind$1["INVALID_TX_CONTEXT"] = 20] = "INVALID_TX_CONTEXT";
   return CommandArgumentError_CommandArgumentErrorKind$1;
 })({});
 var PackageUpgradeError_PackageUpgradeErrorKind = /* @__PURE__ */ (function(PackageUpgradeError_PackageUpgradeErrorKind$1) {
@@ -42182,7 +43640,7 @@ var TypeArgumentError$Type = class extends import_runtime13.MessageType {
 };
 var TypeArgumentError2 = new TypeArgumentError$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/gas_cost_summary.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/gas_cost_summary.mjs
 var import_runtime14 = __toESM(require_commonjs(), 1);
 var GasCostSummary$Type = class extends import_runtime14.MessageType {
   constructor() {
@@ -42224,7 +43682,7 @@ var GasCostSummary$Type = class extends import_runtime14.MessageType {
 };
 var GasCostSummary2 = new GasCostSummary$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/effects.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/effects.mjs
 var import_runtime15 = __toESM(require_commonjs(), 1);
 var ChangedObject_InputObjectState = /* @__PURE__ */ (function(ChangedObject_InputObjectState$1) {
   ChangedObject_InputObjectState$1[ChangedObject_InputObjectState$1["UNKNOWN"] = 0] = "UNKNOWN";
@@ -42252,6 +43710,13 @@ var AccumulatorWrite_AccumulatorOperation = /* @__PURE__ */ (function(Accumulato
   AccumulatorWrite_AccumulatorOperation$1[AccumulatorWrite_AccumulatorOperation$1["MERGE"] = 1] = "MERGE";
   AccumulatorWrite_AccumulatorOperation$1[AccumulatorWrite_AccumulatorOperation$1["SPLIT"] = 2] = "SPLIT";
   return AccumulatorWrite_AccumulatorOperation$1;
+})({});
+var AccumulatorWrite_AccumulatorValue = /* @__PURE__ */ (function(AccumulatorWrite_AccumulatorValue$1) {
+  AccumulatorWrite_AccumulatorValue$1[AccumulatorWrite_AccumulatorValue$1["ACCUMULATOR_VALUE_UNKNOWN"] = 0] = "ACCUMULATOR_VALUE_UNKNOWN";
+  AccumulatorWrite_AccumulatorValue$1[AccumulatorWrite_AccumulatorValue$1["INTEGER"] = 1] = "INTEGER";
+  AccumulatorWrite_AccumulatorValue$1[AccumulatorWrite_AccumulatorValue$1["INTEGER_TUPLE"] = 2] = "INTEGER_TUPLE";
+  AccumulatorWrite_AccumulatorValue$1[AccumulatorWrite_AccumulatorValue$1["EVENT_DIGEST"] = 3] = "EVENT_DIGEST";
+  return AccumulatorWrite_AccumulatorValue$1;
 })({});
 var UnchangedConsensusObject_UnchangedConsensusObjectKind = /* @__PURE__ */ (function(UnchangedConsensusObject_UnchangedConsensusObjectKind$1) {
   UnchangedConsensusObject_UnchangedConsensusObjectKind$1[UnchangedConsensusObject_UnchangedConsensusObjectKind$1["UNCHANGED_CONSENSUS_OBJECT_KIND_UNKNOWN"] = 0] = "UNCHANGED_CONSENSUS_OBJECT_KIND_UNKNOWN";
@@ -42344,14 +43809,14 @@ var TransactionEffects$Type = class extends import_runtime15.MessageType {
         no: 12,
         name: "changed_objects",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ChangedObject
       },
       {
         no: 13,
         name: "unchanged_consensus_objects",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => UnchangedConsensusObject
       },
       {
@@ -42365,7 +43830,7 @@ var TransactionEffects$Type = class extends import_runtime15.MessageType {
         no: 15,
         name: "unchanged_loaded_runtime_objects",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ObjectReference
       }
     ]);
@@ -42470,6 +43935,25 @@ var ChangedObject$Type = class extends import_runtime15.MessageType {
   }
 };
 var ChangedObject = new ChangedObject$Type();
+var EventDigestEntry$Type = class extends import_runtime15.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EventDigestEntry", [{
+      no: 1,
+      name: "event_index",
+      kind: "scalar",
+      opt: true,
+      T: 4,
+      L: 0
+    }, {
+      no: 2,
+      name: "digest",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var EventDigestEntry = new EventDigestEntry$Type();
 var AccumulatorWrite$Type = class extends import_runtime15.MessageType {
   constructor() {
     super("sui.rpc.v2.AccumulatorWrite", [
@@ -42495,12 +43979,34 @@ var AccumulatorWrite$Type = class extends import_runtime15.MessageType {
         T: () => ["sui.rpc.v2.AccumulatorWrite.AccumulatorOperation", AccumulatorWrite_AccumulatorOperation]
       },
       {
+        no: 4,
+        name: "value_kind",
+        kind: "enum",
+        opt: true,
+        T: () => ["sui.rpc.v2.AccumulatorWrite.AccumulatorValue", AccumulatorWrite_AccumulatorValue]
+      },
+      {
         no: 5,
-        name: "value",
+        name: "integer_value",
         kind: "scalar",
         opt: true,
         T: 4,
         L: 0
+      },
+      {
+        no: 6,
+        name: "integer_tuple",
+        kind: "scalar",
+        repeat: 1,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 7,
+        name: "event_digest_value",
+        kind: "message",
+        repeat: 2,
+        T: () => EventDigestEntry
       }
     ]);
   }
@@ -42550,7 +44056,226 @@ var UnchangedConsensusObject$Type = class extends import_runtime15.MessageType {
 };
 var UnchangedConsensusObject = new UnchangedConsensusObject$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature_scheme.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/query-filters.mjs
+var DEFAULT_PAGE_SIZE = 50;
+function resolvePagination(options) {
+  if (options.after != null && options.before != null) throw new Error("Only one of `after` or `before` may be provided");
+  const descending = options.order ? options.order === "descending" : options.before != null;
+  if (options.after != null && descending) throw new Error("`after` can not be combined with descending queries");
+  if (options.before != null && !descending) throw new Error("`before` can not be combined with ascending queries");
+  return {
+    descending,
+    after: options.after ?? void 0,
+    before: options.before ?? void 0,
+    limit: options.limit ?? DEFAULT_PAGE_SIZE
+  };
+}
+function validateTransactionQuery(filter, pagination) {
+  if (filter?.$kind === "function" && (pagination.after != null || pagination.before != null) && (!filter.module || !filter.function)) throw new Error("Paginating transactions filtered by function requires a fully qualified `package::module::function`");
+}
+async function resolveTransactionFilter(mvr, filter, signal) {
+  assertSinglePredicate(filter, ["sender", "function"], "transaction");
+  if (filter.sender != null) return {
+    $kind: "sender",
+    sender: normalizeSuiAddress(filter.sender)
+  };
+  const [pkg, module, fn, ...rest] = filter.function.split("::");
+  if (!pkg || rest.length > 0 || module === "" || fn === "") throw new Error(`Invalid function filter "${filter.function}": expected "package", "package::module", or "package::module::function"`);
+  return {
+    $kind: "function",
+    package: normalizeSuiAddress((await mvr.resolvePackage({
+      package: pkg,
+      signal
+    })).package),
+    module,
+    function: fn
+  };
+}
+async function resolveEventFilter(mvr, filter, signal) {
+  assertSinglePredicate(filter, [
+    "sender",
+    "emitModule",
+    "eventType"
+  ], "event");
+  if (filter.sender != null) return {
+    $kind: "sender",
+    sender: normalizeSuiAddress(filter.sender)
+  };
+  if (filter.emitModule != null) {
+    const [pkg, module, ...rest] = filter.emitModule.split("::");
+    if (!pkg || !module || rest.length > 0) throw new Error(`Invalid emitModule filter "${filter.emitModule}": expected "package::module"`);
+    return {
+      $kind: "emitModule",
+      package: normalizeSuiAddress((await mvr.resolvePackage({
+        package: pkg,
+        signal
+      })).package),
+      module
+    };
+  }
+  const eventType = filter.eventType;
+  const segments = eventType.split("::");
+  if (segments.length === 2 && segments.every((segment) => segment !== "")) return {
+    $kind: "eventTypeModule",
+    package: normalizeSuiAddress((await mvr.resolvePackage({
+      package: segments[0],
+      signal
+    })).package),
+    module: segments[1]
+  };
+  if (segments.length < 3 || segments.some((segment) => segment === "")) throw new Error(`Invalid eventType filter "${eventType}": expected "package::module" or a fully qualified type name`);
+  return {
+    $kind: "eventType",
+    eventType: (await mvr.resolveType({
+      type: eventType,
+      signal
+    })).type
+  };
+}
+function assertSinglePredicate(filter, predicates, kind) {
+  const present = predicates.filter((predicate) => filter[predicate] != null);
+  if (present.length !== 1) throw new Error(`A ${kind} filter must specify exactly one of ${predicates.join(", ")}${present.length ? ` (got ${present.join(", ")})` : ""}`);
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/balance_change.mjs
+var import_runtime16 = __toESM(require_commonjs(), 1);
+var BalanceChange$Type = class extends import_runtime16.MessageType {
+  constructor() {
+    super("sui.rpc.v2.BalanceChange", [
+      {
+        no: 1,
+        name: "address",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 2,
+        name: "coin_type",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 3,
+        name: "amount",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      }
+    ]);
+  }
+};
+var BalanceChange = new BalanceChange$Type();
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/event.mjs
+var import_runtime17 = __toESM(require_commonjs(), 1);
+var TransactionEvents$Type = class extends import_runtime17.MessageType {
+  constructor() {
+    super("sui.rpc.v2.TransactionEvents", [
+      {
+        no: 1,
+        name: "bcs",
+        kind: "message",
+        T: () => Bcs
+      },
+      {
+        no: 2,
+        name: "digest",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 3,
+        name: "events",
+        kind: "message",
+        repeat: 2,
+        T: () => Event
+      }
+    ]);
+  }
+};
+var TransactionEvents = new TransactionEvents$Type();
+var Event$Type = class extends import_runtime17.MessageType {
+  constructor() {
+    super("sui.rpc.v2.Event", [
+      {
+        no: 1,
+        name: "package_id",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 2,
+        name: "module",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 3,
+        name: "sender",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 4,
+        name: "event_type",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 5,
+        name: "contents",
+        kind: "message",
+        T: () => Bcs
+      },
+      {
+        no: 6,
+        name: "json",
+        kind: "message",
+        T: () => Value
+      },
+      {
+        no: 7,
+        name: "checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 8,
+        name: "transaction_digest",
+        kind: "scalar",
+        opt: true,
+        T: 9
+      },
+      {
+        no: 9,
+        name: "transaction_index",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 10,
+        name: "event_index",
+        kind: "scalar",
+        opt: true,
+        T: 13
+      }
+    ]);
+  }
+};
+var Event = new Event$Type();
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature_scheme.mjs
 var SignatureScheme = /* @__PURE__ */ (function(SignatureScheme$1) {
   SignatureScheme$1[SignatureScheme$1["ED25519"] = 0] = "ED25519";
   SignatureScheme$1[SignatureScheme$1["SECP256K1"] = 1] = "SECP256K1";
@@ -42562,9 +44287,9 @@ var SignatureScheme = /* @__PURE__ */ (function(SignatureScheme$1) {
   return SignatureScheme$1;
 })({});
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature.mjs
-var import_runtime16 = __toESM(require_commonjs(), 1);
-var UserSignature$Type = class extends import_runtime16.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature.mjs
+var import_runtime18 = __toESM(require_commonjs(), 1);
+var UserSignature$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.UserSignature", [
       {
@@ -42612,7 +44337,7 @@ var UserSignature$Type = class extends import_runtime16.MessageType {
   }
 };
 var UserSignature = new UserSignature$Type();
-var SimpleSignature$Type = class extends import_runtime16.MessageType {
+var SimpleSignature$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.SimpleSignature", [
       {
@@ -42640,7 +44365,7 @@ var SimpleSignature$Type = class extends import_runtime16.MessageType {
   }
 };
 var SimpleSignature = new SimpleSignature$Type();
-var ZkLoginPublicIdentifier$Type = class extends import_runtime16.MessageType {
+var ZkLoginPublicIdentifier$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ZkLoginPublicIdentifier", [{
       no: 1,
@@ -42658,7 +44383,7 @@ var ZkLoginPublicIdentifier$Type = class extends import_runtime16.MessageType {
   }
 };
 var ZkLoginPublicIdentifier3 = new ZkLoginPublicIdentifier$Type();
-var MultisigMemberPublicKey$Type = class extends import_runtime16.MessageType {
+var MultisigMemberPublicKey$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.MultisigMemberPublicKey", [
       {
@@ -42685,7 +44410,7 @@ var MultisigMemberPublicKey$Type = class extends import_runtime16.MessageType {
   }
 };
 var MultisigMemberPublicKey = new MultisigMemberPublicKey$Type();
-var MultisigMember$Type = class extends import_runtime16.MessageType {
+var MultisigMember$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.MultisigMember", [{
       no: 1,
@@ -42702,13 +44427,13 @@ var MultisigMember$Type = class extends import_runtime16.MessageType {
   }
 };
 var MultisigMember = new MultisigMember$Type();
-var MultisigCommittee$Type = class extends import_runtime16.MessageType {
+var MultisigCommittee$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.MultisigCommittee", [{
       no: 1,
       name: "members",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => MultisigMember
     }, {
       no: 2,
@@ -42720,14 +44445,14 @@ var MultisigCommittee$Type = class extends import_runtime16.MessageType {
   }
 };
 var MultisigCommittee = new MultisigCommittee$Type();
-var MultisigAggregatedSignature$Type = class extends import_runtime16.MessageType {
+var MultisigAggregatedSignature$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.MultisigAggregatedSignature", [
       {
         no: 1,
         name: "signatures",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => MultisigMemberSignature
       },
       {
@@ -42754,7 +44479,7 @@ var MultisigAggregatedSignature$Type = class extends import_runtime16.MessageTyp
   }
 };
 var MultisigAggregatedSignature = new MultisigAggregatedSignature$Type();
-var MultisigMemberSignature$Type = class extends import_runtime16.MessageType {
+var MultisigMemberSignature$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.MultisigMemberSignature", [
       {
@@ -42787,7 +44512,7 @@ var MultisigMemberSignature$Type = class extends import_runtime16.MessageType {
   }
 };
 var MultisigMemberSignature = new MultisigMemberSignature$Type();
-var ZkLoginAuthenticator$Type = class extends import_runtime16.MessageType {
+var ZkLoginAuthenticator$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ZkLoginAuthenticator", [
       {
@@ -42826,7 +44551,7 @@ var ZkLoginAuthenticator$Type = class extends import_runtime16.MessageType {
   }
 };
 var ZkLoginAuthenticator = new ZkLoginAuthenticator$Type();
-var ZkLoginInputs$Type = class extends import_runtime16.MessageType {
+var ZkLoginInputs$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ZkLoginInputs", [
       {
@@ -42859,7 +44584,7 @@ var ZkLoginInputs$Type = class extends import_runtime16.MessageType {
   }
 };
 var ZkLoginInputs = new ZkLoginInputs$Type();
-var ZkLoginProof$Type = class extends import_runtime16.MessageType {
+var ZkLoginProof$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ZkLoginProof", [
       {
@@ -42884,7 +44609,7 @@ var ZkLoginProof$Type = class extends import_runtime16.MessageType {
   }
 };
 var ZkLoginProof = new ZkLoginProof$Type();
-var ZkLoginClaim$Type = class extends import_runtime16.MessageType {
+var ZkLoginClaim$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ZkLoginClaim", [{
       no: 1,
@@ -42902,7 +44627,7 @@ var ZkLoginClaim$Type = class extends import_runtime16.MessageType {
   }
 };
 var ZkLoginClaim = new ZkLoginClaim$Type();
-var CircomG1$Type = class extends import_runtime16.MessageType {
+var CircomG1$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.CircomG1", [
       {
@@ -42930,7 +44655,7 @@ var CircomG1$Type = class extends import_runtime16.MessageType {
   }
 };
 var CircomG1 = new CircomG1$Type();
-var CircomG2$Type = class extends import_runtime16.MessageType {
+var CircomG2$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.CircomG2", [
       {
@@ -42979,7 +44704,7 @@ var CircomG2$Type = class extends import_runtime16.MessageType {
   }
 };
 var CircomG2 = new CircomG2$Type();
-var PasskeyAuthenticator$Type = class extends import_runtime16.MessageType {
+var PasskeyAuthenticator$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.PasskeyAuthenticator", [
       {
@@ -43006,7 +44731,7 @@ var PasskeyAuthenticator$Type = class extends import_runtime16.MessageType {
   }
 };
 var PasskeyAuthenticator2 = new PasskeyAuthenticator$Type();
-var ValidatorCommittee$Type = class extends import_runtime16.MessageType {
+var ValidatorCommittee$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ValidatorCommittee", [{
       no: 1,
@@ -43019,13 +44744,13 @@ var ValidatorCommittee$Type = class extends import_runtime16.MessageType {
       no: 2,
       name: "members",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => ValidatorCommitteeMember
     }]);
   }
 };
 var ValidatorCommittee = new ValidatorCommittee$Type();
-var ValidatorCommitteeMember$Type = class extends import_runtime16.MessageType {
+var ValidatorCommitteeMember$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ValidatorCommitteeMember", [{
       no: 1,
@@ -43044,7 +44769,7 @@ var ValidatorCommitteeMember$Type = class extends import_runtime16.MessageType {
   }
 };
 var ValidatorCommitteeMember = new ValidatorCommitteeMember$Type();
-var ValidatorAggregatedSignature$Type = class extends import_runtime16.MessageType {
+var ValidatorAggregatedSignature$Type = class extends import_runtime18.MessageType {
   constructor() {
     super("sui.rpc.v2.ValidatorAggregatedSignature", [
       {
@@ -43074,115 +44799,7 @@ var ValidatorAggregatedSignature$Type = class extends import_runtime16.MessageTy
 };
 var ValidatorAggregatedSignature = new ValidatorAggregatedSignature$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/balance_change.mjs
-var import_runtime17 = __toESM(require_commonjs(), 1);
-var BalanceChange$Type = class extends import_runtime17.MessageType {
-  constructor() {
-    super("sui.rpc.v2.BalanceChange", [
-      {
-        no: 1,
-        name: "address",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 2,
-        name: "coin_type",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 3,
-        name: "amount",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      }
-    ]);
-  }
-};
-var BalanceChange = new BalanceChange$Type();
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/event.mjs
-var import_runtime18 = __toESM(require_commonjs(), 1);
-var TransactionEvents$Type = class extends import_runtime18.MessageType {
-  constructor() {
-    super("sui.rpc.v2.TransactionEvents", [
-      {
-        no: 1,
-        name: "bcs",
-        kind: "message",
-        T: () => Bcs
-      },
-      {
-        no: 2,
-        name: "digest",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 3,
-        name: "events",
-        kind: "message",
-        repeat: 1,
-        T: () => Event
-      }
-    ]);
-  }
-};
-var TransactionEvents = new TransactionEvents$Type();
-var Event$Type = class extends import_runtime18.MessageType {
-  constructor() {
-    super("sui.rpc.v2.Event", [
-      {
-        no: 1,
-        name: "package_id",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 2,
-        name: "module",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 3,
-        name: "sender",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 4,
-        name: "event_type",
-        kind: "scalar",
-        opt: true,
-        T: 9
-      },
-      {
-        no: 5,
-        name: "contents",
-        kind: "message",
-        T: () => Bcs
-      },
-      {
-        no: 6,
-        name: "json",
-        kind: "message",
-        T: () => Value
-      }
-    ]);
-  }
-};
-var Event = new Event$Type();
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/executed_transaction.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/executed_transaction.mjs
 var import_runtime19 = __toESM(require_commonjs(), 1);
 var ExecutedTransaction$Type = class extends import_runtime19.MessageType {
   constructor() {
@@ -43204,7 +44821,7 @@ var ExecutedTransaction$Type = class extends import_runtime19.MessageType {
         no: 3,
         name: "signatures",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => UserSignature
       },
       {
@@ -43237,7 +44854,7 @@ var ExecutedTransaction$Type = class extends import_runtime19.MessageType {
         no: 8,
         name: "balance_changes",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => BalanceChange
       },
       {
@@ -43245,13 +44862,21 @@ var ExecutedTransaction$Type = class extends import_runtime19.MessageType {
         name: "objects",
         kind: "message",
         T: () => ObjectSet
+      },
+      {
+        no: 10,
+        name: "transaction_index",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
       }
     ]);
   }
 };
 var ExecutedTransaction = new ExecutedTransaction$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/field_mask.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/field_mask.mjs
 var import_runtime20 = __toESM(require_commonjs(), 1);
 var FieldMask$Type = class extends import_runtime20.MessageType {
   constructor() {
@@ -43290,9 +44915,9 @@ var FieldMask$Type = class extends import_runtime20.MessageType {
 };
 var FieldMask = new FieldMask$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/transaction_execution_service.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/transaction_execution_service.mjs
 var import_runtime21 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc = __toESM(require_commonjs2(), 1);
+var import_runtime_rpc2 = __toESM(require_commonjs2(), 1);
 var SimulateTransactionRequest_TransactionChecks = /* @__PURE__ */ (function(SimulateTransactionRequest_TransactionChecks$1) {
   SimulateTransactionRequest_TransactionChecks$1[SimulateTransactionRequest_TransactionChecks$1["ENABLED"] = 0] = "ENABLED";
   SimulateTransactionRequest_TransactionChecks$1[SimulateTransactionRequest_TransactionChecks$1["DISABLED"] = 1] = "DISABLED";
@@ -43311,7 +44936,7 @@ var ExecuteTransactionRequest$Type = class extends import_runtime21.MessageType 
         no: 2,
         name: "signatures",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => UserSignature
       },
       {
@@ -43381,7 +45006,7 @@ var SimulateTransactionResponse$Type = class extends import_runtime21.MessageTyp
         no: 2,
         name: "command_outputs",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => CommandResult
       },
       {
@@ -43402,13 +45027,13 @@ var CommandResult$Type = class extends import_runtime21.MessageType {
       no: 1,
       name: "return_values",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => CommandOutput
     }, {
       no: 2,
       name: "mutated_by_ref",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => CommandOutput
     }]);
   }
@@ -43439,7 +45064,7 @@ var CommandOutput$Type = class extends import_runtime21.MessageType {
   }
 };
 var CommandOutput = new CommandOutput$Type();
-var TransactionExecutionService = new import_runtime_rpc.ServiceType("sui.rpc.v2.TransactionExecutionService", [{
+var TransactionExecutionService = new import_runtime_rpc2.ServiceType("sui.rpc.v2.TransactionExecutionService", [{
   name: "ExecuteTransaction",
   options: {},
   I: ExecuteTransactionRequest,
@@ -43451,7 +45076,151 @@ var TransactionExecutionService = new import_runtime_rpc.ServiceType("sui.rpc.v2
   O: SimulateTransactionResponse
 }]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/core.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/query_options.mjs
+var import_runtime22 = __toESM(require_commonjs(), 1);
+var Ordering = /* @__PURE__ */ (function(Ordering$1) {
+  Ordering$1[Ordering$1["ASCENDING"] = 0] = "ASCENDING";
+  Ordering$1[Ordering$1["DESCENDING"] = 1] = "DESCENDING";
+  return Ordering$1;
+})({});
+var QueryEndReason = /* @__PURE__ */ (function(QueryEndReason$1) {
+  QueryEndReason$1[QueryEndReason$1["UNKNOWN"] = 0] = "UNKNOWN";
+  QueryEndReason$1[QueryEndReason$1["ITEM_LIMIT"] = 1] = "ITEM_LIMIT";
+  QueryEndReason$1[QueryEndReason$1["SCAN_LIMIT"] = 2] = "SCAN_LIMIT";
+  QueryEndReason$1[QueryEndReason$1["CHECKPOINT_BOUND"] = 3] = "CHECKPOINT_BOUND";
+  QueryEndReason$1[QueryEndReason$1["CURSOR_BOUND"] = 4] = "CURSOR_BOUND";
+  QueryEndReason$1[QueryEndReason$1["LEDGER_TIP"] = 5] = "LEDGER_TIP";
+  return QueryEndReason$1;
+})({});
+var QueryOptions$Type = class extends import_runtime22.MessageType {
+  constructor() {
+    super("sui.rpc.v2.QueryOptions", [
+      {
+        no: 1,
+        name: "limit",
+        kind: "scalar",
+        opt: true,
+        T: 13
+      },
+      {
+        no: 2,
+        name: "after",
+        kind: "scalar",
+        opt: true,
+        T: 12
+      },
+      {
+        no: 3,
+        name: "before",
+        kind: "scalar",
+        opt: true,
+        T: 12
+      },
+      {
+        no: 4,
+        name: "ordering",
+        kind: "enum",
+        opt: true,
+        T: () => [
+          "sui.rpc.v2.Ordering",
+          Ordering,
+          "ORDERING_"
+        ]
+      }
+    ]);
+  }
+};
+var QueryOptions = new QueryOptions$Type();
+var Watermark$Type = class extends import_runtime22.MessageType {
+  constructor() {
+    super("sui.rpc.v2.Watermark", [{
+      no: 1,
+      name: "cursor",
+      kind: "scalar",
+      opt: true,
+      T: 12
+    }, {
+      no: 2,
+      name: "checkpoint",
+      kind: "scalar",
+      opt: true,
+      T: 4,
+      L: 0
+    }]);
+  }
+};
+var Watermark = new Watermark$Type();
+var QueryEnd$Type = class extends import_runtime22.MessageType {
+  constructor() {
+    super("sui.rpc.v2.QueryEnd", [{
+      no: 1,
+      name: "reason",
+      kind: "enum",
+      opt: true,
+      T: () => [
+        "sui.rpc.v2.QueryEndReason",
+        QueryEndReason,
+        "QUERY_END_REASON_"
+      ]
+    }]);
+  }
+};
+var QueryEnd = new QueryEnd$Type();
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/filters.mjs
+function toGrpcTransactionFilter(filter) {
+  return { terms: [{ literals: [filter.$kind === "sender" ? {
+    negated: false,
+    predicate: {
+      oneofKind: "sender",
+      sender: { address: filter.sender }
+    }
+  } : {
+    negated: false,
+    predicate: {
+      oneofKind: "moveCall",
+      moveCall: { function: [
+        filter.package,
+        filter.module,
+        filter.function
+      ].filter(Boolean).join("::") }
+    }
+  }] }] };
+}
+function toGrpcEventFilter(filter) {
+  return { terms: [{ literals: [filter.$kind === "sender" ? {
+    negated: false,
+    predicate: {
+      oneofKind: "sender",
+      sender: { address: filter.sender }
+    }
+  } : filter.$kind === "emitModule" ? {
+    negated: false,
+    predicate: {
+      oneofKind: "emitModule",
+      emitModule: { module: `${filter.package}::${filter.module}` }
+    }
+  } : {
+    negated: false,
+    predicate: {
+      oneofKind: "eventType",
+      eventType: { eventType: filter.$kind === "eventTypeModule" ? `${filter.package}::${filter.module}` : filter.eventType }
+    }
+  }] }] };
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/core.mjs
+var import_runtime_rpc3 = __toESM(require_commonjs2(), 1);
+var import_grpcweb_transport2 = __toESM(require_commonjs3(), 1);
+function isNameServiceResolutionMiss(error51) {
+  if (typeof error51 !== "object" || error51 === null) return false;
+  const { code, message } = error51;
+  if (typeof code !== "string" || typeof message !== "string") return false;
+  if (code === import_grpcweb_transport2.GrpcStatusCode[import_grpcweb_transport2.GrpcStatusCode.NOT_FOUND]) return true;
+  if (code !== import_grpcweb_transport2.GrpcStatusCode[import_grpcweb_transport2.GrpcStatusCode.RESOURCE_EXHAUSTED]) return false;
+  if (message === "name has expired") return true;
+  return !hasDecodedStatusMessage(error51) && message === "name%20has%20expired";
+}
 var GrpcCoreClient = class extends CoreClient {
   #client;
   constructor({ client, ...options }) {
@@ -43475,12 +45244,27 @@ var GrpcCoreClient = class extends CoreClient {
     if (options.include?.display) paths.push("display");
     for (const batch of batches) {
       const response = await this.#client.ledgerService.batchGetObjects({
-        requests: batch.map((id) => ({ objectId: id })),
+        requests: batch.map((id2) => ({ objectId: id2 })),
         readMask: { paths }
-      });
-      results.push(...response.response.objects.map((object4) => {
-        if (object4.result.oneofKind === "error") return new Error(object4.result.error.message);
-        if (object4.result.oneofKind !== "object") return /* @__PURE__ */ new Error("Unexpected result type");
+      }, { abort: options.signal });
+      results.push(...response.response.objects.map((object4, index) => {
+        if (object4.result.oneofKind === "error") {
+          const error51 = object4.result.error;
+          if (error51.code === import_grpcweb_transport2.GrpcStatusCode.NOT_FOUND) return new ObjectError("notExists", error51.message, {
+            cause: error51,
+            reason: "notFound",
+            objectId: batch[index]
+          });
+          return new ObjectError(import_grpcweb_transport2.GrpcStatusCode[error51.code] ?? "unknown", error51.message, {
+            cause: error51,
+            reason: "unknown",
+            objectId: batch[index]
+          });
+        }
+        if (object4.result.oneofKind !== "object") return new ObjectError("unknown", "Unexpected result type", {
+          reason: "unknown",
+          objectId: batch[index]
+        });
         const bcsContent = object4.result.object.contents?.value ?? void 0;
         const objectBcs = object4.result.object.bcs?.value ?? void 0;
         const objectType = object4.result.object.objectType;
@@ -43518,11 +45302,14 @@ var GrpcCoreClient = class extends CoreClient {
     if (options.include?.display) paths.push("display");
     const response = await this.#client.stateService.listOwnedObjects({
       owner: options.owner,
-      objectType: options.type ? (await this.mvr.resolveType({ type: options.type })).type : void 0,
+      objectType: options.type ? (await this.mvr.resolveType({
+        type: options.type,
+        signal: options.signal
+      })).type : void 0,
       pageToken: options.cursor ? fromBase64(options.cursor) : void 0,
       pageSize: options.limit,
       readMask: { paths }
-    });
+    }, { abort: options.signal });
     return {
       objects: response.response.objects.map((object4) => ({
         objectId: object4.objectId,
@@ -43552,10 +45339,14 @@ var GrpcCoreClient = class extends CoreClient {
     const coinType = options.coinType ?? SUI_TYPE_ARG;
     const response = await this.#client.stateService.listOwnedObjects({
       owner: options.owner,
-      objectType: `0x2::coin::Coin<${(await this.mvr.resolveType({ type: coinType })).type}>`,
+      objectType: `0x2::coin::Coin<${(await this.mvr.resolveType({
+        type: coinType,
+        signal: options.signal
+      })).type}>`,
       pageToken: options.cursor ? fromBase64(options.cursor) : void 0,
+      pageSize: options.limit,
       readMask: { paths }
-    });
+    }, { abort: options.signal });
     return {
       objects: response.response.objects.map((object4) => ({
         objectId: object4.objectId,
@@ -43573,8 +45364,11 @@ var GrpcCoreClient = class extends CoreClient {
     const coinType = options.coinType ?? SUI_TYPE_ARG;
     const result = await this.#client.stateService.getBalance({
       owner: options.owner,
-      coinType: (await this.mvr.resolveType({ type: coinType })).type
-    });
+      coinType: (await this.mvr.resolveType({
+        type: coinType,
+        signal: options.signal
+      })).type
+    }, { abort: options.signal });
     return { balance: {
       balance: result.response.balance?.balance?.toString() ?? "0",
       coinType: result.response.balance?.coinType ?? coinType,
@@ -43583,11 +45377,15 @@ var GrpcCoreClient = class extends CoreClient {
     } };
   }
   async getCoinMetadata(options) {
-    const coinType = (await this.mvr.resolveType({ type: options.coinType })).type;
+    const coinType = (await this.mvr.resolveType({
+      type: options.coinType,
+      signal: options.signal
+    })).type;
     let response;
     try {
-      ({ response } = await this.#client.stateService.getCoinInfo({ coinType }));
-    } catch {
+      ({ response } = await this.#client.stateService.getCoinInfo({ coinType }, { abort: options.signal }));
+    } catch (error51) {
+      if (options.signal?.aborted) throw error51;
       return { coinMetadata: null };
     }
     if (!response.metadata) return { coinMetadata: null };
@@ -43605,7 +45403,7 @@ var GrpcCoreClient = class extends CoreClient {
       owner: options.owner,
       pageToken: options.cursor ? fromBase64(options.cursor) : void 0,
       pageSize: options.limit
-    });
+    }, { abort: options.signal });
     return {
       hasNextPage: !!result.response.nextPageToken,
       cursor: result.response.nextPageToken ? toBase64(result.response.nextPageToken) : null,
@@ -43618,99 +45416,48 @@ var GrpcCoreClient = class extends CoreClient {
     };
   }
   async getTransaction(options) {
-    const paths = [
-      "digest",
-      "transaction.digest",
-      "signatures",
-      "effects.status"
-    ];
-    if (options.include?.transaction) paths.push("transaction.sender", "transaction.gas_payment", "transaction.expiration", "transaction.kind");
-    if (options.include?.bcs) paths.push("transaction.bcs");
-    if (options.include?.balanceChanges) paths.push("balance_changes");
-    if (options.include?.effects) paths.push("effects");
-    if (options.include?.events) paths.push("events");
-    if (options.include?.objectTypes) {
-      paths.push("effects.changed_objects.object_type");
-      paths.push("effects.changed_objects.object_id");
+    try {
+      const { response } = await this.#client.ledgerService.getTransaction({
+        digest: options.digest,
+        readMask: { paths: transactionReadMaskPaths(options.include) }
+      }, { abort: options.signal });
+      if (!response.transaction) throw new TransactionError("notFound", options.digest);
+      return withProtoJson(parseGrpcTransactionResponse(response.transaction, { include: options.include }), options.include, () => ExecutedTransaction.toJson(response.transaction));
+    } catch (error51) {
+      if (error51 instanceof import_runtime_rpc3.RpcError && error51.code === import_grpcweb_transport2.GrpcStatusCode[import_grpcweb_transport2.GrpcStatusCode.NOT_FOUND]) throw new TransactionError("notFound", options.digest, { cause: error51 });
+      throw error51;
     }
-    const { response } = await this.#client.ledgerService.getTransaction({
-      digest: options.digest,
-      readMask: { paths }
-    });
-    if (!response.transaction) throw new Error(`Transaction ${options.digest} not found`);
-    return parseTransaction(response.transaction, options.include);
   }
   async executeTransaction(options) {
-    const paths = [
-      "digest",
-      "transaction.digest",
-      "signatures",
-      "effects.status"
-    ];
-    if (options.include?.transaction) paths.push("transaction.sender", "transaction.gas_payment", "transaction.expiration", "transaction.kind");
-    if (options.include?.bcs) paths.push("transaction.bcs");
-    if (options.include?.balanceChanges) paths.push("balance_changes");
-    if (options.include?.effects) paths.push("effects");
-    if (options.include?.events) paths.push("events");
-    if (options.include?.objectTypes) {
-      paths.push("effects.changed_objects.object_type");
-      paths.push("effects.changed_objects.object_id");
-    }
     const { response } = await this.#client.transactionExecutionService.executeTransaction({
       transaction: { bcs: { value: options.transaction } },
       signatures: options.signatures.map((signature) => ({
         bcs: { value: fromBase64(signature) },
         signature: { oneofKind: void 0 }
       })),
-      readMask: { paths }
-    });
-    return parseTransaction(response.transaction, options.include);
+      readMask: { paths: transactionReadMaskPaths(options.include) }
+    }, { abort: options.signal });
+    return withProtoJson(parseGrpcTransactionResponse(response.transaction, { include: options.include }), options.include, () => ExecutedTransaction.toJson(response.transaction));
   }
   async simulateTransaction(options) {
-    const paths = [
-      "transaction.digest",
-      "transaction.transaction.digest",
-      "transaction.signatures",
-      "transaction.effects.status"
-    ];
-    if (options.include?.transaction) paths.push("transaction.transaction.sender", "transaction.transaction.gas_payment", "transaction.transaction.expiration", "transaction.transaction.kind");
-    if (options.include?.bcs) paths.push("transaction.transaction.bcs");
-    if (options.include?.balanceChanges) paths.push("transaction.balance_changes");
-    if (options.include?.effects) paths.push("transaction.effects");
-    if (options.include?.events) paths.push("transaction.events");
-    if (options.include?.objectTypes) {
-      paths.push("transaction.effects.changed_objects.object_type");
-      paths.push("transaction.effects.changed_objects.object_id");
-    }
+    const paths = transactionReadMaskPaths(options.include, "transaction.");
     if (options.include?.commandResults) paths.push("command_outputs");
+    if (!options.include?.effects) paths.push("transaction.effects.gas_object.object_id");
     if (!(options.transaction instanceof Uint8Array)) await options.transaction.prepareForSerialization({ client: this });
+    const doGasSelection = options.doGasSelection ?? (options.transaction instanceof Uint8Array ? transactionBytesHaveEmptyGasPayment(options.transaction) : options.transaction.getData().gasData.payment?.length === 0);
     const { response } = await this.#client.transactionExecutionService.simulateTransaction({
       transaction: options.transaction instanceof Uint8Array ? { bcs: { value: options.transaction } } : transactionToGrpcTransaction(options.transaction),
       readMask: { paths },
-      doGasSelection: false,
+      doGasSelection,
       checks: options.checksEnabled === false ? SimulateTransactionRequest_TransactionChecks.DISABLED : SimulateTransactionRequest_TransactionChecks.ENABLED
-    });
-    const transactionResult = parseTransaction(response.transaction, options.include);
-    const commandResults = options.include?.commandResults && response.commandOutputs ? response.commandOutputs.map((output) => ({
-      returnValues: (output.returnValues ?? []).map((rv) => ({ bcs: rv.value?.value ?? null })),
-      mutatedReferences: (output.mutatedByRef ?? []).map((mr) => ({ bcs: mr.value?.value ?? null }))
-    })) : void 0;
-    if (transactionResult.$kind === "Transaction") return {
-      $kind: "Transaction",
-      Transaction: transactionResult.Transaction,
-      commandResults
-    };
-    else return {
-      $kind: "FailedTransaction",
-      FailedTransaction: transactionResult.FailedTransaction,
-      commandResults
-    };
+    }, { abort: options.signal });
+    return withProtoJson(parseGrpcSimulateTransactionResponse(response, { include: options.include }), options.include, () => SimulateTransactionResponse.toJson(response));
   }
-  async getReferenceGasPrice() {
-    return { referenceGasPrice: (await this.#client.ledgerService.getEpoch({ readMask: { paths: ["reference_gas_price"] } })).response.epoch?.referenceGasPrice?.toString() ?? "" };
+  async getReferenceGasPrice(options) {
+    return { referenceGasPrice: (await this.#client.ledgerService.getEpoch({ readMask: { paths: ["reference_gas_price"] } }, { abort: options?.signal })).response.epoch?.referenceGasPrice?.toString() ?? "" };
   }
-  async getProtocolConfig() {
-    const protocolConfig = (await this.#client.ledgerService.getEpoch({ readMask: { paths: ["protocol_config"] } })).response.epoch?.protocolConfig;
+  async getProtocolConfig(options) {
+    const protocolConfig = (await this.#client.ledgerService.getEpoch({ readMask: { paths: ["protocol_config"] } }, { abort: options?.signal })).response.epoch?.protocolConfig;
     if (!protocolConfig) throw new Error("Protocol config not found in response");
     const featureFlags = { ...protocolConfig.featureFlags };
     const attributes = {};
@@ -43721,7 +45468,7 @@ var GrpcCoreClient = class extends CoreClient {
       attributes
     } };
   }
-  async getCurrentSystemState() {
+  async getCurrentSystemState(options) {
     const epoch = (await this.#client.ledgerService.getEpoch({ readMask: { paths: [
       "system_state.version",
       "system_state.epoch",
@@ -43736,7 +45483,7 @@ var GrpcCoreClient = class extends CoreClient {
       "system_state.parameters",
       "system_state.storage_fund",
       "system_state.stake_subsidy"
-    ] } })).response.epoch;
+    ] } }, { abort: options?.signal })).response.epoch;
     const systemState = epoch?.systemState;
     if (!systemState) throw new Error("System state not found in response");
     const startMs = epoch?.start?.seconds ? Number(epoch.start.seconds) * 1e3 + Math.floor((epoch.start.nanos || 0) / 1e6) : systemState.epochStartTimestampMs ? Number(systemState.epochStartTimestampMs) : null;
@@ -43775,6 +45522,92 @@ var GrpcCoreClient = class extends CoreClient {
   async listDynamicFields(options) {
     return this.#client.listDynamicFields(options);
   }
+  async listTransactions(options) {
+    const paths = transactionReadMaskPaths(options.include);
+    const filter = options.filter ? await resolveTransactionFilter(this.mvr, options.filter, options.signal) : void 0;
+    const pagination = resolvePagination(options);
+    validateTransactionQuery(filter, pagination);
+    const call = this.#client.ledgerService.listTransactions({
+      readMask: { paths },
+      filter: filter && toGrpcTransactionFilter(filter),
+      options: toGrpcQueryOptions(pagination, pagination.limit + 1)
+    }, { abort: options.signal });
+    const transactions = [];
+    let startCursor = null;
+    let endCursor = null;
+    let frontier = null;
+    let end;
+    let sawLookaheadItem = false;
+    for await (const frame of call.responses) {
+      if (frame.watermark?.cursor) frontier = toBase64(frame.watermark.cursor);
+      if (frame.transaction) if (transactions.length >= pagination.limit) sawLookaheadItem = true;
+      else {
+        startCursor ??= frontier;
+        endCursor = frontier;
+        transactions.push(parseGrpcTransactionResponse(frame.transaction, { include: options.include }));
+      }
+      if (frame.end) end = frame.end;
+    }
+    const hasNextPage = sawLookaheadItem || end?.reason === QueryEndReason.SCAN_LIMIT || end?.reason === QueryEndReason.ITEM_LIMIT;
+    return {
+      transactions,
+      hasNextPage,
+      startCursor,
+      endCursor: sawLookaheadItem ? endCursor : hasNextPage ? frontier ?? endCursor : endCursor
+    };
+  }
+  async listEvents(options) {
+    const pagination = resolvePagination(options);
+    const call = this.#client.ledgerService.listEvents({
+      readMask: { paths: [
+        "package_id",
+        "module",
+        "sender",
+        "event_type",
+        "contents",
+        "json",
+        "checkpoint",
+        "transaction_digest",
+        "event_index"
+      ] },
+      filter: options.filter ? toGrpcEventFilter(await resolveEventFilter(this.mvr, options.filter, options.signal)) : void 0,
+      options: toGrpcQueryOptions(pagination, pagination.limit + 1)
+    }, { abort: options.signal });
+    const events = [];
+    let startCursor = null;
+    let endCursor = null;
+    let frontier = null;
+    let end;
+    let sawLookaheadItem = false;
+    for await (const frame of call.responses) {
+      if (frame.watermark?.cursor) frontier = toBase64(frame.watermark.cursor);
+      if (frame.event) if (events.length >= pagination.limit) sawLookaheadItem = true;
+      else {
+        startCursor ??= frontier;
+        endCursor = frontier;
+        const event = frame.event;
+        events.push({
+          packageId: normalizeSuiAddress(event.packageId),
+          module: event.module,
+          sender: normalizeSuiAddress(event.sender),
+          eventType: normalizeStructTag(event.eventType),
+          bcs: event.contents?.value ?? new Uint8Array(),
+          json: event.json ? Value.toJson(event.json) : null,
+          checkpoint: event.checkpoint?.toString() ?? null,
+          transactionDigest: event.transactionDigest,
+          eventIndex: event.eventIndex
+        });
+      }
+      if (frame.end) end = frame.end;
+    }
+    const hasNextPage = sawLookaheadItem || end?.reason === QueryEndReason.SCAN_LIMIT || end?.reason === QueryEndReason.ITEM_LIMIT;
+    return {
+      events,
+      hasNextPage,
+      startCursor,
+      endCursor: sawLookaheadItem ? endCursor : hasNextPage ? frontier ?? endCursor : endCursor
+    };
+  }
   async verifyZkLoginSignature(options) {
     const messageBytes = fromBase64(options.bytes);
     const messageValue = options.intentScope === "PersonalMessage" ? suiBcs.byteVector().serialize(messageBytes).toBytes() : messageBytes;
@@ -43789,22 +45622,40 @@ var GrpcCoreClient = class extends CoreClient {
       },
       address: options.address,
       jwks: []
-    });
+    }, { abort: options.signal });
     return {
       success: response.isValid ?? false,
       errors: response.reason ? [response.reason] : []
     };
   }
   async defaultNameServiceName(options) {
-    return { data: { name: (await this.#client.nameService.reverseLookupName({ address: options.address })).response.record?.name ?? null } };
+    try {
+      const { response } = await this.#client.nameService.reverseLookupName({ address: options.address }, { abort: options.signal });
+      return { data: { name: response.record?.name ?? null } };
+    } catch (error51) {
+      if (isNameServiceResolutionMiss(error51)) return { data: { name: null } };
+      throw error51;
+    }
+  }
+  async resolveNameServiceAddress(options) {
+    try {
+      const { response } = await this.#client.nameService.lookupName({ name: options.name }, { abort: options.signal });
+      return { address: response.record?.targetAddress ?? null };
+    } catch (error51) {
+      if (isNameServiceResolutionMiss(error51)) return { address: null };
+      throw error51;
+    }
   }
   async getMoveFunction(options) {
-    const resolvedPackageId = (await this.mvr.resolvePackage({ package: options.packageId })).package;
+    const resolvedPackageId = (await this.mvr.resolvePackage({
+      package: options.packageId,
+      signal: options.signal
+    })).package;
     const { response } = await this.#client.movePackageService.getFunction({
       packageId: resolvedPackageId,
       moduleName: options.moduleName,
       name: options.name
-    });
+    }, { abort: options.signal });
     let visibility = "unknown";
     switch (response.function?.visibility) {
       case FunctionDescriptor_Visibility.PUBLIC:
@@ -43844,12 +45695,12 @@ var GrpcCoreClient = class extends CoreClient {
       returns: response.function?.returns?.map((ret) => parseNormalizedSuiMoveType(ret)) ?? []
     } };
   }
-  async getChainIdentifier(_options) {
-    return this.cache.read(["chainIdentifier"], async () => {
+  async getChainIdentifier(options) {
+    return raceSignal(Promise.resolve(this.cache.read(["chainIdentifier"], async () => {
       const { response } = await this.#client.ledgerService.getServiceInfo({});
       if (!response.chainId) throw new Error("Chain identifier not found in service info");
       return { chainIdentifier: response.chainId };
-    });
+    })), options?.signal);
   }
   resolveTransactionPlugin() {
     const client = this.#client;
@@ -43857,21 +45708,24 @@ var GrpcCoreClient = class extends CoreClient {
       const snapshot = transactionData.snapshot();
       if (!snapshot.sender) snapshot.sender = "0x0000000000000000000000000000000000000000000000000000000000000000";
       const grpcTransaction = transactionDataToGrpcTransaction(snapshot);
+      const doGasSelection = !options.onlyTransactionKind && (snapshot.gasData.budget == null || snapshot.gasData.payment == null);
       let response;
       try {
         response = (await client.transactionExecutionService.simulateTransaction({
           transaction: grpcTransaction,
-          doGasSelection: !options.onlyTransactionKind && (snapshot.gasData.budget == null || snapshot.gasData.payment == null),
+          doGasSelection,
+          checks: options.onlyTransactionKind ? SimulateTransactionRequest_TransactionChecks.DISABLED : SimulateTransactionRequest_TransactionChecks.ENABLED,
           readMask: { paths: [
             "transaction.transaction.sender",
             "transaction.transaction.gas_payment",
             "transaction.transaction.expiration",
             "transaction.transaction.kind",
-            "transaction.effects.status"
+            "transaction.effects.status",
+            "transaction.effects.epoch"
           ] }
         })).response;
       } catch (error51) {
-        if (error51 instanceof Error && error51.message) throw new SimulationError(decodeURIComponent(error51.message), { cause: error51 });
+        if (error51 instanceof Error && error51.message) throw new SimulationError(error51.message, { cause: error51 });
         throw error51;
       }
       if (!options.onlyTransactionKind && response.transaction?.effects?.status && !response.transaction.effects.status.success) {
@@ -43880,10 +45734,53 @@ var GrpcCoreClient = class extends CoreClient {
       }
       if (!response.transaction?.transaction) throw new Error("simulateTransaction did not return resolved transaction data");
       applyGrpcResolvedTransaction(transactionData, response.transaction.transaction, options);
+      await setAddressBalanceTransactionExpirationFromSimulatedEpoch({
+        transactionData,
+        client,
+        epoch: response.transaction.effects?.epoch,
+        originalTransactionData: snapshot,
+        isTransactionKindOnly: !!options.onlyTransactionKind,
+        doGasSelection
+      });
       return await next();
     };
   }
 };
+function toGrpcQueryOptions(pagination, limit) {
+  return {
+    limit,
+    ordering: pagination.descending ? Ordering.DESCENDING : Ordering.ASCENDING,
+    after: pagination.after ? fromBase64(pagination.after) : void 0,
+    before: pagination.before ? fromBase64(pagination.before) : void 0
+  };
+}
+function transactionReadMaskPaths(include, prefix = "") {
+  const paths = [
+    "digest",
+    "transaction.digest",
+    "signatures",
+    "effects.status",
+    "timestamp",
+    "checkpoint"
+  ];
+  if (include?.transaction) paths.push("transaction.sender", "transaction.gas_payment", "transaction.expiration", "transaction.kind");
+  if (include?.bcs) paths.push("transaction.bcs");
+  if (include?.balanceChanges) paths.push("balance_changes");
+  if (include?.effects) paths.push("effects");
+  if (include?.events) paths.push("events");
+  if (include?.objectTypes) {
+    paths.push("effects.changed_objects.object_type");
+    paths.push("effects.changed_objects.object_id");
+  }
+  return prefix ? paths.map((path2) => prefix + path2) : paths;
+}
+function withProtoJson(result, include, getProtoJson) {
+  if (!include?.protoJson) return result;
+  return {
+    ...result,
+    protoJson: getProtoJson()
+  };
+}
 function mapDisplayProto(include, display) {
   if (!include) return void 0;
   if (display === void 0) return null;
@@ -44135,7 +46032,7 @@ function parseTransactionEffects({ effects }) {
   });
   return {
     bcs: effects.bcs?.value,
-    version: 2,
+    version: effects.version ?? 2,
     status: effects.status?.success ? {
       success: true,
       error: null
@@ -44150,18 +46047,18 @@ function parseTransactionEffects({ effects }) {
       nonRefundableStorageFee: effects.gasUsed?.nonRefundableStorageFee?.toString()
     },
     transactionDigest: effects.transactionDigest,
-    gasObject: {
-      objectId: effects.gasObject?.objectId,
-      inputState: mapInputObjectState(effects.gasObject?.inputState),
-      inputVersion: effects.gasObject?.inputVersion?.toString() ?? null,
-      inputDigest: effects.gasObject?.inputDigest ?? null,
-      inputOwner: mapOwner(effects.gasObject?.inputOwner),
-      outputState: mapOutputObjectState(effects.gasObject?.outputState),
-      outputVersion: effects.gasObject?.outputVersion?.toString() ?? null,
-      outputDigest: effects.gasObject?.outputDigest ?? null,
-      outputOwner: mapOwner(effects.gasObject?.outputOwner),
-      idOperation: mapIdOperation(effects.gasObject?.idOperation)
-    },
+    gasObject: effects.gasObject ? {
+      objectId: effects.gasObject.objectId,
+      inputState: mapInputObjectState(effects.gasObject.inputState),
+      inputVersion: effects.gasObject.inputVersion?.toString() ?? null,
+      inputDigest: effects.gasObject.inputDigest ?? null,
+      inputOwner: mapOwner(effects.gasObject.inputOwner),
+      outputState: mapOutputObjectState(effects.gasObject.outputState),
+      outputVersion: effects.gasObject.outputVersion?.toString() ?? null,
+      outputDigest: effects.gasObject.outputDigest ?? null,
+      outputOwner: mapOwner(effects.gasObject.outputOwner),
+      idOperation: mapIdOperation(effects.gasObject.idOperation)
+    } : null,
     eventsDigest: effects.eventsDigest ?? null,
     dependencies: effects.dependencies,
     lamportVersion: effects.lamportVersion?.toString() ?? null,
@@ -44177,7 +46074,8 @@ function parseTransactionEffects({ effects }) {
     auxiliaryDataDigest: effects.auxiliaryDataDigest ?? null
   };
 }
-function parseTransaction(transaction, include) {
+function parseGrpcTransactionResponse(transaction, options) {
+  const include = options?.include;
   const objectTypes = {};
   if (include?.objectTypes) transaction.effects?.changedObjects?.forEach((change) => {
     if (change.objectId && change.objectType) objectTypes[change.objectId] = change.objectType;
@@ -44212,6 +46110,8 @@ function parseTransaction(transaction, include) {
   const result = {
     digest: transaction.digest,
     epoch: transaction.effects?.epoch?.toString() ?? null,
+    timestampMs: transaction.timestamp ? Number(transaction.timestamp.seconds) * 1e3 + Math.floor(transaction.timestamp.nanos / 1e6) : null,
+    checkpoint: transaction.checkpoint?.toString() ?? null,
     status,
     effects,
     objectTypes: include?.objectTypes ? objectTypes : void 0,
@@ -44238,6 +46138,27 @@ function parseTransaction(transaction, include) {
   } : {
     $kind: "FailedTransaction",
     FailedTransaction: result
+  };
+}
+function parseGrpcSimulateTransactionResponse(response, options) {
+  const include = options?.include;
+  const transactionResult = parseGrpcTransactionResponse(response.transaction, { include });
+  const gasPaymentMocked = isMockedGasObjectId(response.transaction?.effects?.gasObject?.objectId);
+  const commandResults = include?.commandResults && response.commandOutputs ? response.commandOutputs.map((output) => ({
+    returnValues: (output.returnValues ?? []).map((rv) => ({ bcs: rv.value?.value ?? null })),
+    mutatedReferences: (output.mutatedByRef ?? []).map((mr) => ({ bcs: mr.value?.value ?? null }))
+  })) : void 0;
+  if (transactionResult.$kind === "Transaction") return {
+    $kind: "Transaction",
+    Transaction: transactionResult.Transaction,
+    commandResults,
+    gasPaymentMocked
+  };
+  return {
+    $kind: "FailedTransaction",
+    FailedTransaction: transactionResult.FailedTransaction,
+    commandResults,
+    gasPaymentMocked
   };
 }
 function parseNormalizedSuiMoveType(type) {
@@ -44292,8 +46213,8 @@ function parseNormalizedSuiMoveTypeBody(type) {
   }
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/transaction_execution_service.client.mjs
-var import_runtime_rpc2 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/transaction_execution_service.client.mjs
+var import_runtime_rpc4 = __toESM(require_commonjs2(), 1);
 var TransactionExecutionServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -44306,20 +46227,271 @@ var TransactionExecutionServiceClient = class {
   */
   executeTransaction(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc2.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: SimulateTransaction(sui.rpc.v2.SimulateTransactionRequest) returns (sui.rpc.v2.SimulateTransactionResponse);
   */
   simulateTransaction(input, options) {
     const method = this.methods[1], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc2.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/protocol_config.mjs
-var import_runtime22 = __toESM(require_commonjs(), 1);
-var ProtocolConfig$Type = class extends import_runtime22.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/filter.mjs
+var import_runtime23 = __toESM(require_commonjs(), 1);
+var TransactionFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.TransactionFilter", [{
+      no: 1,
+      name: "terms",
+      kind: "message",
+      repeat: 2,
+      T: () => TransactionTerm
+    }]);
+  }
+};
+var TransactionFilter = new TransactionFilter$Type();
+var TransactionTerm$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.TransactionTerm", [{
+      no: 1,
+      name: "literals",
+      kind: "message",
+      repeat: 2,
+      T: () => TransactionLiteral
+    }]);
+  }
+};
+var TransactionTerm = new TransactionTerm$Type();
+var TransactionLiteral$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.TransactionLiteral", [
+      {
+        no: 1,
+        name: "negated",
+        kind: "scalar",
+        T: 8
+      },
+      {
+        no: 2,
+        name: "sender",
+        kind: "message",
+        oneof: "predicate",
+        T: () => SenderFilter
+      },
+      {
+        no: 3,
+        name: "affected_address",
+        kind: "message",
+        oneof: "predicate",
+        T: () => AffectedAddressFilter
+      },
+      {
+        no: 4,
+        name: "affected_object",
+        kind: "message",
+        oneof: "predicate",
+        T: () => AffectedObjectFilter
+      },
+      {
+        no: 5,
+        name: "move_call",
+        kind: "message",
+        oneof: "predicate",
+        T: () => MoveCallFilter
+      },
+      {
+        no: 6,
+        name: "emit_module",
+        kind: "message",
+        oneof: "predicate",
+        T: () => EmitModuleFilter
+      },
+      {
+        no: 7,
+        name: "event_type",
+        kind: "message",
+        oneof: "predicate",
+        T: () => EventTypeFilter
+      },
+      {
+        no: 8,
+        name: "event_stream_head",
+        kind: "message",
+        oneof: "predicate",
+        T: () => EventStreamHeadFilter
+      },
+      {
+        no: 9,
+        name: "package_write",
+        kind: "message",
+        oneof: "predicate",
+        T: () => PackageWriteFilter
+      }
+    ]);
+  }
+};
+var TransactionLiteral = new TransactionLiteral$Type();
+var EventFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EventFilter", [{
+      no: 1,
+      name: "terms",
+      kind: "message",
+      repeat: 2,
+      T: () => EventTerm
+    }]);
+  }
+};
+var EventFilter = new EventFilter$Type();
+var EventTerm$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EventTerm", [{
+      no: 1,
+      name: "literals",
+      kind: "message",
+      repeat: 2,
+      T: () => EventLiteral
+    }]);
+  }
+};
+var EventTerm = new EventTerm$Type();
+var EventLiteral$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EventLiteral", [
+      {
+        no: 1,
+        name: "negated",
+        kind: "scalar",
+        T: 8
+      },
+      {
+        no: 2,
+        name: "sender",
+        kind: "message",
+        oneof: "predicate",
+        T: () => SenderFilter
+      },
+      {
+        no: 3,
+        name: "emit_module",
+        kind: "message",
+        oneof: "predicate",
+        T: () => EmitModuleFilter
+      },
+      {
+        no: 4,
+        name: "event_type",
+        kind: "message",
+        oneof: "predicate",
+        T: () => EventTypeFilter
+      },
+      {
+        no: 5,
+        name: "event_stream_head",
+        kind: "message",
+        oneof: "predicate",
+        T: () => EventStreamHeadFilter
+      }
+    ]);
+  }
+};
+var EventLiteral = new EventLiteral$Type();
+var SenderFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.SenderFilter", [{
+      no: 1,
+      name: "address",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var SenderFilter = new SenderFilter$Type();
+var AffectedAddressFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.AffectedAddressFilter", [{
+      no: 1,
+      name: "address",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var AffectedAddressFilter = new AffectedAddressFilter$Type();
+var AffectedObjectFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.AffectedObjectFilter", [{
+      no: 1,
+      name: "object_id",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var AffectedObjectFilter = new AffectedObjectFilter$Type();
+var MoveCallFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.MoveCallFilter", [{
+      no: 1,
+      name: "function",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var MoveCallFilter = new MoveCallFilter$Type();
+var EmitModuleFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EmitModuleFilter", [{
+      no: 1,
+      name: "module",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var EmitModuleFilter = new EmitModuleFilter$Type();
+var EventTypeFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EventTypeFilter", [{
+      no: 1,
+      name: "event_type",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var EventTypeFilter = new EventTypeFilter$Type();
+var EventStreamHeadFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.EventStreamHeadFilter", [{
+      no: 1,
+      name: "stream_id",
+      kind: "scalar",
+      opt: true,
+      T: 9
+    }]);
+  }
+};
+var EventStreamHeadFilter = new EventStreamHeadFilter$Type();
+var PackageWriteFilter$Type = class extends import_runtime23.MessageType {
+  constructor() {
+    super("sui.rpc.v2.PackageWriteFilter", []);
+  }
+};
+var PackageWriteFilter = new PackageWriteFilter$Type();
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/protocol_config.mjs
+var import_runtime24 = __toESM(require_commonjs(), 1);
+var ProtocolConfig$Type = class extends import_runtime24.MessageType {
   constructor() {
     super("sui.rpc.v2.ProtocolConfig", [
       {
@@ -44349,15 +46521,25 @@ var ProtocolConfig$Type = class extends import_runtime22.MessageType {
           kind: "scalar",
           T: 9
         }
+      },
+      {
+        no: 4,
+        name: "configs",
+        kind: "map",
+        K: 9,
+        V: {
+          kind: "message",
+          T: () => Value
+        }
       }
     ]);
   }
 };
 var ProtocolConfig = new ProtocolConfig$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/system_state.mjs
-var import_runtime23 = __toESM(require_commonjs(), 1);
-var SystemState$Type = class extends import_runtime23.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/system_state.mjs
+var import_runtime25 = __toESM(require_commonjs(), 1);
+var SystemState$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.SystemState", [
       {
@@ -44414,7 +46596,7 @@ var SystemState$Type = class extends import_runtime23.MessageType {
         no: 8,
         name: "validator_report_records",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ValidatorReportRecord
       },
       {
@@ -44480,7 +46662,7 @@ var SystemState$Type = class extends import_runtime23.MessageType {
   }
 };
 var SystemState = new SystemState$Type();
-var ValidatorReportRecord$Type = class extends import_runtime23.MessageType {
+var ValidatorReportRecord$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.ValidatorReportRecord", [{
       no: 1,
@@ -44498,7 +46680,7 @@ var ValidatorReportRecord$Type = class extends import_runtime23.MessageType {
   }
 };
 var ValidatorReportRecord = new ValidatorReportRecord$Type();
-var SystemParameters$Type = class extends import_runtime23.MessageType {
+var SystemParameters$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.SystemParameters", [
       {
@@ -44575,7 +46757,7 @@ var SystemParameters$Type = class extends import_runtime23.MessageType {
   }
 };
 var SystemParameters = new SystemParameters$Type();
-var MoveTable$Type = class extends import_runtime23.MessageType {
+var MoveTable$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.MoveTable", [{
       no: 1,
@@ -44594,7 +46776,7 @@ var MoveTable$Type = class extends import_runtime23.MessageType {
   }
 };
 var MoveTable = new MoveTable$Type();
-var StakeSubsidy$Type = class extends import_runtime23.MessageType {
+var StakeSubsidy$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.StakeSubsidy", [
       {
@@ -44646,7 +46828,7 @@ var StakeSubsidy$Type = class extends import_runtime23.MessageType {
   }
 };
 var StakeSubsidy = new StakeSubsidy$Type();
-var StorageFund$Type = class extends import_runtime23.MessageType {
+var StorageFund$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.StorageFund", [{
       no: 1,
@@ -44666,7 +46848,7 @@ var StorageFund$Type = class extends import_runtime23.MessageType {
   }
 };
 var StorageFund = new StorageFund$Type();
-var ValidatorSet$Type = class extends import_runtime23.MessageType {
+var ValidatorSet$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.ValidatorSet", [
       {
@@ -44681,7 +46863,7 @@ var ValidatorSet$Type = class extends import_runtime23.MessageType {
         no: 2,
         name: "active_validators",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => Validator
       },
       {
@@ -44737,7 +46919,7 @@ var ValidatorSet$Type = class extends import_runtime23.MessageType {
   }
 };
 var ValidatorSet = new ValidatorSet$Type();
-var Validator$Type = class extends import_runtime23.MessageType {
+var Validator$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.Validator", [
       {
@@ -44966,7 +47148,7 @@ var Validator$Type = class extends import_runtime23.MessageType {
   }
 };
 var Validator = new Validator$Type();
-var StakingPool$Type = class extends import_runtime23.MessageType {
+var StakingPool$Type = class extends import_runtime25.MessageType {
   constructor() {
     super("sui.rpc.v2.StakingPool", [
       {
@@ -45057,9 +47239,9 @@ var StakingPool$Type = class extends import_runtime23.MessageType {
 };
 var StakingPool = new StakingPool$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/epoch.mjs
-var import_runtime24 = __toESM(require_commonjs(), 1);
-var Epoch$Type = class extends import_runtime24.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/epoch.mjs
+var import_runtime26 = __toESM(require_commonjs(), 1);
+var Epoch$Type = class extends import_runtime26.MessageType {
   constructor() {
     super("sui.rpc.v2.Epoch", [
       {
@@ -45129,9 +47311,9 @@ var Epoch$Type = class extends import_runtime24.MessageType {
 };
 var Epoch = new Epoch$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/checkpoint_contents.mjs
-var import_runtime25 = __toESM(require_commonjs(), 1);
-var CheckpointContents$Type = class extends import_runtime25.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/checkpoint_contents.mjs
+var import_runtime27 = __toESM(require_commonjs(), 1);
+var CheckpointContents$Type = class extends import_runtime27.MessageType {
   constructor() {
     super("sui.rpc.v2.CheckpointContents", [
       {
@@ -45158,14 +47340,14 @@ var CheckpointContents$Type = class extends import_runtime25.MessageType {
         no: 4,
         name: "transactions",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => CheckpointedTransactionInfo
       }
     ]);
   }
 };
 var CheckpointContents = new CheckpointContents$Type();
-var CheckpointedTransactionInfo$Type = class extends import_runtime25.MessageType {
+var CheckpointedTransactionInfo$Type = class extends import_runtime27.MessageType {
   constructor() {
     super("sui.rpc.v2.CheckpointedTransactionInfo", [
       {
@@ -45186,21 +47368,21 @@ var CheckpointedTransactionInfo$Type = class extends import_runtime25.MessageTyp
         no: 3,
         name: "signatures",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => UserSignature
       },
       {
         no: 4,
         name: "address_aliases_versions",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => AddressAliasesVersion
       }
     ]);
   }
 };
 var CheckpointedTransactionInfo = new CheckpointedTransactionInfo$Type();
-var AddressAliasesVersion$Type = class extends import_runtime25.MessageType {
+var AddressAliasesVersion$Type = class extends import_runtime27.MessageType {
   constructor() {
     super("sui.rpc.v2.AddressAliasesVersion", [{
       no: 1,
@@ -45214,15 +47396,15 @@ var AddressAliasesVersion$Type = class extends import_runtime25.MessageType {
 };
 var AddressAliasesVersion = new AddressAliasesVersion$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/checkpoint_summary.mjs
-var import_runtime26 = __toESM(require_commonjs(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/checkpoint_summary.mjs
+var import_runtime28 = __toESM(require_commonjs(), 1);
 var CheckpointCommitment_CheckpointCommitmentKind = /* @__PURE__ */ (function(CheckpointCommitment_CheckpointCommitmentKind$1) {
   CheckpointCommitment_CheckpointCommitmentKind$1[CheckpointCommitment_CheckpointCommitmentKind$1["CHECKPOINT_COMMITMENT_KIND_UNKNOWN"] = 0] = "CHECKPOINT_COMMITMENT_KIND_UNKNOWN";
   CheckpointCommitment_CheckpointCommitmentKind$1[CheckpointCommitment_CheckpointCommitmentKind$1["ECMH_LIVE_OBJECT_SET"] = 1] = "ECMH_LIVE_OBJECT_SET";
   CheckpointCommitment_CheckpointCommitmentKind$1[CheckpointCommitment_CheckpointCommitmentKind$1["CHECKPOINT_ARTIFACTS"] = 2] = "CHECKPOINT_ARTIFACTS";
   return CheckpointCommitment_CheckpointCommitmentKind$1;
 })({});
-var CheckpointSummary$Type = class extends import_runtime26.MessageType {
+var CheckpointSummary$Type = class extends import_runtime28.MessageType {
   constructor() {
     super("sui.rpc.v2.CheckpointSummary", [
       {
@@ -45292,7 +47474,7 @@ var CheckpointSummary$Type = class extends import_runtime26.MessageType {
         no: 10,
         name: "commitments",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => CheckpointCommitment
       },
       {
@@ -45312,14 +47494,14 @@ var CheckpointSummary$Type = class extends import_runtime26.MessageType {
   }
 };
 var CheckpointSummary = new CheckpointSummary$Type();
-var EndOfEpochData$Type = class extends import_runtime26.MessageType {
+var EndOfEpochData$Type = class extends import_runtime28.MessageType {
   constructor() {
     super("sui.rpc.v2.EndOfEpochData", [
       {
         no: 1,
         name: "next_epoch_committee",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ValidatorCommitteeMember
       },
       {
@@ -45334,14 +47516,14 @@ var EndOfEpochData$Type = class extends import_runtime26.MessageType {
         no: 3,
         name: "epoch_commitments",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => CheckpointCommitment
       }
     ]);
   }
 };
 var EndOfEpochData = new EndOfEpochData$Type();
-var CheckpointCommitment$Type = class extends import_runtime26.MessageType {
+var CheckpointCommitment$Type = class extends import_runtime28.MessageType {
   constructor() {
     super("sui.rpc.v2.CheckpointCommitment", [{
       no: 1,
@@ -45360,9 +47542,9 @@ var CheckpointCommitment$Type = class extends import_runtime26.MessageType {
 };
 var CheckpointCommitment = new CheckpointCommitment$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/checkpoint.mjs
-var import_runtime27 = __toESM(require_commonjs(), 1);
-var Checkpoint$Type = class extends import_runtime27.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/checkpoint.mjs
+var import_runtime29 = __toESM(require_commonjs(), 1);
+var Checkpoint$Type = class extends import_runtime29.MessageType {
   constructor() {
     super("sui.rpc.v2.Checkpoint", [
       {
@@ -45402,7 +47584,7 @@ var Checkpoint$Type = class extends import_runtime27.MessageType {
         no: 6,
         name: "transactions",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => ExecutedTransaction
       },
       {
@@ -45416,9 +47598,9 @@ var Checkpoint$Type = class extends import_runtime27.MessageType {
 };
 var Checkpoint = new Checkpoint$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/any.mjs
-var import_runtime28 = __toESM(require_commonjs(), 1);
-var Any$Type = class extends import_runtime28.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/protobuf/any.mjs
+var import_runtime30 = __toESM(require_commonjs(), 1);
+var Any$Type = class extends import_runtime30.MessageType {
   constructor() {
     super("google.protobuf.Any", [{
       no: 1,
@@ -45469,17 +47651,17 @@ var Any$Type = class extends import_runtime28.MessageType {
   internalJsonWrite(any2, options) {
     if (any2.typeUrl === "") return {};
     let typeName = this.typeUrlToName(any2.typeUrl);
-    let opt = (0, import_runtime28.jsonWriteOptions)(options);
+    let opt = (0, import_runtime30.jsonWriteOptions)(options);
     let type = opt.typeRegistry?.find((t) => t.typeName === typeName);
     if (!type) throw new globalThis.Error("Unable to convert google.protobuf.Any with typeUrl '" + any2.typeUrl + "' to JSON. The specified type " + typeName + " is not available in the type registry.");
     let value = type.fromBinary(any2.value, { readUnknownField: false });
     let json2 = type.internalJsonWrite(value, opt);
-    if (typeName.startsWith("google.protobuf.") || !(0, import_runtime28.isJsonObject)(json2)) json2 = { value: json2 };
+    if (typeName.startsWith("google.protobuf.") || !(0, import_runtime30.isJsonObject)(json2)) json2 = { value: json2 };
     json2["@type"] = any2.typeUrl;
     return json2;
   }
   internalJsonRead(json2, options, target) {
-    if (!(0, import_runtime28.isJsonObject)(json2)) throw new globalThis.Error("Unable to parse google.protobuf.Any from JSON " + (0, import_runtime28.typeofJsonValue)(json2) + ".");
+    if (!(0, import_runtime30.isJsonObject)(json2)) throw new globalThis.Error("Unable to parse google.protobuf.Any from JSON " + (0, import_runtime30.typeofJsonValue)(json2) + ".");
     if (typeof json2["@type"] != "string" || json2["@type"] == "") return this.create();
     let typeName = this.typeUrlToName(json2["@type"]);
     let type = options?.typeRegistry?.find((t) => t.typeName == typeName);
@@ -45510,9 +47692,9 @@ var Any$Type = class extends import_runtime28.MessageType {
 };
 var Any = new Any$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/rpc/status.mjs
-var import_runtime29 = __toESM(require_commonjs(), 1);
-var Status$Type = class extends import_runtime29.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/google/rpc/status.mjs
+var import_runtime31 = __toESM(require_commonjs(), 1);
+var Status$Type = class extends import_runtime31.MessageType {
   constructor() {
     super("google.rpc.Status", [
       {
@@ -45531,7 +47713,7 @@ var Status$Type = class extends import_runtime29.MessageType {
         no: 3,
         name: "details",
         kind: "message",
-        repeat: 1,
+        repeat: 2,
         T: () => Any
       }
     ]);
@@ -45539,16 +47721,16 @@ var Status$Type = class extends import_runtime29.MessageType {
 };
 var Status = new Status$Type();
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/ledger_service.mjs
-var import_runtime30 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc3 = __toESM(require_commonjs2(), 1);
-var GetServiceInfoRequest$Type = class extends import_runtime30.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/ledger_service.mjs
+var import_runtime32 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc5 = __toESM(require_commonjs2(), 1);
+var GetServiceInfoRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetServiceInfoRequest", []);
   }
 };
 var GetServiceInfoRequest = new GetServiceInfoRequest$Type();
-var GetServiceInfoResponse$Type = class extends import_runtime30.MessageType {
+var GetServiceInfoResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetServiceInfoResponse", [
       {
@@ -45614,7 +47796,7 @@ var GetServiceInfoResponse$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetServiceInfoResponse = new GetServiceInfoResponse$Type();
-var GetObjectRequest$Type = class extends import_runtime30.MessageType {
+var GetObjectRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetObjectRequest", [
       {
@@ -45642,7 +47824,7 @@ var GetObjectRequest$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetObjectRequest = new GetObjectRequest$Type();
-var GetObjectResponse$Type = class extends import_runtime30.MessageType {
+var GetObjectResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetObjectResponse", [{
       no: 1,
@@ -45653,13 +47835,13 @@ var GetObjectResponse$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetObjectResponse = new GetObjectResponse$Type();
-var BatchGetObjectsRequest$Type = class extends import_runtime30.MessageType {
+var BatchGetObjectsRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.BatchGetObjectsRequest", [{
       no: 1,
       name: "requests",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => GetObjectRequest
     }, {
       no: 2,
@@ -45670,19 +47852,19 @@ var BatchGetObjectsRequest$Type = class extends import_runtime30.MessageType {
   }
 };
 var BatchGetObjectsRequest = new BatchGetObjectsRequest$Type();
-var BatchGetObjectsResponse$Type = class extends import_runtime30.MessageType {
+var BatchGetObjectsResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.BatchGetObjectsResponse", [{
       no: 1,
       name: "objects",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => GetObjectResult
     }]);
   }
 };
 var BatchGetObjectsResponse = new BatchGetObjectsResponse$Type();
-var GetObjectResult$Type = class extends import_runtime30.MessageType {
+var GetObjectResult$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetObjectResult", [{
       no: 1,
@@ -45700,7 +47882,7 @@ var GetObjectResult$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetObjectResult = new GetObjectResult$Type();
-var GetTransactionRequest$Type = class extends import_runtime30.MessageType {
+var GetTransactionRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetTransactionRequest", [{
       no: 1,
@@ -45717,7 +47899,7 @@ var GetTransactionRequest$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetTransactionRequest = new GetTransactionRequest$Type();
-var GetTransactionResponse$Type = class extends import_runtime30.MessageType {
+var GetTransactionResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetTransactionResponse", [{
       no: 1,
@@ -45728,7 +47910,7 @@ var GetTransactionResponse$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetTransactionResponse = new GetTransactionResponse$Type();
-var BatchGetTransactionsRequest$Type = class extends import_runtime30.MessageType {
+var BatchGetTransactionsRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.BatchGetTransactionsRequest", [{
       no: 1,
@@ -45745,19 +47927,19 @@ var BatchGetTransactionsRequest$Type = class extends import_runtime30.MessageTyp
   }
 };
 var BatchGetTransactionsRequest = new BatchGetTransactionsRequest$Type();
-var BatchGetTransactionsResponse$Type = class extends import_runtime30.MessageType {
+var BatchGetTransactionsResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.BatchGetTransactionsResponse", [{
       no: 1,
       name: "transactions",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => GetTransactionResult
     }]);
   }
 };
 var BatchGetTransactionsResponse = new BatchGetTransactionsResponse$Type();
-var GetTransactionResult$Type = class extends import_runtime30.MessageType {
+var GetTransactionResult$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetTransactionResult", [{
       no: 1,
@@ -45775,7 +47957,7 @@ var GetTransactionResult$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetTransactionResult = new GetTransactionResult$Type();
-var GetCheckpointRequest$Type = class extends import_runtime30.MessageType {
+var GetCheckpointRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetCheckpointRequest", [
       {
@@ -45803,7 +47985,7 @@ var GetCheckpointRequest$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetCheckpointRequest = new GetCheckpointRequest$Type();
-var GetCheckpointResponse$Type = class extends import_runtime30.MessageType {
+var GetCheckpointResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetCheckpointResponse", [{
       no: 1,
@@ -45814,7 +47996,7 @@ var GetCheckpointResponse$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetCheckpointResponse = new GetCheckpointResponse$Type();
-var GetEpochRequest$Type = class extends import_runtime30.MessageType {
+var GetEpochRequest$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetEpochRequest", [{
       no: 1,
@@ -45832,7 +48014,7 @@ var GetEpochRequest$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetEpochRequest = new GetEpochRequest$Type();
-var GetEpochResponse$Type = class extends import_runtime30.MessageType {
+var GetEpochResponse$Type = class extends import_runtime32.MessageType {
   constructor() {
     super("sui.rpc.v2.GetEpochResponse", [{
       no: 1,
@@ -45843,7 +48025,205 @@ var GetEpochResponse$Type = class extends import_runtime30.MessageType {
   }
 };
 var GetEpochResponse = new GetEpochResponse$Type();
-var LedgerService = new import_runtime_rpc3.ServiceType("sui.rpc.v2.LedgerService", [
+var ListCheckpointsRequest$Type = class extends import_runtime32.MessageType {
+  constructor() {
+    super("sui.rpc.v2.ListCheckpointsRequest", [
+      {
+        no: 1,
+        name: "read_mask",
+        kind: "message",
+        T: () => FieldMask
+      },
+      {
+        no: 2,
+        name: "start_checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 3,
+        name: "end_checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 4,
+        name: "filter",
+        kind: "message",
+        T: () => TransactionFilter
+      },
+      {
+        no: 5,
+        name: "options",
+        kind: "message",
+        T: () => QueryOptions
+      }
+    ]);
+  }
+};
+var ListCheckpointsRequest = new ListCheckpointsRequest$Type();
+var ListCheckpointsResponse$Type = class extends import_runtime32.MessageType {
+  constructor() {
+    super("sui.rpc.v2.ListCheckpointsResponse", [
+      {
+        no: 1,
+        name: "checkpoint",
+        kind: "message",
+        T: () => Checkpoint
+      },
+      {
+        no: 2,
+        name: "watermark",
+        kind: "message",
+        T: () => Watermark
+      },
+      {
+        no: 3,
+        name: "end",
+        kind: "message",
+        T: () => QueryEnd
+      }
+    ]);
+  }
+};
+var ListCheckpointsResponse = new ListCheckpointsResponse$Type();
+var ListTransactionsRequest$Type = class extends import_runtime32.MessageType {
+  constructor() {
+    super("sui.rpc.v2.ListTransactionsRequest", [
+      {
+        no: 1,
+        name: "read_mask",
+        kind: "message",
+        T: () => FieldMask
+      },
+      {
+        no: 2,
+        name: "start_checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 3,
+        name: "end_checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 4,
+        name: "filter",
+        kind: "message",
+        T: () => TransactionFilter
+      },
+      {
+        no: 5,
+        name: "options",
+        kind: "message",
+        T: () => QueryOptions
+      }
+    ]);
+  }
+};
+var ListTransactionsRequest = new ListTransactionsRequest$Type();
+var ListTransactionsResponse$Type = class extends import_runtime32.MessageType {
+  constructor() {
+    super("sui.rpc.v2.ListTransactionsResponse", [
+      {
+        no: 1,
+        name: "transaction",
+        kind: "message",
+        T: () => ExecutedTransaction
+      },
+      {
+        no: 2,
+        name: "watermark",
+        kind: "message",
+        T: () => Watermark
+      },
+      {
+        no: 3,
+        name: "end",
+        kind: "message",
+        T: () => QueryEnd
+      }
+    ]);
+  }
+};
+var ListTransactionsResponse = new ListTransactionsResponse$Type();
+var ListEventsRequest$Type = class extends import_runtime32.MessageType {
+  constructor() {
+    super("sui.rpc.v2.ListEventsRequest", [
+      {
+        no: 1,
+        name: "read_mask",
+        kind: "message",
+        T: () => FieldMask
+      },
+      {
+        no: 2,
+        name: "start_checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 3,
+        name: "end_checkpoint",
+        kind: "scalar",
+        opt: true,
+        T: 4,
+        L: 0
+      },
+      {
+        no: 4,
+        name: "filter",
+        kind: "message",
+        T: () => EventFilter
+      },
+      {
+        no: 5,
+        name: "options",
+        kind: "message",
+        T: () => QueryOptions
+      }
+    ]);
+  }
+};
+var ListEventsRequest = new ListEventsRequest$Type();
+var ListEventsResponse$Type = class extends import_runtime32.MessageType {
+  constructor() {
+    super("sui.rpc.v2.ListEventsResponse", [
+      {
+        no: 1,
+        name: "event",
+        kind: "message",
+        T: () => Event
+      },
+      {
+        no: 2,
+        name: "watermark",
+        kind: "message",
+        T: () => Watermark
+      },
+      {
+        no: 3,
+        name: "end",
+        kind: "message",
+        T: () => QueryEnd
+      }
+    ]);
+  }
+};
+var ListEventsResponse = new ListEventsResponse$Type();
+var LedgerService = new import_runtime_rpc5.ServiceType("sui.rpc.v2.LedgerService", [
   {
     name: "GetServiceInfo",
     options: {},
@@ -45885,11 +48265,32 @@ var LedgerService = new import_runtime_rpc3.ServiceType("sui.rpc.v2.LedgerServic
     options: {},
     I: GetEpochRequest,
     O: GetEpochResponse
+  },
+  {
+    name: "ListCheckpoints",
+    serverStreaming: true,
+    options: {},
+    I: ListCheckpointsRequest,
+    O: ListCheckpointsResponse
+  },
+  {
+    name: "ListTransactions",
+    serverStreaming: true,
+    options: {},
+    I: ListTransactionsRequest,
+    O: ListTransactionsResponse
+  },
+  {
+    name: "ListEvents",
+    serverStreaming: true,
+    options: {},
+    I: ListEventsRequest,
+    O: ListEventsResponse
   }
 ]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/ledger_service.client.mjs
-var import_runtime_rpc4 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/ledger_service.client.mjs
+var import_runtime_rpc6 = __toESM(require_commonjs2(), 1);
 var LedgerServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -45904,56 +48305,93 @@ var LedgerServiceClient = class {
   */
   getServiceInfo(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetObject(sui.rpc.v2.GetObjectRequest) returns (sui.rpc.v2.GetObjectResponse);
   */
   getObject(input, options) {
     const method = this.methods[1], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: BatchGetObjects(sui.rpc.v2.BatchGetObjectsRequest) returns (sui.rpc.v2.BatchGetObjectsResponse);
   */
   batchGetObjects(input, options) {
     const method = this.methods[2], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetTransaction(sui.rpc.v2.GetTransactionRequest) returns (sui.rpc.v2.GetTransactionResponse);
   */
   getTransaction(input, options) {
     const method = this.methods[3], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: BatchGetTransactions(sui.rpc.v2.BatchGetTransactionsRequest) returns (sui.rpc.v2.BatchGetTransactionsResponse);
   */
   batchGetTransactions(input, options) {
     const method = this.methods[4], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetCheckpoint(sui.rpc.v2.GetCheckpointRequest) returns (sui.rpc.v2.GetCheckpointResponse);
   */
   getCheckpoint(input, options) {
     const method = this.methods[5], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetEpoch(sui.rpc.v2.GetEpochRequest) returns (sui.rpc.v2.GetEpochResponse);
   */
   getEpoch(input, options) {
     const method = this.methods[6], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc4.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
+  }
+  /**
+  * List checkpoints matching the provided filters.
+  *
+  * Checkpoints are returned in ascending or descending checkpoint sequence
+  * number order according to the query options ordering.
+  * A checkpoint matches if any transaction it contains satisfies the filter.
+  *
+  * @generated from protobuf rpc: ListCheckpoints(sui.rpc.v2.ListCheckpointsRequest) returns (stream sui.rpc.v2.ListCheckpointsResponse);
+  */
+  listCheckpoints(input, options) {
+    const method = this.methods[7], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc6.stackIntercept)("serverStreaming", this._transport, method, opt, input);
+  }
+  /**
+  * List transactions matching the provided filters.
+  *
+  * Transactions are returned in ascending or descending transaction sequence
+  * order according to the query options ordering.
+  *
+  * @generated from protobuf rpc: ListTransactions(sui.rpc.v2.ListTransactionsRequest) returns (stream sui.rpc.v2.ListTransactionsResponse);
+  */
+  listTransactions(input, options) {
+    const method = this.methods[8], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc6.stackIntercept)("serverStreaming", this._transport, method, opt, input);
+  }
+  /**
+  * List events matching the provided filters.
+  *
+  * Events are returned in ascending or descending packed event sequence order
+  * according to the query options ordering.
+  *
+  * @generated from protobuf rpc: ListEvents(sui.rpc.v2.ListEventsRequest) returns (stream sui.rpc.v2.ListEventsResponse);
+  */
+  listEvents(input, options) {
+    const method = this.methods[9], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc6.stackIntercept)("serverStreaming", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/move_package_service.mjs
-var import_runtime31 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc5 = __toESM(require_commonjs2(), 1);
-var GetPackageRequest$Type = class extends import_runtime31.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/move_package_service.mjs
+var import_runtime33 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc7 = __toESM(require_commonjs2(), 1);
+var GetPackageRequest$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.GetPackageRequest", [{
       no: 1,
@@ -45965,7 +48403,7 @@ var GetPackageRequest$Type = class extends import_runtime31.MessageType {
   }
 };
 var GetPackageRequest = new GetPackageRequest$Type();
-var GetPackageResponse$Type = class extends import_runtime31.MessageType {
+var GetPackageResponse$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.GetPackageResponse", [{
       no: 1,
@@ -45976,7 +48414,7 @@ var GetPackageResponse$Type = class extends import_runtime31.MessageType {
   }
 };
 var GetPackageResponse = new GetPackageResponse$Type();
-var GetDatatypeRequest$Type = class extends import_runtime31.MessageType {
+var GetDatatypeRequest$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.GetDatatypeRequest", [
       {
@@ -46004,7 +48442,7 @@ var GetDatatypeRequest$Type = class extends import_runtime31.MessageType {
   }
 };
 var GetDatatypeRequest = new GetDatatypeRequest$Type();
-var GetDatatypeResponse$Type = class extends import_runtime31.MessageType {
+var GetDatatypeResponse$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.GetDatatypeResponse", [{
       no: 1,
@@ -46015,7 +48453,7 @@ var GetDatatypeResponse$Type = class extends import_runtime31.MessageType {
   }
 };
 var GetDatatypeResponse = new GetDatatypeResponse$Type();
-var GetFunctionRequest$Type = class extends import_runtime31.MessageType {
+var GetFunctionRequest$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.GetFunctionRequest", [
       {
@@ -46043,7 +48481,7 @@ var GetFunctionRequest$Type = class extends import_runtime31.MessageType {
   }
 };
 var GetFunctionRequest = new GetFunctionRequest$Type();
-var GetFunctionResponse$Type = class extends import_runtime31.MessageType {
+var GetFunctionResponse$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.GetFunctionResponse", [{
       no: 1,
@@ -46054,7 +48492,7 @@ var GetFunctionResponse$Type = class extends import_runtime31.MessageType {
   }
 };
 var GetFunctionResponse = new GetFunctionResponse$Type();
-var ListPackageVersionsRequest$Type = class extends import_runtime31.MessageType {
+var ListPackageVersionsRequest$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.ListPackageVersionsRequest", [
       {
@@ -46082,13 +48520,13 @@ var ListPackageVersionsRequest$Type = class extends import_runtime31.MessageType
   }
 };
 var ListPackageVersionsRequest = new ListPackageVersionsRequest$Type();
-var ListPackageVersionsResponse$Type = class extends import_runtime31.MessageType {
+var ListPackageVersionsResponse$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.ListPackageVersionsResponse", [{
       no: 1,
       name: "versions",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => PackageVersion
     }, {
       no: 2,
@@ -46100,7 +48538,7 @@ var ListPackageVersionsResponse$Type = class extends import_runtime31.MessageTyp
   }
 };
 var ListPackageVersionsResponse = new ListPackageVersionsResponse$Type();
-var PackageVersion$Type = class extends import_runtime31.MessageType {
+var PackageVersion$Type = class extends import_runtime33.MessageType {
   constructor() {
     super("sui.rpc.v2.PackageVersion", [{
       no: 1,
@@ -46119,7 +48557,7 @@ var PackageVersion$Type = class extends import_runtime31.MessageType {
   }
 };
 var PackageVersion = new PackageVersion$Type();
-var MovePackageService = new import_runtime_rpc5.ServiceType("sui.rpc.v2.MovePackageService", [
+var MovePackageService = new import_runtime_rpc7.ServiceType("sui.rpc.v2.MovePackageService", [
   {
     name: "GetPackage",
     options: {},
@@ -46146,8 +48584,8 @@ var MovePackageService = new import_runtime_rpc5.ServiceType("sui.rpc.v2.MovePac
   }
 ]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/move_package_service.client.mjs
-var import_runtime_rpc6 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/move_package_service.client.mjs
+var import_runtime_rpc8 = __toESM(require_commonjs2(), 1);
 var MovePackageServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -46160,35 +48598,35 @@ var MovePackageServiceClient = class {
   */
   getPackage(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc8.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetDatatype(sui.rpc.v2.GetDatatypeRequest) returns (sui.rpc.v2.GetDatatypeResponse);
   */
   getDatatype(input, options) {
     const method = this.methods[1], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc8.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetFunction(sui.rpc.v2.GetFunctionRequest) returns (sui.rpc.v2.GetFunctionResponse);
   */
   getFunction(input, options) {
     const method = this.methods[2], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc8.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: ListPackageVersions(sui.rpc.v2.ListPackageVersionsRequest) returns (sui.rpc.v2.ListPackageVersionsResponse);
   */
   listPackageVersions(input, options) {
     const method = this.methods[3], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc6.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc8.stackIntercept)("unary", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature_verification_service.mjs
-var import_runtime32 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc7 = __toESM(require_commonjs2(), 1);
-var VerifySignatureRequest$Type = class extends import_runtime32.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature_verification_service.mjs
+var import_runtime34 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc9 = __toESM(require_commonjs2(), 1);
+var VerifySignatureRequest$Type = class extends import_runtime34.MessageType {
   constructor() {
     super("sui.rpc.v2.VerifySignatureRequest", [
       {
@@ -46214,14 +48652,14 @@ var VerifySignatureRequest$Type = class extends import_runtime32.MessageType {
         no: 4,
         name: "jwks",
         kind: "message",
-        repeat: 1,
-        T: () => ActiveJwk
+        repeat: 2,
+        T: () => ActiveJwk2
       }
     ]);
   }
 };
 var VerifySignatureRequest = new VerifySignatureRequest$Type();
-var VerifySignatureResponse$Type = class extends import_runtime32.MessageType {
+var VerifySignatureResponse$Type = class extends import_runtime34.MessageType {
   constructor() {
     super("sui.rpc.v2.VerifySignatureResponse", [{
       no: 1,
@@ -46239,15 +48677,15 @@ var VerifySignatureResponse$Type = class extends import_runtime32.MessageType {
   }
 };
 var VerifySignatureResponse = new VerifySignatureResponse$Type();
-var SignatureVerificationService = new import_runtime_rpc7.ServiceType("sui.rpc.v2.SignatureVerificationService", [{
+var SignatureVerificationService = new import_runtime_rpc9.ServiceType("sui.rpc.v2.SignatureVerificationService", [{
   name: "VerifySignature",
   options: {},
   I: VerifySignatureRequest,
   O: VerifySignatureResponse
 }]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature_verification_service.client.mjs
-var import_runtime_rpc8 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/signature_verification_service.client.mjs
+var import_runtime_rpc10 = __toESM(require_commonjs2(), 1);
 var SignatureVerificationServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -46262,13 +48700,13 @@ var SignatureVerificationServiceClient = class {
   */
   verifySignature(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc8.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc10.stackIntercept)("unary", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/state_service.mjs
-var import_runtime33 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc9 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/state_service.mjs
+var import_runtime35 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc11 = __toESM(require_commonjs2(), 1);
 var CoinMetadata_MetadataCapState = /* @__PURE__ */ (function(CoinMetadata_MetadataCapState$1) {
   CoinMetadata_MetadataCapState$1[CoinMetadata_MetadataCapState$1["METADATA_CAP_STATE_UNKNOWN"] = 0] = "METADATA_CAP_STATE_UNKNOWN";
   CoinMetadata_MetadataCapState$1[CoinMetadata_MetadataCapState$1["CLAIMED"] = 1] = "CLAIMED";
@@ -46294,7 +48732,7 @@ var DynamicField_DynamicFieldKind = /* @__PURE__ */ (function(DynamicField_Dynam
   DynamicField_DynamicFieldKind$1[DynamicField_DynamicFieldKind$1["OBJECT"] = 2] = "OBJECT";
   return DynamicField_DynamicFieldKind$1;
 })({});
-var GetCoinInfoRequest$Type = class extends import_runtime33.MessageType {
+var GetCoinInfoRequest$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.GetCoinInfoRequest", [{
       no: 1,
@@ -46306,7 +48744,7 @@ var GetCoinInfoRequest$Type = class extends import_runtime33.MessageType {
   }
 };
 var GetCoinInfoRequest = new GetCoinInfoRequest$Type();
-var GetCoinInfoResponse$Type = class extends import_runtime33.MessageType {
+var GetCoinInfoResponse$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.GetCoinInfoResponse", [
       {
@@ -46338,7 +48776,7 @@ var GetCoinInfoResponse$Type = class extends import_runtime33.MessageType {
   }
 };
 var GetCoinInfoResponse = new GetCoinInfoResponse$Type();
-var CoinMetadata$Type = class extends import_runtime33.MessageType {
+var CoinMetadata$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.CoinMetadata", [
       {
@@ -46401,7 +48839,7 @@ var CoinMetadata$Type = class extends import_runtime33.MessageType {
   }
 };
 var CoinMetadata = new CoinMetadata$Type();
-var CoinTreasury$Type = class extends import_runtime33.MessageType {
+var CoinTreasury$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.CoinTreasury", [
       {
@@ -46430,7 +48868,7 @@ var CoinTreasury$Type = class extends import_runtime33.MessageType {
   }
 };
 var CoinTreasury = new CoinTreasury$Type();
-var RegulatedCoinMetadata$Type = class extends import_runtime33.MessageType {
+var RegulatedCoinMetadata$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.RegulatedCoinMetadata", [
       {
@@ -46479,7 +48917,7 @@ var RegulatedCoinMetadata$Type = class extends import_runtime33.MessageType {
   }
 };
 var RegulatedCoinMetadata = new RegulatedCoinMetadata$Type();
-var GetBalanceRequest$Type = class extends import_runtime33.MessageType {
+var GetBalanceRequest$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.GetBalanceRequest", [{
       no: 1,
@@ -46497,7 +48935,7 @@ var GetBalanceRequest$Type = class extends import_runtime33.MessageType {
   }
 };
 var GetBalanceRequest = new GetBalanceRequest$Type();
-var GetBalanceResponse$Type = class extends import_runtime33.MessageType {
+var GetBalanceResponse$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.GetBalanceResponse", [{
       no: 1,
@@ -46508,7 +48946,7 @@ var GetBalanceResponse$Type = class extends import_runtime33.MessageType {
   }
 };
 var GetBalanceResponse = new GetBalanceResponse$Type();
-var ListBalancesRequest$Type = class extends import_runtime33.MessageType {
+var ListBalancesRequest$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.ListBalancesRequest", [
       {
@@ -46536,13 +48974,13 @@ var ListBalancesRequest$Type = class extends import_runtime33.MessageType {
   }
 };
 var ListBalancesRequest = new ListBalancesRequest$Type();
-var ListBalancesResponse$Type = class extends import_runtime33.MessageType {
+var ListBalancesResponse$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.ListBalancesResponse", [{
       no: 1,
       name: "balances",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Balance
     }, {
       no: 2,
@@ -46554,7 +48992,7 @@ var ListBalancesResponse$Type = class extends import_runtime33.MessageType {
   }
 };
 var ListBalancesResponse = new ListBalancesResponse$Type();
-var Balance$Type = class extends import_runtime33.MessageType {
+var Balance$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.Balance", [
       {
@@ -46592,7 +49030,7 @@ var Balance$Type = class extends import_runtime33.MessageType {
   }
 };
 var Balance = new Balance$Type();
-var ListDynamicFieldsRequest$Type = class extends import_runtime33.MessageType {
+var ListDynamicFieldsRequest$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.ListDynamicFieldsRequest", [
       {
@@ -46626,13 +49064,13 @@ var ListDynamicFieldsRequest$Type = class extends import_runtime33.MessageType {
   }
 };
 var ListDynamicFieldsRequest = new ListDynamicFieldsRequest$Type();
-var ListDynamicFieldsResponse$Type = class extends import_runtime33.MessageType {
+var ListDynamicFieldsResponse$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.ListDynamicFieldsResponse", [{
       no: 1,
       name: "dynamic_fields",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => DynamicField
     }, {
       no: 2,
@@ -46644,7 +49082,7 @@ var ListDynamicFieldsResponse$Type = class extends import_runtime33.MessageType 
   }
 };
 var ListDynamicFieldsResponse = new ListDynamicFieldsResponse$Type();
-var DynamicField$Type = class extends import_runtime33.MessageType {
+var DynamicField$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.DynamicField", [
       {
@@ -46710,7 +49148,7 @@ var DynamicField$Type = class extends import_runtime33.MessageType {
   }
 };
 var DynamicField = new DynamicField$Type();
-var ListOwnedObjectsRequest$Type = class extends import_runtime33.MessageType {
+var ListOwnedObjectsRequest$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.ListOwnedObjectsRequest", [
       {
@@ -46751,13 +49189,13 @@ var ListOwnedObjectsRequest$Type = class extends import_runtime33.MessageType {
   }
 };
 var ListOwnedObjectsRequest = new ListOwnedObjectsRequest$Type();
-var ListOwnedObjectsResponse$Type = class extends import_runtime33.MessageType {
+var ListOwnedObjectsResponse$Type = class extends import_runtime35.MessageType {
   constructor() {
     super("sui.rpc.v2.ListOwnedObjectsResponse", [{
       no: 1,
       name: "objects",
       kind: "message",
-      repeat: 1,
+      repeat: 2,
       T: () => Object$1
     }, {
       no: 2,
@@ -46769,7 +49207,7 @@ var ListOwnedObjectsResponse$Type = class extends import_runtime33.MessageType {
   }
 };
 var ListOwnedObjectsResponse = new ListOwnedObjectsResponse$Type();
-var StateService = new import_runtime_rpc9.ServiceType("sui.rpc.v2.StateService", [
+var StateService = new import_runtime_rpc11.ServiceType("sui.rpc.v2.StateService", [
   {
     name: "ListDynamicFields",
     options: {},
@@ -46802,8 +49240,8 @@ var StateService = new import_runtime_rpc9.ServiceType("sui.rpc.v2.StateService"
   }
 ]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/state_service.client.mjs
-var import_runtime_rpc10 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/state_service.client.mjs
+var import_runtime_rpc12 = __toESM(require_commonjs2(), 1);
 var StateServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -46816,53 +49254,58 @@ var StateServiceClient = class {
   */
   listDynamicFields(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc10.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc12.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: ListOwnedObjects(sui.rpc.v2.ListOwnedObjectsRequest) returns (sui.rpc.v2.ListOwnedObjectsResponse);
   */
   listOwnedObjects(input, options) {
     const method = this.methods[1], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc10.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc12.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetCoinInfo(sui.rpc.v2.GetCoinInfoRequest) returns (sui.rpc.v2.GetCoinInfoResponse);
   */
   getCoinInfo(input, options) {
     const method = this.methods[2], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc10.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc12.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: GetBalance(sui.rpc.v2.GetBalanceRequest) returns (sui.rpc.v2.GetBalanceResponse);
   */
   getBalance(input, options) {
     const method = this.methods[3], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc10.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc12.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: ListBalances(sui.rpc.v2.ListBalancesRequest) returns (sui.rpc.v2.ListBalancesResponse);
   */
   listBalances(input, options) {
     const method = this.methods[4], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc10.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc12.stackIntercept)("unary", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/subscription_service.mjs
-var import_runtime34 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc11 = __toESM(require_commonjs2(), 1);
-var SubscribeCheckpointsRequest$Type = class extends import_runtime34.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/subscription_service.mjs
+var import_runtime36 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc13 = __toESM(require_commonjs2(), 1);
+var SubscribeCheckpointsRequest$Type = class extends import_runtime36.MessageType {
   constructor() {
     super("sui.rpc.v2.SubscribeCheckpointsRequest", [{
       no: 1,
       name: "read_mask",
       kind: "message",
       T: () => FieldMask
+    }, {
+      no: 2,
+      name: "filter",
+      kind: "message",
+      T: () => TransactionFilter
     }]);
   }
 };
 var SubscribeCheckpointsRequest = new SubscribeCheckpointsRequest$Type();
-var SubscribeCheckpointsResponse$Type = class extends import_runtime34.MessageType {
+var SubscribeCheckpointsResponse$Type = class extends import_runtime36.MessageType {
   constructor() {
     super("sui.rpc.v2.SubscribeCheckpointsResponse", [{
       no: 1,
@@ -46880,16 +49323,96 @@ var SubscribeCheckpointsResponse$Type = class extends import_runtime34.MessageTy
   }
 };
 var SubscribeCheckpointsResponse = new SubscribeCheckpointsResponse$Type();
-var SubscriptionService = new import_runtime_rpc11.ServiceType("sui.rpc.v2.SubscriptionService", [{
-  name: "SubscribeCheckpoints",
-  serverStreaming: true,
-  options: {},
-  I: SubscribeCheckpointsRequest,
-  O: SubscribeCheckpointsResponse
-}]);
+var SubscribeTransactionsRequest$Type = class extends import_runtime36.MessageType {
+  constructor() {
+    super("sui.rpc.v2.SubscribeTransactionsRequest", [{
+      no: 1,
+      name: "read_mask",
+      kind: "message",
+      T: () => FieldMask
+    }, {
+      no: 2,
+      name: "filter",
+      kind: "message",
+      T: () => TransactionFilter
+    }]);
+  }
+};
+var SubscribeTransactionsRequest = new SubscribeTransactionsRequest$Type();
+var SubscribeTransactionsResponse$Type = class extends import_runtime36.MessageType {
+  constructor() {
+    super("sui.rpc.v2.SubscribeTransactionsResponse", [{
+      no: 1,
+      name: "transaction",
+      kind: "message",
+      T: () => ExecutedTransaction
+    }, {
+      no: 2,
+      name: "watermark",
+      kind: "message",
+      T: () => Watermark
+    }]);
+  }
+};
+var SubscribeTransactionsResponse = new SubscribeTransactionsResponse$Type();
+var SubscribeEventsRequest$Type = class extends import_runtime36.MessageType {
+  constructor() {
+    super("sui.rpc.v2.SubscribeEventsRequest", [{
+      no: 1,
+      name: "read_mask",
+      kind: "message",
+      T: () => FieldMask
+    }, {
+      no: 2,
+      name: "filter",
+      kind: "message",
+      T: () => EventFilter
+    }]);
+  }
+};
+var SubscribeEventsRequest = new SubscribeEventsRequest$Type();
+var SubscribeEventsResponse$Type = class extends import_runtime36.MessageType {
+  constructor() {
+    super("sui.rpc.v2.SubscribeEventsResponse", [{
+      no: 1,
+      name: "event",
+      kind: "message",
+      T: () => Event
+    }, {
+      no: 2,
+      name: "watermark",
+      kind: "message",
+      T: () => Watermark
+    }]);
+  }
+};
+var SubscribeEventsResponse = new SubscribeEventsResponse$Type();
+var SubscriptionService = new import_runtime_rpc13.ServiceType("sui.rpc.v2.SubscriptionService", [
+  {
+    name: "SubscribeCheckpoints",
+    serverStreaming: true,
+    options: {},
+    I: SubscribeCheckpointsRequest,
+    O: SubscribeCheckpointsResponse
+  },
+  {
+    name: "SubscribeTransactions",
+    serverStreaming: true,
+    options: {},
+    I: SubscribeTransactionsRequest,
+    O: SubscribeTransactionsResponse
+  },
+  {
+    name: "SubscribeEvents",
+    serverStreaming: true,
+    options: {},
+    I: SubscribeEventsRequest,
+    O: SubscribeEventsResponse
+  }
+]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/subscription_service.client.mjs
-var import_runtime_rpc12 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/subscription_service.client.mjs
+var import_runtime_rpc14 = __toESM(require_commonjs2(), 1);
 var SubscriptionServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -46900,28 +49423,47 @@ var SubscriptionServiceClient = class {
   /**
   * Subscribe to the stream of checkpoints.
   *
-  * This API provides a subscription to the checkpoint stream for the Sui
-  * blockchain. When a subscription is initialized the stream will begin with
-  * the latest executed checkpoint as seen by the server. Responses are
-  * guaranteed to return checkpoints in-order and without gaps. This enables
-  * clients to know exactly the last checkpoint they have processed and in the
-  * event the subscription terminates (either by the client/server or by the
-  * connection breaking), clients will be able to reinitialize a subscription
-  * and then leverage other APIs in order to request data for the checkpoints
-  * they missed.
+  * The stream begins at the latest executed checkpoint as seen by the
+  * server and yields checkpoints matching the filter as they are executed.
+  * A checkpoint matches if any transaction it contains satisfies the
+  * filter.
   *
   * @generated from protobuf rpc: SubscribeCheckpoints(sui.rpc.v2.SubscribeCheckpointsRequest) returns (stream sui.rpc.v2.SubscribeCheckpointsResponse);
   */
   subscribeCheckpoints(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc12.stackIntercept)("serverStreaming", this._transport, method, opt, input);
+    return (0, import_runtime_rpc14.stackIntercept)("serverStreaming", this._transport, method, opt, input);
+  }
+  /**
+  * Subscribe to the stream of transactions.
+  *
+  * The stream begins at the latest executed checkpoint as seen by the
+  * server and yields transactions matching the filter as they are executed.
+  *
+  * @generated from protobuf rpc: SubscribeTransactions(sui.rpc.v2.SubscribeTransactionsRequest) returns (stream sui.rpc.v2.SubscribeTransactionsResponse);
+  */
+  subscribeTransactions(input, options) {
+    const method = this.methods[1], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc14.stackIntercept)("serverStreaming", this._transport, method, opt, input);
+  }
+  /**
+  * Subscribe to the stream of events.
+  *
+  * The stream begins at the latest executed checkpoint as seen by the
+  * server and yields events matching the filter as they are emitted.
+  *
+  * @generated from protobuf rpc: SubscribeEvents(sui.rpc.v2.SubscribeEventsRequest) returns (stream sui.rpc.v2.SubscribeEventsResponse);
+  */
+  subscribeEvents(input, options) {
+    const method = this.methods[2], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc14.stackIntercept)("serverStreaming", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/name_service.mjs
-var import_runtime35 = __toESM(require_commonjs(), 1);
-var import_runtime_rpc13 = __toESM(require_commonjs2(), 1);
-var LookupNameRequest$Type = class extends import_runtime35.MessageType {
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/name_service.mjs
+var import_runtime37 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc15 = __toESM(require_commonjs2(), 1);
+var LookupNameRequest$Type = class extends import_runtime37.MessageType {
   constructor() {
     super("sui.rpc.v2.LookupNameRequest", [{
       no: 1,
@@ -46933,7 +49475,7 @@ var LookupNameRequest$Type = class extends import_runtime35.MessageType {
   }
 };
 var LookupNameRequest = new LookupNameRequest$Type();
-var LookupNameResponse$Type = class extends import_runtime35.MessageType {
+var LookupNameResponse$Type = class extends import_runtime37.MessageType {
   constructor() {
     super("sui.rpc.v2.LookupNameResponse", [{
       no: 1,
@@ -46944,7 +49486,7 @@ var LookupNameResponse$Type = class extends import_runtime35.MessageType {
   }
 };
 var LookupNameResponse = new LookupNameResponse$Type();
-var ReverseLookupNameRequest$Type = class extends import_runtime35.MessageType {
+var ReverseLookupNameRequest$Type = class extends import_runtime37.MessageType {
   constructor() {
     super("sui.rpc.v2.ReverseLookupNameRequest", [{
       no: 1,
@@ -46956,7 +49498,7 @@ var ReverseLookupNameRequest$Type = class extends import_runtime35.MessageType {
   }
 };
 var ReverseLookupNameRequest = new ReverseLookupNameRequest$Type();
-var ReverseLookupNameResponse$Type = class extends import_runtime35.MessageType {
+var ReverseLookupNameResponse$Type = class extends import_runtime37.MessageType {
   constructor() {
     super("sui.rpc.v2.ReverseLookupNameResponse", [{
       no: 1,
@@ -46967,7 +49509,7 @@ var ReverseLookupNameResponse$Type = class extends import_runtime35.MessageType 
   }
 };
 var ReverseLookupNameResponse = new ReverseLookupNameResponse$Type();
-var NameRecord$Type = class extends import_runtime35.MessageType {
+var NameRecord$Type = class extends import_runtime37.MessageType {
   constructor() {
     super("sui.rpc.v2.NameRecord", [
       {
@@ -47018,7 +49560,7 @@ var NameRecord$Type = class extends import_runtime35.MessageType {
   }
 };
 var NameRecord = new NameRecord$Type();
-var NameService = new import_runtime_rpc13.ServiceType("sui.rpc.v2.NameService", [{
+var NameService = new import_runtime_rpc15.ServiceType("sui.rpc.v2.NameService", [{
   name: "LookupName",
   options: {},
   I: LookupNameRequest,
@@ -47030,8 +49572,8 @@ var NameService = new import_runtime_rpc13.ServiceType("sui.rpc.v2.NameService",
   O: ReverseLookupNameResponse
 }]);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/name_service.client.mjs
-var import_runtime_rpc14 = __toESM(require_commonjs2(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/rpc/v2/name_service.client.mjs
+var import_runtime_rpc16 = __toESM(require_commonjs2(), 1);
 var NameServiceClient = class {
   constructor(_transport) {
     this._transport = _transport;
@@ -47044,19 +49586,175 @@ var NameServiceClient = class {
   */
   lookupName(input, options) {
     const method = this.methods[0], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc14.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc16.stackIntercept)("unary", this._transport, method, opt, input);
   }
   /**
   * @generated from protobuf rpc: ReverseLookupName(sui.rpc.v2.ReverseLookupNameRequest) returns (sui.rpc.v2.ReverseLookupNameResponse);
   */
   reverseLookupName(input, options) {
     const method = this.methods[1], opt = this._transport.mergeOptions(options);
-    return (0, import_runtime_rpc14.stackIntercept)("unary", this._transport, method, opt, input);
+    return (0, import_runtime_rpc16.stackIntercept)("unary", this._transport, method, opt, input);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/client.mjs
-var import_grpcweb_transport = __toESM(require_commonjs3(), 1);
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/forking/v1alpha/forking_service.mjs
+var import_runtime38 = __toESM(require_commonjs(), 1);
+var import_runtime_rpc17 = __toESM(require_commonjs2(), 1);
+var AdvanceClockRequest$Type = class extends import_runtime38.MessageType {
+  constructor() {
+    super("sui.forking.v1alpha.AdvanceClockRequest", [{
+      no: 1,
+      name: "duration_ms",
+      kind: "scalar",
+      opt: true,
+      T: 4,
+      L: 0
+    }]);
+  }
+};
+var AdvanceClockRequest = new AdvanceClockRequest$Type();
+var AdvanceClockResponse$Type = class extends import_runtime38.MessageType {
+  constructor() {
+    super("sui.forking.v1alpha.AdvanceClockResponse", [{
+      no: 1,
+      name: "timestamp_ms",
+      kind: "scalar",
+      T: 4,
+      L: 0
+    }, {
+      no: 2,
+      name: "tx_digest",
+      kind: "scalar",
+      T: 9
+    }]);
+  }
+};
+var AdvanceClockResponse = new AdvanceClockResponse$Type();
+var AdvanceCheckpointRequest$Type = class extends import_runtime38.MessageType {
+  constructor() {
+    super("sui.forking.v1alpha.AdvanceCheckpointRequest", []);
+  }
+};
+var AdvanceCheckpointRequest = new AdvanceCheckpointRequest$Type();
+var AdvanceCheckpointResponse$Type = class extends import_runtime38.MessageType {
+  constructor() {
+    super("sui.forking.v1alpha.AdvanceCheckpointResponse", [{
+      no: 1,
+      name: "checkpoint_sequence_number",
+      kind: "scalar",
+      T: 4,
+      L: 0
+    }, {
+      no: 2,
+      name: "timestamp_ms",
+      kind: "scalar",
+      T: 4,
+      L: 0
+    }]);
+  }
+};
+var AdvanceCheckpointResponse = new AdvanceCheckpointResponse$Type();
+var GetStatusRequest$Type = class extends import_runtime38.MessageType {
+  constructor() {
+    super("sui.forking.v1alpha.GetStatusRequest", []);
+  }
+};
+var GetStatusRequest = new GetStatusRequest$Type();
+var GetStatusResponse$Type = class extends import_runtime38.MessageType {
+  constructor() {
+    super("sui.forking.v1alpha.GetStatusResponse", [
+      {
+        no: 1,
+        name: "epoch",
+        kind: "scalar",
+        T: 4,
+        L: 0
+      },
+      {
+        no: 2,
+        name: "checkpoint_sequence_number",
+        kind: "scalar",
+        T: 4,
+        L: 0
+      },
+      {
+        no: 3,
+        name: "timestamp_ms",
+        kind: "scalar",
+        T: 4,
+        L: 0
+      },
+      {
+        no: 4,
+        name: "forked_at_checkpoint",
+        kind: "scalar",
+        T: 4,
+        L: 0
+      }
+    ]);
+  }
+};
+var GetStatusResponse = new GetStatusResponse$Type();
+var ForkingService = new import_runtime_rpc17.ServiceType("sui.forking.v1alpha.ForkingService", [
+  {
+    name: "AdvanceClock",
+    options: {},
+    I: AdvanceClockRequest,
+    O: AdvanceClockResponse
+  },
+  {
+    name: "AdvanceCheckpoint",
+    options: {},
+    I: AdvanceCheckpointRequest,
+    O: AdvanceCheckpointResponse
+  },
+  {
+    name: "GetStatus",
+    options: {},
+    I: GetStatusRequest,
+    O: GetStatusResponse
+  }
+]);
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/proto/sui/forking/v1alpha/forking_service.client.mjs
+var import_runtime_rpc18 = __toESM(require_commonjs2(), 1);
+var ForkingServiceClient = class {
+  constructor(_transport) {
+    this._transport = _transport;
+    this.typeName = ForkingService.typeName;
+    this.methods = ForkingService.methods;
+    this.options = ForkingService.options;
+  }
+  /**
+  * Advance the forked network's clock by a given duration.
+  *
+  * @generated from protobuf rpc: AdvanceClock(sui.forking.v1alpha.AdvanceClockRequest) returns (sui.forking.v1alpha.AdvanceClockResponse);
+  */
+  advanceClock(input, options) {
+    const method = this.methods[0], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc18.stackIntercept)("unary", this._transport, method, opt, input);
+  }
+  /**
+  * Seal pending transactions into a new checkpoint.
+  *
+  * @generated from protobuf rpc: AdvanceCheckpoint(sui.forking.v1alpha.AdvanceCheckpointRequest) returns (sui.forking.v1alpha.AdvanceCheckpointResponse);
+  */
+  advanceCheckpoint(input, options) {
+    const method = this.methods[1], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc18.stackIntercept)("unary", this._transport, method, opt, input);
+  }
+  /**
+  * Return the current state of the forked network.
+  *
+  * @generated from protobuf rpc: GetStatus(sui.forking.v1alpha.GetStatusRequest) returns (sui.forking.v1alpha.GetStatusResponse);
+  */
+  getStatus(input, options) {
+    const method = this.methods[2], opt = this._transport.mergeOptions(options);
+    return (0, import_runtime_rpc18.stackIntercept)("unary", this._transport, method, opt, input);
+  }
+};
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/grpc/client.mjs
 var SUI_CLIENT_BRAND = /* @__PURE__ */ Symbol.for("@mysten/SuiGrpcClient");
 var SuiGrpcClient = class extends BaseClient {
   get mvr() {
@@ -47067,10 +49765,8 @@ var SuiGrpcClient = class extends BaseClient {
   }
   constructor(options) {
     super({ network: options.network });
-    const transport = options.transport ?? new import_grpcweb_transport.GrpcWebFetchTransport({
-      baseUrl: options.baseUrl,
-      fetchInit: options.fetchInit
-    });
+    const { network: _network, mvr: _mvr, abort: _abort, transport: providedTransport, ...transportOptions } = options;
+    const transport = withClientProtocolVersion(providedTransport ?? new GrpcWebFetchTransport$1(transportOptions));
     this.transactionExecutionService = new TransactionExecutionServiceClient(transport);
     this.ledgerService = new LedgerServiceClient(transport);
     this.stateService = new StateServiceClient(transport);
@@ -47078,6 +49774,7 @@ var SuiGrpcClient = class extends BaseClient {
     this.movePackageService = new MovePackageServiceClient(transport);
     this.signatureVerificationService = new SignatureVerificationServiceClient(transport);
     this.nameService = new NameServiceClient(transport);
+    this.forkingService = new ForkingServiceClient(transport);
     this.core = new GrpcCoreClient({
       client: this,
       base: this,
@@ -47121,8 +49818,17 @@ var SuiGrpcClient = class extends BaseClient {
   simulateTransaction(input) {
     return this.core.simulateTransaction(input);
   }
-  getReferenceGasPrice() {
-    return this.core.getReferenceGasPrice();
+  getReferenceGasPrice(input) {
+    return this.core.getReferenceGasPrice(input);
+  }
+  getCurrentSystemState(input) {
+    return this.core.getCurrentSystemState(input);
+  }
+  getProtocolConfig(input) {
+    return this.core.getProtocolConfig(input);
+  }
+  getChainIdentifier(input) {
+    return this.core.getChainIdentifier(input);
   }
   async listDynamicFields(input) {
     const includeValue = input.include?.value ?? false;
@@ -47139,7 +49845,7 @@ var SuiGrpcClient = class extends BaseClient {
       pageToken: input.cursor ? fromBase64(input.cursor) : void 0,
       pageSize: input.limit,
       readMask: { paths }
-    });
+    }, { abort: input.signal });
     return {
       dynamicFields: response.response.dynamicFields.map((field) => {
         const isDynamicObject = field.kind === DynamicField_DynamicFieldKind.OBJECT;
@@ -47167,6 +49873,15 @@ var SuiGrpcClient = class extends BaseClient {
   getDynamicField(input) {
     return this.core.getDynamicField(input);
   }
+  getDynamicObjectField(input) {
+    return this.core.getDynamicObjectField(input);
+  }
+  listTransactions(input) {
+    return this.core.listTransactions(input);
+  }
+  listEvents(input) {
+    return this.core.listEvents(input);
+  }
   getMoveFunction(input) {
     return this.core.getMoveFunction(input);
   }
@@ -47179,9 +49894,12 @@ var SuiGrpcClient = class extends BaseClient {
   defaultNameServiceName(input) {
     return this.core.defaultNameServiceName(input);
   }
+  resolveNameServiceAddress(input) {
+    return this.core.resolveNameServiceAddress(input);
+  }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/error.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/error.mjs
 var SuiStackMessagingClientError = class extends Error {
 };
 var EncryptionAccessDeniedError = class extends SuiStackMessagingClientError {
@@ -47192,7 +49910,7 @@ var EncryptionAccessDeniedError = class extends SuiStackMessagingClientError {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/constants.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/constants.mjs
 var TESTNET_SUI_STACK_MESSAGING_PACKAGE_CONFIG = {
   originalPackageId: "0x047696be0e98f1b47a99727fecf2955cadb23c56f67c6b872b74e3ad59d51b46",
   latestPackageId: "0x047696be0e98f1b47a99727fecf2955cadb23c56f67c6b872b74e3ad59d51b46",
@@ -47240,12 +49958,12 @@ function defaultMemberPermissionTypes(packageId) {
   };
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/derived-objects.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/derived-objects.mjs
 function deriveObjectID(parentId, typeTag, key) {
   return deriveDynamicFieldID(parentId, `0x2::derived_object::DerivedObjectKey<${typeof typeTag === "string" ? typeTag : TypeTagSerializer.tagToString(typeTag)}>`, key);
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/attachments/attachments-manager.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/attachments/attachments-manager.mjs
 var DEFAULT_MAX_ATTACHMENTS = 10;
 var DEFAULT_MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 var DEFAULT_MAX_TOTAL_FILE_SIZE_BYTES = 50 * 1024 * 1024;
@@ -47386,7 +50104,7 @@ var AttachmentsManager = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/encryption/crypto-primitives.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/encryption/crypto-primitives.mjs
 var WebCryptoPrimitives = class {
   #crypto;
   constructor() {
@@ -47436,10 +50154,10 @@ function getDefaultCryptoPrimitives() {
   return defaultPrimitives;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/Commands.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/Commands.mjs
 var TransactionCommands = {
   MoveCall(input) {
-    const [pkg, mod2 = "", fn = ""] = "target" in input ? input.target.split("::") : [
+    const [pkg, mod3 = "", fn = ""] = "target" in input ? input.target.split("::") : [
       input.package,
       input.module,
       input.function
@@ -47448,7 +50166,7 @@ var TransactionCommands = {
       $kind: "MoveCall",
       MoveCall: {
         package: pkg,
-        module: mod2,
+        module: mod3,
         function: fn,
         typeArguments: input.typeArguments ?? [],
         arguments: input.arguments ?? []
@@ -47523,7 +50241,7 @@ var TransactionCommands = {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/Inputs.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/Inputs.mjs
 function Pure(data) {
   return {
     $kind: "Pure",
@@ -47583,7 +50301,7 @@ var Inputs = {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/serializer.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/serializer.mjs
 function parseTypeName(typeName) {
   const parts = typeName.split("::");
   if (parts.length !== 3) throw new Error(`Invalid type name format: ${typeName}`);
@@ -47646,14 +50364,538 @@ function getPureBcsSchema(typeSignature) {
   }
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/intents/CoinWithBalance.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/intents/BalanceIntentNames.mjs
+var ALLOWANCE_BALANCE = "AllowanceBalance";
 var COIN_WITH_BALANCE = "CoinWithBalance";
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/resolution-utils.mjs
+function transactionUsesGasCoin(transactionData) {
+  let usesGasCoin = false;
+  transactionData.mapArguments((arg) => {
+    if (arg.$kind === "GasCoin") usesGasCoin = true;
+    return arg;
+  });
+  return usesGasCoin;
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/coin-reservation.mjs
+var SUI_ACCUMULATOR_ROOT_OBJECT_ID = normalizeSuiAddress("0xacc");
+var ACCUMULATOR_KEY_TYPE_TAG = TypeTagSerializer.parseFromStr("0x2::accumulator::Key<0x2::balance::Balance<0x2::sui::SUI>>");
+var COIN_RESERVATION_MAGIC = new Uint8Array([
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172,
+  172
+]);
+function deriveReservationObjectId(owner, chainIdentifier) {
+  const accBytes = fromHex(deriveDynamicFieldID(SUI_ACCUMULATOR_ROOT_OBJECT_ID, ACCUMULATOR_KEY_TYPE_TAG, suiBcs.Address.serialize(owner).toBytes()).slice(2));
+  const chainBytes = fromBase58(chainIdentifier);
+  if (chainBytes.length !== 32) throw new Error(`Invalid chain identifier length: expected 32 bytes, got ${chainBytes.length}`);
+  const xored = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) xored[i] = accBytes[i] ^ chainBytes[i];
+  return `0x${toHex(xored)}`;
+}
+function createCoinReservationRef(reservedBalance, owner, chainIdentifier, epoch) {
+  const digestBytes = new Uint8Array(32);
+  const view = new DataView(digestBytes.buffer);
+  view.setBigUint64(0, reservedBalance, true);
+  const epochNum = Number(epoch);
+  if (!Number.isSafeInteger(epochNum) || epochNum < 0 || epochNum > 4294967295) throw new Error(`Epoch ${epoch} out of u32 range for coin reservation digest`);
+  view.setUint32(8, epochNum, true);
+  digestBytes.set(COIN_RESERVATION_MAGIC, 12);
+  return parse3(ObjectRefSchema, {
+    objectId: deriveReservationObjectId(owner, chainIdentifier),
+    version: "0",
+    digest: toBase58(digestBytes)
+  });
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/client/core-resolver.mjs
+var MAX_OBJECTS_PER_FETCH = 50;
+var MAX_GAS_PAYMENT_OBJECTS = 256;
+var GAS_SAFE_OVERHEAD = 1000n;
+var MAX_GAS = 5e10;
+function computeGasBudget(gasUsed, gasPrice = 1n) {
+  const safeOverhead = GAS_SAFE_OVERHEAD * BigInt(gasPrice);
+  const baseComputationCostWithOverhead = BigInt(gasUsed.computationCost) + safeOverhead;
+  const gasBudget = baseComputationCostWithOverhead + BigInt(gasUsed.storageCost) - BigInt(gasUsed.storageRebate);
+  return String(gasBudget > baseComputationCostWithOverhead ? gasBudget : baseComputationCostWithOverhead);
+}
+function getClient(options) {
+  if (!options.client) throw new Error(`No sui client passed to Transaction#build, but transaction data was not sufficient to build offline.`);
+  return options.client;
+}
+async function coreClientResolveTransactionPlugin(transactionData, options, next) {
+  const client = getClient(options);
+  const needsGasPrice = !options.onlyTransactionKind && !transactionData.gasData.price;
+  const needsPayment = !options.onlyTransactionKind && !transactionData.gasData.payment;
+  const gasPayer = transactionData.gasData.owner ?? transactionData.sender;
+  const usesGasCoin = transactionUsesGasCoin(transactionData);
+  let withdrawals = 0n;
+  const normalizedGasPayer = gasPayer ? normalizeSuiAddress(gasPayer) : null;
+  for (const input of transactionData.inputs) {
+    if (input.$kind !== "FundsWithdrawal" || !normalizedGasPayer) continue;
+    if (normalizeStructTag(input.FundsWithdrawal.typeArg.Balance) !== SUI_TYPE_ARG) continue;
+    const source = input.FundsWithdrawal.withdrawFrom;
+    const withdrawalOwner = source.SenderAllowance ? source.SenderAllowance.funder : source.Sender ? transactionData.sender : gasPayer;
+    if (withdrawalOwner && normalizeSuiAddress(withdrawalOwner) === normalizedGasPayer && input.FundsWithdrawal.reservation.$kind === "MaxAmountU64") withdrawals += BigInt(input.FundsWithdrawal.reservation.MaxAmountU64);
+  }
+  const needsSimulateExpiration = !options.onlyTransactionKind && !transactionData.expiration && !transactionData.gasData.budget;
+  const needsSystemState = needsGasPrice || needsPayment && usesGasCoin || needsSimulateExpiration;
+  const needsChainId = needsPayment && usesGasCoin || needsSimulateExpiration;
+  const [, systemStateResult, balanceResult, coinsResult, chainIdResult] = await Promise.all([
+    normalizeInputs(transactionData, client),
+    needsSystemState ? client.core.getCurrentSystemState() : null,
+    needsPayment && gasPayer ? client.core.getBalance({ owner: gasPayer }) : null,
+    needsPayment && gasPayer ? client.core.listCoins({
+      owner: gasPayer,
+      coinType: SUI_TYPE_ARG
+    }) : null,
+    needsChainId ? client.core.getChainIdentifier() : null
+  ]);
+  await resolveObjectReferences(transactionData, client);
+  if (!options.onlyTransactionKind) {
+    const systemState = systemStateResult?.systemState ?? null;
+    const chainIdentifier = chainIdResult?.chainIdentifier ?? null;
+    if (systemState && !transactionData.gasData.price) transactionData.gasData.price = systemState.referenceGasPrice;
+    await setGasBudget(transactionData, client, needsSimulateExpiration && systemState && chainIdentifier ? buildValidDuringExpiration(systemState, chainIdentifier) : void 0);
+    if (needsPayment) {
+      if (!balanceResult || !coinsResult) throw new Error("Could not resolve gas payment: a gas owner or sender must be set to fetch balance and coins.");
+      setGasPayment({
+        transactionData,
+        balance: balanceResult,
+        coins: coinsResult,
+        usesGasCoin,
+        withdrawals,
+        gasPayer,
+        chainIdentifier,
+        epoch: systemState?.epoch ?? null
+      });
+    }
+    if (!transactionData.expiration && transactionData.gasData.payment?.length === 0) await setExpiration(transactionData, client, systemState, chainIdentifier);
+  }
+  return await next();
+}
+async function setGasBudget(transactionData, client, simulateExpiration) {
+  if (transactionData.gasData.budget) return;
+  const simulateResult = await client.core.simulateTransaction({
+    transaction: transactionData.build({ overrides: {
+      gasData: {
+        budget: String(MAX_GAS),
+        payment: []
+      },
+      ...simulateExpiration && { expiration: simulateExpiration }
+    } }),
+    include: { effects: true },
+    doGasSelection: false
+  });
+  if (simulateResult.$kind === "FailedTransaction") {
+    const executionError = simulateResult.FailedTransaction.status.error ?? void 0;
+    throw new SimulationError(`Transaction resolution failed: ${executionError?.message ?? "Unknown error"}`, {
+      cause: simulateResult,
+      executionError
+    });
+  }
+  transactionData.gasData.budget = computeGasBudget(simulateResult.Transaction.effects.gasUsed, transactionData.gasData.price ? String(transactionData.gasData.price) : void 0);
+}
+function setGasPayment({ transactionData, balance, coins, usesGasCoin, withdrawals, gasPayer, chainIdentifier, epoch }) {
+  const budget = BigInt(transactionData.gasData.budget);
+  const addressBalance = BigInt(balance.balance.addressBalance);
+  if (budget === 0n || !usesGasCoin && addressBalance >= budget + withdrawals) {
+    transactionData.gasData.payment = [];
+    return;
+  }
+  const filteredCoins = coins.objects.filter((coin) => {
+    return !transactionData.inputs.find((input) => {
+      if (input.Object?.ImmOrOwnedObject) return coin.objectId === input.Object.ImmOrOwnedObject.objectId;
+      return false;
+    });
+  });
+  const paymentCoins = filteredCoins.map((coin) => ({
+    objectId: coin.objectId,
+    digest: coin.digest,
+    version: coin.version
+  }));
+  const reservationAmount = addressBalance - withdrawals;
+  if (usesGasCoin && reservationAmount > 0n && chainIdentifier && epoch) transactionData.gasData.payment = [createCoinReservationRef(reservationAmount, gasPayer, chainIdentifier, epoch), ...paymentCoins.slice(0, MAX_GAS_PAYMENT_OBJECTS - 1)];
+  else if (!filteredCoins.length) throw new Error("No valid gas coins found for the transaction.");
+  else transactionData.gasData.payment = paymentCoins.slice(0, MAX_GAS_PAYMENT_OBJECTS);
+}
+async function setExpiration(transactionData, client, systemState, existingChainIdentifier = null) {
+  const [chainIdentifier, resolvedSystemState] = await Promise.all([existingChainIdentifier ?? client.core.getChainIdentifier().then((r) => r.chainIdentifier), systemState ?? client.core.getCurrentSystemState().then((r) => r.systemState)]);
+  transactionData.expiration = buildValidDuringExpiration(resolvedSystemState, chainIdentifier);
+}
+function buildValidDuringExpiration(systemState, chainIdentifier) {
+  const currentEpoch = BigInt(systemState.epoch);
+  return {
+    $kind: "ValidDuring",
+    ValidDuring: {
+      minEpoch: String(currentEpoch),
+      maxEpoch: String(currentEpoch + 1n),
+      minTimestamp: null,
+      maxTimestamp: null,
+      chain: chainIdentifier,
+      nonce: Math.random() * 4294967296 >>> 0
+    }
+  };
+}
+async function resolveObjectReferences(transactionData, client) {
+  const objectsToResolve = transactionData.inputs.filter((input) => {
+    return input.UnresolvedObject && !(input.UnresolvedObject.version || input.UnresolvedObject?.initialSharedVersion);
+  });
+  const dedupedIds = [...new Set(objectsToResolve.map((input) => normalizeSuiObjectId(input.UnresolvedObject.objectId)))];
+  const objectChunks = dedupedIds.length ? chunk(dedupedIds, MAX_OBJECTS_PER_FETCH) : [];
+  const resolved = (await Promise.all(objectChunks.map((chunkIds) => client.core.getObjects({ objectIds: chunkIds })))).flatMap((result) => result.objects);
+  const responsesById = new Map(dedupedIds.map((id2, index) => {
+    return [id2, resolved[index]];
+  }));
+  const invalidObjects = Array.from(responsesById).filter(([_, obj]) => obj instanceof Error).map(([_, obj]) => obj.message);
+  if (invalidObjects.length) throw new Error(`The following input objects are invalid: ${invalidObjects.join(", ")}`);
+  const objects = resolved.map((object4) => {
+    if (object4 instanceof Error) throw new Error(`Failed to fetch object: ${object4.message}`);
+    const owner = object4.owner;
+    const initialSharedVersion = owner && typeof owner === "object" ? owner.$kind === "Shared" ? owner.Shared.initialSharedVersion : owner.$kind === "ConsensusAddressOwner" ? owner.ConsensusAddressOwner.startVersion : null : null;
+    return {
+      objectId: object4.objectId,
+      digest: object4.digest,
+      version: object4.version,
+      initialSharedVersion
+    };
+  });
+  const objectsById = new Map(dedupedIds.map((id2, index) => {
+    return [id2, objects[index]];
+  }));
+  for (const [index, input] of transactionData.inputs.entries()) {
+    if (!input.UnresolvedObject) continue;
+    let updated;
+    const id2 = normalizeSuiAddress(input.UnresolvedObject.objectId);
+    const object4 = objectsById.get(id2);
+    if (input.UnresolvedObject.initialSharedVersion ?? object4?.initialSharedVersion) updated = Inputs.SharedObjectRef({
+      objectId: id2,
+      initialSharedVersion: input.UnresolvedObject.initialSharedVersion || object4?.initialSharedVersion,
+      mutable: input.UnresolvedObject.mutable || isUsedAsMutable(transactionData, index)
+    });
+    else if (isUsedAsReceiving(transactionData, index)) updated = Inputs.ReceivingRef({
+      objectId: id2,
+      digest: input.UnresolvedObject.digest ?? object4?.digest,
+      version: input.UnresolvedObject.version ?? object4?.version
+    });
+    transactionData.inputs[transactionData.inputs.indexOf(input)] = updated ?? Inputs.ObjectRef({
+      objectId: id2,
+      digest: input.UnresolvedObject.digest ?? object4?.digest,
+      version: input.UnresolvedObject.version ?? object4?.version
+    });
+  }
+}
+async function normalizeInputs(transactionData, client) {
+  const { inputs, commands } = transactionData;
+  const moveCallsToResolve = [];
+  const moveFunctionsToResolve = /* @__PURE__ */ new Set();
+  commands.forEach((command) => {
+    if (command.MoveCall) {
+      if (command.MoveCall._argumentTypes) return;
+      if (command.MoveCall.arguments.map((arg) => {
+        if (arg.$kind === "Input") return transactionData.inputs[arg.Input];
+        return null;
+      }).some((input) => input?.UnresolvedPure || input?.UnresolvedObject && typeof input?.UnresolvedObject.mutable !== "boolean")) {
+        const functionName = `${command.MoveCall.package}::${command.MoveCall.module}::${command.MoveCall.function}`;
+        moveFunctionsToResolve.add(functionName);
+        moveCallsToResolve.push(command.MoveCall);
+      }
+    }
+  });
+  const moveFunctionParameters = /* @__PURE__ */ new Map();
+  if (moveFunctionsToResolve.size > 0) await Promise.all([...moveFunctionsToResolve].map(async (functionName) => {
+    const [packageId, moduleName, name] = functionName.split("::");
+    const { function: def } = await client.core.getMoveFunction({
+      packageId,
+      moduleName,
+      name
+    });
+    moveFunctionParameters.set(functionName, def.parameters);
+  }));
+  if (moveCallsToResolve.length) await Promise.all(moveCallsToResolve.map(async (moveCall) => {
+    const parameters = moveFunctionParameters.get(`${moveCall.package}::${moveCall.module}::${moveCall.function}`);
+    if (!parameters) return;
+    moveCall._argumentTypes = parameters.length > 0 && isTxContext(parameters.at(-1)) ? parameters.slice(0, parameters.length - 1) : parameters;
+  }));
+  commands.forEach((command) => {
+    if (!command.MoveCall) return;
+    const moveCall = command.MoveCall;
+    const fnName = `${moveCall.package}::${moveCall.module}::${moveCall.function}`;
+    const params = moveCall._argumentTypes;
+    if (!params) return;
+    if (params.length !== command.MoveCall.arguments.length) throw new Error(`Incorrect number of arguments for ${fnName}`);
+    params.forEach((param, i) => {
+      const arg = moveCall.arguments[i];
+      if (arg.$kind !== "Input") return;
+      const input = inputs[arg.Input];
+      if (!input.UnresolvedPure && !input.UnresolvedObject) return;
+      const inputValue = input.UnresolvedPure?.value ?? input.UnresolvedObject?.objectId;
+      const schema = getPureBcsSchema(param.body);
+      if (schema) {
+        arg.type = "pure";
+        inputs[inputs.indexOf(input)] = Inputs.Pure(schema.serialize(inputValue));
+        return;
+      }
+      if (typeof inputValue !== "string") throw new Error(`Expect the argument to be an object id string, got ${JSON.stringify(inputValue, null, 2)}`);
+      arg.type = "object";
+      const unresolvedObject = input.UnresolvedPure ? {
+        $kind: "UnresolvedObject",
+        UnresolvedObject: { objectId: inputValue }
+      } : input;
+      inputs[arg.Input] = unresolvedObject;
+    });
+  });
+}
+function isUsedAsMutable(transactionData, index) {
+  let usedAsMutable = false;
+  transactionData.getInputUses(index, (arg, tx) => {
+    if (tx.MoveCall && tx.MoveCall._argumentTypes) {
+      const argIndex = tx.MoveCall.arguments.indexOf(arg);
+      usedAsMutable = tx.MoveCall._argumentTypes[argIndex].reference !== "immutable" || usedAsMutable;
+    }
+    if (tx.$kind === "MakeMoveVec" || tx.$kind === "MergeCoins" || tx.$kind === "SplitCoins" || tx.$kind === "TransferObjects") usedAsMutable = true;
+  });
+  return usedAsMutable;
+}
+function isUsedAsReceiving(transactionData, index) {
+  let usedAsReceiving = false;
+  transactionData.getInputUses(index, (arg, tx) => {
+    if (tx.MoveCall && tx.MoveCall._argumentTypes) {
+      const argIndex = tx.MoveCall.arguments.indexOf(arg);
+      usedAsReceiving = isReceivingType(tx.MoveCall._argumentTypes[argIndex]) || usedAsReceiving;
+    }
+  });
+  return usedAsReceiving;
+}
+var RECEIVING_TYPE = "0x0000000000000000000000000000000000000000000000000000000000000002::transfer::Receiving";
+function isReceivingType(type) {
+  if (type.body.$kind !== "datatype") return false;
+  return type.body.datatype.typeName === RECEIVING_TYPE;
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/resolve.mjs
+function needsTransactionResolution(data, options) {
+  if (data.inputs.some((input) => {
+    return input.UnresolvedObject || input.UnresolvedPure;
+  })) return true;
+  if (!options.onlyTransactionKind) {
+    if (!data.gasData.price || !data.gasData.budget) return true;
+    if (!data.gasData.payment) {
+      if (!(options.assumeSufficientAddressBalances && !transactionUsesGasCoin(data)) || data.expiration?.$kind !== "ValidDuring" && data.expiration?.$kind !== "Validity") return true;
+    } else if (data.gasData.payment.length === 0 && !data.expiration) return true;
+  }
+  return false;
+}
+async function resolveTransactionPlugin(transactionData, options, next) {
+  normalizeRawArguments(transactionData);
+  if (!needsTransactionResolution(transactionData, options)) {
+    if (!options.onlyTransactionKind && !transactionData.gasData.payment) transactionData.gasData.payment = [];
+    await validate(transactionData);
+    return next();
+  }
+  return (getClient2(options).core?.resolveTransactionPlugin() ?? coreClientResolveTransactionPlugin)(transactionData, options, async () => {
+    await validate(transactionData);
+    await next();
+  });
+}
+function validate(transactionData) {
+  transactionData.inputs.forEach((input, index) => {
+    if (input.$kind !== "Object" && input.$kind !== "Pure" && input.$kind !== "FundsWithdrawal") throw new Error(`Input at index ${index} has not been resolved.  Expected a Pure, Object, or FundsWithdrawal input, but found ${JSON.stringify(input)}`);
+  });
+}
+function getClient2(options) {
+  if (!options.client) throw new Error(`No sui client passed to Transaction#build, but transaction data was not sufficient to build offline.`);
+  return options.client;
+}
+function normalizeRawArguments(transactionData) {
+  for (const command of transactionData.commands) switch (command.$kind) {
+    case "SplitCoins":
+      command.SplitCoins.amounts.forEach((amount) => {
+        normalizeRawArgument(amount, suiBcs.U64, transactionData);
+      });
+      break;
+    case "TransferObjects":
+      normalizeRawArgument(command.TransferObjects.address, suiBcs.Address, transactionData);
+      break;
+  }
+}
+function normalizeRawArgument(arg, schema, transactionData) {
+  if (arg.$kind !== "Input") return;
+  const input = transactionData.inputs[arg.Input];
+  if (input.$kind !== "UnresolvedPure") return;
+  transactionData.inputs[arg.Input] = Inputs.Pure(schema.serialize(input.UnresolvedPure.value));
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/intents/AllowanceBalance.mjs
+var AllowanceBalanceData = object3({
+  objectId: string4(),
+  funder: optional2(string4()),
+  appType: optional2(string4()),
+  type: string4(),
+  amount: string4(),
+  outputKind: picklist(["coin", "balance"])
+});
+var AllowanceMetadata = suiBcs.struct("AllowanceMetadata", {
+  id: suiBcs.Address,
+  funder: suiBcs.Address,
+  spender: suiBcs.option(suiBcs.Address),
+  app: suiBcs.option(suiBcs.string())
+});
+function allowanceBalance({ allowance, amount, type = "0x2::sui::SUI", outputKind }) {
+  suiBcs.U64.validate(amount);
+  const objectId = normalizeSuiAddress(typeof allowance === "string" ? allowance : allowance.objectId);
+  const reference = typeof allowance === "string" ? { objectId } : allowance;
+  return (tx) => {
+    tx.addIntentResolver(ALLOWANCE_BALANCE, resolveBalances);
+    return tx.add(TransactionCommands.Intent({
+      name: ALLOWANCE_BALANCE,
+      inputs: {
+        allowance: tx.object(objectId),
+        clock: tx.object.clock(),
+        ...reference.app ? { permit: tx.object(reference.app.permit) } : {}
+      },
+      data: {
+        objectId,
+        funder: reference.funder ? normalizeSuiAddress(reference.funder) : void 0,
+        appType: reference.app ? normalizeStructTag(reference.app.type) : void 0,
+        type: normalizeStructTag(type),
+        amount: String(amount),
+        outputKind
+      }
+    }));
+  };
+}
+var resolveAllowanceBalance = async (transactionData, options, next) => {
+  const ids = /* @__PURE__ */ new Set();
+  const namedTypes = /* @__PURE__ */ new Set();
+  for (const command of transactionData.commands) {
+    if (command.$kind !== "$Intent" || command.$Intent.name !== ALLOWANCE_BALANCE) continue;
+    const data = parse3(AllowanceBalanceData, command.$Intent.data);
+    if (!data.funder) ids.add(data.objectId);
+    for (const type of [data.type, data.appType]) if (type && hasMvrName(type)) namedTypes.add(type);
+  }
+  const [resolvedTypes, objects] = await Promise.all([namedTypes.size ? getClient2(options).core.mvr.resolve({ types: [...namedTypes] }) : void 0, ids.size ? getClient2(options).core.getObjects({
+    objectIds: [...ids],
+    include: { content: true }
+  }).then((result) => result.objects) : []]);
+  const allowances = /* @__PURE__ */ new Map();
+  for (const object$1 of objects) {
+    if (object$1 instanceof Error) throw object$1;
+    allowances.set(object$1.objectId, object$1);
+  }
+  for (let index = 0; index < transactionData.commands.length; index++) {
+    const command = transactionData.commands[index];
+    if (command.$kind !== "$Intent" || command.$Intent.name !== ALLOWANCE_BALANCE) continue;
+    const data = parse3(AllowanceBalanceData, command.$Intent.data);
+    if (hasMvrName(data.type)) {
+      const resolved = resolvedTypes?.types[data.type];
+      if (!resolved) throw new Error(`No resolution found for type: ${data.type}`);
+      data.type = normalizeStructTag(resolved.type);
+    }
+    if (data.appType && hasMvrName(data.appType)) {
+      const resolved = resolvedTypes?.types[data.appType];
+      if (!resolved) throw new Error(`No resolution found for type: ${data.appType}`);
+      data.appType = normalizeStructTag(resolved.type);
+    }
+    let funder = data.funder;
+    if (!funder) {
+      const allowance = allowances.get(data.objectId);
+      const expectedType = normalizeStructTag(`0x2::allowance::Allowance<0x2::balance::Balance<${data.type}>>`);
+      if (!allowance || allowance.type !== expectedType || allowance.owner.$kind !== "Shared") throw new Error(`Expected a shared ${expectedType} allowance at ${data.objectId}`);
+      const metadata = AllowanceMetadata.parse(allowance.content);
+      if (metadata.app !== null && !data.appType) throw new Error(`Allowance ${data.objectId} is app-bound; pass allowance.app with the app type and SpendPermit`);
+      if (data.appType && (metadata.app === null || normalizeStructTag(metadata.app) !== data.appType)) throw new Error(`Allowance ${data.objectId} is not bound to app ${data.appType}`);
+      funder = metadata.funder;
+      const input = command.$Intent.inputs.allowance;
+      if (input.$kind === "Input") transactionData.inputs[input.Input] = Inputs.SharedObjectRef({
+        objectId: data.objectId,
+        initialSharedVersion: allowance.owner.Shared.initialSharedVersion,
+        mutable: true
+      });
+    }
+    const allowanceArgument = command.$Intent.inputs.allowance;
+    if (allowanceArgument.$kind === "Input") {
+      const input = transactionData.inputs[allowanceArgument.Input];
+      if (input.Object?.SharedObject) input.Object.SharedObject.mutable = true;
+      if (input.UnresolvedObject) input.UnresolvedObject.mutable = true;
+    }
+    const withdrawal = transactionData.addInput("withdrawal", Inputs.FundsWithdrawal({
+      reservation: {
+        $kind: "MaxAmountU64",
+        MaxAmountU64: data.amount
+      },
+      typeArg: {
+        $kind: "Balance",
+        Balance: data.type
+      },
+      withdrawFrom: {
+        $kind: "SenderAllowance",
+        SenderAllowance: {
+          funder,
+          allowance: data.objectId
+        }
+      }
+    }));
+    const commands = [TransactionCommands.MoveCall({
+      target: data.appType ? "0x2::allowance::app_balance_spend" : "0x2::allowance::balance_spend",
+      typeArguments: data.appType ? [data.type, data.appType] : [data.type],
+      arguments: [
+        command.$Intent.inputs.allowance,
+        ...data.appType ? [command.$Intent.inputs.permit] : [],
+        withdrawal,
+        command.$Intent.inputs.clock
+      ]
+    })];
+    if (data.outputKind === "coin") commands.push(TransactionCommands.MoveCall({
+      target: "0x2::coin::from_balance",
+      typeArguments: [data.type],
+      arguments: [{
+        $kind: "Result",
+        Result: index
+      }]
+    }));
+    transactionData.replaceCommand(index, commands, { NestedResult: [index + commands.length - 1, 0] });
+    index += commands.length - 1;
+  }
+  return next();
+};
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/intents/ResolveBalances.mjs
+async function resolveBalances(transactionData, options, next) {
+  const intents = new Set(options.intentNames ?? [ALLOWANCE_BALANCE, COIN_WITH_BALANCE]);
+  const shouldResolve = (name) => intents.has(name) && !options.supportedIntents?.includes(name) && transactionData.commands.some((command) => command.$Intent?.name === name);
+  if (shouldResolve(ALLOWANCE_BALANCE)) await resolveAllowanceBalance(transactionData, options, async () => {
+  });
+  if (shouldResolve(COIN_WITH_BALANCE)) await resolveCoinBalance(transactionData, options, async () => {
+  });
+  await next();
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/intents/CoinWithBalance.mjs
 var SUI_TYPE = normalizeStructTag("0x2::sui::SUI");
 function coinWithBalance({ type = SUI_TYPE, balance, useGasCoin = true }) {
   let coinResult = null;
   return (tx) => {
     if (coinResult) return coinResult;
-    tx.addIntentResolver(COIN_WITH_BALANCE, resolveCoinBalance);
+    tx.addIntentResolver(COIN_WITH_BALANCE, resolveBalances);
     const coinType = type === "gas" ? type : normalizeStructTag(type);
     coinResult = tx.add(TransactionCommands.Intent({
       name: COIN_WITH_BALANCE,
@@ -47671,7 +50913,7 @@ function createBalance({ type = SUI_TYPE, balance, useGasCoin = true }) {
   let balanceResult = null;
   return (tx) => {
     if (balanceResult) return balanceResult;
-    tx.addIntentResolver(COIN_WITH_BALANCE, resolveCoinBalance);
+    tx.addIntentResolver(COIN_WITH_BALANCE, resolveBalances);
     const coinType = type === "gas" ? type : normalizeStructTag(type);
     balanceResult = tx.add(TransactionCommands.Intent({
       name: COIN_WITH_BALANCE,
@@ -47687,7 +50929,11 @@ function createBalance({ type = SUI_TYPE, balance, useGasCoin = true }) {
 }
 var CoinWithBalanceData = object3({
   type: string4(),
-  balance: bigint4(),
+  balance: pipe2(union2([
+    bigint4(),
+    string4(),
+    pipe2(number4(), integer2())
+  ]), transform2((value) => BigInt(value))),
   outputKind: optional2(picklist(["coin", "balance"]))
 });
 async function resolveCoinBalance(transactionData, buildOptions, next) {
@@ -47695,6 +50941,15 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
   const totalByType = /* @__PURE__ */ new Map();
   const intentsByType = /* @__PURE__ */ new Map();
   if (!transactionData.sender) throw new Error("Sender must be set to resolve CoinWithBalance");
+  if (transactionData.commands.some((command) => command.$Intent?.name === ALLOWANCE_BALANCE)) throw new Error("Resolve AllowanceBalance together with CoinWithBalance, or preserve both intents");
+  const reservedByType = /* @__PURE__ */ new Map();
+  for (const input of transactionData.inputs) {
+    if (!input.FundsWithdrawal) continue;
+    const { withdrawFrom, typeArg, reservation } = input.FundsWithdrawal;
+    if (normalizeSuiAddress(withdrawFrom.SenderAllowance?.funder ?? (withdrawFrom.Sender ? transactionData.sender : transactionData.gasData.owner ?? transactionData.sender)) !== normalizeSuiAddress(transactionData.sender)) continue;
+    const type = normalizeStructTag(typeArg.Balance);
+    reservedByType.set(type, (reservedByType.get(type) ?? 0n) + BigInt(reservation.MaxAmountU64));
+  }
   for (const [i, command] of transactionData.commands.entries()) {
     if (command.$kind !== "$Intent" || command.$Intent.name !== COIN_WITH_BALANCE) continue;
     const { type, balance, outputKind } = parse3(CoinWithBalanceData, command.$Intent.data);
@@ -47723,14 +50978,17 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
   const coinsByType = /* @__PURE__ */ new Map();
   const addressBalanceByType = /* @__PURE__ */ new Map();
   const client = buildOptions.client;
-  if (!client) throw new Error("Client must be provided to build or serialize transactions with CoinWithBalance intents");
-  await Promise.all([...[...coinTypes].map(async (coinType) => {
+  const assumeSufficientAddressBalances = buildOptions.assumeSufficientAddressBalances;
+  if (!client && !assumeSufficientAddressBalances) throw new Error("Client must be provided to build or serialize transactions with CoinWithBalance intents");
+  if (assumeSufficientAddressBalances) for (const [coinType, balance] of totalByType) addressBalanceByType.set(coinType, balance);
+  else await Promise.all([...[...coinTypes].map(async (coinType) => {
     const { coins, addressBalance } = await getCoinsAndBalanceOfType({
       coinType,
       balance: totalByType.get(coinType),
       client,
       owner: transactionData.sender,
-      usedIds
+      usedIds,
+      reserved: reservedByType.get(coinType) ?? 0n
     });
     coinsByType.set(coinType, coins);
     addressBalanceByType.set(coinType, addressBalance);
@@ -47738,9 +50996,8 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
     owner: transactionData.sender,
     coinType: SUI_TYPE
   }).then(({ balance }) => {
-    addressBalanceByType.set("gas", BigInt(balance.addressBalance));
+    addressBalanceByType.set("gas", availableAddressBalance(balance.addressBalance, reservedByType.get(SUI_TYPE) ?? 0n));
   }) : null]);
-  const mergedCoins = /* @__PURE__ */ new Map();
   const exactBalanceByType = /* @__PURE__ */ new Map();
   const usedAddressBalance = /* @__PURE__ */ new Set();
   const typeState = /* @__PURE__ */ new Map();
@@ -47751,7 +51008,7 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
       index++;
       continue;
     }
-    const { type, balance } = transaction.$Intent.data;
+    const { type, balance } = parse3(CoinWithBalanceData, transaction.$Intent.data);
     const coinType = type === "gas" ? SUI_TYPE : type;
     const totalRequired = totalByType.get(type);
     const addressBalance = addressBalanceByType.get(type) ?? 0n;
@@ -47852,7 +51109,6 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
         const baseCoin = sources[0];
         const rest = sources.slice(1);
         for (let i = 0; i < rest.length; i += 500) commands.push(TransactionCommands.MergeCoins(baseCoin, rest.slice(i, i + 500)));
-        mergedCoins.set(type, baseCoin);
         const splitCmdIndex = index + commands.length;
         commands.push(TransactionCommands.SplitCoins(baseCoin, intents.map((i) => transactionData.addInput("pure", Inputs.Pure(suiBcs.u64().serialize(i.balance))))));
         const results = [];
@@ -47873,6 +51129,20 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
             });
           } else results.push(splitResult);
         }
+        if (type !== "gas" || usedAddressBalance.has(type)) {
+          const hasBalanceIntent = intents.some((intent) => intent.outputKind === "balance");
+          const sourcedFromAB = usedAddressBalance.has(type);
+          if (hasBalanceIntent || sourcedFromAB) commands.push(TransactionCommands.MoveCall({
+            target: "0x2::coin::send_funds",
+            typeArguments: [coinType],
+            arguments: [baseCoin, transactionData.addInput("pure", Inputs.Pure(suiBcs.Address.serialize(transactionData.sender)))]
+          }));
+          else if (exactBalanceByType.get(type)) commands.push(TransactionCommands.MoveCall({
+            target: "0x2::coin::destroy_zero",
+            typeArguments: [coinType],
+            arguments: [baseCoin]
+          }));
+        }
         typeState.set(type, {
           results,
           nextIntent: 0
@@ -47884,33 +51154,22 @@ async function resolveCoinBalance(transactionData, buildOptions, next) {
     transactionData.replaceCommand(index, commands, intentResult);
     index += commands.length;
   }
-  for (const [type, mergedCoin] of mergedCoins) {
-    if (type === "gas" && !usedAddressBalance.has(type)) continue;
-    const coinType = type === "gas" ? SUI_TYPE : type;
-    const hasBalanceIntent = intentsByType.get(type)?.some((i) => i.outputKind === "balance");
-    const sourcedFromAB = usedAddressBalance.has(type);
-    if (hasBalanceIntent || sourcedFromAB) transactionData.commands.push(TransactionCommands.MoveCall({
-      target: "0x2::coin::send_funds",
-      typeArguments: [coinType],
-      arguments: [mergedCoin, transactionData.addInput("pure", Inputs.Pure(suiBcs.Address.serialize(transactionData.sender)))]
-    }));
-    else if (exactBalanceByType.get(type)) transactionData.commands.push(TransactionCommands.MoveCall({
-      target: "0x2::coin::destroy_zero",
-      typeArguments: [coinType],
-      arguments: [mergedCoin]
-    }));
-  }
   return next();
 }
-async function getCoinsAndBalanceOfType({ coinType, balance, client, owner, usedIds }) {
+async function getCoinsAndBalanceOfType({ coinType, balance, client, owner, usedIds, reserved }) {
   let remainingBalance = balance;
   const coins = [];
   const balanceRequest = client.core.getBalance({
     owner,
     coinType
   }).then(({ balance: balance$1 }) => {
-    remainingBalance -= BigInt(balance$1.addressBalance);
-    return balance$1;
+    const addressBalance = availableAddressBalance(balance$1.addressBalance, reserved);
+    remainingBalance -= addressBalance;
+    return {
+      ...balance$1,
+      addressBalance: String(addressBalance),
+      balance: String(BigInt(balance$1.balance) - reserved)
+    };
   });
   const [allCoins, balanceResponse] = await Promise.all([loadMoreCoins(), balanceRequest]);
   if (BigInt(balanceResponse.balance) < balance) throw new Error(`Insufficient balance of ${coinType} for owner ${owner}. Required: ${balance}, Available: ${balance - remainingBalance}`);
@@ -47936,8 +51195,13 @@ async function getCoinsAndBalanceOfType({ coinType, balance, client, owner, used
     return coins;
   }
 }
+function availableAddressBalance(balance, reserved) {
+  const available = BigInt(balance) - reserved;
+  if (available < 0n) throw new Error(`Insufficient address balance for existing withdrawals. Required: ${reserved}, Available: ${balance}`);
+  return available;
+}
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/data/v2.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/data/v2.mjs
 function enumUnion(options) {
   return union2(Object.entries(options).map(([key, value]) => object3({ [key]: value })));
 }
@@ -48019,7 +51283,8 @@ var CallArg2 = enumUnion({
 var TransactionExpiration5 = enumUnion({
   None: literal2(true),
   Epoch: JsonU64,
-  ValidDuring: ValidDuringSchema
+  ValidDuring: ValidDuringSchema,
+  Validity: ValiditySchema
 });
 var SerializedTransactionDataV2Schema = object3({
   version: literal2(2),
@@ -48031,371 +51296,7 @@ var SerializedTransactionDataV2Schema = object3({
   digest: optional2(nullable2(string4()))
 });
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/utils/coin-reservation.mjs
-var SUI_ACCUMULATOR_ROOT_OBJECT_ID = normalizeSuiAddress("0xacc");
-var ACCUMULATOR_KEY_TYPE_TAG = TypeTagSerializer.parseFromStr("0x2::accumulator::Key<0x2::balance::Balance<0x2::sui::SUI>>");
-var COIN_RESERVATION_MAGIC = new Uint8Array([
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172,
-  172
-]);
-function deriveReservationObjectId(owner, chainIdentifier) {
-  const accBytes = fromHex(deriveDynamicFieldID(SUI_ACCUMULATOR_ROOT_OBJECT_ID, ACCUMULATOR_KEY_TYPE_TAG, suiBcs.Address.serialize(owner).toBytes()).slice(2));
-  const chainBytes = fromBase58(chainIdentifier);
-  if (chainBytes.length !== 32) throw new Error(`Invalid chain identifier length: expected 32 bytes, got ${chainBytes.length}`);
-  const xored = new Uint8Array(32);
-  for (let i = 0; i < 32; i++) xored[i] = accBytes[i] ^ chainBytes[i];
-  return `0x${toHex(xored)}`;
-}
-function createCoinReservationRef(reservedBalance, owner, chainIdentifier, epoch) {
-  const digestBytes = new Uint8Array(32);
-  const view = new DataView(digestBytes.buffer);
-  view.setBigUint64(0, reservedBalance, true);
-  const epochNum = Number(epoch);
-  if (!Number.isSafeInteger(epochNum) || epochNum < 0 || epochNum > 4294967295) throw new Error(`Epoch ${epoch} out of u32 range for coin reservation digest`);
-  view.setUint32(8, epochNum, true);
-  digestBytes.set(COIN_RESERVATION_MAGIC, 12);
-  return parse3(ObjectRefSchema, {
-    objectId: deriveReservationObjectId(owner, chainIdentifier),
-    version: "0",
-    digest: toBase58(digestBytes)
-  });
-}
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/client/core-resolver.mjs
-var MAX_OBJECTS_PER_FETCH = 50;
-var GAS_SAFE_OVERHEAD = 1000n;
-var MAX_GAS = 5e10;
-function computeGasBudget(gasUsed, gasPrice = 1n) {
-  const safeOverhead = GAS_SAFE_OVERHEAD * BigInt(gasPrice);
-  const baseComputationCostWithOverhead = BigInt(gasUsed.computationCost) + safeOverhead;
-  const gasBudget = baseComputationCostWithOverhead + BigInt(gasUsed.storageCost) - BigInt(gasUsed.storageRebate);
-  return String(gasBudget > baseComputationCostWithOverhead ? gasBudget : baseComputationCostWithOverhead);
-}
-function getClient(options) {
-  if (!options.client) throw new Error(`No sui client passed to Transaction#build, but transaction data was not sufficient to build offline.`);
-  return options.client;
-}
-async function coreClientResolveTransactionPlugin(transactionData, options, next) {
-  const client = getClient(options);
-  const needsGasPrice = !options.onlyTransactionKind && !transactionData.gasData.price;
-  const needsPayment = !options.onlyTransactionKind && !transactionData.gasData.payment;
-  const gasPayer = transactionData.gasData.owner ?? transactionData.sender;
-  let usesGasCoin = false;
-  let withdrawals = 0n;
-  transactionData.mapArguments((arg) => {
-    if (arg.$kind === "GasCoin") usesGasCoin = true;
-    return arg;
-  });
-  const normalizedGasPayer = gasPayer ? normalizeSuiAddress(gasPayer) : null;
-  for (const input of transactionData.inputs) {
-    if (input.$kind !== "FundsWithdrawal" || !normalizedGasPayer) continue;
-    if (normalizeStructTag(input.FundsWithdrawal.typeArg.Balance) !== SUI_TYPE_ARG) continue;
-    const withdrawalOwner = input.FundsWithdrawal.withdrawFrom.Sender ? transactionData.sender : gasPayer;
-    if (withdrawalOwner && normalizeSuiAddress(withdrawalOwner) === normalizedGasPayer && input.FundsWithdrawal.reservation.$kind === "MaxAmountU64") withdrawals += BigInt(input.FundsWithdrawal.reservation.MaxAmountU64);
-  }
-  const needsSimulateExpiration = !options.onlyTransactionKind && !transactionData.expiration && !transactionData.gasData.budget;
-  const needsSystemState = needsGasPrice || needsPayment && usesGasCoin || needsSimulateExpiration;
-  const needsChainId = needsPayment && usesGasCoin || needsSimulateExpiration;
-  const [, systemStateResult, balanceResult, coinsResult, chainIdResult] = await Promise.all([
-    normalizeInputs(transactionData, client),
-    needsSystemState ? client.core.getCurrentSystemState() : null,
-    needsPayment && gasPayer ? client.core.getBalance({ owner: gasPayer }) : null,
-    needsPayment && gasPayer ? client.core.listCoins({
-      owner: gasPayer,
-      coinType: SUI_TYPE_ARG
-    }) : null,
-    needsChainId ? client.core.getChainIdentifier() : null
-  ]);
-  await resolveObjectReferences(transactionData, client);
-  if (!options.onlyTransactionKind) {
-    const systemState = systemStateResult?.systemState ?? null;
-    const chainIdentifier = chainIdResult?.chainIdentifier ?? null;
-    if (systemState && !transactionData.gasData.price) transactionData.gasData.price = systemState.referenceGasPrice;
-    await setGasBudget(transactionData, client, needsSimulateExpiration && systemState && chainIdentifier ? buildValidDuringExpiration(systemState, chainIdentifier) : void 0);
-    if (needsPayment) {
-      if (!balanceResult || !coinsResult) throw new Error("Could not resolve gas payment: a gas owner or sender must be set to fetch balance and coins.");
-      setGasPayment({
-        transactionData,
-        balance: balanceResult,
-        coins: coinsResult,
-        usesGasCoin,
-        withdrawals,
-        gasPayer,
-        chainIdentifier,
-        epoch: systemState?.epoch ?? null
-      });
-    }
-    if (!transactionData.expiration && transactionData.gasData.payment?.length === 0) await setExpiration(transactionData, client, systemState, chainIdentifier);
-  }
-  return await next();
-}
-async function setGasBudget(transactionData, client, simulateExpiration) {
-  if (transactionData.gasData.budget) return;
-  const simulateResult = await client.core.simulateTransaction({
-    transaction: transactionData.build({ overrides: {
-      gasData: {
-        budget: String(MAX_GAS),
-        payment: []
-      },
-      ...simulateExpiration && { expiration: simulateExpiration }
-    } }),
-    include: { effects: true }
-  });
-  if (simulateResult.$kind === "FailedTransaction") {
-    const executionError = simulateResult.FailedTransaction.status.error ?? void 0;
-    throw new SimulationError(`Transaction resolution failed: ${executionError?.message ?? "Unknown error"}`, {
-      cause: simulateResult,
-      executionError
-    });
-  }
-  transactionData.gasData.budget = computeGasBudget(simulateResult.Transaction.effects.gasUsed, transactionData.gasData.price ? String(transactionData.gasData.price) : void 0);
-}
-function setGasPayment({ transactionData, balance, coins, usesGasCoin, withdrawals, gasPayer, chainIdentifier, epoch }) {
-  const budget = BigInt(transactionData.gasData.budget);
-  const addressBalance = BigInt(balance.balance.addressBalance);
-  if (budget === 0n || !usesGasCoin && addressBalance >= budget + withdrawals) {
-    transactionData.gasData.payment = [];
-    return;
-  }
-  const filteredCoins = coins.objects.filter((coin) => {
-    return !transactionData.inputs.find((input) => {
-      if (input.Object?.ImmOrOwnedObject) return coin.objectId === input.Object.ImmOrOwnedObject.objectId;
-      return false;
-    });
-  });
-  const paymentCoins = filteredCoins.map((coin) => ({
-    objectId: coin.objectId,
-    digest: coin.digest,
-    version: coin.version
-  }));
-  const reservationAmount = addressBalance - withdrawals;
-  if (usesGasCoin && reservationAmount > 0n && chainIdentifier && epoch) transactionData.gasData.payment = [createCoinReservationRef(reservationAmount, gasPayer, chainIdentifier, epoch), ...paymentCoins];
-  else if (!filteredCoins.length) throw new Error("No valid gas coins found for the transaction.");
-  else transactionData.gasData.payment = paymentCoins;
-}
-async function setExpiration(transactionData, client, systemState, existingChainIdentifier = null) {
-  const [chainIdentifier, resolvedSystemState] = await Promise.all([existingChainIdentifier ?? client.core.getChainIdentifier().then((r) => r.chainIdentifier), systemState ?? client.core.getCurrentSystemState().then((r) => r.systemState)]);
-  transactionData.expiration = buildValidDuringExpiration(resolvedSystemState, chainIdentifier);
-}
-function buildValidDuringExpiration(systemState, chainIdentifier) {
-  const currentEpoch = BigInt(systemState.epoch);
-  return {
-    $kind: "ValidDuring",
-    ValidDuring: {
-      minEpoch: String(currentEpoch),
-      maxEpoch: String(currentEpoch + 1n),
-      minTimestamp: null,
-      maxTimestamp: null,
-      chain: chainIdentifier,
-      nonce: Math.random() * 4294967296 >>> 0
-    }
-  };
-}
-async function resolveObjectReferences(transactionData, client) {
-  const objectsToResolve = transactionData.inputs.filter((input) => {
-    return input.UnresolvedObject && !(input.UnresolvedObject.version || input.UnresolvedObject?.initialSharedVersion);
-  });
-  const dedupedIds = [...new Set(objectsToResolve.map((input) => normalizeSuiObjectId(input.UnresolvedObject.objectId)))];
-  const objectChunks = dedupedIds.length ? chunk(dedupedIds, MAX_OBJECTS_PER_FETCH) : [];
-  const resolved = (await Promise.all(objectChunks.map((chunkIds) => client.core.getObjects({ objectIds: chunkIds })))).flatMap((result) => result.objects);
-  const responsesById = new Map(dedupedIds.map((id, index) => {
-    return [id, resolved[index]];
-  }));
-  const invalidObjects = Array.from(responsesById).filter(([_, obj]) => obj instanceof Error).map(([_, obj]) => obj.message);
-  if (invalidObjects.length) throw new Error(`The following input objects are invalid: ${invalidObjects.join(", ")}`);
-  const objects = resolved.map((object4) => {
-    if (object4 instanceof Error) throw new Error(`Failed to fetch object: ${object4.message}`);
-    const owner = object4.owner;
-    const initialSharedVersion = owner && typeof owner === "object" ? owner.$kind === "Shared" ? owner.Shared.initialSharedVersion : owner.$kind === "ConsensusAddressOwner" ? owner.ConsensusAddressOwner.startVersion : null : null;
-    return {
-      objectId: object4.objectId,
-      digest: object4.digest,
-      version: object4.version,
-      initialSharedVersion
-    };
-  });
-  const objectsById = new Map(dedupedIds.map((id, index) => {
-    return [id, objects[index]];
-  }));
-  for (const [index, input] of transactionData.inputs.entries()) {
-    if (!input.UnresolvedObject) continue;
-    let updated;
-    const id = normalizeSuiAddress(input.UnresolvedObject.objectId);
-    const object4 = objectsById.get(id);
-    if (input.UnresolvedObject.initialSharedVersion ?? object4?.initialSharedVersion) updated = Inputs.SharedObjectRef({
-      objectId: id,
-      initialSharedVersion: input.UnresolvedObject.initialSharedVersion || object4?.initialSharedVersion,
-      mutable: input.UnresolvedObject.mutable || isUsedAsMutable(transactionData, index)
-    });
-    else if (isUsedAsReceiving(transactionData, index)) updated = Inputs.ReceivingRef({
-      objectId: id,
-      digest: input.UnresolvedObject.digest ?? object4?.digest,
-      version: input.UnresolvedObject.version ?? object4?.version
-    });
-    transactionData.inputs[transactionData.inputs.indexOf(input)] = updated ?? Inputs.ObjectRef({
-      objectId: id,
-      digest: input.UnresolvedObject.digest ?? object4?.digest,
-      version: input.UnresolvedObject.version ?? object4?.version
-    });
-  }
-}
-async function normalizeInputs(transactionData, client) {
-  const { inputs, commands } = transactionData;
-  const moveCallsToResolve = [];
-  const moveFunctionsToResolve = /* @__PURE__ */ new Set();
-  commands.forEach((command) => {
-    if (command.MoveCall) {
-      if (command.MoveCall._argumentTypes) return;
-      if (command.MoveCall.arguments.map((arg) => {
-        if (arg.$kind === "Input") return transactionData.inputs[arg.Input];
-        return null;
-      }).some((input) => input?.UnresolvedPure || input?.UnresolvedObject && typeof input?.UnresolvedObject.mutable !== "boolean")) {
-        const functionName = `${command.MoveCall.package}::${command.MoveCall.module}::${command.MoveCall.function}`;
-        moveFunctionsToResolve.add(functionName);
-        moveCallsToResolve.push(command.MoveCall);
-      }
-    }
-  });
-  const moveFunctionParameters = /* @__PURE__ */ new Map();
-  if (moveFunctionsToResolve.size > 0) await Promise.all([...moveFunctionsToResolve].map(async (functionName) => {
-    const [packageId, moduleName, name] = functionName.split("::");
-    const { function: def } = await client.core.getMoveFunction({
-      packageId,
-      moduleName,
-      name
-    });
-    moveFunctionParameters.set(functionName, def.parameters);
-  }));
-  if (moveCallsToResolve.length) await Promise.all(moveCallsToResolve.map(async (moveCall) => {
-    const parameters = moveFunctionParameters.get(`${moveCall.package}::${moveCall.module}::${moveCall.function}`);
-    if (!parameters) return;
-    moveCall._argumentTypes = parameters.length > 0 && isTxContext(parameters.at(-1)) ? parameters.slice(0, parameters.length - 1) : parameters;
-  }));
-  commands.forEach((command) => {
-    if (!command.MoveCall) return;
-    const moveCall = command.MoveCall;
-    const fnName = `${moveCall.package}::${moveCall.module}::${moveCall.function}`;
-    const params = moveCall._argumentTypes;
-    if (!params) return;
-    if (params.length !== command.MoveCall.arguments.length) throw new Error(`Incorrect number of arguments for ${fnName}`);
-    params.forEach((param, i) => {
-      const arg = moveCall.arguments[i];
-      if (arg.$kind !== "Input") return;
-      const input = inputs[arg.Input];
-      if (!input.UnresolvedPure && !input.UnresolvedObject) return;
-      const inputValue = input.UnresolvedPure?.value ?? input.UnresolvedObject?.objectId;
-      const schema = getPureBcsSchema(param.body);
-      if (schema) {
-        arg.type = "pure";
-        inputs[inputs.indexOf(input)] = Inputs.Pure(schema.serialize(inputValue));
-        return;
-      }
-      if (typeof inputValue !== "string") throw new Error(`Expect the argument to be an object id string, got ${JSON.stringify(inputValue, null, 2)}`);
-      arg.type = "object";
-      const unresolvedObject = input.UnresolvedPure ? {
-        $kind: "UnresolvedObject",
-        UnresolvedObject: { objectId: inputValue }
-      } : input;
-      inputs[arg.Input] = unresolvedObject;
-    });
-  });
-}
-function isUsedAsMutable(transactionData, index) {
-  let usedAsMutable = false;
-  transactionData.getInputUses(index, (arg, tx) => {
-    if (tx.MoveCall && tx.MoveCall._argumentTypes) {
-      const argIndex = tx.MoveCall.arguments.indexOf(arg);
-      usedAsMutable = tx.MoveCall._argumentTypes[argIndex].reference !== "immutable" || usedAsMutable;
-    }
-    if (tx.$kind === "MakeMoveVec" || tx.$kind === "MergeCoins" || tx.$kind === "SplitCoins" || tx.$kind === "TransferObjects") usedAsMutable = true;
-  });
-  return usedAsMutable;
-}
-function isUsedAsReceiving(transactionData, index) {
-  let usedAsReceiving = false;
-  transactionData.getInputUses(index, (arg, tx) => {
-    if (tx.MoveCall && tx.MoveCall._argumentTypes) {
-      const argIndex = tx.MoveCall.arguments.indexOf(arg);
-      usedAsReceiving = isReceivingType(tx.MoveCall._argumentTypes[argIndex]) || usedAsReceiving;
-    }
-  });
-  return usedAsReceiving;
-}
-var RECEIVING_TYPE = "0x0000000000000000000000000000000000000000000000000000000000000002::transfer::Receiving";
-function isReceivingType(type) {
-  if (type.body.$kind !== "datatype") return false;
-  return type.body.datatype.typeName === RECEIVING_TYPE;
-}
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/resolve.mjs
-function needsTransactionResolution(data, options) {
-  if (data.inputs.some((input) => {
-    return input.UnresolvedObject || input.UnresolvedPure;
-  })) return true;
-  if (!options.onlyTransactionKind) {
-    if (!data.gasData.price || !data.gasData.budget || !data.gasData.payment) return true;
-    if (data.gasData.payment.length === 0 && !data.expiration) return true;
-  }
-  return false;
-}
-async function resolveTransactionPlugin(transactionData, options, next) {
-  normalizeRawArguments(transactionData);
-  if (!needsTransactionResolution(transactionData, options)) {
-    await validate(transactionData);
-    return next();
-  }
-  return (getClient2(options).core?.resolveTransactionPlugin() ?? coreClientResolveTransactionPlugin)(transactionData, options, async () => {
-    await validate(transactionData);
-    await next();
-  });
-}
-function validate(transactionData) {
-  transactionData.inputs.forEach((input, index) => {
-    if (input.$kind !== "Object" && input.$kind !== "Pure" && input.$kind !== "FundsWithdrawal") throw new Error(`Input at index ${index} has not been resolved.  Expected a Pure, Object, or FundsWithdrawal input, but found ${JSON.stringify(input)}`);
-  });
-}
-function getClient2(options) {
-  if (!options.client) throw new Error(`No sui client passed to Transaction#build, but transaction data was not sufficient to build offline.`);
-  return options.client;
-}
-function normalizeRawArguments(transactionData) {
-  for (const command of transactionData.commands) switch (command.$kind) {
-    case "SplitCoins":
-      command.SplitCoins.amounts.forEach((amount) => {
-        normalizeRawArgument(amount, suiBcs.U64, transactionData);
-      });
-      break;
-    case "TransferObjects":
-      normalizeRawArgument(command.TransferObjects.address, suiBcs.Address, transactionData);
-      break;
-  }
-}
-function normalizeRawArgument(arg, schema, transactionData) {
-  if (arg.$kind !== "Input") return;
-  const input = transactionData.inputs[arg.Input];
-  if (input.$kind !== "UnresolvedPure") return;
-  transactionData.inputs[arg.Input] = Inputs.Pure(schema.serialize(input.UnresolvedPure.value));
-}
-
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/object.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/object.mjs
 function createObjectMethods(makeObject) {
   function object4(value) {
     return makeObject(value);
@@ -48444,7 +51345,7 @@ function createObjectMethods(makeObject) {
   return object4;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/pure.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/pure.mjs
 function createPure(makePure) {
   function pure(typeOrSerializedValue, value) {
     if (typeof typeOrSerializedValue === "string") return makePure(pureBcsSchemaFromTypeName(typeOrSerializedValue).serialize(value));
@@ -48470,7 +51371,7 @@ function createPure(makePure) {
   return pure;
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/plugins/NamedPackagesPlugin.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/plugins/NamedPackagesPlugin.mjs
 function namedPackagesPlugin() {
   return async (transactionData, buildOptions, next) => {
     const names = findNamesInTransaction(transactionData);
@@ -48484,7 +51385,16 @@ function namedPackagesPlugin() {
   };
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/Transaction.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/intents/BalanceOptions.mjs
+function normalizeBalance(options) {
+  if (options.allowance !== void 0 && options.useGasCoin !== void 0) throw new Error("useGasCoin cannot be combined with allowance");
+  const amount = options.balance;
+  if (typeof amount === "string" && !/^[0-9]+$/.test(amount)) throw new Error("Amount must be a non-empty string of decimal digits");
+  if (typeof amount === "number" && !Number.isSafeInteger(amount)) throw new Error("Amount must be a safe integer; use bigint or a string for larger amounts");
+  return BigInt(amount);
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/transactions/Transaction.mjs
 function createTransactionResult(index, length = Infinity) {
   const baseResult = {
     $kind: "Result",
@@ -48520,9 +51430,6 @@ function createTransactionResult(index, length = Infinity) {
   });
 }
 var TRANSACTION_BRAND = /* @__PURE__ */ Symbol.for("@mysten/transaction");
-function isTransaction(obj) {
-  return !!obj && typeof obj === "object" && obj[TRANSACTION_BRAND] === true;
-}
 var Transaction2 = class Transaction3 {
   #serializationPlugins;
   #buildPlugins;
@@ -48549,17 +51456,29 @@ var Transaction2 = class Transaction3 {
   * There are two supported serialized formats:
   * - A string returned from `Transaction#serialize`. The serialized format must be compatible, or it will throw an error.
   * - A byte array (or base64-encoded bytes) containing BCS transaction data.
+  *
+  * It can also copy an existing `Transaction` or `TransactionDataBuilder` instance. The data is
+  * copied, so changes to the new transaction do not affect the original.
+  *
+  * When copying an in-memory transaction that uses custom intents, pass resolvers for those intents
+  * via `options.intentResolvers` so the copy can be created synchronously without first awaiting
+  * `prepareForSerialization`. Built-in intents (such as `CoinWithBalance`) are handled automatically.
   */
-  static from(transaction) {
+  static from(transaction, options = {}) {
     const newTransaction = new Transaction3();
-    if (isTransaction(transaction)) newTransaction.#data = TransactionDataBuilder.restore(transaction.getData());
+    if (typeof transaction === "object" && "getData" in transaction) newTransaction.#data = TransactionDataBuilder.restore(transaction.getData());
     else if (typeof transaction !== "string" || !transaction.startsWith("{")) newTransaction.#data = TransactionDataBuilder.fromBytes(typeof transaction === "string" ? fromBase64(transaction) : transaction);
     else newTransaction.#data = TransactionDataBuilder.restore(JSON.parse(transaction));
     newTransaction.#inputSection = newTransaction.#data.inputs.slice();
     newTransaction.#commandSection = newTransaction.#data.commands.slice();
     newTransaction.#availableResults = new Set(newTransaction.#commandSection.map((_, i) => i));
-    if (!newTransaction.isPreparedForSerialization({ supportedIntents: [COIN_WITH_BALANCE] })) throw new Error("Transaction has unresolved intents or async thunks. Call `prepareForSerialization` before copying.");
-    if (newTransaction.#data.commands.some((cmd) => cmd.$Intent?.name === COIN_WITH_BALANCE)) newTransaction.addIntentResolver(COIN_WITH_BALANCE, resolveCoinBalance);
+    const intentResolvers = new Map([
+      [COIN_WITH_BALANCE, resolveBalances],
+      [ALLOWANCE_BALANCE, resolveBalances],
+      ...Object.entries(options.intentResolvers ?? {})
+    ]);
+    if (!newTransaction.isPreparedForSerialization({ supportedIntents: [...intentResolvers.keys()] })) throw new Error("Transaction has unresolved intents or async thunks. Provide resolvers for any custom intents via the `intentResolvers` option, or call `prepareForSerialization` before copying.");
+    for (const [intent, resolver] of intentResolvers) newTransaction.addIntentResolver(intent, resolver);
     return newTransaction;
   }
   addSerializationPlugin(step) {
@@ -48628,8 +51547,8 @@ var Transaction2 = class Transaction3 {
     this.object = createObjectMethods((value) => {
       if (typeof value === "function") return this.object(this.add(value));
       if (typeof value === "object" && is(ArgumentSchema, value)) return value;
-      const id = getIdFromCallArg(value);
-      const inserted = this.#data.inputs.find((i) => id === getIdFromCallArg(i));
+      const id2 = getIdFromCallArg(value);
+      const inserted = this.#data.inputs.find((i) => id2 === getIdFromCallArg(i));
       if (inserted?.Object?.SharedObject && typeof value === "object" && value.Object?.SharedObject) inserted.Object.SharedObject.mutable = inserted.Object.SharedObject.mutable || value.Object.SharedObject.mutable;
       return inserted ? {
         $kind: "Input",
@@ -48652,25 +51571,39 @@ var Transaction2 = class Transaction3 {
     };
   }
   /**
-  * Creates a coin of the specified type and balance.
-  * Sourced from address balance when available, falling back to owned coins.
+  * Creates a Coin<T> of the specified type and amount (defaults to SUI).
+  * Sourced from address balance when available, falling back to owned coins. For SUI, falls back
+  * to the gas coin instead unless `useGasCoin` is `false`.
+  * With `allowance`, spends only from the funder's address balance under that allowance.
+  * Allowance IDs are resolved using the build client; app-bound allowances also require an app type and SpendPermit.
   */
-  coin({ type, balance, useGasCoin }) {
-    return this.add(coinWithBalance({
-      type,
-      balance,
-      useGasCoin
+  coin(options) {
+    const amount = normalizeBalance(options);
+    return this.add(options.allowance !== void 0 ? allowanceBalance({
+      ...options,
+      amount,
+      outputKind: "coin"
+    }) : coinWithBalance({
+      ...options,
+      balance: amount
     }));
   }
   /**
-  * Creates a Balance object of the specified type and balance.
-  * Sourced from address balance when available, falling back to owned coins.
+  * Creates a Balance<T> of the specified type and amount (defaults to SUI).
+  * Sourced from address balance when available, falling back to owned coins. For SUI, falls back
+  * to the gas coin instead unless `useGasCoin` is `false`.
+  * With `allowance`, spends only from the funder's address balance under that allowance.
+  * Allowance IDs are resolved using the build client; app-bound allowances also require an app type and SpendPermit.
   */
-  balance({ type, balance, useGasCoin }) {
-    return this.add(createBalance({
-      type,
-      balance,
-      useGasCoin
+  balance(options) {
+    const amount = normalizeBalance(options);
+    return this.add(options.allowance !== void 0 ? allowanceBalance({
+      ...options,
+      amount,
+      outputKind: "balance"
+    }) : createBalance({
+      ...options,
+      balance: amount
     }));
   }
   /**
@@ -48804,25 +51737,36 @@ var Transaction2 = class Transaction3 {
     }));
   }
   /**
-  * Create a FundsWithdrawal input for withdrawing Balance<T> from an address balance accumulator.
-  * This is used for gas payments from address balances.
+  * Creates a FundsWithdrawal input for withdrawing Balance<T> from an address balance.
   *
-  * @param options.amount - The Amount to withdraw (u64).
-  * @param options.type - The balance type (e.g., "0x2::sui::SUI"). Defaults to SUI.
+  * @param options.amount - The amount to withdraw (u64).
+  * @param options.type - The coin type T (e.g., "0x2::sui::SUI"), not Balance<T>. Defaults to SUI.
+  * @param options.from - The withdrawal source. Defaults to the transaction sender.
+  * @param options.allowance - The allowance ID, required when from is 'allowance'.
+  * @param options.funder - The funder's address, required when from is 'allowance'.
   */
-  withdrawal({ amount, type }) {
+  withdrawal(options) {
     const input = {
       $kind: "FundsWithdrawal",
       FundsWithdrawal: {
         reservation: {
           $kind: "MaxAmountU64",
-          MaxAmountU64: String(amount)
+          MaxAmountU64: String(options.amount)
         },
         typeArg: {
           $kind: "Balance",
-          Balance: type ?? "0x2::sui::SUI"
+          Balance: options.type ?? "0x2::sui::SUI"
         },
-        withdrawFrom: {
+        withdrawFrom: options.from === "allowance" ? {
+          $kind: "SenderAllowance",
+          SenderAllowance: {
+            funder: normalizeSuiAddress(options.funder),
+            allowance: normalizeSuiAddress(options.allowance)
+          }
+        } : options.from === "sponsor" ? {
+          $kind: "Sponsor",
+          Sponsor: true
+        } : {
           $kind: "Sender",
           Sender: true
         }
@@ -48996,17 +51940,27 @@ var Transaction2 = class Transaction3 {
     const intents = /* @__PURE__ */ new Set();
     for (const command of this.#data.commands) if (command.$Intent) intents.add(command.$Intent.name);
     const steps = [...this.#serializationPlugins];
+    const resolverIntents = /* @__PURE__ */ new Map();
     for (const intent of intents) {
       if (options.supportedIntents?.includes(intent)) continue;
-      if (!this.#intentResolvers.has(intent)) throw new Error(`Missing intent resolver for ${intent}`);
-      steps.push(this.#intentResolvers.get(intent));
+      const resolver = this.#intentResolvers.get(intent);
+      if (!resolver) throw new Error(`Missing intent resolver for ${intent}`);
+      const names = resolverIntents.get(resolver) ?? [];
+      names.push(intent);
+      resolverIntents.set(resolver, names);
     }
+    for (const [resolver, intentNames] of resolverIntents) steps.push((data, buildOptions, next) => {
+      return resolver(data, {
+        ...buildOptions,
+        intentNames
+      }, next);
+    });
     steps.push(namedPackagesPlugin());
     await this.#runPlugins(steps, options);
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/utils/index.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/utils/index.mjs
 var MOVE_STDLIB_ADDRESS2 = normalizeSuiAddress("0x1");
 var SUI_FRAMEWORK_ADDRESS2 = normalizeSuiAddress("0x2");
 function getPureBcsSchema2(typeTag) {
@@ -49119,7 +52073,7 @@ function stringify(val) {
   return val;
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/seal_policies.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/seal_policies.mjs
 function sealApproveReader(options) {
   const packageAddress = options.package ?? "@local-pkg/sui-stack-messaging";
   const argumentsTypes = [
@@ -49142,7 +52096,7 @@ function sealApproveReader(options) {
   });
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/encryption/seal-policy.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/encryption/seal-policy.mjs
 var DEFAULT_IDENTITY_BYTES_LENGTH = 40;
 var DefaultIdentityBcs = suiBcs.struct("DefaultSealIdentity", {
   groupId: suiBcs.Address,
@@ -49198,7 +52152,7 @@ var DefaultSealPolicy = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/encryption/dek-manager.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/encryption/dek-manager.mjs
 var NONCE_LENGTH = 12;
 var DEKManager = class {
   #sealClient;
@@ -49238,7 +52192,1000 @@ var DEKManager = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/bcs.mjs
+// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/uleb.mjs
+function ulebEncode2(num) {
+  let bigNum = BigInt(num);
+  const arr = [];
+  let len = 0;
+  if (bigNum === 0n) return [0];
+  while (bigNum > 0) {
+    arr[len] = Number(bigNum & 127n);
+    bigNum >>= 7n;
+    if (bigNum > 0n) arr[len] |= 128;
+    len += 1;
+  }
+  return arr;
+}
+function ulebDecode(arr) {
+  let total = 0n;
+  let shift = 0n;
+  let len = 0;
+  while (true) {
+    if (len >= arr.length) throw new Error("ULEB decode error: buffer overflow");
+    const byte = arr[len];
+    len += 1;
+    total += BigInt(byte & 127) << shift;
+    if ((byte & 128) === 0) break;
+    shift += 7n;
+  }
+  if (total > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("ULEB decode error: value exceeds MAX_SAFE_INTEGER");
+  return {
+    value: Number(total),
+    length: len
+  };
+}
+
+// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/reader.mjs
+var BcsReader2 = class {
+  /**
+  * @param {Uint8Array} data Data to use as a buffer.
+  */
+  constructor(data) {
+    this.bytePosition = 0;
+    this.dataView = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  }
+  /**
+  * Shift current cursor position by `bytes`.
+  *
+  * @param {Number} bytes Number of bytes to
+  * @returns {this} Self for possible chaining.
+  */
+  shift(bytes) {
+    this.bytePosition += bytes;
+    return this;
+  }
+  /**
+  * Read U8 value from the buffer and shift cursor by 1.
+  * @returns
+  */
+  read8() {
+    const value = this.dataView.getUint8(this.bytePosition);
+    this.shift(1);
+    return value;
+  }
+  /**
+  * Read U16 value from the buffer and shift cursor by 2.
+  * @returns
+  */
+  read16() {
+    const value = this.dataView.getUint16(this.bytePosition, true);
+    this.shift(2);
+    return value;
+  }
+  /**
+  * Read U32 value from the buffer and shift cursor by 4.
+  * @returns
+  */
+  read32() {
+    const value = this.dataView.getUint32(this.bytePosition, true);
+    this.shift(4);
+    return value;
+  }
+  /**
+  * Read U64 value from the buffer and shift cursor by 8.
+  * @returns
+  */
+  read64() {
+    const value1 = this.read32();
+    const result = this.read32().toString(16) + value1.toString(16).padStart(8, "0");
+    return BigInt("0x" + result).toString(10);
+  }
+  /**
+  * Read U128 value from the buffer and shift cursor by 16.
+  */
+  read128() {
+    const value1 = BigInt(this.read64());
+    const result = BigInt(this.read64()).toString(16) + value1.toString(16).padStart(16, "0");
+    return BigInt("0x" + result).toString(10);
+  }
+  /**
+  * Read U128 value from the buffer and shift cursor by 32.
+  * @returns
+  */
+  read256() {
+    const value1 = BigInt(this.read128());
+    const result = BigInt(this.read128()).toString(16) + value1.toString(16).padStart(32, "0");
+    return BigInt("0x" + result).toString(10);
+  }
+  /**
+  * Read `num` number of bytes from the buffer and shift cursor by `num`.
+  * @param num Number of bytes to read.
+  */
+  readBytes(num) {
+    const start = this.bytePosition + this.dataView.byteOffset;
+    const value = new Uint8Array(this.dataView.buffer, start, num);
+    this.shift(num);
+    return value;
+  }
+  /**
+  * Read ULEB value - an integer of varying size. Used for enum indexes and
+  * vector lengths.
+  * @returns {Number} The ULEB value.
+  */
+  readULEB() {
+    const start = this.bytePosition + this.dataView.byteOffset;
+    const { value, length } = ulebDecode(new Uint8Array(this.dataView.buffer, start));
+    this.shift(length);
+    return value;
+  }
+  /**
+  * Read a BCS vector: read a length and then apply function `cb` X times
+  * where X is the length of the vector, defined as ULEB in BCS bytes.
+  * @param cb Callback to process elements of vector.
+  * @returns {Array<Any>} Array of the resulting values, returned by callback.
+  */
+  readVec(cb) {
+    const length = this.readULEB();
+    const result = [];
+    for (let i = 0; i < length; i++) result.push(cb(this, i, length));
+    return result;
+  }
+};
+
+// node_modules/.pnpm/@scure+base@2.2.0/node_modules/@scure/base/index.js
+function isBytes6(a) {
+  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+}
+function isArrayOf2(isString, arr) {
+  if (!Array.isArray(arr))
+    return false;
+  if (arr.length === 0)
+    return true;
+  if (isString) {
+    return arr.every((item) => typeof item === "string");
+  } else {
+    return arr.every((item) => Number.isSafeInteger(item));
+  }
+}
+function astr2(label, input) {
+  if (typeof input !== "string")
+    throw new TypeError(`${label}: string expected`);
+  return true;
+}
+function anumber5(n) {
+  if (typeof n !== "number")
+    throw new TypeError(`number expected, got ${typeof n}`);
+  if (!Number.isSafeInteger(n))
+    throw new RangeError(`invalid integer: ${n}`);
+}
+function aArr(input) {
+  if (!Array.isArray(input))
+    throw new TypeError("array expected");
+}
+function astrArr(label, input) {
+  if (!isArrayOf2(true, input))
+    throw new TypeError(`${label}: array of strings expected`);
+}
+function anumArr2(label, input) {
+  if (!isArrayOf2(false, input))
+    throw new TypeError(`${label}: array of numbers expected`);
+}
+// @__NO_SIDE_EFFECTS__
+function chain(...args) {
+  const id2 = (a) => a;
+  const wrap = (a, b) => (c) => a(b(c));
+  const encode3 = args.map((x) => x.encode).reduceRight(wrap, id2);
+  const decode3 = args.map((x) => x.decode).reduce(wrap, id2);
+  return { encode: encode3, decode: decode3 };
+}
+// @__NO_SIDE_EFFECTS__
+function alphabet2(letters) {
+  const lettersA = typeof letters === "string" ? letters.split("") : letters;
+  const len = lettersA.length;
+  astrArr("alphabet", lettersA);
+  const indexes = new Map(lettersA.map((l, i) => [l, i]));
+  return {
+    encode: (digits) => {
+      aArr(digits);
+      return digits.map((i) => {
+        if (!Number.isSafeInteger(i) || i < 0 || i >= len)
+          throw new Error(`alphabet.encode: digit index outside alphabet "${i}". Allowed: ${letters}`);
+        return lettersA[i];
+      });
+    },
+    decode: (input) => {
+      aArr(input);
+      return input.map((letter) => {
+        astr2("alphabet.decode", letter);
+        const i = indexes.get(letter);
+        if (i === void 0)
+          throw new Error(`Unknown letter: "${letter}". Allowed: ${letters}`);
+        return i;
+      });
+    }
+  };
+}
+// @__NO_SIDE_EFFECTS__
+function join2(separator = "") {
+  astr2("join", separator);
+  return {
+    encode: (from) => {
+      astrArr("join.decode", from);
+      return from.join(separator);
+    },
+    decode: (to) => {
+      astr2("join.decode", to);
+      return to.split(separator);
+    }
+  };
+}
+function convertRadix(data, from, to) {
+  if (from < 2)
+    throw new RangeError(`convertRadix: invalid from=${from}, base cannot be less than 2`);
+  if (to < 2)
+    throw new RangeError(`convertRadix: invalid to=${to}, base cannot be less than 2`);
+  aArr(data);
+  if (!data.length)
+    return [];
+  let pos = 0;
+  const res = [];
+  const digits = Array.from(data, (d) => {
+    anumber5(d);
+    if (d < 0 || d >= from)
+      throw new Error(`invalid integer: ${d}`);
+    return d;
+  });
+  const dlen = digits.length;
+  while (true) {
+    let carry = 0;
+    let done = true;
+    for (let i = pos; i < dlen; i++) {
+      const digit = digits[i];
+      const fromCarry = from * carry;
+      const digitBase = fromCarry + digit;
+      if (!Number.isSafeInteger(digitBase) || fromCarry / from !== carry || digitBase - digit !== fromCarry) {
+        throw new Error("convertRadix: carry overflow");
+      }
+      const div = digitBase / to;
+      carry = digitBase % to;
+      const rounded = Math.floor(div);
+      digits[i] = rounded;
+      if (!Number.isSafeInteger(rounded) || rounded * to + carry !== digitBase)
+        throw new Error("convertRadix: carry overflow");
+      if (!done)
+        continue;
+      else if (!rounded)
+        pos = i;
+      else
+        done = false;
+    }
+    res.push(carry);
+    if (done)
+      break;
+  }
+  for (let i = 0; i < data.length - 1 && data[i] === 0; i++)
+    res.push(0);
+  return res.reverse();
+}
+// @__NO_SIDE_EFFECTS__
+function radix(num) {
+  anumber5(num);
+  const _256 = 2 ** 8;
+  return {
+    encode: (bytes) => {
+      if (!isBytes6(bytes))
+        throw new TypeError("radix.encode input should be Uint8Array");
+      return convertRadix(Array.from(bytes), _256, num);
+    },
+    decode: (digits) => {
+      anumArr2("radix.decode", digits);
+      return Uint8Array.from(convertRadix(digits, num, _256));
+    }
+  };
+}
+var genBase58 = /* @__NO_SIDE_EFFECTS__ */ (abc) => /* @__PURE__ */ chain(/* @__PURE__ */ radix(58), /* @__PURE__ */ alphabet2(abc), /* @__PURE__ */ join2(""));
+var base58 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ genBase58("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"));
+
+// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/b58.mjs
+var toBase582 = (buffer) => base58.encode(buffer);
+var fromBase582 = (str) => base58.decode(str);
+
+// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/b64.mjs
+function fromBase642(base64String2) {
+  return Uint8Array.from(atob(base64String2), (char) => char.charCodeAt(0));
+}
+var CHUNK_SIZE2 = 8192;
+function toBase642(bytes) {
+  if (bytes.length < CHUNK_SIZE2) return btoa(String.fromCharCode(...bytes));
+  let output = "";
+  for (var i = 0; i < bytes.length; i += CHUNK_SIZE2) {
+    const chunk2 = bytes.slice(i, i + CHUNK_SIZE2);
+    output += String.fromCharCode(...chunk2);
+  }
+  return btoa(output);
+}
+
+// node_modules/.pnpm/@mysten+utils@0.3.3/node_modules/@mysten/utils/dist/hex.mjs
+function fromHex2(hexStr) {
+  const normalized = hexStr.startsWith("0x") ? hexStr.slice(2) : hexStr;
+  const padded = normalized.length % 2 === 0 ? normalized : `0${normalized}`;
+  const intArr = padded.match(/[0-9a-fA-F]{2}/g)?.map((byte) => parseInt(byte, 16)) ?? [];
+  if (intArr.length !== padded.length / 2) throw new Error(`Invalid hex string ${hexStr}`);
+  return Uint8Array.from(intArr);
+}
+function toHex2(bytes) {
+  return bytes.reduce((str, byte) => str + byte.toString(16).padStart(2, "0"), "");
+}
+
+// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/utils.mjs
+function encodeStr2(data, encoding) {
+  switch (encoding) {
+    case "base58":
+      return toBase582(data);
+    case "base64":
+      return toBase642(data);
+    case "hex":
+      return toHex2(data);
+    default:
+      throw new Error("Unsupported encoding, supported values are: base64, hex");
+  }
+}
+
+// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/writer.mjs
+var BcsWriter2 = class {
+  constructor({ initialSize = 1024, maxSize = Infinity, allocateSize = 1024 } = {}) {
+    this.bytePosition = 0;
+    this.size = initialSize;
+    this.maxSize = maxSize;
+    this.allocateSize = allocateSize;
+    this.dataView = new DataView(new ArrayBuffer(initialSize));
+  }
+  ensureSizeOrGrow(bytes) {
+    const requiredSize = this.bytePosition + bytes;
+    if (requiredSize > this.size) {
+      const nextSize = Math.min(this.maxSize, Math.max(this.size + requiredSize, this.size + this.allocateSize));
+      if (requiredSize > nextSize) throw new Error(`Attempting to serialize to BCS, but buffer does not have enough size. Allocated size: ${this.size}, Max size: ${this.maxSize}, Required size: ${requiredSize}`);
+      this.size = nextSize;
+      const nextBuffer = new ArrayBuffer(this.size);
+      new Uint8Array(nextBuffer).set(new Uint8Array(this.dataView.buffer));
+      this.dataView = new DataView(nextBuffer);
+    }
+  }
+  /**
+  * Shift current cursor position by `bytes`.
+  *
+  * @param {Number} bytes Number of bytes to
+  * @returns {this} Self for possible chaining.
+  */
+  shift(bytes) {
+    this.bytePosition += bytes;
+    return this;
+  }
+  /**
+  * Write a U8 value into a buffer and shift cursor position by 1.
+  * @param {Number} value Value to write.
+  * @returns {this}
+  */
+  write8(value) {
+    this.ensureSizeOrGrow(1);
+    this.dataView.setUint8(this.bytePosition, Number(value));
+    return this.shift(1);
+  }
+  /**
+  * Write a U8 value into a buffer and shift cursor position by 1.
+  * @param {Number} value Value to write.
+  * @returns {this}
+  */
+  writeBytes(bytes) {
+    this.ensureSizeOrGrow(bytes.length);
+    for (let i = 0; i < bytes.length; i++) this.dataView.setUint8(this.bytePosition + i, bytes[i]);
+    return this.shift(bytes.length);
+  }
+  /**
+  * Write a U16 value into a buffer and shift cursor position by 2.
+  * @param {Number} value Value to write.
+  * @returns {this}
+  */
+  write16(value) {
+    this.ensureSizeOrGrow(2);
+    this.dataView.setUint16(this.bytePosition, Number(value), true);
+    return this.shift(2);
+  }
+  /**
+  * Write a U32 value into a buffer and shift cursor position by 4.
+  * @param {Number} value Value to write.
+  * @returns {this}
+  */
+  write32(value) {
+    this.ensureSizeOrGrow(4);
+    this.dataView.setUint32(this.bytePosition, Number(value), true);
+    return this.shift(4);
+  }
+  /**
+  * Write a U64 value into a buffer and shift cursor position by 8.
+  * @param {bigint} value Value to write.
+  * @returns {this}
+  */
+  write64(value) {
+    toLittleEndian(BigInt(value), 8).forEach((el) => this.write8(el));
+    return this;
+  }
+  /**
+  * Write a U128 value into a buffer and shift cursor position by 16.
+  *
+  * @param {bigint} value Value to write.
+  * @returns {this}
+  */
+  write128(value) {
+    toLittleEndian(BigInt(value), 16).forEach((el) => this.write8(el));
+    return this;
+  }
+  /**
+  * Write a U256 value into a buffer and shift cursor position by 16.
+  *
+  * @param {bigint} value Value to write.
+  * @returns {this}
+  */
+  write256(value) {
+    toLittleEndian(BigInt(value), 32).forEach((el) => this.write8(el));
+    return this;
+  }
+  /**
+  * Write a ULEB value into a buffer and shift cursor position by number of bytes
+  * written.
+  * @param {Number} value Value to write.
+  * @returns {this}
+  */
+  writeULEB(value) {
+    ulebEncode2(value).forEach((el) => this.write8(el));
+    return this;
+  }
+  /**
+  * Write a vector into a buffer by first writing the vector length and then calling
+  * a callback on each passed value.
+  *
+  * @param {Array<Any>} vector Array of elements to write.
+  * @param {WriteVecCb} cb Callback to call on each element of the vector.
+  * @returns {this}
+  */
+  writeVec(vector3, cb) {
+    this.writeULEB(vector3.length);
+    Array.from(vector3).forEach((el, i) => cb(this, el, i, vector3.length));
+    return this;
+  }
+  /**
+  * Adds support for iterations over the object.
+  * @returns {Uint8Array}
+  */
+  *[Symbol.iterator]() {
+    for (let i = 0; i < this.bytePosition; i++) yield this.dataView.getUint8(i);
+    return this.toBytes();
+  }
+  /**
+  * Get underlying buffer taking only value bytes (in case initial buffer size was bigger).
+  * @returns {Uint8Array} Resulting bcs.
+  */
+  toBytes() {
+    return new Uint8Array(this.dataView.buffer.slice(0, this.bytePosition));
+  }
+  /**
+  * Represent data as 'hex' or 'base64'
+  * @param encoding Encoding to use: 'base64' or 'hex'
+  */
+  toString(encoding) {
+    return encodeStr2(this.toBytes(), encoding);
+  }
+};
+function toLittleEndian(bigint5, size) {
+  const result = new Uint8Array(size);
+  let i = 0;
+  while (bigint5 > 0) {
+    result[i] = Number(bigint5 % BigInt(256));
+    bigint5 = bigint5 / BigInt(256);
+    i += 1;
+  }
+  return result;
+}
+
+// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/bcs-type.mjs
+var BcsType3 = class BcsType4 {
+  #write;
+  #serialize;
+  constructor(options) {
+    this.name = options.name;
+    this.read = options.read;
+    this.serializedSize = options.serializedSize ?? (() => null);
+    this.#write = options.write;
+    this.#serialize = options.serialize ?? ((value, options$1) => {
+      const writer = new BcsWriter2({
+        initialSize: this.serializedSize(value) ?? void 0,
+        ...options$1
+      });
+      this.#write(value, writer);
+      return writer.toBytes();
+    });
+    this.validate = options.validate ?? (() => {
+    });
+  }
+  write(value, writer) {
+    this.validate(value);
+    this.#write(value, writer);
+  }
+  serialize(value, options) {
+    this.validate(value);
+    return new SerializedBcs2(this, this.#serialize(value, options));
+  }
+  parse(bytes) {
+    const reader = new BcsReader2(bytes);
+    return this.read(reader);
+  }
+  fromHex(hex3) {
+    return this.parse(fromHex2(hex3));
+  }
+  fromBase58(b64) {
+    return this.parse(fromBase582(b64));
+  }
+  fromBase64(b64) {
+    return this.parse(fromBase642(b64));
+  }
+  transform({ name, input, output, validate: validate2 }) {
+    return new BcsType4({
+      name: name ?? this.name,
+      read: (reader) => output ? output(this.read(reader)) : this.read(reader),
+      write: (value, writer) => this.#write(input ? input(value) : value, writer),
+      serializedSize: (value) => this.serializedSize(input ? input(value) : value),
+      serialize: (value, options) => this.#serialize(input ? input(value) : value, options),
+      validate: (value) => {
+        validate2?.(value);
+        this.validate(input ? input(value) : value);
+      }
+    });
+  }
+};
+var SERIALIZED_BCS_BRAND2 = /* @__PURE__ */ Symbol.for("@mysten/serialized-bcs");
+var SerializedBcs2 = class {
+  #schema;
+  #bytes;
+  get [SERIALIZED_BCS_BRAND2]() {
+    return true;
+  }
+  constructor(schema, bytes) {
+    this.#schema = schema;
+    this.#bytes = bytes;
+  }
+  toBytes() {
+    return this.#bytes;
+  }
+  toHex() {
+    return toHex2(this.#bytes);
+  }
+  toBase64() {
+    return toBase642(this.#bytes);
+  }
+  toBase58() {
+    return toBase582(this.#bytes);
+  }
+  parse() {
+    return this.#schema.parse(this.#bytes);
+  }
+};
+function fixedSizeBcsType2({ size, ...options }) {
+  return new BcsType3({
+    ...options,
+    serializedSize: () => size
+  });
+}
+function uIntBcsType2({ readMethod, writeMethod, ...options }) {
+  return fixedSizeBcsType2({
+    ...options,
+    read: (reader) => reader[readMethod](),
+    write: (value, writer) => writer[writeMethod](value),
+    validate: (value) => {
+      if (value < 0 || value > options.maxValue) throw new TypeError(`Invalid ${options.name} value: ${value}. Expected value in range 0-${options.maxValue}`);
+      options.validate?.(value);
+    }
+  });
+}
+function bigUIntBcsType2({ readMethod, writeMethod, ...options }) {
+  return fixedSizeBcsType2({
+    ...options,
+    read: (reader) => reader[readMethod](),
+    write: (value, writer) => writer[writeMethod](BigInt(value)),
+    validate: (val) => {
+      const value = BigInt(val);
+      if (value < 0 || value > options.maxValue) throw new TypeError(`Invalid ${options.name} value: ${value}. Expected value in range 0-${options.maxValue}`);
+      options.validate?.(value);
+    }
+  });
+}
+function dynamicSizeBcsType2({ serialize, ...options }) {
+  const type = new BcsType3({
+    ...options,
+    serialize,
+    write: (value, writer) => {
+      for (const byte of type.serialize(value).toBytes()) writer.write8(byte);
+    }
+  });
+  return type;
+}
+function stringLikeBcsType2({ toBytes: toBytes2, fromBytes, ...options }) {
+  return new BcsType3({
+    ...options,
+    read: (reader) => {
+      const length = reader.readULEB();
+      return fromBytes(reader.readBytes(length));
+    },
+    write: (hex3, writer) => {
+      const bytes = toBytes2(hex3);
+      writer.writeULEB(bytes.length);
+      for (let i = 0; i < bytes.length; i++) writer.write8(bytes[i]);
+    },
+    serialize: (value) => {
+      const bytes = toBytes2(value);
+      const size = ulebEncode2(bytes.length);
+      const result = new Uint8Array(size.length + bytes.length);
+      result.set(size, 0);
+      result.set(bytes, size.length);
+      return result;
+    },
+    validate: (value) => {
+      if (typeof value !== "string") throw new TypeError(`Invalid ${options.name} value: ${value}. Expected string`);
+      options.validate?.(value);
+    }
+  });
+}
+function lazyBcsType2(cb) {
+  let lazyType = null;
+  function getType() {
+    if (!lazyType) lazyType = cb();
+    return lazyType;
+  }
+  return new BcsType3({
+    name: "lazy",
+    read: (data) => getType().read(data),
+    serializedSize: (value) => getType().serializedSize(value),
+    write: (value, writer) => getType().write(value, writer),
+    serialize: (value, options) => getType().serialize(value, options).toBytes()
+  });
+}
+var BcsStruct2 = class extends BcsType3 {
+  constructor({ name, fields: fields2, ...options }) {
+    const canonicalOrder = Object.entries(fields2);
+    super({
+      name,
+      serializedSize: (values) => {
+        let total = 0;
+        for (const [field, type] of canonicalOrder) {
+          const size = type.serializedSize(values[field]);
+          if (size == null) return null;
+          total += size;
+        }
+        return total;
+      },
+      read: (reader) => {
+        const result = {};
+        for (const [field, type] of canonicalOrder) result[field] = type.read(reader);
+        return result;
+      },
+      write: (value, writer) => {
+        for (const [field, type] of canonicalOrder) type.write(value[field], writer);
+      },
+      ...options,
+      validate: (value) => {
+        options?.validate?.(value);
+        if (typeof value !== "object" || value == null) throw new TypeError(`Expected object, found ${typeof value}`);
+      }
+    });
+  }
+};
+var BcsEnum2 = class extends BcsType3 {
+  constructor({ fields: fields2, ...options }) {
+    const canonicalOrder = Object.entries(fields2);
+    super({
+      read: (reader) => {
+        const index = reader.readULEB();
+        const enumEntry = canonicalOrder[index];
+        if (!enumEntry) throw new TypeError(`Unknown value ${index} for enum ${options.name}`);
+        const [kind, type] = enumEntry;
+        return {
+          [kind]: type?.read(reader) ?? true,
+          $kind: kind
+        };
+      },
+      write: (value, writer) => {
+        const [name, val] = Object.entries(value).filter(([name$1]) => Object.hasOwn(fields2, name$1))[0];
+        for (let i = 0; i < canonicalOrder.length; i++) {
+          const [optionName, optionType] = canonicalOrder[i];
+          if (optionName === name) {
+            writer.writeULEB(i);
+            optionType?.write(val, writer);
+            return;
+          }
+        }
+      },
+      ...options,
+      validate: (value) => {
+        options?.validate?.(value);
+        if (typeof value !== "object" || value == null) throw new TypeError(`Expected object, found ${typeof value}`);
+        const keys = Object.keys(value).filter((k) => value[k] !== void 0 && Object.hasOwn(fields2, k));
+        if (keys.length !== 1) throw new TypeError(`Expected object with one key, but found ${keys.length} for type ${options.name}}`);
+        const [variant2] = keys;
+        if (!Object.hasOwn(fields2, variant2)) throw new TypeError(`Invalid enum variant ${variant2}`);
+      }
+    });
+  }
+};
+var BcsTuple2 = class extends BcsType3 {
+  constructor({ fields: fields2, name, ...options }) {
+    super({
+      name: name ?? `(${fields2.map((t) => t.name).join(", ")})`,
+      serializedSize: (values) => {
+        let total = 0;
+        for (let i = 0; i < fields2.length; i++) {
+          const size = fields2[i].serializedSize(values[i]);
+          if (size == null) return null;
+          total += size;
+        }
+        return total;
+      },
+      read: (reader) => {
+        const result = [];
+        for (const field of fields2) result.push(field.read(reader));
+        return result;
+      },
+      write: (value, writer) => {
+        for (let i = 0; i < fields2.length; i++) fields2[i].write(value[i], writer);
+      },
+      ...options,
+      validate: (value) => {
+        options?.validate?.(value);
+        if (!Array.isArray(value)) throw new TypeError(`Expected array, found ${typeof value}`);
+        if (value.length !== fields2.length) throw new TypeError(`Expected array of length ${fields2.length}, found ${value.length}`);
+      }
+    });
+  }
+};
+
+// node_modules/.pnpm/@mysten+bcs@2.0.5/node_modules/@mysten/bcs/dist/bcs.mjs
+function fixedArray2(size, type, options) {
+  return new BcsType3({
+    read: (reader) => {
+      const result = new Array(size);
+      for (let i = 0; i < size; i++) result[i] = type.read(reader);
+      return result;
+    },
+    write: (value, writer) => {
+      for (const item of value) type.write(item, writer);
+    },
+    ...options,
+    name: options?.name ?? `${type.name}[${size}]`,
+    validate: (value) => {
+      options?.validate?.(value);
+      if (!value || typeof value !== "object" || !("length" in value)) throw new TypeError(`Expected array, found ${typeof value}`);
+      if (value.length !== size) throw new TypeError(`Expected array of length ${size}, found ${value.length}`);
+    }
+  });
+}
+function option2(type) {
+  return bcs2.enum(`Option<${type.name}>`, {
+    None: null,
+    Some: type
+  }).transform({
+    input: (value) => {
+      if (value == null) return { None: true };
+      return { Some: value };
+    },
+    output: (value) => {
+      if (value.$kind === "Some") return value.Some;
+      return null;
+    }
+  });
+}
+function vector2(type, options) {
+  return new BcsType3({
+    read: (reader) => {
+      const length = reader.readULEB();
+      const result = new Array(length);
+      for (let i = 0; i < length; i++) result[i] = type.read(reader);
+      return result;
+    },
+    write: (value, writer) => {
+      writer.writeULEB(value.length);
+      for (const item of value) type.write(item, writer);
+    },
+    ...options,
+    name: options?.name ?? `vector<${type.name}>`,
+    validate: (value) => {
+      options?.validate?.(value);
+      if (!value || typeof value !== "object" || !("length" in value)) throw new TypeError(`Expected array, found ${typeof value}`);
+    }
+  });
+}
+function compareBcsBytes2(a, b) {
+  for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i];
+  return a.length - b.length;
+}
+function map3(keyType, valueType) {
+  return new BcsType3({
+    name: `Map<${keyType.name}, ${valueType.name}>`,
+    read: (reader) => {
+      const length = reader.readULEB();
+      const result = /* @__PURE__ */ new Map();
+      for (let i = 0; i < length; i++) result.set(keyType.read(reader), valueType.read(reader));
+      return result;
+    },
+    write: (value, writer) => {
+      const entries = [...value.entries()].map(([key, val]) => [keyType.serialize(key).toBytes(), val]);
+      entries.sort(([a], [b]) => compareBcsBytes2(a, b));
+      writer.writeULEB(entries.length);
+      for (const [keyBytes, val] of entries) {
+        writer.writeBytes(keyBytes);
+        valueType.write(val, writer);
+      }
+    }
+  });
+}
+var bcs2 = {
+  u8(options) {
+    return uIntBcsType2({
+      readMethod: "read8",
+      writeMethod: "write8",
+      size: 1,
+      maxValue: 2 ** 8 - 1,
+      ...options,
+      name: options?.name ?? "u8"
+    });
+  },
+  u16(options) {
+    return uIntBcsType2({
+      readMethod: "read16",
+      writeMethod: "write16",
+      size: 2,
+      maxValue: 2 ** 16 - 1,
+      ...options,
+      name: options?.name ?? "u16"
+    });
+  },
+  u32(options) {
+    return uIntBcsType2({
+      readMethod: "read32",
+      writeMethod: "write32",
+      size: 4,
+      maxValue: 2 ** 32 - 1,
+      ...options,
+      name: options?.name ?? "u32"
+    });
+  },
+  u64(options) {
+    return bigUIntBcsType2({
+      readMethod: "read64",
+      writeMethod: "write64",
+      size: 8,
+      maxValue: 2n ** 64n - 1n,
+      ...options,
+      name: options?.name ?? "u64"
+    });
+  },
+  u128(options) {
+    return bigUIntBcsType2({
+      readMethod: "read128",
+      writeMethod: "write128",
+      size: 16,
+      maxValue: 2n ** 128n - 1n,
+      ...options,
+      name: options?.name ?? "u128"
+    });
+  },
+  u256(options) {
+    return bigUIntBcsType2({
+      readMethod: "read256",
+      writeMethod: "write256",
+      size: 32,
+      maxValue: 2n ** 256n - 1n,
+      ...options,
+      name: options?.name ?? "u256"
+    });
+  },
+  bool(options) {
+    return fixedSizeBcsType2({
+      size: 1,
+      read: (reader) => reader.read8() === 1,
+      write: (value, writer) => writer.write8(value ? 1 : 0),
+      ...options,
+      name: options?.name ?? "bool",
+      validate: (value) => {
+        options?.validate?.(value);
+        if (typeof value !== "boolean") throw new TypeError(`Expected boolean, found ${typeof value}`);
+      }
+    });
+  },
+  uleb128(options) {
+    return dynamicSizeBcsType2({
+      read: (reader) => reader.readULEB(),
+      serialize: (value) => {
+        return Uint8Array.from(ulebEncode2(value));
+      },
+      ...options,
+      name: options?.name ?? "uleb128"
+    });
+  },
+  bytes(size, options) {
+    return fixedSizeBcsType2({
+      size,
+      read: (reader) => reader.readBytes(size),
+      write: (value, writer) => {
+        writer.writeBytes(new Uint8Array(value));
+      },
+      ...options,
+      name: options?.name ?? `bytes[${size}]`,
+      validate: (value) => {
+        options?.validate?.(value);
+        if (!value || typeof value !== "object" || !("length" in value)) throw new TypeError(`Expected array, found ${typeof value}`);
+        if (value.length !== size) throw new TypeError(`Expected array of length ${size}, found ${value.length}`);
+      }
+    });
+  },
+  byteVector(options) {
+    return new BcsType3({
+      read: (reader) => {
+        const length = reader.readULEB();
+        return reader.readBytes(length);
+      },
+      write: (value, writer) => {
+        const array3 = new Uint8Array(value);
+        writer.writeULEB(array3.length);
+        writer.writeBytes(array3);
+      },
+      ...options,
+      name: options?.name ?? "vector<u8>",
+      serializedSize: (value) => {
+        const length = "length" in value ? value.length : null;
+        return length == null ? null : ulebEncode2(length).length + length;
+      },
+      validate: (value) => {
+        options?.validate?.(value);
+        if (!value || typeof value !== "object" || !("length" in value)) throw new TypeError(`Expected array, found ${typeof value}`);
+      }
+    });
+  },
+  string(options) {
+    return stringLikeBcsType2({
+      toBytes: (value) => new TextEncoder().encode(value),
+      fromBytes: (bytes) => new TextDecoder().decode(bytes),
+      ...options,
+      name: options?.name ?? "string"
+    });
+  },
+  fixedArray: fixedArray2,
+  option: option2,
+  vector: vector2,
+  tuple(fields2, options) {
+    return new BcsTuple2({
+      fields: fields2,
+      ...options
+    });
+  },
+  struct(name, fields2, options) {
+    return new BcsStruct2({
+      name,
+      fields: fields2,
+      ...options
+    });
+  },
+  enum(name, fields2, options) {
+    return new BcsEnum2({
+      name,
+      fields: fields2,
+      ...options
+    });
+  },
+  map: map3,
+  lazy(cb) {
+    return lazyBcsType2(cb);
+  }
+};
+
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/bcs.mjs
 var IBEEncryptions = suiBcs.enum("IBEEncryptions", { BonehFranklinBLS12381: suiBcs.struct("BonehFranklinBLS12381", {
   nonce: suiBcs.bytes(96),
   encryptedShares: suiBcs.vector(suiBcs.bytes(32)),
@@ -49260,8 +53207,8 @@ var EncryptedObject = suiBcs.struct("EncryptedObject", {
   version: suiBcs.u8(),
   packageId: suiBcs.Address,
   id: suiBcs.byteVector().transform({
-    output: (val) => toHex(val),
-    input: (val) => fromHex(val)
+    output: (val) => toHex2(val),
+    input: (val) => fromHex2(val)
   }),
   services: suiBcs.vector(suiBcs.tuple([suiBcs.Address, suiBcs.u8()])),
   threshold: suiBcs.u8(),
@@ -49300,7 +53247,7 @@ var KeyServerMove = suiBcs.struct("KeyServer", {
   lastVersion: suiBcs.u64()
 });
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/error.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/error.mjs
 var SealError = class extends Error {
 };
 var UserError = class extends SealError {
@@ -49467,7 +53414,7 @@ function toMajorityError(errors) {
   return majorityError;
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/utils.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/utils.mjs
 var MAX_U8 = 255;
 var SUI_ADDRESS_LENGTH2 = 32;
 var ENCRYPTED_SHARE_LENGTH = 32;
@@ -49481,7 +53428,7 @@ function xorUnchecked(a, b) {
 }
 function createFullId(packageId, innerId) {
   if (!isValidSuiObjectId(packageId)) throw new UserError(`Invalid package ID ${packageId}`);
-  return toHex(flatten([fromHex(packageId), fromHex(innerId)]));
+  return toHex2(flatten([fromHex2(packageId), fromHex2(innerId)]));
 }
 function flatten(arrays) {
   const length = arrays.reduce((sum, arr) => sum + arr.length, 0);
@@ -49521,19 +53468,2194 @@ var Version = class {
   }
 };
 
+// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/utils.js
+function isBytes7(a) {
+  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+}
+function anumber6(n, title = "") {
+  if (typeof n !== "number") {
+    const prefix = title && `"${title}" `;
+    throw new TypeError(`${prefix}expected number, got ${typeof n}`);
+  }
+  if (!Number.isSafeInteger(n) || n < 0) {
+    const prefix = title && `"${title}" `;
+    throw new RangeError(`${prefix}expected integer >= 0, got ${n}`);
+  }
+}
+function abytes5(value, length, title = "") {
+  const bytes = isBytes7(value);
+  const len = value?.length;
+  const needsLen = length !== void 0;
+  if (!bytes || needsLen && len !== length) {
+    const prefix = title && `"${title}" `;
+    const ofLen = needsLen ? ` of length ${length}` : "";
+    const got = bytes ? `length=${len}` : `type=${typeof value}`;
+    const message = prefix + "expected Uint8Array" + ofLen + ", got " + got;
+    if (!bytes)
+      throw new TypeError(message);
+    throw new RangeError(message);
+  }
+  return value;
+}
+function ahash3(h) {
+  if (typeof h !== "function" || typeof h.create !== "function")
+    throw new TypeError("Hash must wrapped by utils.createHasher");
+  anumber6(h.outputLen);
+  anumber6(h.blockLen);
+  if (h.outputLen < 1)
+    throw new Error('"outputLen" must be >= 1');
+  if (h.blockLen < 1)
+    throw new Error('"blockLen" must be >= 1');
+}
+function aexists3(instance, checkFinished = true) {
+  if (instance.destroyed)
+    throw new Error("Hash instance has been destroyed");
+  if (checkFinished && instance.finished)
+    throw new Error("Hash#digest() has already been called");
+}
+function aoutput3(out, instance) {
+  abytes5(out, void 0, "digestInto() output");
+  const min = instance.outputLen;
+  if (out.length < min) {
+    throw new RangeError('"digestInto() output" expected to be of length >=' + min);
+  }
+}
+function u322(arr) {
+  return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
+}
+function clean3(...arrays) {
+  for (let i = 0; i < arrays.length; i++) {
+    arrays[i].fill(0);
+  }
+}
+function createView3(arr) {
+  return new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
+}
+function rotr(word, shift) {
+  return word << 32 - shift | word >>> shift;
+}
+var isLE2 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
+function byteSwap2(word) {
+  return word << 24 & 4278190080 | word << 8 & 16711680 | word >>> 8 & 65280 | word >>> 24 & 255;
+}
+function byteSwap322(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    arr[i] = byteSwap2(arr[i]);
+  }
+  return arr;
+}
+var swap32IfBE2 = isLE2 ? (u) => u : byteSwap322;
+var hasHexBuiltin2 = /* @__PURE__ */ (() => (
+  // @ts-ignore
+  typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
+))();
+var hexes2 = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+function bytesToHex3(bytes) {
+  abytes5(bytes);
+  if (hasHexBuiltin2)
+    return bytes.toHex();
+  let hex3 = "";
+  for (let i = 0; i < bytes.length; i++) {
+    hex3 += hexes2[bytes[i]];
+  }
+  return hex3;
+}
+var asciis = { _0: 48, _9: 57, A: 65, F: 70, a: 97, f: 102 };
+function asciiToBase162(ch) {
+  if (ch >= asciis._0 && ch <= asciis._9)
+    return ch - asciis._0;
+  if (ch >= asciis.A && ch <= asciis.F)
+    return ch - (asciis.A - 10);
+  if (ch >= asciis.a && ch <= asciis.f)
+    return ch - (asciis.a - 10);
+  return;
+}
+function hexToBytes3(hex3) {
+  if (typeof hex3 !== "string")
+    throw new TypeError("hex string expected, got " + typeof hex3);
+  if (hasHexBuiltin2) {
+    try {
+      return Uint8Array.fromHex(hex3);
+    } catch (error51) {
+      if (error51 instanceof SyntaxError)
+        throw new RangeError(error51.message);
+      throw error51;
+    }
+  }
+  const hl = hex3.length;
+  const al = hl / 2;
+  if (hl % 2)
+    throw new RangeError("hex string expected, got unpadded hex of length " + hl);
+  const array3 = new Uint8Array(al);
+  for (let ai = 0, hi = 0; ai < al; ai++, hi += 2) {
+    const n1 = asciiToBase162(hex3.charCodeAt(hi));
+    const n2 = asciiToBase162(hex3.charCodeAt(hi + 1));
+    if (n1 === void 0 || n2 === void 0) {
+      const char = hex3[hi] + hex3[hi + 1];
+      throw new RangeError('hex string expected, got non-hex character "' + char + '" at index ' + hi);
+    }
+    array3[ai] = n1 * 16 + n2;
+  }
+  return array3;
+}
+function concatBytes3(...arrays) {
+  let sum = 0;
+  for (let i = 0; i < arrays.length; i++) {
+    const a = arrays[i];
+    abytes5(a);
+    sum += a.length;
+  }
+  const res = new Uint8Array(sum);
+  for (let i = 0, pad = 0; i < arrays.length; i++) {
+    const a = arrays[i];
+    res.set(a, pad);
+    pad += a.length;
+  }
+  return res;
+}
+function createHasher(hashCons, info = {}) {
+  const hashC = (msg, opts) => hashCons(opts).update(msg).digest();
+  const tmp = hashCons(void 0);
+  hashC.outputLen = tmp.outputLen;
+  hashC.blockLen = tmp.blockLen;
+  hashC.canXOF = tmp.canXOF;
+  hashC.create = (opts) => hashCons(opts);
+  Object.assign(hashC, info);
+  return Object.freeze(hashC);
+}
+function randomBytes3(bytesLength = 32) {
+  anumber6(bytesLength, "bytesLength");
+  const cr = typeof globalThis === "object" ? globalThis.crypto : null;
+  if (typeof cr?.getRandomValues !== "function")
+    throw new Error("crypto.getRandomValues must be defined");
+  if (bytesLength > 65536)
+    throw new RangeError(`"bytesLength" expected <= 65536, got ${bytesLength}`);
+  return cr.getRandomValues(new Uint8Array(bytesLength));
+}
+var oidNist3 = (suffix) => ({
+  // Current NIST hashAlgs suffixes used here fit in one DER subidentifier octet.
+  // Larger suffix values would need base-128 OID encoding and a different length byte.
+  oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
+});
+
+// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/_md.js
+function Chi(a, b, c) {
+  return a & b ^ ~a & c;
+}
+function Maj(a, b, c) {
+  return a & b ^ a & c ^ b & c;
+}
+var HashMD3 = class {
+  blockLen;
+  outputLen;
+  canXOF = false;
+  padOffset;
+  isLE;
+  // For partial updates less than block size
+  buffer;
+  view;
+  finished = false;
+  length = 0;
+  pos = 0;
+  destroyed = false;
+  constructor(blockLen, outputLen, padOffset, isLE4) {
+    this.blockLen = blockLen;
+    this.outputLen = outputLen;
+    this.padOffset = padOffset;
+    this.isLE = isLE4;
+    this.buffer = new Uint8Array(blockLen);
+    this.view = createView3(this.buffer);
+  }
+  update(data) {
+    aexists3(this);
+    abytes5(data);
+    const { view, buffer, blockLen } = this;
+    const len = data.length;
+    for (let pos = 0; pos < len; ) {
+      const take = Math.min(blockLen - this.pos, len - pos);
+      if (take === blockLen) {
+        const dataView = createView3(data);
+        for (; blockLen <= len - pos; pos += blockLen)
+          this.process(dataView, pos);
+        continue;
+      }
+      buffer.set(data.subarray(pos, pos + take), this.pos);
+      this.pos += take;
+      pos += take;
+      if (this.pos === blockLen) {
+        this.process(view, 0);
+        this.pos = 0;
+      }
+    }
+    this.length += data.length;
+    this.roundClean();
+    return this;
+  }
+  digestInto(out) {
+    aexists3(this);
+    aoutput3(out, this);
+    this.finished = true;
+    const { buffer, view, blockLen, isLE: isLE4 } = this;
+    let { pos } = this;
+    buffer[pos++] = 128;
+    clean3(this.buffer.subarray(pos));
+    if (this.padOffset > blockLen - pos) {
+      this.process(view, 0);
+      pos = 0;
+    }
+    for (let i = pos; i < blockLen; i++)
+      buffer[i] = 0;
+    view.setBigUint64(blockLen - 8, BigInt(this.length * 8), isLE4);
+    this.process(view, 0);
+    const oview = createView3(out);
+    const len = this.outputLen;
+    if (len % 4)
+      throw new Error("_sha2: outputLen must be aligned to 32bit");
+    const outLen = len / 4;
+    const state = this.get();
+    if (outLen > state.length)
+      throw new Error("_sha2: outputLen bigger than state");
+    for (let i = 0; i < outLen; i++)
+      oview.setUint32(4 * i, state[i], isLE4);
+  }
+  digest() {
+    const { buffer, outputLen } = this;
+    this.digestInto(buffer);
+    const res = buffer.slice(0, outputLen);
+    this.destroy();
+    return res;
+  }
+  _cloneInto(to) {
+    to ||= new this.constructor();
+    to.set(...this.get());
+    const { blockLen, buffer, length, finished, destroyed, pos } = this;
+    to.destroyed = destroyed;
+    to.finished = finished;
+    to.length = length;
+    to.pos = pos;
+    if (length % blockLen)
+      to.buffer.set(buffer);
+    return to;
+  }
+  clone() {
+    return this._cloneInto();
+  }
+};
+var SHA256_IV3 = /* @__PURE__ */ Uint32Array.from([
+  1779033703,
+  3144134277,
+  1013904242,
+  2773480762,
+  1359893119,
+  2600822924,
+  528734635,
+  1541459225
+]);
+
+// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/_u64.js
+var U32_MASK64 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
+var _32n = /* @__PURE__ */ BigInt(32);
+function fromBig(n, le = false) {
+  if (le)
+    return { h: Number(n & U32_MASK64), l: Number(n >> _32n & U32_MASK64) };
+  return { h: Number(n >> _32n & U32_MASK64) | 0, l: Number(n & U32_MASK64) | 0 };
+}
+function split2(lst, le = false) {
+  const len = lst.length;
+  let Ah = new Uint32Array(len);
+  let Al = new Uint32Array(len);
+  for (let i = 0; i < len; i++) {
+    const { h, l } = fromBig(lst[i], le);
+    [Ah[i], Al[i]] = [h, l];
+  }
+  return [Ah, Al];
+}
+var rotlSH = (h, l, s) => h << s | l >>> 32 - s;
+var rotlSL = (h, l, s) => l << s | h >>> 32 - s;
+var rotlBH = (h, l, s) => l << s - 32 | h >>> 64 - s;
+var rotlBL = (h, l, s) => h << s - 32 | l >>> 64 - s;
+
+// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/sha2.js
+var SHA256_K2 = /* @__PURE__ */ Uint32Array.from([
+  1116352408,
+  1899447441,
+  3049323471,
+  3921009573,
+  961987163,
+  1508970993,
+  2453635748,
+  2870763221,
+  3624381080,
+  310598401,
+  607225278,
+  1426881987,
+  1925078388,
+  2162078206,
+  2614888103,
+  3248222580,
+  3835390401,
+  4022224774,
+  264347078,
+  604807628,
+  770255983,
+  1249150122,
+  1555081692,
+  1996064986,
+  2554220882,
+  2821834349,
+  2952996808,
+  3210313671,
+  3336571891,
+  3584528711,
+  113926993,
+  338241895,
+  666307205,
+  773529912,
+  1294757372,
+  1396182291,
+  1695183700,
+  1986661051,
+  2177026350,
+  2456956037,
+  2730485921,
+  2820302411,
+  3259730800,
+  3345764771,
+  3516065817,
+  3600352804,
+  4094571909,
+  275423344,
+  430227734,
+  506948616,
+  659060556,
+  883997877,
+  958139571,
+  1322822218,
+  1537002063,
+  1747873779,
+  1955562222,
+  2024104815,
+  2227730452,
+  2361852424,
+  2428436474,
+  2756734187,
+  3204031479,
+  3329325298
+]);
+var SHA256_W2 = /* @__PURE__ */ new Uint32Array(64);
+var SHA2_32B2 = class extends HashMD3 {
+  constructor(outputLen) {
+    super(64, outputLen, 8, false);
+  }
+  get() {
+    const { A, B: B2, C, D: D2, E, F: F2, G, H } = this;
+    return [A, B2, C, D2, E, F2, G, H];
+  }
+  // prettier-ignore
+  set(A, B2, C, D2, E, F2, G, H) {
+    this.A = A | 0;
+    this.B = B2 | 0;
+    this.C = C | 0;
+    this.D = D2 | 0;
+    this.E = E | 0;
+    this.F = F2 | 0;
+    this.G = G | 0;
+    this.H = H | 0;
+  }
+  process(view, offset) {
+    for (let i = 0; i < 16; i++, offset += 4)
+      SHA256_W2[i] = view.getUint32(offset, false);
+    for (let i = 16; i < 64; i++) {
+      const W15 = SHA256_W2[i - 15];
+      const W2 = SHA256_W2[i - 2];
+      const s0 = rotr(W15, 7) ^ rotr(W15, 18) ^ W15 >>> 3;
+      const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
+      SHA256_W2[i] = s1 + SHA256_W2[i - 7] + s0 + SHA256_W2[i - 16] | 0;
+    }
+    let { A, B: B2, C, D: D2, E, F: F2, G, H } = this;
+    for (let i = 0; i < 64; i++) {
+      const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
+      const T1 = H + sigma1 + Chi(E, F2, G) + SHA256_K2[i] + SHA256_W2[i] | 0;
+      const sigma0 = rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22);
+      const T2 = sigma0 + Maj(A, B2, C) | 0;
+      H = G;
+      G = F2;
+      F2 = E;
+      E = D2 + T1 | 0;
+      D2 = C;
+      C = B2;
+      B2 = A;
+      A = T1 + T2 | 0;
+    }
+    A = A + this.A | 0;
+    B2 = B2 + this.B | 0;
+    C = C + this.C | 0;
+    D2 = D2 + this.D | 0;
+    E = E + this.E | 0;
+    F2 = F2 + this.F | 0;
+    G = G + this.G | 0;
+    H = H + this.H | 0;
+    this.set(A, B2, C, D2, E, F2, G, H);
+  }
+  roundClean() {
+    clean3(SHA256_W2);
+  }
+  destroy() {
+    this.destroyed = true;
+    this.set(0, 0, 0, 0, 0, 0, 0, 0);
+    clean3(this.buffer);
+  }
+};
+var _SHA2562 = class extends SHA2_32B2 {
+  // We cannot use array here since array allows indexing by variable
+  // which means optimizer/compiler cannot use registers.
+  A = SHA256_IV3[0] | 0;
+  B = SHA256_IV3[1] | 0;
+  C = SHA256_IV3[2] | 0;
+  D = SHA256_IV3[3] | 0;
+  E = SHA256_IV3[4] | 0;
+  F = SHA256_IV3[5] | 0;
+  G = SHA256_IV3[6] | 0;
+  H = SHA256_IV3[7] | 0;
+  constructor() {
+    super(32);
+  }
+};
+var sha2563 = /* @__PURE__ */ createHasher(
+  () => new _SHA2562(),
+  /* @__PURE__ */ oidNist3(1)
+);
+
+// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/utils.js
+var abytes6 = (value, length, title) => abytes5(value, length, title);
+var anumber7 = anumber6;
+var bytesToHex4 = bytesToHex3;
+var concatBytes4 = (...arrays) => concatBytes3(...arrays);
+var hexToBytes4 = (hex3) => hexToBytes3(hex3);
+var isBytes8 = isBytes7;
+var randomBytes4 = (bytesLength) => randomBytes3(bytesLength);
+var _0n7 = /* @__PURE__ */ BigInt(0);
+var _1n7 = /* @__PURE__ */ BigInt(1);
+function abool4(value, title = "") {
+  if (typeof value !== "boolean") {
+    const prefix = title && `"${title}" `;
+    throw new TypeError(prefix + "expected boolean, got type=" + typeof value);
+  }
+  return value;
+}
+function abignumber2(n) {
+  if (typeof n === "bigint") {
+    if (!isPosBig2(n))
+      throw new RangeError("positive bigint expected, got " + n);
+  } else
+    anumber7(n);
+  return n;
+}
+function asafenumber2(value, title = "") {
+  if (typeof value !== "number") {
+    const prefix = title && `"${title}" `;
+    throw new TypeError(prefix + "expected number, got type=" + typeof value);
+  }
+  if (!Number.isSafeInteger(value)) {
+    const prefix = title && `"${title}" `;
+    throw new RangeError(prefix + "expected safe integer, got " + value);
+  }
+}
+function numberToHexUnpadded2(num) {
+  const hex3 = abignumber2(num).toString(16);
+  return hex3.length & 1 ? "0" + hex3 : hex3;
+}
+function hexToNumber2(hex3) {
+  if (typeof hex3 !== "string")
+    throw new TypeError("hex string expected, got " + typeof hex3);
+  return hex3 === "" ? _0n7 : BigInt("0x" + hex3);
+}
+function bytesToNumberBE2(bytes) {
+  return hexToNumber2(bytesToHex3(bytes));
+}
+function bytesToNumberLE2(bytes) {
+  return hexToNumber2(bytesToHex3(copyBytes3(abytes5(bytes)).reverse()));
+}
+function numberToBytesBE2(n, len) {
+  anumber6(len);
+  if (len === 0)
+    throw new RangeError("zero length");
+  n = abignumber2(n);
+  const hex3 = n.toString(16);
+  if (hex3.length > len * 2)
+    throw new RangeError("number too large");
+  return hexToBytes3(hex3.padStart(len * 2, "0"));
+}
+function numberToBytesLE2(n, len) {
+  return numberToBytesBE2(n, len).reverse();
+}
+function equalBytes(a, b) {
+  a = abytes6(a);
+  b = abytes6(b);
+  if (a.length !== b.length)
+    return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++)
+    diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+function copyBytes3(bytes) {
+  return Uint8Array.from(abytes6(bytes));
+}
+function asciiToBytes(ascii) {
+  if (typeof ascii !== "string")
+    throw new TypeError("ascii string expected, got " + typeof ascii);
+  return Uint8Array.from(ascii, (c, i) => {
+    const charCode = c.charCodeAt(0);
+    if (c.length !== 1 || charCode > 127) {
+      throw new RangeError(`string contains non-ASCII character "${ascii[i]}" with code ${charCode} at position ${i}`);
+    }
+    return charCode;
+  });
+}
+var isPosBig2 = (n) => typeof n === "bigint" && _0n7 <= n;
+function inRange2(n, min, max) {
+  return isPosBig2(n) && isPosBig2(min) && isPosBig2(max) && min <= n && n < max;
+}
+function aInRange2(title, n, min, max) {
+  if (!inRange2(n, min, max))
+    throw new RangeError("expected valid " + title + ": " + min + " <= n < " + max + ", got " + n);
+}
+function bitLen2(n) {
+  if (n < _0n7)
+    throw new Error("expected non-negative bigint, got " + n);
+  let len;
+  for (len = 0; n > _0n7; n >>= _1n7, len += 1)
+    ;
+  return len;
+}
+function bitGet(n, pos) {
+  return n >> BigInt(pos) & _1n7;
+}
+var bitMask2 = (n) => (_1n7 << BigInt(n)) - _1n7;
+function validateObject2(object4, fields2 = {}, optFields = {}) {
+  if (Object.prototype.toString.call(object4) !== "[object Object]")
+    throw new TypeError("expected valid options object");
+  function checkField(fieldName, expectedType, isOpt) {
+    if (!isOpt && expectedType !== "function" && !Object.hasOwn(object4, fieldName))
+      throw new TypeError(`param "${fieldName}" is invalid: expected own property`);
+    const val = object4[fieldName];
+    if (isOpt && val === void 0)
+      return;
+    const current = typeof val;
+    if (current !== expectedType || val === null)
+      throw new TypeError(`param "${fieldName}" is invalid: expected ${expectedType}, got ${current}`);
+  }
+  const iter = (f, isOpt) => Object.entries(f).forEach(([k, v]) => checkField(k, v, isOpt));
+  iter(fields2, false);
+  iter(optFields, true);
+}
+var notImplemented2 = () => {
+  throw new Error("not implemented");
+};
+
+// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/modular.js
+var _0n8 = /* @__PURE__ */ BigInt(0);
+var _1n8 = /* @__PURE__ */ BigInt(1);
+var _2n5 = /* @__PURE__ */ BigInt(2);
+var _3n3 = /* @__PURE__ */ BigInt(3);
+var _4n5 = /* @__PURE__ */ BigInt(4);
+var _5n3 = /* @__PURE__ */ BigInt(5);
+var _7n2 = /* @__PURE__ */ BigInt(7);
+var _8n4 = /* @__PURE__ */ BigInt(8);
+var _9n2 = /* @__PURE__ */ BigInt(9);
+var _16n2 = /* @__PURE__ */ BigInt(16);
+function mod2(a, b) {
+  if (b <= _0n8)
+    throw new Error("mod: expected positive modulus, got " + b);
+  const result = a % b;
+  return result >= _0n8 ? result : b + result;
+}
+function invert2(number5, modulo) {
+  if (number5 === _0n8)
+    throw new Error("invert: expected non-zero number");
+  if (modulo <= _0n8)
+    throw new Error("invert: expected positive modulus, got " + modulo);
+  let a = mod2(number5, modulo);
+  let b = modulo;
+  let x = _0n8, y = _1n8, u = _1n8, v = _0n8;
+  while (a !== _0n8) {
+    const q = b / a;
+    const r = b - a * q;
+    const m = x - u * q;
+    const n = y - v * q;
+    b = a, a = r, x = u, y = v, u = m, v = n;
+  }
+  const gcd = b;
+  if (gcd !== _1n8)
+    throw new Error("invert: does not exist");
+  return mod2(x, modulo);
+}
+function assertIsSquare2(Fp3, root, n) {
+  const F2 = Fp3;
+  if (!F2.eql(F2.sqr(root), n))
+    throw new Error("Cannot find square root");
+}
+function sqrt3mod42(Fp3, n) {
+  const F2 = Fp3;
+  const p1div4 = (F2.ORDER + _1n8) / _4n5;
+  const root = F2.pow(n, p1div4);
+  assertIsSquare2(F2, root, n);
+  return root;
+}
+function sqrt5mod82(Fp3, n) {
+  const F2 = Fp3;
+  const p5div8 = (F2.ORDER - _5n3) / _8n4;
+  const n2 = F2.mul(n, _2n5);
+  const v = F2.pow(n2, p5div8);
+  const nv = F2.mul(n, v);
+  const i = F2.mul(F2.mul(nv, _2n5), v);
+  const root = F2.mul(nv, F2.sub(i, F2.ONE));
+  assertIsSquare2(F2, root, n);
+  return root;
+}
+function sqrt9mod162(P2) {
+  const Fp_ = Field2(P2);
+  const tn = tonelliShanks2(P2);
+  const c1 = tn(Fp_, Fp_.neg(Fp_.ONE));
+  const c2 = tn(Fp_, c1);
+  const c3 = tn(Fp_, Fp_.neg(c1));
+  const c4 = (P2 + _7n2) / _16n2;
+  return ((Fp3, n) => {
+    const F2 = Fp3;
+    let tv1 = F2.pow(n, c4);
+    let tv2 = F2.mul(tv1, c1);
+    const tv3 = F2.mul(tv1, c2);
+    const tv4 = F2.mul(tv1, c3);
+    const e1 = F2.eql(F2.sqr(tv2), n);
+    const e2 = F2.eql(F2.sqr(tv3), n);
+    tv1 = F2.cmov(tv1, tv2, e1);
+    tv2 = F2.cmov(tv4, tv3, e2);
+    const e3 = F2.eql(F2.sqr(tv2), n);
+    const root = F2.cmov(tv1, tv2, e3);
+    assertIsSquare2(F2, root, n);
+    return root;
+  });
+}
+function tonelliShanks2(P2) {
+  if (P2 < _3n3)
+    throw new Error("sqrt is not defined for small field");
+  let Q2 = P2 - _1n8;
+  let S = 0;
+  while (Q2 % _2n5 === _0n8) {
+    Q2 /= _2n5;
+    S++;
+  }
+  let Z = _2n5;
+  const _Fp = Field2(P2);
+  while (FpLegendre2(_Fp, Z) === 1) {
+    if (Z++ > 1e3)
+      throw new Error("Cannot find square root: probably non-prime P");
+  }
+  if (S === 1)
+    return sqrt3mod42;
+  let cc = _Fp.pow(Z, Q2);
+  const Q1div2 = (Q2 + _1n8) / _2n5;
+  return function tonelliSlow(Fp3, n) {
+    const F2 = Fp3;
+    if (F2.is0(n))
+      return n;
+    if (FpLegendre2(F2, n) !== 1)
+      throw new Error("Cannot find square root");
+    let M = S;
+    let c = F2.mul(F2.ONE, cc);
+    let t = F2.pow(n, Q2);
+    let R = F2.pow(n, Q1div2);
+    while (!F2.eql(t, F2.ONE)) {
+      if (F2.is0(t))
+        return F2.ZERO;
+      let i = 1;
+      let t_tmp = F2.sqr(t);
+      while (!F2.eql(t_tmp, F2.ONE)) {
+        i++;
+        t_tmp = F2.sqr(t_tmp);
+        if (i === M)
+          throw new Error("Cannot find square root");
+      }
+      const exponent = _1n8 << BigInt(M - i - 1);
+      const b = F2.pow(c, exponent);
+      M = i;
+      c = F2.sqr(b);
+      t = F2.mul(t, c);
+      R = F2.mul(R, b);
+    }
+    return R;
+  };
+}
+function FpSqrt2(P2) {
+  if (P2 % _4n5 === _3n3)
+    return sqrt3mod42;
+  if (P2 % _8n4 === _5n3)
+    return sqrt5mod82;
+  if (P2 % _16n2 === _9n2)
+    return sqrt9mod162(P2);
+  return tonelliShanks2(P2);
+}
+var FIELD_FIELDS2 = [
+  "create",
+  "isValid",
+  "is0",
+  "neg",
+  "inv",
+  "sqrt",
+  "sqr",
+  "eql",
+  "add",
+  "sub",
+  "mul",
+  "pow",
+  "div",
+  "addN",
+  "subN",
+  "mulN",
+  "sqrN"
+];
+function validateField2(field) {
+  const initial = {
+    ORDER: "bigint",
+    BYTES: "number",
+    BITS: "number"
+  };
+  const opts = FIELD_FIELDS2.reduce((map4, val) => {
+    map4[val] = "function";
+    return map4;
+  }, initial);
+  validateObject2(field, opts);
+  asafenumber2(field.BYTES, "BYTES");
+  asafenumber2(field.BITS, "BITS");
+  if (field.BYTES < 1 || field.BITS < 1)
+    throw new Error("invalid field: expected BYTES/BITS > 0");
+  if (field.ORDER <= _1n8)
+    throw new Error("invalid field: expected ORDER > 1, got " + field.ORDER);
+  return field;
+}
+function FpPow(Fp3, num, power) {
+  const F2 = Fp3;
+  if (power < _0n8)
+    throw new Error("invalid exponent, negatives unsupported");
+  if (power === _0n8)
+    return F2.ONE;
+  if (power === _1n8)
+    return num;
+  let p = F2.ONE;
+  let d = num;
+  while (power > _0n8) {
+    if (power & _1n8)
+      p = F2.mul(p, d);
+    d = F2.sqr(d);
+    power >>= _1n8;
+  }
+  return p;
+}
+function FpInvertBatch2(Fp3, nums, passZero = false) {
+  const F2 = Fp3;
+  const inverted = new Array(nums.length).fill(passZero ? F2.ZERO : void 0);
+  const multipliedAcc = nums.reduce((acc, num, i) => {
+    if (F2.is0(num))
+      return acc;
+    inverted[i] = acc;
+    return F2.mul(acc, num);
+  }, F2.ONE);
+  const invertedAcc = F2.inv(multipliedAcc);
+  nums.reduceRight((acc, num, i) => {
+    if (F2.is0(num))
+      return acc;
+    inverted[i] = F2.mul(acc, inverted[i]);
+    return F2.mul(acc, num);
+  }, invertedAcc);
+  return inverted;
+}
+function FpLegendre2(Fp3, n) {
+  const F2 = Fp3;
+  const p1mod2 = (F2.ORDER - _1n8) / _2n5;
+  const powered = F2.pow(n, p1mod2);
+  const yes = F2.eql(powered, F2.ONE);
+  const zero = F2.eql(powered, F2.ZERO);
+  const no = F2.eql(powered, F2.neg(F2.ONE));
+  if (!yes && !zero && !no)
+    throw new Error("invalid Legendre symbol result");
+  return yes ? 1 : zero ? 0 : -1;
+}
+function FpIsSquare(Fp3, n) {
+  const l = FpLegendre2(Fp3, n);
+  return l !== -1;
+}
+function nLength2(n, nBitLength) {
+  if (nBitLength !== void 0)
+    anumber7(nBitLength);
+  if (n <= _0n8)
+    throw new Error("invalid n length: expected positive n, got " + n);
+  if (nBitLength !== void 0 && nBitLength < 1)
+    throw new Error("invalid n length: expected positive bit length, got " + nBitLength);
+  const bits = bitLen2(n);
+  if (nBitLength !== void 0 && nBitLength < bits)
+    throw new Error(`invalid n length: expected bit length (${bits}) >= n.length (${nBitLength})`);
+  const _nBitLength = nBitLength !== void 0 ? nBitLength : bits;
+  const nByteLength = Math.ceil(_nBitLength / 8);
+  return { nBitLength: _nBitLength, nByteLength };
+}
+var FIELD_SQRT2 = /* @__PURE__ */ new WeakMap();
+var _Field2 = class {
+  ORDER;
+  BITS;
+  BYTES;
+  isLE;
+  ZERO = _0n8;
+  ONE = _1n8;
+  _lengths;
+  _mod;
+  constructor(ORDER, opts = {}) {
+    if (ORDER <= _1n8)
+      throw new Error("invalid field: expected ORDER > 1, got " + ORDER);
+    let _nbitLength = void 0;
+    this.isLE = false;
+    if (opts != null && typeof opts === "object") {
+      if (typeof opts.BITS === "number")
+        _nbitLength = opts.BITS;
+      if (typeof opts.sqrt === "function")
+        Object.defineProperty(this, "sqrt", { value: opts.sqrt, enumerable: true });
+      if (typeof opts.isLE === "boolean")
+        this.isLE = opts.isLE;
+      if (opts.allowedLengths)
+        this._lengths = Object.freeze(opts.allowedLengths.slice());
+      if (typeof opts.modFromBytes === "boolean")
+        this._mod = opts.modFromBytes;
+    }
+    const { nBitLength, nByteLength } = nLength2(ORDER, _nbitLength);
+    if (nByteLength > 2048)
+      throw new Error("invalid field: expected ORDER of <= 2048 bytes");
+    this.ORDER = ORDER;
+    this.BITS = nBitLength;
+    this.BYTES = nByteLength;
+    Object.freeze(this);
+  }
+  create(num) {
+    return mod2(num, this.ORDER);
+  }
+  isValid(num) {
+    if (typeof num !== "bigint")
+      throw new TypeError("invalid field element: expected bigint, got " + typeof num);
+    return _0n8 <= num && num < this.ORDER;
+  }
+  is0(num) {
+    return num === _0n8;
+  }
+  // is valid and invertible
+  isValidNot0(num) {
+    return !this.is0(num) && this.isValid(num);
+  }
+  isOdd(num) {
+    return (num & _1n8) === _1n8;
+  }
+  neg(num) {
+    return mod2(-num, this.ORDER);
+  }
+  eql(lhs, rhs) {
+    return lhs === rhs;
+  }
+  sqr(num) {
+    return mod2(num * num, this.ORDER);
+  }
+  add(lhs, rhs) {
+    return mod2(lhs + rhs, this.ORDER);
+  }
+  sub(lhs, rhs) {
+    return mod2(lhs - rhs, this.ORDER);
+  }
+  mul(lhs, rhs) {
+    return mod2(lhs * rhs, this.ORDER);
+  }
+  pow(num, power) {
+    return FpPow(this, num, power);
+  }
+  div(lhs, rhs) {
+    return mod2(lhs * invert2(rhs, this.ORDER), this.ORDER);
+  }
+  // Same as above, but doesn't normalize
+  sqrN(num) {
+    return num * num;
+  }
+  addN(lhs, rhs) {
+    return lhs + rhs;
+  }
+  subN(lhs, rhs) {
+    return lhs - rhs;
+  }
+  mulN(lhs, rhs) {
+    return lhs * rhs;
+  }
+  inv(num) {
+    return invert2(num, this.ORDER);
+  }
+  sqrt(num) {
+    let sqrt = FIELD_SQRT2.get(this);
+    if (!sqrt)
+      FIELD_SQRT2.set(this, sqrt = FpSqrt2(this.ORDER));
+    return sqrt(this, num);
+  }
+  toBytes(num) {
+    return this.isLE ? numberToBytesLE2(num, this.BYTES) : numberToBytesBE2(num, this.BYTES);
+  }
+  fromBytes(bytes, skipValidation = false) {
+    abytes6(bytes);
+    const { _lengths: allowedLengths, BYTES, isLE: isLE4, ORDER, _mod: modFromBytes } = this;
+    if (allowedLengths) {
+      if (bytes.length < 1 || !allowedLengths.includes(bytes.length) || bytes.length > BYTES) {
+        throw new Error("Field.fromBytes: expected " + allowedLengths + " bytes, got " + bytes.length);
+      }
+      const padded = new Uint8Array(BYTES);
+      padded.set(bytes, isLE4 ? 0 : padded.length - bytes.length);
+      bytes = padded;
+    }
+    if (bytes.length !== BYTES)
+      throw new Error("Field.fromBytes: expected " + BYTES + " bytes, got " + bytes.length);
+    let scalar = isLE4 ? bytesToNumberLE2(bytes) : bytesToNumberBE2(bytes);
+    if (modFromBytes)
+      scalar = mod2(scalar, ORDER);
+    if (!skipValidation) {
+      if (!this.isValid(scalar))
+        throw new Error("invalid field element: outside of range 0..ORDER");
+    }
+    return scalar;
+  }
+  // TODO: we don't need it here, move out to separate fn
+  invertBatch(lst) {
+    return FpInvertBatch2(this, lst);
+  }
+  // We can't move this out because Fp6, Fp12 implement it
+  // and it's unclear what to return in there.
+  cmov(a, b, condition) {
+    abool4(condition, "condition");
+    return condition ? b : a;
+  }
+};
+Object.freeze(_Field2.prototype);
+function Field2(ORDER, opts = {}) {
+  return new _Field2(ORDER, opts);
+}
+function getFieldBytesLength2(fieldOrder) {
+  if (typeof fieldOrder !== "bigint")
+    throw new Error("field order must be bigint");
+  if (fieldOrder <= _1n8)
+    throw new Error("field order must be greater than 1");
+  const bitLength = bitLen2(fieldOrder - _1n8);
+  return Math.ceil(bitLength / 8);
+}
+function getMinHashLength2(fieldOrder) {
+  const length = getFieldBytesLength2(fieldOrder);
+  return length + Math.ceil(length / 2);
+}
+function mapHashToField2(key, fieldOrder, isLE4 = false) {
+  abytes6(key);
+  const len = key.length;
+  const fieldLen = getFieldBytesLength2(fieldOrder);
+  const minLen = Math.max(getMinHashLength2(fieldOrder), 16);
+  if (len < minLen || len > 1024)
+    throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
+  const num = isLE4 ? bytesToNumberLE2(key) : bytesToNumberBE2(key);
+  const reduced = mod2(num, fieldOrder - _1n8) + _1n8;
+  return isLE4 ? numberToBytesLE2(reduced, fieldLen) : numberToBytesBE2(reduced, fieldLen);
+}
+
+// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/curve.js
+var _0n9 = /* @__PURE__ */ BigInt(0);
+var _1n9 = /* @__PURE__ */ BigInt(1);
+function negateCt(condition, item) {
+  const neg = item.negate();
+  return condition ? neg : item;
+}
+function normalizeZ2(c, points) {
+  const invertedZs = FpInvertBatch2(c.Fp, points.map((p) => p.Z));
+  return points.map((p, i) => c.fromAffine(p.toAffine(invertedZs[i])));
+}
+function validateW2(W, bits) {
+  if (!Number.isSafeInteger(W) || W <= 0 || W > bits)
+    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W);
+}
+function calcWOpts(W, scalarBits) {
+  validateW2(W, scalarBits);
+  const windows = Math.ceil(scalarBits / W) + 1;
+  const windowSize = 2 ** (W - 1);
+  const maxNumber = 2 ** W;
+  const mask = bitMask2(W);
+  const shiftBy = BigInt(W);
+  return { windows, windowSize, mask, maxNumber, shiftBy };
+}
+function calcOffsets(n, window, wOpts) {
+  const { windowSize, mask, maxNumber, shiftBy } = wOpts;
+  let wbits = Number(n & mask);
+  let nextN = n >> shiftBy;
+  if (wbits > windowSize) {
+    wbits -= maxNumber;
+    nextN += _1n9;
+  }
+  const offsetStart = window * windowSize;
+  const offset = offsetStart + Math.abs(wbits) - 1;
+  const isZero = wbits === 0;
+  const isNeg = wbits < 0;
+  const isNegF = window % 2 !== 0;
+  const offsetF = offsetStart;
+  return { nextN, offset, isZero, isNeg, isNegF, offsetF };
+}
+var pointPrecomputes = /* @__PURE__ */ new WeakMap();
+var pointWindowSizes2 = /* @__PURE__ */ new WeakMap();
+function getW(P2) {
+  return pointWindowSizes2.get(P2) || 1;
+}
+function assert0(n) {
+  if (n !== _0n9)
+    throw new Error("invalid wNAF");
+}
+var wNAF = class {
+  BASE;
+  ZERO;
+  Fn;
+  bits;
+  // Parametrized with a given Point class (not individual point)
+  constructor(Point, bits) {
+    this.BASE = Point.BASE;
+    this.ZERO = Point.ZERO;
+    this.Fn = Point.Fn;
+    this.bits = bits;
+  }
+  // non-const time multiplication ladder
+  _unsafeLadder(elm, n, p = this.ZERO) {
+    let d = elm;
+    while (n > _0n9) {
+      if (n & _1n9)
+        p = p.add(d);
+      d = d.double();
+      n >>= _1n9;
+    }
+    return p;
+  }
+  /**
+   * Creates a wNAF precomputation window. Used for caching.
+   * Default window size is set by `utils.precompute()` and is equal to 8.
+   * Number of precomputed points depends on the curve size:
+   * 2^(𝑊−1) * (Math.ceil(𝑛 / 𝑊) + 1), where:
+   * - 𝑊 is the window size
+   * - 𝑛 is the bitlength of the curve order.
+   * For a 256-bit curve and window size 8, the number of precomputed points is 128 * 33 = 4224.
+   * @param point - Point instance
+   * @param W - window size
+   * @returns precomputed point tables flattened to a single array
+   */
+  precomputeWindow(point, W) {
+    const { windows, windowSize } = calcWOpts(W, this.bits);
+    const points = [];
+    let p = point;
+    let base = p;
+    for (let window = 0; window < windows; window++) {
+      base = p;
+      points.push(base);
+      for (let i = 1; i < windowSize; i++) {
+        base = base.add(p);
+        points.push(base);
+      }
+      p = base.double();
+    }
+    return points;
+  }
+  /**
+   * Implements ec multiplication using precomputed tables and w-ary non-adjacent form.
+   * More compact implementation:
+   * https://github.com/paulmillr/noble-secp256k1/blob/47cb1669b6e506ad66b35fe7d76132ae97465da2/index.ts#L502-L541
+   * @returns real and fake (for const-time) points
+   */
+  wNAF(W, precomputes, n) {
+    if (!this.Fn.isValid(n))
+      throw new Error("invalid scalar");
+    let p = this.ZERO;
+    let f = this.BASE;
+    const wo = calcWOpts(W, this.bits);
+    for (let window = 0; window < wo.windows; window++) {
+      const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets(n, window, wo);
+      n = nextN;
+      if (isZero) {
+        f = f.add(negateCt(isNegF, precomputes[offsetF]));
+      } else {
+        p = p.add(negateCt(isNeg, precomputes[offset]));
+      }
+    }
+    assert0(n);
+    return { p, f };
+  }
+  /**
+   * Implements unsafe EC multiplication using precomputed tables
+   * and w-ary non-adjacent form.
+   * @param acc - accumulator point to add result of multiplication
+   * @returns point
+   */
+  wNAFUnsafe(W, precomputes, n, acc = this.ZERO) {
+    const wo = calcWOpts(W, this.bits);
+    for (let window = 0; window < wo.windows; window++) {
+      if (n === _0n9)
+        break;
+      const { nextN, offset, isZero, isNeg } = calcOffsets(n, window, wo);
+      n = nextN;
+      if (isZero) {
+        continue;
+      } else {
+        const item = precomputes[offset];
+        acc = acc.add(isNeg ? item.negate() : item);
+      }
+    }
+    assert0(n);
+    return acc;
+  }
+  getPrecomputes(W, point, transform3) {
+    let comp = pointPrecomputes.get(point);
+    if (!comp) {
+      comp = this.precomputeWindow(point, W);
+      if (W !== 1) {
+        if (typeof transform3 === "function")
+          comp = transform3(comp);
+        pointPrecomputes.set(point, comp);
+      }
+    }
+    return comp;
+  }
+  cached(point, scalar, transform3) {
+    const W = getW(point);
+    return this.wNAF(W, this.getPrecomputes(W, point, transform3), scalar);
+  }
+  unsafe(point, scalar, transform3, prev) {
+    const W = getW(point);
+    if (W === 1)
+      return this._unsafeLadder(point, scalar, prev);
+    return this.wNAFUnsafe(W, this.getPrecomputes(W, point, transform3), scalar, prev);
+  }
+  // We calculate precomputes for elliptic curve point multiplication
+  // using windowed method. This specifies window size and
+  // stores precomputed values. Usually only base point would be precomputed.
+  createCache(P2, W) {
+    validateW2(W, this.bits);
+    pointWindowSizes2.set(P2, W);
+    pointPrecomputes.delete(P2);
+  }
+  hasCache(elm) {
+    return getW(elm) !== 1;
+  }
+};
+function mulEndoUnsafe(Point, point, k1, k2) {
+  let acc = point;
+  let p1 = Point.ZERO;
+  let p2 = Point.ZERO;
+  while (k1 > _0n9 || k2 > _0n9) {
+    if (k1 & _1n9)
+      p1 = p1.add(acc);
+    if (k2 & _1n9)
+      p2 = p2.add(acc);
+    acc = acc.double();
+    k1 >>= _1n9;
+    k2 >>= _1n9;
+  }
+  return { p1, p2 };
+}
+function createField2(order, field, isLE4) {
+  if (field) {
+    if (field.ORDER !== order)
+      throw new Error("Field.ORDER must match order: Fp == p, Fn == n");
+    validateField2(field);
+    return field;
+  } else {
+    return Field2(order, { isLE: isLE4 });
+  }
+}
+function createCurveFields2(type, CURVE, curveOpts = {}, FpFnLE) {
+  if (FpFnLE === void 0)
+    FpFnLE = type === "edwards";
+  if (!CURVE || typeof CURVE !== "object")
+    throw new Error(`expected valid ${type} CURVE object`);
+  for (const p of ["p", "n", "h"]) {
+    const val = CURVE[p];
+    if (!(typeof val === "bigint" && val > _0n9))
+      throw new Error(`CURVE.${p} must be positive bigint`);
+  }
+  const Fp3 = createField2(CURVE.p, curveOpts.Fp, FpFnLE);
+  const Fn = createField2(CURVE.n, curveOpts.Fn, FpFnLE);
+  const _b = type === "weierstrass" ? "b" : "d";
+  const params = ["Gx", "Gy", "a", _b];
+  for (const p of params) {
+    if (!Fp3.isValid(CURVE[p]))
+      throw new Error(`CURVE.${p} must be valid field element of CURVE.Fp`);
+  }
+  CURVE = Object.freeze(Object.assign({}, CURVE));
+  return { CURVE, Fp: Fp3, Fn };
+}
+
+// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/hash-to-curve.js
+var os2ip = bytesToNumberBE2;
+function i2osp(value, length) {
+  asafenumber2(value);
+  asafenumber2(length);
+  if (length < 0 || length > 4)
+    throw new Error("invalid I2OSP length: " + length);
+  if (value < 0 || value > 2 ** (8 * length) - 1)
+    throw new Error("invalid I2OSP input: " + value);
+  const res = Array.from({ length }).fill(0);
+  for (let i = length - 1; i >= 0; i--) {
+    res[i] = value & 255;
+    value >>>= 8;
+  }
+  return new Uint8Array(res);
+}
+function strxor(a, b) {
+  const arr = new Uint8Array(a.length);
+  for (let i = 0; i < a.length; i++) {
+    arr[i] = a[i] ^ b[i];
+  }
+  return arr;
+}
+function normDST(DST2) {
+  if (!isBytes8(DST2) && typeof DST2 !== "string")
+    throw new Error("DST must be Uint8Array or ascii string");
+  const dst = typeof DST2 === "string" ? asciiToBytes(DST2) : DST2;
+  if (dst.length === 0)
+    throw new Error("DST must be non-empty");
+  return dst;
+}
+function expand_message_xmd(msg, DST2, lenInBytes, H) {
+  abytes6(msg);
+  asafenumber2(lenInBytes);
+  DST2 = normDST(DST2);
+  if (DST2.length > 255)
+    DST2 = H(concatBytes4(asciiToBytes("H2C-OVERSIZE-DST-"), DST2));
+  const { outputLen: b_in_bytes, blockLen: r_in_bytes } = H;
+  const ell = Math.ceil(lenInBytes / b_in_bytes);
+  if (lenInBytes > 65535 || ell > 255)
+    throw new Error("expand_message_xmd: invalid lenInBytes");
+  const DST_prime = concatBytes4(DST2, i2osp(DST2.length, 1));
+  const Z_pad = new Uint8Array(r_in_bytes);
+  const l_i_b_str = i2osp(lenInBytes, 2);
+  const b = new Array(ell);
+  const b_0 = H(concatBytes4(Z_pad, msg, l_i_b_str, i2osp(0, 1), DST_prime));
+  b[0] = H(concatBytes4(b_0, i2osp(1, 1), DST_prime));
+  for (let i = 1; i < ell; i++) {
+    const args = [strxor(b_0, b[i - 1]), i2osp(i + 1, 1), DST_prime];
+    b[i] = H(concatBytes4(...args));
+  }
+  const pseudo_random_bytes = concatBytes4(...b);
+  return pseudo_random_bytes.slice(0, lenInBytes);
+}
+function expand_message_xof(msg, DST2, lenInBytes, k, H) {
+  abytes6(msg);
+  asafenumber2(lenInBytes);
+  DST2 = normDST(DST2);
+  if (DST2.length > 255) {
+    const dkLen = Math.ceil(2 * k / 8);
+    DST2 = H.create({ dkLen }).update(asciiToBytes("H2C-OVERSIZE-DST-")).update(DST2).digest();
+  }
+  if (lenInBytes > 65535 || DST2.length > 255)
+    throw new Error("expand_message_xof: invalid lenInBytes");
+  return H.create({ dkLen: lenInBytes }).update(msg).update(i2osp(lenInBytes, 2)).update(DST2).update(i2osp(DST2.length, 1)).digest();
+}
+function hash_to_field(msg, count2, options) {
+  validateObject2(options, {
+    p: "bigint",
+    m: "number",
+    k: "number",
+    hash: "function"
+  });
+  const { p, k, m, hash: hash2, expand, DST: DST2 } = options;
+  asafenumber2(hash2.outputLen, "valid hash");
+  abytes6(msg);
+  asafenumber2(count2);
+  if (count2 < 1)
+    throw new Error("hash_to_field: expected count >= 1");
+  if (m < 1)
+    throw new Error("hash_to_field: expected m >= 1");
+  const log2p = p.toString(2).length;
+  const L = Math.ceil((log2p + k) / 8);
+  const len_in_bytes = count2 * m * L;
+  let prb;
+  if (expand === "xmd") {
+    prb = expand_message_xmd(msg, DST2, len_in_bytes, hash2);
+  } else if (expand === "xof") {
+    prb = expand_message_xof(msg, DST2, len_in_bytes, k, hash2);
+  } else if (expand === "_internal_pass") {
+    prb = msg;
+  } else {
+    throw new Error('expand must be "xmd" or "xof"');
+  }
+  const u = new Array(count2);
+  for (let i = 0; i < count2; i++) {
+    const e = new Array(m);
+    for (let j = 0; j < m; j++) {
+      const elm_offset = L * (j + i * m);
+      const tv = prb.subarray(elm_offset, elm_offset + L);
+      e[j] = mod2(os2ip(tv), p);
+    }
+    u[i] = e;
+  }
+  return u;
+}
+function isogenyMap(field, map4) {
+  const coeff = map4.map((i) => Array.from(i).reverse());
+  return (x, y) => {
+    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i) => field.add(field.mul(acc, x), i)));
+    const [xd_inv, yd_inv] = FpInvertBatch2(field, [xd, yd], true);
+    x = field.mul(xn, xd_inv);
+    y = field.mul(y, field.mul(yn, yd_inv));
+    return { x, y };
+  };
+}
+var _DST_scalar = "HashToScalar-";
+function createHasher2(Point, mapToCurve, defaults) {
+  if (typeof mapToCurve !== "function")
+    throw new Error("mapToCurve() must be defined");
+  const snapshot = (src) => Object.freeze({
+    ...src,
+    DST: isBytes8(src.DST) ? copyBytes3(src.DST) : src.DST,
+    ...src.encodeDST === void 0 ? {} : { encodeDST: isBytes8(src.encodeDST) ? copyBytes3(src.encodeDST) : src.encodeDST }
+  });
+  const safeDefaults = snapshot(defaults);
+  function map4(num) {
+    return Point.fromAffine(mapToCurve(num));
+  }
+  function clear(initial) {
+    const P2 = initial.clearCofactor();
+    if (P2.equals(Point.ZERO))
+      return Point.ZERO;
+    P2.assertValidity();
+    return P2;
+  }
+  return Object.freeze({
+    get defaults() {
+      return snapshot(safeDefaults);
+    },
+    Point,
+    hashToCurve(msg, options) {
+      const opts = Object.assign({}, safeDefaults, options);
+      const u = hash_to_field(msg, 2, opts);
+      const u0 = map4(u[0]);
+      const u1 = map4(u[1]);
+      return clear(u0.add(u1));
+    },
+    encodeToCurve(msg, options) {
+      const optsDst = safeDefaults.encodeDST ? { DST: safeDefaults.encodeDST } : {};
+      const opts = Object.assign({}, safeDefaults, optsDst, options);
+      const u = hash_to_field(msg, 1, opts);
+      const u0 = map4(u[0]);
+      return clear(u0);
+    },
+    /** See {@link H2CHasher} */
+    mapToCurve(scalars) {
+      if (safeDefaults.m === 1) {
+        if (typeof scalars !== "bigint")
+          throw new Error("expected bigint (m=1)");
+        return clear(map4([scalars]));
+      }
+      if (!Array.isArray(scalars))
+        throw new Error("expected array of bigints");
+      for (const i of scalars)
+        if (typeof i !== "bigint")
+          throw new Error("expected array of bigints");
+      return clear(map4(scalars));
+    },
+    // hash_to_scalar can produce 0: https://www.rfc-editor.org/errata/eid8393
+    // RFC 9380, draft-irtf-cfrg-bbs-signatures-08. Default scalar DST is the shared generic
+    // `HashToScalar-` prefix above unless the caller overrides it per invocation.
+    hashToScalar(msg, options) {
+      const N2 = Point.Fn.ORDER;
+      const opts = Object.assign({}, safeDefaults, { p: N2, m: 1, DST: _DST_scalar }, options);
+      return hash_to_field(msg, 1, opts)[0][0];
+    }
+  });
+}
+
+// node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/hmac.js
+var _HMAC3 = class {
+  oHash;
+  iHash;
+  blockLen;
+  outputLen;
+  canXOF = false;
+  finished = false;
+  destroyed = false;
+  constructor(hash2, key) {
+    ahash3(hash2);
+    abytes5(key, void 0, "key");
+    this.iHash = hash2.create();
+    if (typeof this.iHash.update !== "function")
+      throw new Error("Expected instance of class which extends utils.Hash");
+    this.blockLen = this.iHash.blockLen;
+    this.outputLen = this.iHash.outputLen;
+    const blockLen = this.blockLen;
+    const pad = new Uint8Array(blockLen);
+    pad.set(key.length > blockLen ? hash2.create().update(key).digest() : key);
+    for (let i = 0; i < pad.length; i++)
+      pad[i] ^= 54;
+    this.iHash.update(pad);
+    this.oHash = hash2.create();
+    for (let i = 0; i < pad.length; i++)
+      pad[i] ^= 54 ^ 92;
+    this.oHash.update(pad);
+    clean3(pad);
+  }
+  update(buf) {
+    aexists3(this);
+    this.iHash.update(buf);
+    return this;
+  }
+  digestInto(out) {
+    aexists3(this);
+    aoutput3(out, this);
+    this.finished = true;
+    const buf = out.subarray(0, this.outputLen);
+    this.iHash.digestInto(buf);
+    this.oHash.update(buf);
+    this.oHash.digestInto(buf);
+    this.destroy();
+  }
+  digest() {
+    const out = new Uint8Array(this.oHash.outputLen);
+    this.digestInto(out);
+    return out;
+  }
+  _cloneInto(to) {
+    to ||= Object.create(Object.getPrototypeOf(this), {});
+    const { oHash, iHash, finished, destroyed, blockLen, outputLen } = this;
+    to = to;
+    to.finished = finished;
+    to.destroyed = destroyed;
+    to.blockLen = blockLen;
+    to.outputLen = outputLen;
+    to.oHash = oHash._cloneInto(to.oHash);
+    to.iHash = iHash._cloneInto(to.iHash);
+    return to;
+  }
+  clone() {
+    return this._cloneInto();
+  }
+  destroy() {
+    this.destroyed = true;
+    this.oHash.destroy();
+    this.iHash.destroy();
+  }
+};
+var hmac3 = /* @__PURE__ */ (() => {
+  const hmac_ = ((hash2, key, message) => new _HMAC3(hash2, key).update(message).digest());
+  hmac_.create = (hash2, key) => new _HMAC3(hash2, key);
+  return hmac_;
+})();
+
+// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/weierstrass.js
+var divNearest2 = (num, den) => (num + (num >= 0 ? den : -den) / _2n6) / den;
+function _splitEndoScalar2(k, basis, n) {
+  aInRange2("scalar", k, _0n10, n);
+  const [[a1, b1], [a2, b2]] = basis;
+  const c1 = divNearest2(b2 * k, n);
+  const c2 = divNearest2(-b1 * k, n);
+  let k1 = k - c1 * a1 - c2 * a2;
+  let k2 = -c1 * b1 - c2 * b2;
+  const k1neg = k1 < _0n10;
+  const k2neg = k2 < _0n10;
+  if (k1neg)
+    k1 = -k1;
+  if (k2neg)
+    k2 = -k2;
+  const MAX_NUM = bitMask2(Math.ceil(bitLen2(n) / 2)) + _1n10;
+  if (k1 < _0n10 || k1 >= MAX_NUM || k2 < _0n10 || k2 >= MAX_NUM) {
+    throw new Error("splitScalar (endomorphism): failed for k");
+  }
+  return { k1neg, k1, k2neg, k2 };
+}
+var DERErr2 = class extends Error {
+  constructor(m = "") {
+    super(m);
+  }
+};
+var DER2 = {
+  // asn.1 DER encoding utils
+  Err: DERErr2,
+  // Basic building block is TLV (Tag-Length-Value)
+  _tlv: {
+    encode: (tag2, data) => {
+      const { Err: E } = DER2;
+      asafenumber2(tag2, "tag");
+      if (tag2 < 0 || tag2 > 255)
+        throw new E("tlv.encode: wrong tag");
+      if (typeof data !== "string")
+        throw new TypeError('"data" expected string, got type=' + typeof data);
+      if (data.length & 1)
+        throw new E("tlv.encode: unpadded data");
+      const dataLen = data.length / 2;
+      const len = numberToHexUnpadded2(dataLen);
+      if (len.length / 2 & 128)
+        throw new E("tlv.encode: long form length too big");
+      const lenLen = dataLen > 127 ? numberToHexUnpadded2(len.length / 2 | 128) : "";
+      const t = numberToHexUnpadded2(tag2);
+      return t + lenLen + len + data;
+    },
+    // v - value, l - left bytes (unparsed)
+    decode(tag2, data) {
+      const { Err: E } = DER2;
+      data = abytes6(data, void 0, "DER data");
+      let pos = 0;
+      if (tag2 < 0 || tag2 > 255)
+        throw new E("tlv.encode: wrong tag");
+      if (data.length < 2 || data[pos++] !== tag2)
+        throw new E("tlv.decode: wrong tlv");
+      const first = data[pos++];
+      const isLong = !!(first & 128);
+      let length = 0;
+      if (!isLong)
+        length = first;
+      else {
+        const lenLen = first & 127;
+        if (!lenLen)
+          throw new E("tlv.decode(long): indefinite length not supported");
+        if (lenLen > 4)
+          throw new E("tlv.decode(long): byte length is too big");
+        const lengthBytes = data.subarray(pos, pos + lenLen);
+        if (lengthBytes.length !== lenLen)
+          throw new E("tlv.decode: length bytes not complete");
+        if (lengthBytes[0] === 0)
+          throw new E("tlv.decode(long): zero leftmost byte");
+        for (const b of lengthBytes)
+          length = length << 8 | b;
+        pos += lenLen;
+        if (length < 128)
+          throw new E("tlv.decode(long): not minimal encoding");
+      }
+      const v = data.subarray(pos, pos + length);
+      if (v.length !== length)
+        throw new E("tlv.decode: wrong value length");
+      return { v, l: data.subarray(pos + length) };
+    }
+  },
+  // https://crypto.stackexchange.com/a/57734 Leftmost bit of first byte is 'negative' flag,
+  // since we always use positive integers here. It must always be empty:
+  // - add zero byte if exists
+  // - if next byte doesn't have a flag, leading zero is not allowed (minimal encoding)
+  _int: {
+    encode(num) {
+      const { Err: E } = DER2;
+      abignumber2(num);
+      if (num < _0n10)
+        throw new E("integer: negative integers are not allowed");
+      let hex3 = numberToHexUnpadded2(num);
+      if (Number.parseInt(hex3[0], 16) & 8)
+        hex3 = "00" + hex3;
+      if (hex3.length & 1)
+        throw new E("unexpected DER parsing assertion: unpadded hex");
+      return hex3;
+    },
+    decode(data) {
+      const { Err: E } = DER2;
+      if (data.length < 1)
+        throw new E("invalid signature integer: empty");
+      if (data[0] & 128)
+        throw new E("invalid signature integer: negative");
+      if (data.length > 1 && data[0] === 0 && !(data[1] & 128))
+        throw new E("invalid signature integer: unnecessary leading zero");
+      return bytesToNumberBE2(data);
+    }
+  },
+  toSig(bytes) {
+    const { Err: E, _int: int2, _tlv: tlv } = DER2;
+    const data = abytes6(bytes, void 0, "signature");
+    const { v: seqBytes, l: seqLeftBytes } = tlv.decode(48, data);
+    if (seqLeftBytes.length)
+      throw new E("invalid signature: left bytes after parsing");
+    const { v: rBytes, l: rLeftBytes } = tlv.decode(2, seqBytes);
+    const { v: sBytes, l: sLeftBytes } = tlv.decode(2, rLeftBytes);
+    if (sLeftBytes.length)
+      throw new E("invalid signature: left bytes after parsing");
+    return { r: int2.decode(rBytes), s: int2.decode(sBytes) };
+  },
+  hexFromSig(sig) {
+    const { _tlv: tlv, _int: int2 } = DER2;
+    const rs = tlv.encode(2, int2.encode(sig.r));
+    const ss = tlv.encode(2, int2.encode(sig.s));
+    const seq = rs + ss;
+    return tlv.encode(48, seq);
+  }
+};
+Object.freeze(DER2._tlv);
+Object.freeze(DER2._int);
+Object.freeze(DER2);
+var _0n10 = /* @__PURE__ */ BigInt(0);
+var _1n10 = /* @__PURE__ */ BigInt(1);
+var _2n6 = /* @__PURE__ */ BigInt(2);
+var _3n4 = /* @__PURE__ */ BigInt(3);
+var _4n6 = /* @__PURE__ */ BigInt(4);
+function weierstrass2(params, extraOpts = {}) {
+  const validated = createCurveFields2("weierstrass", params, extraOpts);
+  const Fp3 = validated.Fp;
+  const Fn = validated.Fn;
+  let CURVE = validated.CURVE;
+  const { h: cofactor, n: CURVE_ORDER } = CURVE;
+  validateObject2(extraOpts, {}, {
+    allowInfinityPoint: "boolean",
+    clearCofactor: "function",
+    isTorsionFree: "function",
+    fromBytes: "function",
+    toBytes: "function",
+    endo: "object"
+  });
+  const { endo, allowInfinityPoint } = extraOpts;
+  if (endo) {
+    if (!Fp3.is0(CURVE.a) || typeof endo.beta !== "bigint" || !Array.isArray(endo.basises)) {
+      throw new Error('invalid endo: expected "beta": bigint and "basises": array');
+    }
+  }
+  const lengths = getWLengths2(Fp3, Fn);
+  function assertCompressionIsSupported() {
+    if (!Fp3.isOdd)
+      throw new Error("compression is not supported: Field does not have .isOdd()");
+  }
+  function pointToBytes(_c, point, isCompressed) {
+    if (allowInfinityPoint && point.is0())
+      return Uint8Array.of(0);
+    const { x, y } = point.toAffine();
+    const bx = Fp3.toBytes(x);
+    abool4(isCompressed, "isCompressed");
+    if (isCompressed) {
+      assertCompressionIsSupported();
+      const hasEvenY = !Fp3.isOdd(y);
+      return concatBytes4(pprefix2(hasEvenY), bx);
+    } else {
+      return concatBytes4(Uint8Array.of(4), bx, Fp3.toBytes(y));
+    }
+  }
+  function pointFromBytes(bytes) {
+    abytes6(bytes, void 0, "Point");
+    const { publicKey: comp, publicKeyUncompressed: uncomp } = lengths;
+    const length = bytes.length;
+    const head = bytes[0];
+    const tail = bytes.subarray(1);
+    if (allowInfinityPoint && length === 1 && head === 0)
+      return { x: Fp3.ZERO, y: Fp3.ZERO };
+    if (length === comp && (head === 2 || head === 3)) {
+      const x = Fp3.fromBytes(tail);
+      if (!Fp3.isValid(x))
+        throw new Error("bad point: is not on curve, wrong x");
+      const y2 = weierstrassEquation(x);
+      let y;
+      try {
+        y = Fp3.sqrt(y2);
+      } catch (sqrtError) {
+        const err = sqrtError instanceof Error ? ": " + sqrtError.message : "";
+        throw new Error("bad point: is not on curve, sqrt error" + err);
+      }
+      assertCompressionIsSupported();
+      const evenY = Fp3.isOdd(y);
+      const evenH = (head & 1) === 1;
+      if (evenH !== evenY)
+        y = Fp3.neg(y);
+      return { x, y };
+    } else if (length === uncomp && head === 4) {
+      const L = Fp3.BYTES;
+      const x = Fp3.fromBytes(tail.subarray(0, L));
+      const y = Fp3.fromBytes(tail.subarray(L, L * 2));
+      if (!isValidXY(x, y))
+        throw new Error("bad point: is not on curve");
+      return { x, y };
+    } else {
+      throw new Error(`bad point: got length ${length}, expected compressed=${comp} or uncompressed=${uncomp}`);
+    }
+  }
+  const encodePoint = extraOpts.toBytes === void 0 ? pointToBytes : extraOpts.toBytes;
+  const decodePoint = extraOpts.fromBytes === void 0 ? pointFromBytes : extraOpts.fromBytes;
+  function weierstrassEquation(x) {
+    const x2 = Fp3.sqr(x);
+    const x3 = Fp3.mul(x2, x);
+    return Fp3.add(Fp3.add(x3, Fp3.mul(x, CURVE.a)), CURVE.b);
+  }
+  function isValidXY(x, y) {
+    const left = Fp3.sqr(y);
+    const right = weierstrassEquation(x);
+    return Fp3.eql(left, right);
+  }
+  if (!isValidXY(CURVE.Gx, CURVE.Gy))
+    throw new Error("bad curve params: generator point");
+  const _4a3 = Fp3.mul(Fp3.pow(CURVE.a, _3n4), _4n6);
+  const _27b2 = Fp3.mul(Fp3.sqr(CURVE.b), BigInt(27));
+  if (Fp3.is0(Fp3.add(_4a3, _27b2)))
+    throw new Error("bad curve params: a or b");
+  function acoord(title, n, banZero = false) {
+    if (!Fp3.isValid(n) || banZero && Fp3.is0(n))
+      throw new Error(`bad point coordinate ${title}`);
+    return n;
+  }
+  function aprjpoint(other) {
+    if (!(other instanceof Point))
+      throw new Error("Weierstrass Point expected");
+  }
+  function splitEndoScalarN(k) {
+    if (!endo || !endo.basises)
+      throw new Error("no endo");
+    return _splitEndoScalar2(k, endo.basises, Fn.ORDER);
+  }
+  function finishEndo(endoBeta, k1p, k2p, k1neg, k2neg) {
+    k2p = new Point(Fp3.mul(k2p.X, endoBeta), k2p.Y, k2p.Z);
+    k1p = negateCt(k1neg, k1p);
+    k2p = negateCt(k2neg, k2p);
+    return k1p.add(k2p);
+  }
+  class Point {
+    // base / generator point
+    static BASE = new Point(CURVE.Gx, CURVE.Gy, Fp3.ONE);
+    // zero / infinity / identity point
+    static ZERO = new Point(Fp3.ZERO, Fp3.ONE, Fp3.ZERO);
+    // 0, 1, 0
+    // math field
+    static Fp = Fp3;
+    // scalar field
+    static Fn = Fn;
+    X;
+    Y;
+    Z;
+    /** Does NOT validate if the point is valid. Use `.assertValidity()`. */
+    constructor(X, Y, Z) {
+      this.X = acoord("x", X);
+      this.Y = acoord("y", Y, true);
+      this.Z = acoord("z", Z);
+      Object.freeze(this);
+    }
+    static CURVE() {
+      return CURVE;
+    }
+    /** Does NOT validate if the point is valid. Use `.assertValidity()`. */
+    static fromAffine(p) {
+      const { x, y } = p || {};
+      if (!p || !Fp3.isValid(x) || !Fp3.isValid(y))
+        throw new Error("invalid affine point");
+      if (p instanceof Point)
+        throw new Error("projective point not allowed");
+      if (Fp3.is0(x) && Fp3.is0(y))
+        return Point.ZERO;
+      return new Point(x, y, Fp3.ONE);
+    }
+    static fromBytes(bytes) {
+      const P2 = Point.fromAffine(decodePoint(abytes6(bytes, void 0, "point")));
+      P2.assertValidity();
+      return P2;
+    }
+    static fromHex(hex3) {
+      return Point.fromBytes(hexToBytes4(hex3));
+    }
+    get x() {
+      return this.toAffine().x;
+    }
+    get y() {
+      return this.toAffine().y;
+    }
+    /**
+     *
+     * @param windowSize
+     * @param isLazy - true will defer table computation until the first multiplication
+     * @returns
+     */
+    precompute(windowSize = 8, isLazy = true) {
+      wnaf.createCache(this, windowSize);
+      if (!isLazy)
+        this.multiply(_3n4);
+      return this;
+    }
+    // TODO: return `this`
+    /** A point on curve is valid if it conforms to equation. */
+    assertValidity() {
+      const p = this;
+      if (p.is0()) {
+        if (extraOpts.allowInfinityPoint && Fp3.is0(p.X) && Fp3.eql(p.Y, Fp3.ONE) && Fp3.is0(p.Z))
+          return;
+        throw new Error("bad point: ZERO");
+      }
+      const { x, y } = p.toAffine();
+      if (!Fp3.isValid(x) || !Fp3.isValid(y))
+        throw new Error("bad point: x or y not field elements");
+      if (!isValidXY(x, y))
+        throw new Error("bad point: equation left != right");
+      if (!p.isTorsionFree())
+        throw new Error("bad point: not in prime-order subgroup");
+    }
+    hasEvenY() {
+      const { y } = this.toAffine();
+      if (!Fp3.isOdd)
+        throw new Error("Field doesn't support isOdd");
+      return !Fp3.isOdd(y);
+    }
+    /** Compare one point to another. */
+    equals(other) {
+      aprjpoint(other);
+      const { X: X1, Y: Y1, Z: Z1 } = this;
+      const { X: X2, Y: Y2, Z: Z2 } = other;
+      const U1 = Fp3.eql(Fp3.mul(X1, Z2), Fp3.mul(X2, Z1));
+      const U2 = Fp3.eql(Fp3.mul(Y1, Z2), Fp3.mul(Y2, Z1));
+      return U1 && U2;
+    }
+    /** Flips point to one corresponding to (x, -y) in Affine coordinates. */
+    negate() {
+      return new Point(this.X, Fp3.neg(this.Y), this.Z);
+    }
+    // Renes-Costello-Batina exception-free doubling formula.
+    // There is 30% faster Jacobian formula, but it is not complete.
+    // https://eprint.iacr.org/2015/1060, algorithm 3
+    // Cost: 8M + 3S + 3*a + 2*b3 + 15add.
+    double() {
+      const { a, b } = CURVE;
+      const b3 = Fp3.mul(b, _3n4);
+      const { X: X1, Y: Y1, Z: Z1 } = this;
+      let X3 = Fp3.ZERO, Y3 = Fp3.ZERO, Z3 = Fp3.ZERO;
+      let t0 = Fp3.mul(X1, X1);
+      let t1 = Fp3.mul(Y1, Y1);
+      let t2 = Fp3.mul(Z1, Z1);
+      let t3 = Fp3.mul(X1, Y1);
+      t3 = Fp3.add(t3, t3);
+      Z3 = Fp3.mul(X1, Z1);
+      Z3 = Fp3.add(Z3, Z3);
+      X3 = Fp3.mul(a, Z3);
+      Y3 = Fp3.mul(b3, t2);
+      Y3 = Fp3.add(X3, Y3);
+      X3 = Fp3.sub(t1, Y3);
+      Y3 = Fp3.add(t1, Y3);
+      Y3 = Fp3.mul(X3, Y3);
+      X3 = Fp3.mul(t3, X3);
+      Z3 = Fp3.mul(b3, Z3);
+      t2 = Fp3.mul(a, t2);
+      t3 = Fp3.sub(t0, t2);
+      t3 = Fp3.mul(a, t3);
+      t3 = Fp3.add(t3, Z3);
+      Z3 = Fp3.add(t0, t0);
+      t0 = Fp3.add(Z3, t0);
+      t0 = Fp3.add(t0, t2);
+      t0 = Fp3.mul(t0, t3);
+      Y3 = Fp3.add(Y3, t0);
+      t2 = Fp3.mul(Y1, Z1);
+      t2 = Fp3.add(t2, t2);
+      t0 = Fp3.mul(t2, t3);
+      X3 = Fp3.sub(X3, t0);
+      Z3 = Fp3.mul(t2, t1);
+      Z3 = Fp3.add(Z3, Z3);
+      Z3 = Fp3.add(Z3, Z3);
+      return new Point(X3, Y3, Z3);
+    }
+    // Renes-Costello-Batina exception-free addition formula.
+    // There is 30% faster Jacobian formula, but it is not complete.
+    // https://eprint.iacr.org/2015/1060, algorithm 1
+    // Cost: 12M + 0S + 3*a + 3*b3 + 23add.
+    add(other) {
+      aprjpoint(other);
+      const { X: X1, Y: Y1, Z: Z1 } = this;
+      const { X: X2, Y: Y2, Z: Z2 } = other;
+      let X3 = Fp3.ZERO, Y3 = Fp3.ZERO, Z3 = Fp3.ZERO;
+      const a = CURVE.a;
+      const b3 = Fp3.mul(CURVE.b, _3n4);
+      let t0 = Fp3.mul(X1, X2);
+      let t1 = Fp3.mul(Y1, Y2);
+      let t2 = Fp3.mul(Z1, Z2);
+      let t3 = Fp3.add(X1, Y1);
+      let t4 = Fp3.add(X2, Y2);
+      t3 = Fp3.mul(t3, t4);
+      t4 = Fp3.add(t0, t1);
+      t3 = Fp3.sub(t3, t4);
+      t4 = Fp3.add(X1, Z1);
+      let t5 = Fp3.add(X2, Z2);
+      t4 = Fp3.mul(t4, t5);
+      t5 = Fp3.add(t0, t2);
+      t4 = Fp3.sub(t4, t5);
+      t5 = Fp3.add(Y1, Z1);
+      X3 = Fp3.add(Y2, Z2);
+      t5 = Fp3.mul(t5, X3);
+      X3 = Fp3.add(t1, t2);
+      t5 = Fp3.sub(t5, X3);
+      Z3 = Fp3.mul(a, t4);
+      X3 = Fp3.mul(b3, t2);
+      Z3 = Fp3.add(X3, Z3);
+      X3 = Fp3.sub(t1, Z3);
+      Z3 = Fp3.add(t1, Z3);
+      Y3 = Fp3.mul(X3, Z3);
+      t1 = Fp3.add(t0, t0);
+      t1 = Fp3.add(t1, t0);
+      t2 = Fp3.mul(a, t2);
+      t4 = Fp3.mul(b3, t4);
+      t1 = Fp3.add(t1, t2);
+      t2 = Fp3.sub(t0, t2);
+      t2 = Fp3.mul(a, t2);
+      t4 = Fp3.add(t4, t2);
+      t0 = Fp3.mul(t1, t4);
+      Y3 = Fp3.add(Y3, t0);
+      t0 = Fp3.mul(t5, t4);
+      X3 = Fp3.mul(t3, X3);
+      X3 = Fp3.sub(X3, t0);
+      t0 = Fp3.mul(t3, t1);
+      Z3 = Fp3.mul(t5, Z3);
+      Z3 = Fp3.add(Z3, t0);
+      return new Point(X3, Y3, Z3);
+    }
+    subtract(other) {
+      aprjpoint(other);
+      return this.add(other.negate());
+    }
+    is0() {
+      return this.equals(Point.ZERO);
+    }
+    /**
+     * Constant time multiplication.
+     * Uses wNAF method. Windowed method may be 10% faster,
+     * but takes 2x longer to generate and consumes 2x memory.
+     * Uses precomputes when available.
+     * Uses endomorphism for Koblitz curves.
+     * @param scalar - by which the point would be multiplied
+     * @returns New point
+     */
+    multiply(scalar) {
+      const { endo: endo2 } = extraOpts;
+      if (!Fn.isValidNot0(scalar))
+        throw new RangeError("invalid scalar: out of range");
+      let point, fake;
+      const mul = (n) => wnaf.cached(this, n, (p) => normalizeZ2(Point, p));
+      if (endo2) {
+        const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(scalar);
+        const { p: k1p, f: k1f } = mul(k1);
+        const { p: k2p, f: k2f } = mul(k2);
+        fake = k1f.add(k2f);
+        point = finishEndo(endo2.beta, k1p, k2p, k1neg, k2neg);
+      } else {
+        const { p, f } = mul(scalar);
+        point = p;
+        fake = f;
+      }
+      return normalizeZ2(Point, [point, fake])[0];
+    }
+    /**
+     * Non-constant-time multiplication. Uses double-and-add algorithm.
+     * It's faster, but should only be used when you don't care about
+     * an exposed secret key e.g. sig verification, which works over *public* keys.
+     */
+    multiplyUnsafe(scalar) {
+      const { endo: endo2 } = extraOpts;
+      const p = this;
+      const sc = scalar;
+      if (!Fn.isValid(sc))
+        throw new RangeError("invalid scalar: out of range");
+      if (sc === _0n10 || p.is0())
+        return Point.ZERO;
+      if (sc === _1n10)
+        return p;
+      if (wnaf.hasCache(this))
+        return this.multiply(sc);
+      if (endo2) {
+        const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(sc);
+        const { p1, p2 } = mulEndoUnsafe(Point, p, k1, k2);
+        return finishEndo(endo2.beta, p1, p2, k1neg, k2neg);
+      } else {
+        return wnaf.unsafe(p, sc);
+      }
+    }
+    /**
+     * Converts Projective point to affine (x, y) coordinates.
+     * (X, Y, Z) ∋ (x=X/Z, y=Y/Z).
+     * @param invertedZ - Z^-1 (inverted zero) - optional, precomputation is useful for invertBatch
+     */
+    toAffine(invertedZ) {
+      const p = this;
+      let iz = invertedZ;
+      const { X, Y, Z } = p;
+      if (Fp3.eql(Z, Fp3.ONE))
+        return { x: X, y: Y };
+      const is0 = p.is0();
+      if (iz == null)
+        iz = is0 ? Fp3.ONE : Fp3.inv(Z);
+      const x = Fp3.mul(X, iz);
+      const y = Fp3.mul(Y, iz);
+      const zz = Fp3.mul(Z, iz);
+      if (is0)
+        return { x: Fp3.ZERO, y: Fp3.ZERO };
+      if (!Fp3.eql(zz, Fp3.ONE))
+        throw new Error("invZ was invalid");
+      return { x, y };
+    }
+    /**
+     * Checks whether Point is free of torsion elements (is in prime subgroup).
+     * Always torsion-free for cofactor=1 curves.
+     */
+    isTorsionFree() {
+      const { isTorsionFree } = extraOpts;
+      if (cofactor === _1n10)
+        return true;
+      if (isTorsionFree)
+        return isTorsionFree(Point, this);
+      return wnaf.unsafe(this, CURVE_ORDER).is0();
+    }
+    clearCofactor() {
+      const { clearCofactor } = extraOpts;
+      if (cofactor === _1n10)
+        return this;
+      if (clearCofactor)
+        return clearCofactor(Point, this);
+      return this.multiplyUnsafe(cofactor);
+    }
+    isSmallOrder() {
+      if (cofactor === _1n10)
+        return this.is0();
+      return this.clearCofactor().is0();
+    }
+    toBytes(isCompressed = true) {
+      abool4(isCompressed, "isCompressed");
+      this.assertValidity();
+      return encodePoint(Point, this, isCompressed);
+    }
+    toHex(isCompressed = true) {
+      return bytesToHex4(this.toBytes(isCompressed));
+    }
+    toString() {
+      return `<Point ${this.is0() ? "ZERO" : this.toHex()}>`;
+    }
+  }
+  const bits = Fn.BITS;
+  const wnaf = new wNAF(Point, extraOpts.endo ? Math.ceil(bits / 2) : bits);
+  if (bits >= 8)
+    Point.BASE.precompute(8);
+  Object.freeze(Point.prototype);
+  Object.freeze(Point);
+  return Point;
+}
+function pprefix2(hasEvenY) {
+  return Uint8Array.of(hasEvenY ? 2 : 3);
+}
+function SWUFpSqrtRatio(Fp3, Z) {
+  const F2 = validateField2(Fp3);
+  const q = F2.ORDER;
+  let l = _0n10;
+  for (let o = q - _1n10; o % _2n6 === _0n10; o /= _2n6)
+    l += _1n10;
+  const c1 = l;
+  const _2n_pow_c1_1 = _2n6 << c1 - _1n10 - _1n10;
+  const _2n_pow_c1 = _2n_pow_c1_1 * _2n6;
+  const c2 = (q - _1n10) / _2n_pow_c1;
+  const c3 = (c2 - _1n10) / _2n6;
+  const c4 = _2n_pow_c1 - _1n10;
+  const c5 = _2n_pow_c1_1;
+  const c6 = F2.pow(Z, c2);
+  const c7 = F2.pow(Z, (c2 + _1n10) / _2n6);
+  let sqrtRatio = (u, v) => {
+    let tv1 = c6;
+    let tv2 = F2.pow(v, c4);
+    let tv3 = F2.sqr(tv2);
+    tv3 = F2.mul(tv3, v);
+    let tv5 = F2.mul(u, tv3);
+    tv5 = F2.pow(tv5, c3);
+    tv5 = F2.mul(tv5, tv2);
+    tv2 = F2.mul(tv5, v);
+    tv3 = F2.mul(tv5, u);
+    let tv4 = F2.mul(tv3, tv2);
+    tv5 = F2.pow(tv4, c5);
+    let isQR = F2.eql(tv5, F2.ONE);
+    tv2 = F2.mul(tv3, c7);
+    tv5 = F2.mul(tv4, tv1);
+    tv3 = F2.cmov(tv2, tv3, isQR);
+    tv4 = F2.cmov(tv5, tv4, isQR);
+    for (let i = c1; i > _1n10; i--) {
+      let tv52 = i - _2n6;
+      tv52 = _2n6 << tv52 - _1n10;
+      let tvv5 = F2.pow(tv4, tv52);
+      const e1 = F2.eql(tvv5, F2.ONE);
+      tv2 = F2.mul(tv3, tv1);
+      tv1 = F2.mul(tv1, tv1);
+      tvv5 = F2.mul(tv4, tv1);
+      tv3 = F2.cmov(tv2, tv3, e1);
+      tv4 = F2.cmov(tvv5, tv4, e1);
+    }
+    return { isValid: !F2.is0(v) && (isQR || F2.is0(u)), value: tv3 };
+  };
+  if (F2.ORDER % _4n6 === _3n4) {
+    const c12 = (F2.ORDER - _3n4) / _4n6;
+    const c22 = F2.sqrt(F2.neg(Z));
+    sqrtRatio = (u, v) => {
+      let tv1 = F2.sqr(v);
+      const tv2 = F2.mul(u, v);
+      tv1 = F2.mul(tv1, tv2);
+      let y1 = F2.pow(tv1, c12);
+      y1 = F2.mul(y1, tv2);
+      const y2 = F2.mul(y1, c22);
+      const tv3 = F2.mul(F2.sqr(y1), v);
+      const isQR = F2.eql(tv3, u);
+      let y = F2.cmov(y2, y1, isQR);
+      return { isValid: !F2.is0(v) && isQR, value: y };
+    };
+  }
+  return sqrtRatio;
+}
+function mapToCurveSimpleSWU(Fp3, opts) {
+  const F2 = validateField2(Fp3);
+  const { A, B: B2, Z } = opts;
+  if (!F2.isValidNot0(A) || !F2.isValidNot0(B2) || !F2.isValid(Z))
+    throw new Error("mapToCurveSimpleSWU: invalid opts");
+  if (F2.eql(Z, F2.neg(F2.ONE)) || FpIsSquare(F2, Z))
+    throw new Error("mapToCurveSimpleSWU: invalid opts");
+  const x = F2.mul(B2, F2.inv(F2.mul(Z, A)));
+  const gx = F2.add(F2.add(F2.mul(F2.sqr(x), x), F2.mul(A, x)), B2);
+  if (!FpIsSquare(F2, gx))
+    throw new Error("mapToCurveSimpleSWU: invalid opts");
+  const sqrtRatio = SWUFpSqrtRatio(F2, Z);
+  if (!F2.isOdd)
+    throw new Error("Field does not have .isOdd()");
+  return (u) => {
+    let tv1, tv2, tv3, tv4, tv5, tv6, x2, y;
+    tv1 = F2.sqr(u);
+    tv1 = F2.mul(tv1, Z);
+    tv2 = F2.sqr(tv1);
+    tv2 = F2.add(tv2, tv1);
+    tv3 = F2.add(tv2, F2.ONE);
+    tv3 = F2.mul(tv3, B2);
+    tv4 = F2.cmov(Z, F2.neg(tv2), !F2.eql(tv2, F2.ZERO));
+    tv4 = F2.mul(tv4, A);
+    tv2 = F2.sqr(tv3);
+    tv6 = F2.sqr(tv4);
+    tv5 = F2.mul(tv6, A);
+    tv2 = F2.add(tv2, tv5);
+    tv2 = F2.mul(tv2, tv3);
+    tv6 = F2.mul(tv6, tv4);
+    tv5 = F2.mul(tv6, B2);
+    tv2 = F2.add(tv2, tv5);
+    x2 = F2.mul(tv1, tv3);
+    const { isValid, value } = sqrtRatio(tv2, tv6);
+    y = F2.mul(tv1, u);
+    y = F2.mul(y, value);
+    x2 = F2.cmov(x2, tv3, isValid);
+    y = F2.cmov(y, value, isValid);
+    const e1 = F2.isOdd(u) === F2.isOdd(y);
+    y = F2.cmov(F2.neg(y), y, e1);
+    const tv4_inv = FpInvertBatch2(F2, [tv4], true)[0];
+    x2 = F2.mul(x2, tv4_inv);
+    return { x: x2, y };
+  };
+}
+function getWLengths2(Fp3, Fn) {
+  return {
+    secretKey: Fn.BYTES,
+    publicKey: 1 + Fp3.BYTES,
+    publicKeyUncompressed: 1 + 2 * Fp3.BYTES,
+    publicKeyHasPrefix: true,
+    // Raw compact `(r || s)` signature width; DER and recovered signatures use
+    // different lengths outside this helper.
+    signature: 2 * Fn.BYTES
+  };
+}
+
 // node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/bls.js
-var _0n7 = BigInt(0);
-var _1n7 = BigInt(1);
-var _2n5 = BigInt(2);
-var _3n3 = BigInt(3);
+var _0n11 = BigInt(0);
+var _1n11 = BigInt(1);
+var _2n7 = BigInt(2);
+var _3n5 = BigInt(3);
 function NAfDecomposition(a) {
   const res = [];
-  for (; a > _1n7; a >>= _1n7) {
-    if ((a & _1n7) === _0n7)
+  for (; a > _1n11; a >>= _1n11) {
+    if ((a & _1n11) === _0n11)
       res.unshift(0);
-    else if ((a & _3n3) === _3n3) {
+    else if ((a & _3n5) === _3n5) {
       res.unshift(-1);
-      a += _1n7;
+      a += _1n11;
     } else
       res.unshift(1);
   }
@@ -49553,19 +55675,19 @@ function createBlsPairing(fields2, G1, G2, params) {
     lineFunction = (c0, c1, c2, f, Px, Py) => Fp122.mul034(f, Fp23.mul(c2, Py), Fp23.mul(c1, Px), c0);
   } else
     throw new Error("bls: unknown twist type");
-  const Fp2div2 = Fp23.div(Fp23.ONE, Fp23.mul(Fp23.ONE, _2n5));
+  const Fp2div2 = Fp23.div(Fp23.ONE, Fp23.mul(Fp23.ONE, _2n7));
   function pointDouble(ell, Rx, Ry, Rz) {
     const t0 = Fp23.sqr(Ry);
     const t1 = Fp23.sqr(Rz);
-    const t2 = Fp23.mulByB(Fp23.mul(t1, _3n3));
-    const t3 = Fp23.mul(t2, _3n3);
+    const t2 = Fp23.mulByB(Fp23.mul(t1, _3n5));
+    const t3 = Fp23.mul(t2, _3n5);
     const t4 = Fp23.sub(Fp23.sub(Fp23.sqr(Fp23.add(Ry, Rz)), t1), t0);
     const c0 = Fp23.sub(t2, t0);
-    const c1 = Fp23.mul(Fp23.sqr(Rx), _3n3);
+    const c1 = Fp23.mul(Fp23.sqr(Rx), _3n5);
     const c2 = Fp23.neg(t4);
     ell.push([c0, c1, c2]);
     Rx = Fp23.mul(Fp23.mul(Fp23.mul(Fp23.sub(t0, t3), Rx), Ry), Fp2div2);
-    Ry = Fp23.sub(Fp23.sqr(Fp23.mul(Fp23.add(t0, t3), Fp2div2)), Fp23.mul(Fp23.sqr(t2), _3n3));
+    Ry = Fp23.sub(Fp23.sqr(Fp23.mul(Fp23.add(t0, t3), Fp2div2)), Fp23.mul(Fp23.sqr(t2), _3n5));
     Rz = Fp23.mul(t0, t4);
     return { Rx, Ry, Rz };
   }
@@ -49579,7 +55701,7 @@ function createBlsPairing(fields2, G1, G2, params) {
     const t2 = Fp23.sqr(t1);
     const t3 = Fp23.mul(t2, t1);
     const t4 = Fp23.mul(t2, Rx);
-    const t5 = Fp23.add(Fp23.sub(t3, Fp23.mul(t4, _2n5)), Fp23.mul(Fp23.sqr(t0), Rz));
+    const t5 = Fp23.add(Fp23.sub(t3, Fp23.mul(t4, _2n7)), Fp23.mul(Fp23.sqr(t0), Rz));
     Rx = Fp23.mul(t1, t5);
     Ry = Fp23.sub(Fp23.mul(Fp23.sub(t4, t5), t0), Fp23.mul(t3, Ry));
     Rz = Fp23.mul(Rz, t3);
@@ -49633,17 +55755,17 @@ function createBlsPairing(fields2, G1, G2, params) {
     }
     return millerLoopBatch(res, withFinalExponent);
   }
-  function pairing(Q, P, withFinalExponent = true) {
-    return pairingBatch([{ g1: Q, g2: P }], withFinalExponent);
+  function pairing(Q2, P2, withFinalExponent = true) {
+    return pairingBatch([{ g1: Q2, g2: P2 }], withFinalExponent);
   }
   const lengths = {
-    seed: getMinHashLength(Fr.ORDER)
+    seed: getMinHashLength2(Fr.ORDER)
   };
-  const rand = params.randomBytes === void 0 ? randomBytes2 : params.randomBytes;
+  const rand = params.randomBytes === void 0 ? randomBytes4 : params.randomBytes;
   const randomSecretKey = (seed) => {
     seed = seed === void 0 ? rand(lengths.seed) : seed;
-    abytes2(seed, lengths.seed, "seed");
-    return mapHashToField(seed, Fr.ORDER);
+    abytes6(seed, lengths.seed, "seed");
+    return mapHashToField2(seed, Fr.ORDER);
   };
   Object.freeze(lengths);
   return {
@@ -49662,10 +55784,10 @@ function createBlsSig(blsPairing, PubPoint, SigPoint, isSigG1, hashToSigCurve, S
   const { Fr, Fp12: Fp122, pairingBatch, randomSecretKey, lengths } = blsPairing;
   if (!SignatureCoder) {
     SignatureCoder = {
-      fromBytes: notImplemented,
-      fromHex: notImplemented,
-      toBytes: notImplemented,
-      toHex: notImplemented
+      fromBytes: notImplemented2,
+      fromHex: notImplemented2,
+      toBytes: notImplemented2,
+      toHex: notImplemented2
     };
   }
   function normPub(point) {
@@ -49713,12 +55835,12 @@ function createBlsSig(blsPairing, PubPoint, SigPoint, isSigG1, hashToSigCurve, S
         throw new Error("verify() expects 3 arguments");
       signature = normSig(signature);
       publicKey = normPub(publicKey);
-      const P = publicKey.negate();
+      const P2 = publicKey.negate();
       const G = PubPoint.BASE;
       const Hm = amsg(message);
       const S = signature;
       try {
-        const exp = pairingBatch([pair(P, Hm), pair(G, S)]);
+        const exp = pairingBatch([pair(P2, Hm), pair(G, S)]);
         return Fp122.eql(exp, Fp122.ONE);
       } catch {
         return false;
@@ -49775,7 +55897,7 @@ function createBlsSig(blsPairing, PubPoint, SigPoint, isSigG1, hashToSigCurve, S
       return agg;
     },
     hash(messageBytes, DST2) {
-      abytes2(messageBytes);
+      abytes6(messageBytes);
       const opts = DST2 ? { DST: DST2 } : void 0;
       return hashToSigCurve(messageBytes, opts);
     },
@@ -49811,11 +55933,11 @@ function blsBasic(fields2, G1_Point2, G2_Point2, params) {
 }
 function blsHashers(fields2, G1_Point2, G2_Point2, params, hasherParams) {
   const base = blsBasic(fields2, G1_Point2, G2_Point2, params);
-  const G1Hasher = createHasher2(G1_Point2, hasherParams.mapToG1 === void 0 ? notImplemented : hasherParams.mapToG1, {
+  const G1Hasher = createHasher2(G1_Point2, hasherParams.mapToG1 === void 0 ? notImplemented2 : hasherParams.mapToG1, {
     ...hasherParams.hasherOpts,
     ...hasherParams.hasherOptsG1
   });
-  const G2Hasher = createHasher2(G2_Point2, hasherParams.mapToG2 === void 0 ? notImplemented : hasherParams.mapToG2, {
+  const G2Hasher = createHasher2(G2_Point2, hasherParams.mapToG2 === void 0 ? notImplemented2 : hasherParams.mapToG2, {
     ...hasherParams.hasherOpts,
     ...hasherParams.hasherOptsG2
   });
@@ -49836,16 +55958,16 @@ function bls(fields2, G1_Point2, G2_Point2, params, hasherParams, signatureCoder
 }
 
 // node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/abstract/tower.js
-var _0n8 = /* @__PURE__ */ BigInt(0);
-var _1n8 = /* @__PURE__ */ BigInt(1);
-var _2n6 = /* @__PURE__ */ BigInt(2);
-var _3n4 = /* @__PURE__ */ BigInt(3);
+var _0n12 = /* @__PURE__ */ BigInt(0);
+var _1n12 = /* @__PURE__ */ BigInt(1);
+var _2n8 = /* @__PURE__ */ BigInt(2);
+var _3n6 = /* @__PURE__ */ BigInt(3);
 var _6n = /* @__PURE__ */ BigInt(6);
 var _12n = /* @__PURE__ */ BigInt(12);
 var isObj = (value) => !!value && typeof value === "object";
 function calcFrobeniusCoefficients(Fp3, nonResidue, modulus, degree, num = 1, divisor) {
-  asafenumber(num, "num");
-  const F = Fp3;
+  asafenumber2(num, "num");
+  const F2 = Fp3;
   if (num <= 0)
     throw new Error("calcFrobeniusCoefficients: expected positive row count, got " + num);
   const _divisor = BigInt(divisor === void 0 ? degree : divisor);
@@ -49854,12 +55976,12 @@ function calcFrobeniusCoefficients(Fp3, nonResidue, modulus, degree, num = 1, di
   for (let i = 0; i < num; i++) {
     const a = BigInt(i + 1);
     const powers2 = [];
-    for (let j = 0, qPower = _1n8; j < degree; j++) {
+    for (let j = 0, qPower = _1n12; j < degree; j++) {
       const numer = a * qPower - a;
       if (numer % _divisor)
         throw new Error("calcFrobeniusCoefficients: inexact tower exponent");
       const power = numer / _divisor % towerModulus;
-      powers2.push(F.pow(nonResidue, power));
+      powers2.push(F2.pow(nonResidue, power));
       qPower *= modulus;
     }
     res.push(powers2);
@@ -49867,22 +55989,22 @@ function calcFrobeniusCoefficients(Fp3, nonResidue, modulus, degree, num = 1, di
   return res;
 }
 function psiFrobenius(Fp3, Fp23, base) {
-  const PSI_X = Fp23.pow(base, (Fp3.ORDER - _1n8) / _3n4);
-  const PSI_Y = Fp23.pow(base, (Fp3.ORDER - _1n8) / _2n6);
+  const PSI_X = Fp23.pow(base, (Fp3.ORDER - _1n12) / _3n6);
+  const PSI_Y = Fp23.pow(base, (Fp3.ORDER - _1n12) / _2n8);
   function psi(x, y) {
     const x2 = Fp23.mul(Fp23.frobeniusMap(x, 1), PSI_X);
     const y2 = Fp23.mul(Fp23.frobeniusMap(y, 1), PSI_Y);
     return [x2, y2];
   }
-  const PSI2_X = Fp23.pow(base, (Fp3.ORDER ** _2n6 - _1n8) / _3n4);
-  const PSI2_Y = Fp23.pow(base, (Fp3.ORDER ** _2n6 - _1n8) / _2n6);
+  const PSI2_X = Fp23.pow(base, (Fp3.ORDER ** _2n8 - _1n12) / _3n6);
+  const PSI2_Y = Fp23.pow(base, (Fp3.ORDER ** _2n8 - _1n12) / _2n8);
   if (!Fp23.eql(PSI2_Y, Fp23.neg(Fp23.ONE)))
     throw new Error("psiFrobenius: PSI2_Y!==-1");
   function psi2(x, y) {
     return [Fp23.mul(x, PSI2_X), Fp23.neg(y)];
   }
-  const mapAffine = (fn) => (c, P) => {
-    const affine = P.toAffine();
+  const mapAffine = (fn) => (c, P2) => {
+    const affine = P2.toAffine();
     const p = fn(affine.x, affine.y);
     return c.fromAffine({ x: p[0], y: p[1] });
   };
@@ -49890,7 +56012,7 @@ function psiFrobenius(Fp3, Fp23, base) {
   const G2psi22 = mapAffine(psi2);
   return { psi, psi2, G2psi: G2psi3, G2psi2: G2psi22, PSI_X, PSI_Y, PSI2_X, PSI2_Y };
 }
-var _Field2 = class {
+var _Field22 = class {
   ORDER;
   BITS;
   BYTES;
@@ -49909,13 +56031,13 @@ var _Field2 = class {
     const FP2_ORDER = ORDER * ORDER;
     this.Fp = Fp3;
     this.ORDER = FP2_ORDER;
-    this.BITS = bitLen(FP2_ORDER);
-    this.BYTES = Math.ceil(bitLen(FP2_ORDER) / 8);
+    this.BITS = bitLen2(FP2_ORDER);
+    this.BYTES = Math.ceil(bitLen2(FP2_ORDER) / 8);
     this.isLE = Fp3.isLE;
     this.ZERO = this.create({ c0: Fp3.ZERO, c1: Fp3.ZERO });
     this.ONE = this.create({ c0: Fp3.ONE, c1: Fp3.ZERO });
     this.Fp_NONRESIDUE = Fp3.create(NONRESIDUE);
-    this.Fp_div2 = Fp3.div(Fp3.ONE, _2n6);
+    this.Fp_div2 = Fp3.div(Fp3.ONE, _2n8);
     this.NONRESIDUE = this.create({ c0: FP2_NONRESIDUE[0], c1: FP2_NONRESIDUE[1] });
     this.FROBENIUS_COEFFICIENTS = Object.freeze(calcFrobeniusCoefficients(Fp3, this.Fp_NONRESIDUE, Fp3.ORDER, 2)[0]);
     this.mulByB = (num) => {
@@ -49967,7 +56089,7 @@ var _Field2 = class {
     return FpPow(this, num, power);
   }
   invertBatch(nums) {
-    return FpInvertBatch(this, nums);
+    return FpInvertBatch2(this, nums);
   }
   // Normalized
   add(f1, f2) {
@@ -50032,14 +56154,14 @@ var _Field2 = class {
     const Fp23 = this;
     const { c0, c1 } = num;
     if (Fp3.is0(c1)) {
-      if (FpLegendre(Fp3, c0) === 1)
+      if (FpLegendre2(Fp3, c0) === 1)
         return Fp23.create({ c0: Fp3.sqrt(c0), c1: Fp3.ZERO });
       else
         return Fp23.create({ c0: Fp3.ZERO, c1: Fp3.sqrt(Fp3.div(c0, this.Fp_NONRESIDUE)) });
     }
     const a = Fp3.sqrt(Fp3.sub(Fp3.sqr(c0), Fp3.mul(Fp3.sqr(c1), this.Fp_NONRESIDUE)));
     let d = Fp3.mul(Fp3.add(a, c0), this.Fp_div2);
-    const legendre = FpLegendre(Fp3, d);
+    const legendre = FpLegendre2(Fp3, d);
     if (legendre === -1)
       d = Fp3.sub(d, a);
     const a0 = Fp3.sqrt(d);
@@ -50057,15 +56179,15 @@ var _Field2 = class {
   // Same as sgn0_m_eq_2 in RFC 9380
   isOdd(x) {
     const { re: x0, im: x1 } = this.reim(x);
-    const sign_0 = x0 % _2n6;
-    const zero_0 = x0 === _0n8;
-    const sign_1 = x1 % _2n6;
-    return BigInt(sign_0 || zero_0 && sign_1) == _1n8;
+    const sign_0 = x0 % _2n8;
+    const zero_0 = x0 === _0n12;
+    const sign_1 = x1 % _2n8;
+    return BigInt(sign_0 || zero_0 && sign_1) == _1n12;
   }
   // Bytes util
   fromBytes(b) {
     const { Fp: Fp3 } = this;
-    abytes2(b);
+    abytes6(b);
     if (b.length !== this.BYTES)
       throw new Error("fromBytes invalid length=" + b.length);
     return this.create({
@@ -50074,7 +56196,7 @@ var _Field2 = class {
     });
   }
   toBytes({ c0, c1 }) {
-    return concatBytes2(this.Fp.toBytes(c0), this.Fp.toBytes(c1));
+    return concatBytes4(this.Fp.toBytes(c0), this.Fp.toBytes(c1));
   }
   cmov({ c0, c1 }, { c0: r0, c1: r1 }, c) {
     const { Fp: Fp3 } = this;
@@ -50187,8 +56309,8 @@ var _Field6 = class {
   sqr({ c0, c1, c2 }) {
     const { Fp2: Fp23 } = this;
     let t0 = Fp23.sqr(c0);
-    let t1 = Fp23.mul(Fp23.mul(c0, c1), _2n6);
-    let t3 = Fp23.mul(Fp23.mul(c1, c2), _2n6);
+    let t1 = Fp23.mul(Fp23.mul(c0, c1), _2n8);
+    let t3 = Fp23.mul(Fp23.mul(c1, c2), _2n8);
     let t4 = Fp23.sqr(c2);
     return Object.freeze({
       c0: Fp23.add(Fp23.mulByNonresidue(t3), t0),
@@ -50244,7 +56366,7 @@ var _Field6 = class {
     return Fp23.eql(c0, r0) && Fp23.eql(c1, r1) && Fp23.eql(c2, r2);
   }
   sqrt(_) {
-    return notImplemented();
+    return notImplemented2();
   }
   // Do we need division by bigint at all? Should be done via order:
   div(lhs, rhs) {
@@ -50256,7 +56378,7 @@ var _Field6 = class {
     return FpPow(this, num, power);
   }
   invertBatch(nums) {
-    return FpInvertBatch(this, nums);
+    return FpInvertBatch2(this, nums);
   }
   inv({ c0, c1, c2 }) {
     const { Fp2: Fp23 } = this;
@@ -50269,7 +56391,7 @@ var _Field6 = class {
   // Bytes utils
   fromBytes(b) {
     const { Fp2: Fp23 } = this;
-    abytes2(b);
+    abytes6(b);
     if (b.length !== this.BYTES)
       throw new Error("fromBytes invalid length=" + b.length);
     const B2 = Fp23.BYTES;
@@ -50281,7 +56403,7 @@ var _Field6 = class {
   }
   toBytes({ c0, c1, c2 }) {
     const { Fp2: Fp23 } = this;
-    return concatBytes2(Fp23.toBytes(c0), Fp23.toBytes(c1), Fp23.toBytes(c2));
+    return concatBytes4(Fp23.toBytes(c0), Fp23.toBytes(c1), Fp23.toBytes(c2));
   }
   cmov({ c0, c1, c2 }, { c0: r0, c1: r1, c2: r2 }, c) {
     const { Fp2: Fp23 } = this;
@@ -50424,7 +56546,7 @@ var _Field12 = class {
     return Fp62.eql(c0, r0) && Fp62.eql(c1, r1);
   }
   sqrt(_) {
-    return notImplemented();
+    return notImplemented2();
   }
   inv({ c0, c1 }) {
     const { Fp6: Fp62 } = this;
@@ -50441,7 +56563,7 @@ var _Field12 = class {
     return FpPow(this, num, power);
   }
   invertBatch(nums) {
-    return FpInvertBatch(this, nums);
+    return FpInvertBatch2(this, nums);
   }
   // Normalized
   add({ c0, c1 }, { c0: r0, c1: r1 }) {
@@ -50497,7 +56619,7 @@ var _Field12 = class {
   // Bytes utils
   fromBytes(b) {
     const { Fp6: Fp62 } = this;
-    abytes2(b);
+    abytes6(b);
     if (b.length !== this.BYTES)
       throw new Error("fromBytes invalid length=" + b.length);
     return this.create({
@@ -50507,7 +56629,7 @@ var _Field12 = class {
   }
   toBytes({ c0, c1 }) {
     const { Fp6: Fp62 } = this;
-    return concatBytes2(Fp62.toBytes(c0), Fp62.toBytes(c1));
+    return concatBytes4(Fp62.toBytes(c0), Fp62.toBytes(c1));
   }
   cmov({ c0, c1 }, { c0: r0, c1: r1 }, c) {
     const { Fp6: Fp62 } = this;
@@ -50605,25 +56727,25 @@ var _Field12 = class {
     const t9 = Fp23.mulByNonresidue(t8);
     return Object.freeze({
       c0: Object.freeze({
-        c0: Fp23.add(Fp23.mul(Fp23.sub(t3, c0c0), _2n6), t3),
+        c0: Fp23.add(Fp23.mul(Fp23.sub(t3, c0c0), _2n8), t3),
         // 2 * (T3 - c0c0)  + T3
-        c1: Fp23.add(Fp23.mul(Fp23.sub(t5, c0c1), _2n6), t5),
+        c1: Fp23.add(Fp23.mul(Fp23.sub(t5, c0c1), _2n8), t5),
         // 2 * (T5 - c0c1)  + T5
-        c2: Fp23.add(Fp23.mul(Fp23.sub(t7, c0c2), _2n6), t7)
+        c2: Fp23.add(Fp23.mul(Fp23.sub(t7, c0c2), _2n8), t7)
       }),
       // 2 * (T7 - c0c2)  + T7
       c1: Object.freeze({
-        c0: Fp23.add(Fp23.mul(Fp23.add(t9, c1c0), _2n6), t9),
+        c0: Fp23.add(Fp23.mul(Fp23.add(t9, c1c0), _2n8), t9),
         // 2 * (T9 + c1c0) + T9
-        c1: Fp23.add(Fp23.mul(Fp23.add(t4, c1c1), _2n6), t4),
+        c1: Fp23.add(Fp23.mul(Fp23.add(t4, c1c1), _2n8), t4),
         // 2 * (T4 + c1c1) + T4
-        c2: Fp23.add(Fp23.mul(Fp23.add(t6, c1c2), _2n6), t6)
+        c2: Fp23.add(Fp23.mul(Fp23.add(t6, c1c2), _2n8), t6)
       })
     });
   }
   // https://eprint.iacr.org/2009/565.pdf
   _cyclotomicExp(num, n) {
-    aInRange("cyclotomic exponent", n, _0n8, _1n8 << BigInt(this.X_LEN));
+    aInRange2("cyclotomic exponent", n, _0n12, _1n12 << BigInt(this.X_LEN));
     let z2 = this.ONE;
     for (let i = this.X_LEN - 1; i >= 0; i--) {
       z2 = this._cyclotomicSquare(z2);
@@ -50635,14 +56757,14 @@ var _Field12 = class {
 };
 var _FROBENIUS_COEFFICIENTS_12 = /* @__PURE__ */ new WeakMap();
 function tower12(opts) {
-  validateObject(opts, {
+  validateObject2(opts, {
     ORDER: "bigint",
     X_LEN: "number",
     FP2_NONRESIDUE: "object",
     Fp2mulByB: "function",
     Fp12finalExponentiate: "function"
   }, { NONRESIDUE: "bigint" });
-  asafenumber(opts.X_LEN, "X_LEN");
+  asafenumber2(opts.X_LEN, "X_LEN");
   if (opts.X_LEN < 1)
     throw new Error("invalid X_LEN");
   const nonresidue = opts.FP2_NONRESIDUE;
@@ -50650,31 +56772,31 @@ function tower12(opts) {
     throw new Error("invalid FP2_NONRESIDUE");
   if (typeof nonresidue[0] !== "bigint" || typeof nonresidue[1] !== "bigint")
     throw new Error("invalid FP2_NONRESIDUE");
-  const Fp3 = Field(opts.ORDER);
-  const Fp23 = new _Field2(Fp3, opts);
+  const Fp3 = Field2(opts.ORDER);
+  const Fp23 = new _Field22(Fp3, opts);
   const Fp62 = new _Field6(Fp23);
   const Fp122 = new _Field12(Fp62, opts);
   return { Fp: Fp3, Fp2: Fp23, Fp6: Fp62, Fp12: Fp122 };
 }
 
 // node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/bls12-381.js
-var _0n9 = BigInt(0);
-var _1n9 = BigInt(1);
-var _2n7 = BigInt(2);
-var _3n5 = BigInt(3);
-var _4n3 = BigInt(4);
+var _0n13 = BigInt(0);
+var _1n13 = BigInt(1);
+var _2n9 = BigInt(2);
+var _3n7 = BigInt(3);
+var _4n7 = BigInt(4);
 var BLS_X = BigInt("0xd201000000010000");
-var BLS_X_LEN = bitLen(BLS_X);
+var BLS_X_LEN = bitLen2(BLS_X);
 var bls12_381_CURVE_G1 = {
   p: BigInt("0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab"),
   n: BigInt("0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001"),
   h: BigInt("0x396c8c005555e1568c00aaab0000aaab"),
-  a: _0n9,
-  b: _4n3,
+  a: _0n13,
+  b: _4n7,
   Gx: BigInt("0x17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"),
   Gy: BigInt("0x08b3f481e3aaa0f1a09e30ed741d8ae4fcf5e095d5d00af600db18cb2c04b3edd03cc744a2888ae40caa232946c5e7e1")
 };
-var bls12_381_Fr = Field(bls12_381_CURVE_G1.n, {
+var bls12_381_Fr = Field2(bls12_381_CURVE_G1.n, {
   modFromBytes: true
 });
 var { Fp: Fp2, Fp2: Fp22, Fp6, Fp12 } = tower12({
@@ -50684,10 +56806,10 @@ var { Fp: Fp2, Fp2: Fp22, Fp6, Fp12 } = tower12({
   // Fp(u) / (u² - β) where β = -1
   // Public `Fp2.NONRESIDUE` below is the sextic-tower value `(1, 1) = u + 1`;
   // the quadratic non-residue for the base Fp2 construction is still `-1`.
-  FP2_NONRESIDUE: [_1n9, _1n9],
+  FP2_NONRESIDUE: [_1n13, _1n13],
   Fp2mulByB: ({ c0, c1 }) => {
-    const t0 = Fp2.mul(c0, _4n3);
-    const t1 = Fp2.mul(c1, _4n3);
+    const t0 = Fp2.mul(c0, _4n7);
+    const t1 = Fp2.mul(c1, _4n7);
     return { c0: Fp2.sub(t0, t1), c1: Fp2.add(t0, t1) };
   },
   Fp12finalExponentiate: (num) => {
@@ -50709,15 +56831,15 @@ var { Fp: Fp2, Fp2: Fp22, Fp6, Fp12 } = tower12({
 });
 var frob;
 var getFrob = () => frob || (frob = psiFrobenius(Fp2, Fp22, Fp22.div(Fp22.ONE, Fp22.NONRESIDUE)));
-var G2psi = (c, P) => {
+var G2psi = (c, P2) => {
   const fn = getFrob().G2psi;
   G2psi = fn;
-  return fn(c, P);
+  return fn(c, P2);
 };
-var G2psi2 = (c, P) => {
+var G2psi2 = (c, P2) => {
   const fn = getFrob().G2psi2;
   G2psi2 = fn;
-  return fn(c, P);
+  return fn(c, P2);
 };
 var hasher_opts = Object.freeze({
   DST: "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_",
@@ -50726,14 +56848,14 @@ var hasher_opts = Object.freeze({
   m: 2,
   k: 128,
   expand: "xmd",
-  hash: sha256
+  hash: sha2563
 });
 var bls12_381_CURVE_G2 = {
   p: Fp22.ORDER,
   n: bls12_381_CURVE_G1.n,
   h: BigInt("0x5d543a95414e7f1091d50792876a202cd91de4547085abaa68a205b2e5a7ddfa628f1cb4d9e82ef21537e293a6691ae1616ec6e786f0c70cf1c38e31c7238e5"),
   a: Fp22.ZERO,
-  b: Fp22.fromBigTuple([_4n3, _4n3]),
+  b: Fp22.fromBigTuple([_4n7, _4n7]),
   Gx: Fp22.fromBigTuple([
     BigInt("0x024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"),
     BigInt("0x13e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e")
@@ -50745,8 +56867,8 @@ var bls12_381_CURVE_G2 = {
 };
 var sortBit = (parts, p) => {
   for (const part of parts) {
-    if (part !== _0n9)
-      return Boolean(part * _2n7 / p);
+    if (part !== _0n13)
+      return Boolean(part * _2n9 / p);
   }
   return false;
 };
@@ -50755,36 +56877,36 @@ var fp2 = {
   // `c1 || c0`, so keep this local wrapper instead of changing generic field serialization.
   encode({ c0, c1 }) {
     const { BYTES: L } = Fp2;
-    return concatBytes2(numberToBytesBE(c1, L), numberToBytesBE(c0, L));
+    return concatBytes4(numberToBytesBE2(c1, L), numberToBytesBE2(c0, L));
   },
   decode(bytes) {
     const { BYTES: L } = Fp2;
     return Fp22.create({
-      c0: Fp2.create(bytesToNumberBE(bytes.subarray(L))),
-      c1: Fp2.create(bytesToNumberBE(bytes.subarray(0, L)))
+      c0: Fp2.create(bytesToNumberBE2(bytes.subarray(L))),
+      c1: Fp2.create(bytesToNumberBE2(bytes.subarray(0, L)))
     });
   }
 };
 var BaseFp = Fp2;
 var coder = (name, Fp3, b, encode3, decode3, yparts) => {
-  const F = Fp3;
+  const F2 = Fp3;
   const enc = encode3;
   const dec = decode3;
-  const W = F.BYTES;
+  const W = F2.BYTES;
   return (allowUncompressed) => ({
     encode(point, compressed = true) {
       if (!compressed && !allowUncompressed)
         throw new Error("invalid signature: expected compressed encoding");
       const infinity = point.is0();
       const { x, y } = point.toAffine();
-      const bytes = compressed ? enc(x) : concatBytes2(enc(x), enc(y));
+      const bytes = compressed ? enc(x) : concatBytes4(enc(x), enc(y));
       let sort;
       if (compressed && !infinity)
         sort = sortBit(yparts(y), BaseFp.ORDER);
       return setMask(bytes, { compressed, infinity, sort });
     },
     decode(bytes) {
-      const raw = allowUncompressed ? abytes2(bytes, void 0, "point") : abytes2(bytes, W, "signature");
+      const raw = allowUncompressed ? abytes6(bytes, void 0, "point") : abytes6(bytes, W, "signature");
       const { compressed, infinity, sort, value } = parseMask(raw);
       if (!allowUncompressed && !compressed)
         throw new Error("invalid signature: expected compressed encoding");
@@ -50796,20 +56918,20 @@ var coder = (name, Fp3, b, encode3, decode3, yparts) => {
           if (b2)
             throw new Error(`invalid ${name} point: non-canonical zero`);
         }
-        return { x: F.ZERO, y: F.ZERO };
+        return { x: F2.ZERO, y: F2.ZERO };
       }
       const x = dec(compressed ? value : value.subarray(0, W));
       let y;
       if (compressed) {
-        y = F.sqrt(F.add(F.pow(x, _3n5), b));
+        y = F2.sqrt(F2.add(F2.pow(x, _3n7), b));
         if (!y)
           throw new Error(`invalid ${name} point: compressed`);
         if (sortBit(yparts(y), BaseFp.ORDER) !== sort)
-          y = F.neg(y);
+          y = F2.neg(y);
       } else {
         y = dec(value.subarray(W));
       }
-      if (!compressed && F.is0(x) && F.is0(y))
+      if (!compressed && F2.is0(x) && F2.is0(y))
         throw new Error(`invalid ${name} point: uncompressed`);
       return { x, y };
     }
@@ -50822,7 +56944,7 @@ function validateMask({ compressed, infinity, sort }) {
     throw new Error("invalid encoding flag");
 }
 function parseMask(bytes) {
-  bytes = copyBytes(bytes);
+  bytes = copyBytes3(bytes);
   const mask = bytes[0] & 224;
   const compressed = !!(mask >> 7 & 1);
   const infinity = !!(mask >> 6 & 1);
@@ -50843,7 +56965,7 @@ function setMask(bytes, mask) {
     bytes[0] |= 32;
   return bytes;
 }
-var g1coder = coder("G1", Fp2, Fp2.create(bls12_381_CURVE_G1.b), (x) => numberToBytesBE(x, Fp2.BYTES), (bytes) => Fp2.create(bytesToNumberBE(bytes) & bitMask(Fp2.BITS)), (y) => [y]);
+var g1coder = coder("G1", Fp2, Fp2.create(bls12_381_CURVE_G1.b), (x) => numberToBytesBE2(x, Fp2.BYTES), (bytes) => Fp2.create(bytesToNumberBE2(bytes) & bitMask2(Fp2.BITS)), (y) => [y]);
 var g1 = { point: g1coder(true), sig: g1coder(false) };
 var signatureG1ToBytes = (point) => {
   point.assertValidity();
@@ -50873,10 +56995,10 @@ function signatureG2FromBytes(bytes) {
 var signatureCoders = {
   ShortSignature: {
     fromBytes(bytes) {
-      return signatureG1FromBytes(abytes2(bytes));
+      return signatureG1FromBytes(abytes6(bytes));
     },
     fromHex(hex3) {
-      return signatureG1FromBytes(hexToBytes2(hex3));
+      return signatureG1FromBytes(hexToBytes4(hex3));
     },
     toBytes(point) {
       return signatureG1ToBytes(point);
@@ -50886,15 +57008,15 @@ var signatureCoders = {
       return signatureG1ToBytes(point);
     },
     toHex(point) {
-      return bytesToHex2(signatureG1ToBytes(point));
+      return bytesToHex4(signatureG1ToBytes(point));
     }
   },
   LongSignature: {
     fromBytes(bytes) {
-      return signatureG2FromBytes(abytes2(bytes));
+      return signatureG2FromBytes(abytes6(bytes));
     },
     fromHex(hex3) {
-      return signatureG2FromBytes(hexToBytes2(hex3));
+      return signatureG2FromBytes(hexToBytes4(hex3));
     },
     toBytes(point) {
       return signatureG2ToBytes(point);
@@ -50904,7 +57026,7 @@ var signatureCoders = {
       return signatureG2ToBytes(point);
     },
     toHex(point) {
-      return bytesToHex2(signatureG2ToBytes(point));
+      return bytesToHex4(signatureG2ToBytes(point));
     }
   }
 };
@@ -50915,7 +57037,7 @@ var fields = {
   Fp12,
   Fr: bls12_381_Fr
 };
-var G1_Point = weierstrass(bls12_381_CURVE_G1, {
+var G1_Point = weierstrass2(bls12_381_CURVE_G1, {
   // Public point APIs still accept infinity, even though the Zcash proof
   // encoding rules cited above only define nonzero point encodings.
   allowInfinityPoint: true,
@@ -50939,7 +57061,7 @@ var G1_Point = weierstrass(bls12_381_CURVE_G1, {
     return point.multiplyUnsafe(BLS_X).add(point);
   }
 });
-var G2_Point = weierstrass(bls12_381_CURVE_G2, {
+var G2_Point = weierstrass2(bls12_381_CURVE_G2, {
   Fp: Fp22,
   // Public point APIs still accept infinity, even though the Zcash proof
   // encoding rules cited above only define nonzero point encodings.
@@ -50949,25 +57071,25 @@ var G2_Point = weierstrass(bls12_381_CURVE_G2, {
   toBytes: (_c, point, isComp) => g2.point.encode(point, isComp),
   // https://eprint.iacr.org/2021/1130.pdf
   // Older version: https://eprint.iacr.org/2019/814.pdf
-  isTorsionFree: (c, P) => {
-    return P.multiplyUnsafe(BLS_X).negate().equals(G2psi(c, P));
+  isTorsionFree: (c, P2) => {
+    return P2.multiplyUnsafe(BLS_X).negate().equals(G2psi(c, P2));
   },
   // clear_cofactor_bls12381_g2 from RFC 9380.
   // https://eprint.iacr.org/2017/419.pdf
   // prettier-ignore
-  clearCofactor: (c, P) => {
+  clearCofactor: (c, P2) => {
     const x = BLS_X;
-    let t1 = P.multiplyUnsafe(x).negate();
-    let t2 = G2psi(c, P);
-    let t3 = P.double();
+    let t1 = P2.multiplyUnsafe(x).negate();
+    let t2 = G2psi(c, P2);
+    let t3 = P2.double();
     t3 = G2psi2(c, t3);
     t3 = t3.subtract(t2);
     t2 = t1.add(t2);
     t2 = t2.multiplyUnsafe(x).negate();
     t3 = t3.add(t2);
     t3 = t3.subtract(t1);
-    const Q = t3.subtract(P);
-    return Q;
+    const Q2 = t3.subtract(P2);
+    return Q2;
   }
 });
 var bls12_hasher_opts = {
@@ -50990,7 +57112,7 @@ var bls12_params = {
   // The BLS parameter x for BLS12-381
   xNegative: true,
   twistType: "multiplicative",
-  randomBytes: randomBytes2
+  randomBytes: randomBytes4
 };
 var bls12_381 = bls(fields, G1_Point, G2_Point, bls12_params, bls12_hasher_opts, signatureCoders);
 var isogenyMapG2 = isogenyMap(Fp22, [
@@ -51144,7 +57266,7 @@ var getG1_SWU = () => G1_SWU || (G1_SWU = mapToCurveSimpleSWU(Fp2, {
 var getG2_SWU = () => G2_SWU || (G2_SWU = mapToCurveSimpleSWU(Fp22, {
   // SWU map for the RFC 9380 §8.8.2 pre-isogeny G2 curve E':
   // y² = x³ + 240i * x + 1012 + 1012i
-  A: Fp22.create({ c0: Fp2.create(_0n9), c1: Fp2.create(BigInt(240)) }),
+  A: Fp22.create({ c0: Fp2.create(_0n13), c1: Fp2.create(BigInt(240)) }),
   // A' = 240 * I
   B: Fp22.create({ c0: Fp2.create(BigInt(1012)), c1: Fp2.create(BigInt(1012)) }),
   // B' = 1012 * (1 + I)
@@ -51160,7 +57282,7 @@ function mapToG2(scalars) {
   return isogenyMapG2(x, y);
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/bls12381.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/bls12381.mjs
 var G1Element = class G1Element2 {
   static {
     this.SIZE = 48;
@@ -51238,7 +57360,7 @@ var GTElement = class GTElement2 {
     this.element = element;
   }
   toBytes() {
-    const P = [
+    const P2 = [
       0,
       3,
       1,
@@ -51246,11 +57368,11 @@ var GTElement = class GTElement2 {
       2,
       5
     ];
-    const PAIR_SIZE = GTElement2.SIZE / P.length;
+    const PAIR_SIZE = GTElement2.SIZE / P2.length;
     const bytes = bls12_381.fields.Fp12.toBytes(this.element);
     const result = new Uint8Array(GTElement2.SIZE);
-    for (let i = 0; i < P.length; i++) {
-      const sourceStart = P[i] * PAIR_SIZE;
+    for (let i = 0; i < P2.length; i++) {
+      const sourceStart = P2[i] * PAIR_SIZE;
       const sourceEnd = sourceStart + PAIR_SIZE;
       const targetStart = i * PAIR_SIZE;
       result.set(bytes.subarray(sourceStart, sourceEnd), targetStart);
@@ -51277,60 +57399,60 @@ var Scalar = class Scalar2 {
     return Scalar2.fromBytes(randomSecretKey);
   }
   toBytes() {
-    return numberToBytesBE(this.scalar, Scalar2.SIZE);
+    return numberToBytesBE2(this.scalar, Scalar2.SIZE);
   }
   static fromBytes(bytes) {
     if (bytes.length !== Scalar2.SIZE) throw new Error("Invalid scalar length");
-    return this.fromBigint(bytesToNumberBE(bytes));
+    return this.fromBigint(bytesToNumberBE2(bytes));
   }
   static fromBytesLE(bytes) {
     if (bytes.length !== Scalar2.SIZE) throw new Error("Invalid scalar length");
-    return this.fromBigint(bytesToNumberLE(bytes));
+    return this.fromBigint(bytesToNumberLE2(bytes));
   }
 };
 
 // node_modules/.pnpm/@noble+hashes@2.2.0/node_modules/@noble/hashes/sha3.js
-var _0n10 = BigInt(0);
-var _1n10 = BigInt(1);
-var _2n8 = BigInt(2);
-var _7n2 = BigInt(7);
+var _0n14 = BigInt(0);
+var _1n14 = BigInt(1);
+var _2n10 = BigInt(2);
+var _7n3 = BigInt(7);
 var _256n = BigInt(256);
 var _0x71n = BigInt(113);
 var SHA3_PI = [];
 var SHA3_ROTL = [];
 var _SHA3_IOTA = [];
-for (let round = 0, R = _1n10, x = 1, y = 0; round < 24; round++) {
+for (let round = 0, R = _1n14, x = 1, y = 0; round < 24; round++) {
   [x, y] = [y, (2 * x + 3 * y) % 5];
   SHA3_PI.push(2 * (5 * y + x));
   SHA3_ROTL.push((round + 1) * (round + 2) / 2 % 64);
-  let t = _0n10;
+  let t = _0n14;
   for (let j = 0; j < 7; j++) {
-    R = (R << _1n10 ^ (R >> _7n2) * _0x71n) % _256n;
-    if (R & _2n8)
-      t ^= _1n10 << (_1n10 << BigInt(j)) - _1n10;
+    R = (R << _1n14 ^ (R >> _7n3) * _0x71n) % _256n;
+    if (R & _2n10)
+      t ^= _1n14 << (_1n14 << BigInt(j)) - _1n14;
   }
   _SHA3_IOTA.push(t);
 }
-var IOTAS = split(_SHA3_IOTA, true);
+var IOTAS = split2(_SHA3_IOTA, true);
 var SHA3_IOTA_H = IOTAS[0];
 var SHA3_IOTA_L = IOTAS[1];
 var rotlH = (h, l, s) => s > 32 ? rotlBH(h, l, s) : rotlSH(h, l, s);
 var rotlL = (h, l, s) => s > 32 ? rotlBL(h, l, s) : rotlSL(h, l, s);
 function keccakP(s, rounds = 24) {
-  anumber2(rounds, "rounds");
+  anumber6(rounds, "rounds");
   if (rounds < 1 || rounds > 24)
     throw new Error('"rounds" expected integer 1..24');
-  const B = new Uint32Array(5 * 2);
+  const B2 = new Uint32Array(5 * 2);
   for (let round = 24 - rounds; round < 24; round++) {
     for (let x = 0; x < 10; x++)
-      B[x] = s[x] ^ s[x + 10] ^ s[x + 20] ^ s[x + 30] ^ s[x + 40];
+      B2[x] = s[x] ^ s[x + 10] ^ s[x + 20] ^ s[x + 30] ^ s[x + 40];
     for (let x = 0; x < 10; x += 2) {
       const idx1 = (x + 8) % 10;
       const idx0 = (x + 2) % 10;
-      const B0 = B[idx0];
-      const B1 = B[idx0 + 1];
-      const Th = rotlH(B0, B1, 1) ^ B[idx1];
-      const Tl = rotlL(B0, B1, 1) ^ B[idx1 + 1];
+      const B0 = B2[idx0];
+      const B1 = B2[idx0 + 1];
+      const Th = rotlH(B0, B1, 1) ^ B2[idx1];
+      const Tl = rotlL(B0, B1, 1) ^ B2[idx1 + 1];
       for (let y = 0; y < 50; y += 10) {
         s[x + y] ^= Th;
         s[x + y + 1] ^= Tl;
@@ -51364,7 +57486,7 @@ function keccakP(s, rounds = 24) {
     s[0] ^= SHA3_IOTA_H[round];
     s[1] ^= SHA3_IOTA_L[round];
   }
-  clean(B);
+  clean3(B2);
 }
 var Keccak = class _Keccak {
   state;
@@ -51387,25 +57509,25 @@ var Keccak = class _Keccak {
     this.enableXOF = enableXOF;
     this.canXOF = enableXOF;
     this.rounds = rounds;
-    anumber2(outputLen, "outputLen");
+    anumber6(outputLen, "outputLen");
     if (!(0 < blockLen && blockLen < 200))
       throw new Error("only keccak-f1600 function is supported");
     this.state = new Uint8Array(200);
-    this.state32 = u32(this.state);
+    this.state32 = u322(this.state);
   }
   clone() {
     return this._cloneInto();
   }
   keccak() {
-    swap32IfBE(this.state32);
+    swap32IfBE2(this.state32);
     keccakP(this.state32, this.rounds);
-    swap32IfBE(this.state32);
+    swap32IfBE2(this.state32);
     this.posOut = 0;
     this.pos = 0;
   }
   update(data) {
-    aexists(this);
-    abytes(data);
+    aexists3(this);
+    abytes5(data);
     const { blockLen, state } = this;
     const len = data.length;
     for (let pos = 0; pos < len; ) {
@@ -51429,8 +57551,8 @@ var Keccak = class _Keccak {
     this.keccak();
   }
   writeInto(out) {
-    aexists(this, false);
-    abytes(out);
+    aexists3(this, false);
+    abytes5(out);
     this.finish();
     const bufferOut = this.state;
     const { blockLen } = this;
@@ -51450,11 +57572,11 @@ var Keccak = class _Keccak {
     return this.writeInto(out);
   }
   xof(bytes) {
-    anumber2(bytes);
+    anumber6(bytes);
     return this.xofInto(new Uint8Array(bytes));
   }
   digestInto(out) {
-    aoutput(out, this);
+    aoutput3(out, this);
     if (this.finished)
       throw new Error("digest() was already called");
     this.writeInto(out.subarray(0, this.outputLen));
@@ -51467,7 +57589,7 @@ var Keccak = class _Keccak {
   }
   destroy() {
     this.destroyed = true;
-    clean(this.state);
+    clean3(this.state);
   }
   _cloneInto(to) {
     const { blockLen, suffix, outputLen, rounds, enableXOF } = this;
@@ -51491,25 +57613,25 @@ var sha3_256 = /* @__PURE__ */ genKeccak(
   6,
   136,
   32,
-  /* @__PURE__ */ oidNist(8)
+  /* @__PURE__ */ oidNist3(8)
 );
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/kdf.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/kdf.mjs
 var DST = new TextEncoder().encode("SUI-SEAL-IBE-BLS12381-00");
 var KDF_DST = new TextEncoder().encode("SUI-SEAL-IBE-BLS12381-H2-00");
 var DERIVE_KEY_DST = new TextEncoder().encode("SUI-SEAL-IBE-BLS12381-H3-00");
-function hashToG1(id) {
-  return G1Element.hashToCurve(flatten([DST, id]));
+function hashToG1(id2) {
+  return G1Element.hashToCurve(flatten([DST, id2]));
 }
-function kdf(element, nonce, id, objectId, index) {
+function kdf(element, nonce, id2, objectId, index) {
   if (!Number.isInteger(index) || index < 0 || index > MAX_U8) throw new Error(`Invalid index ${index}`);
-  const objectIdBytes = fromHex(objectId);
+  const objectIdBytes = fromHex2(objectId);
   if (objectIdBytes.length !== SUI_ADDRESS_LENGTH2) throw new Error(`Invalid object id ${objectId}`);
   const hash2 = sha3_256.create();
   hash2.update(KDF_DST);
   hash2.update(element.toBytes());
   hash2.update(nonce.toBytes());
-  hash2.update(hashToG1(id).toBytes());
+  hash2.update(hashToG1(id2).toBytes());
   hash2.update(objectIdBytes);
   hash2.update(new Uint8Array([index]));
   return hash2.digest();
@@ -51532,7 +57654,7 @@ function tag(purpose) {
 function deriveKey(purpose, baseKey, encryptedShares, threshold, keyServers) {
   if (!Number.isInteger(threshold) || threshold <= 0 || threshold > MAX_U8) throw new Error(`Invalid threshold ${threshold}`);
   if (encryptedShares.length !== keyServers.length) throw new Error(`Mismatched shares ${encryptedShares.length} and key servers ${keyServers.length}`);
-  const keyServerBytes = keyServers.map((keyServer) => fromHex(keyServer));
+  const keyServerBytes = keyServers.map((keyServer) => fromHex2(keyServer));
   if (keyServerBytes.some((keyServer) => keyServer.length !== SUI_ADDRESS_LENGTH2)) throw new Error(`Invalid key servers ${keyServers}`);
   if (encryptedShares.some((share) => share.length !== ENCRYPTED_SHARE_LENGTH)) throw new Error(`Invalid encrypted shares ${encryptedShares}`);
   if (baseKey.length !== KEY_LENGTH) throw new Error(`Invalid base key ${baseKey}`);
@@ -51546,7 +57668,7 @@ function deriveKey(purpose, baseKey, encryptedShares, threshold, keyServers) {
   return hash2.digest();
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/ibe.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/ibe.mjs
 var DST_POP = new TextEncoder().encode("SUI-SEAL-IBE-BLS12381-POP-00");
 var IBEServers = class {
   constructor(objectIds) {
@@ -51558,10 +57680,10 @@ var BonehFranklinBLS12381Services = class extends IBEServers {
     super(services.map((service) => service.objectId));
     this.publicKeys = services.map((service) => G2Element.fromBytes(service.pk));
   }
-  encryptBatched(id, shares, baseKey, threshold) {
+  encryptBatched(id2, shares, baseKey, threshold) {
     if (this.publicKeys.length === 0 || this.publicKeys.length !== shares.length) throw new Error("Invalid public keys");
-    const [r, nonce, keys] = encapBatched(this.publicKeys, id);
-    const encryptedShares = shares.map(({ share, index }, i) => xor2(share, kdf(keys[i], nonce, id, this.objectIds[i], index)));
+    const [r, nonce, keys] = encapBatched(this.publicKeys, id2);
+    const encryptedShares = shares.map(({ share, index }, i) => xor2(share, kdf(keys[i], nonce, id2, this.objectIds[i], index)));
     const encryptedRandomness = xor2(deriveKey(KeyPurpose.EncryptedRandomness, baseKey, encryptedShares, threshold, this.objectIds), r.toBytes());
     return {
       BonehFranklinBLS12381: {
@@ -51579,9 +57701,9 @@ var BonehFranklinBLS12381Services = class extends IBEServers {
   * @param public_key - The public key.
   * @returns True if the user secret key is valid for the given public key and id.
   */
-  static verifyUserSecretKey(userSecretKey, id, publicKey) {
+  static verifyUserSecretKey(userSecretKey, id2, publicKey) {
     const lhs = userSecretKey.pairing(G2Element.generator());
-    const rhs = hashToG1(fromHex(id)).pairing(publicKey);
+    const rhs = hashToG1(fromHex2(id2)).pairing(publicKey);
     return lhs.equals(rhs);
   }
   /**
@@ -51594,8 +57716,8 @@ var BonehFranklinBLS12381Services = class extends IBEServers {
   * @param [objectId, index] The object id and index of the share.
   * @returns The decrypted message.
   */
-  static decrypt(nonce, sk, ciphertext, id, [objectId, index]) {
-    return xor2(ciphertext, kdf(decap(nonce, sk), nonce, id, objectId, index));
+  static decrypt(nonce, sk, ciphertext, id2, [objectId, index]) {
+    return xor2(ciphertext, kdf(decap(nonce, sk), nonce, id2, objectId, index));
   }
   /**
   * Decrypt all shares and verify that the randomness was used to create the given nonce.
@@ -51608,7 +57730,7 @@ var BonehFranklinBLS12381Services = class extends IBEServers {
   * @param id - The id.
   * @returns All decrypted shares.
   */
-  static decryptAllSharesUsingRandomness(randomness, encryptedShares, services, publicKeys, nonce, id) {
+  static decryptAllSharesUsingRandomness(randomness, encryptedShares, services, publicKeys, nonce, id2) {
     if (publicKeys.length !== encryptedShares.length || publicKeys.length !== services.length) throw new Error("The number of public keys, encrypted shares and services must be the same");
     let r;
     try {
@@ -51616,20 +57738,20 @@ var BonehFranklinBLS12381Services = class extends IBEServers {
     } catch {
       throw new InvalidCiphertextError("Invalid randomness");
     }
-    const gid_r = hashToG1(id).multiply(r);
+    const gid_r = hashToG1(id2).multiply(r);
     return services.map(([objectId, index], i) => {
       return {
         index,
-        share: xor2(encryptedShares[i], kdf(gid_r.pairing(publicKeys[i]), nonce, id, objectId, index))
+        share: xor2(encryptedShares[i], kdf(gid_r.pairing(publicKeys[i]), nonce, id2, objectId, index))
       };
     });
   }
 };
-function encapBatched(publicKeys, id) {
+function encapBatched(publicKeys, id2) {
   if (publicKeys.length === 0) throw new Error("No public keys provided");
   const r = Scalar.random();
   const nonce = G2Element.generator().multiply(r);
-  const gid_r = hashToG1(id).multiply(r);
+  const gid_r = hashToG1(id2).multiply(r);
   return [
     r,
     nonce,
@@ -51662,7 +57784,7 @@ function verifyNonceWithLE(nonce, randomness) {
   return verifyNonce(nonce, randomness, true);
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/shamir.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/shamir.mjs
 var GF256_SIZE = 256;
 var GF256 = class GF2562 {
   constructor(value) {
@@ -52313,7 +58435,7 @@ function samplePolynomial(constant, degree) {
   crypto.getRandomValues(randomCoefficients);
   return Polynomial.fromBytes(new Uint8Array([constant.value, ...randomCoefficients]));
 }
-function split2(secret, threshold, total) {
+function split3(secret, threshold, total) {
   if (threshold > total || threshold < 1 || total >= GF256_SIZE) throw new Error(`Invalid threshold ${threshold} or total ${total}`);
   const polynomials = Array.from(secret, (s) => samplePolynomial(new GF256(s), threshold - 1));
   return Array.from({ length: total }, (_, i) => {
@@ -52352,12 +58474,12 @@ function interpolate(shares) {
   };
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/encrypt.mjs
-async function encrypt({ keyServers, kemType, threshold, packageId, id, encryptionInput }) {
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/encrypt.mjs
+async function encrypt({ keyServers, kemType, threshold, packageId, id: id2, encryptionInput }) {
   if (threshold <= 0 || threshold >= MAX_U8 || keyServers.length < threshold || keyServers.length >= MAX_U8) throw new UserError(`Invalid key servers or threshold ${threshold} for ${keyServers.length} key servers for package ${packageId}`);
   const baseKey = await encryptionInput.generateKey();
-  const shares = split2(baseKey, threshold, keyServers.length);
-  const encryptedShares = encryptBatched(keyServers, kemType, fromHex(createFullId(packageId, id)), shares, baseKey, threshold);
+  const shares = split3(baseKey, threshold, keyServers.length);
+  const encryptedShares = encryptBatched(keyServers, kemType, fromHex2(createFullId(packageId, id2)), shares, baseKey, threshold);
   const demKey = deriveKey(KeyPurpose.DEM, baseKey, encryptedShares.BonehFranklinBLS12381.encryptedShares, threshold, keyServers.map(({ objectId }) => objectId));
   const ciphertext = await encryptionInput.encrypt(demKey);
   const services = keyServers.map(({ objectId }, i) => [objectId, shares[i].index]);
@@ -52365,7 +58487,7 @@ async function encrypt({ keyServers, kemType, threshold, packageId, id, encrypti
     encryptedObject: EncryptedObject.serialize({
       version: 0,
       packageId,
-      id,
+      id: id2,
       services,
       threshold,
       encryptedShares,
@@ -52383,16 +58505,16 @@ var DemType = /* @__PURE__ */ (function(DemType$1) {
   DemType$1[DemType$1["Hmac256Ctr"] = 1] = "Hmac256Ctr";
   return DemType$1;
 })({});
-function encryptBatched(keyServers, kemType, id, shares, baseKey, threshold) {
+function encryptBatched(keyServers, kemType, id2, shares, baseKey, threshold) {
   switch (kemType) {
     case KemType.BonehFranklinBLS12381DemCCA:
-      return new BonehFranklinBLS12381Services(keyServers).encryptBatched(id, shares, baseKey, threshold);
+      return new BonehFranklinBLS12381Services(keyServers).encryptBatched(id2, shares, baseKey, threshold);
     default:
       throw new Error(`Invalid KEM type ${kemType}`);
   }
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/dem.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/dem.mjs
 var iv = Uint8Array.from([
   138,
   55,
@@ -52479,7 +58601,7 @@ var Hmac256Ctr = class Hmac256Ctr2 {
     return Hmac256Ctr2.encryptInCtrMode(key, blob);
   }
   static computeMac(key, aad, ciphertext) {
-    return hmac(sha3_256, key, flatten([
+    return hmac3(sha3_256, key, flatten([
       MacKeyTag,
       toBytes(aad.length),
       aad,
@@ -52490,19 +58612,19 @@ var Hmac256Ctr = class Hmac256Ctr2 {
     const blockSize = 32;
     const result = new Uint8Array(msg.length);
     for (let i = 0; i * blockSize < msg.length; i++) {
-      const encryptedBlock = xorUnchecked(msg.subarray(i * blockSize, (i + 1) * blockSize), hmac(sha3_256, key, flatten([EncryptionKeyTag, toBytes(i)])));
+      const encryptedBlock = xorUnchecked(msg.subarray(i * blockSize, (i + 1) * blockSize), hmac3(sha3_256, key, flatten([EncryptionKeyTag, toBytes(i)])));
       result.set(encryptedBlock, i * blockSize);
     }
     return result;
   }
 };
 function toBytes(n) {
-  return bcs.u64().serialize(n).toBytes();
+  return bcs2.u64().serialize(n).toBytes();
 }
 var EncryptionKeyTag = new TextEncoder().encode("HMAC-CTR-ENC");
 var MacKeyTag = new TextEncoder().encode("HMAC-CTR-MAC");
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/decrypt.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/decrypt.mjs
 async function decrypt({ encryptedObject, keys, publicKeys, checkLEEncoding }) {
   if (!encryptedObject.encryptedShares.BonehFranklinBLS12381) throw new UnsupportedFeatureError("Encryption mode not supported");
   const fullId = createFullId(encryptedObject.packageId, encryptedObject.id);
@@ -52515,7 +58637,7 @@ async function decrypt({ encryptedObject, keys, publicKeys, checkLEEncoding }) {
     const [objectId, index] = encryptedObject.services[i];
     return {
       index,
-      share: BonehFranklinBLS12381Services.decrypt(nonce, keys.get(`${fullId}:${objectId}`), encryptedShares[i], fromHex(fullId), [objectId, index])
+      share: BonehFranklinBLS12381Services.decrypt(nonce, keys.get(`${fullId}:${objectId}`), encryptedShares[i], fromHex2(fullId), [objectId, index])
     };
   });
   const baseKey = combine(shares);
@@ -52524,7 +58646,7 @@ async function decrypt({ encryptedObject, keys, publicKeys, checkLEEncoding }) {
   if (!(checkLEEncoding ? verifyNonceWithLE(nonce, randomness) : verifyNonce(nonce, randomness))) throw new InvalidCiphertextError("Invalid nonce");
   if (publicKeys !== void 0) {
     const polynomial = interpolate(shares);
-    if (BonehFranklinBLS12381Services.decryptAllSharesUsingRandomness(randomness, encryptedShares, encryptedObject.services, publicKeys, nonce, fromHex(fullId)).some(({ index, share }) => !equals(polynomial(index), share))) throw new InvalidCiphertextError("Invalid shares");
+    if (BonehFranklinBLS12381Services.decryptAllSharesUsingRandomness(randomness, encryptedShares, encryptedObject.services, publicKeys, nonce, fromHex2(fullId)).some(({ index, share }) => !equals(polynomial(index), share))) throw new InvalidCiphertextError("Invalid shares");
   }
   const demKey = deriveKey(KeyPurpose.DEM, baseKey, encryptedShares, encryptedObject.threshold, encryptedObject.services.map(([objectId, _]) => objectId));
   if (encryptedObject.ciphertext.Aes256Gcm) return AesGcm256.decrypt(demKey, encryptedObject.ciphertext);
@@ -52532,10 +58654,10 @@ async function decrypt({ encryptedObject, keys, publicKeys, checkLEEncoding }) {
   else throw new InvalidCiphertextError("Invalid ciphertext type");
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/version.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/version.mjs
 var PACKAGE_VERSION2 = "1.1.3";
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/elgamal.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/elgamal.mjs
 function elgamalDecrypt(sk, [c0, c1]) {
   return decrypt2(Scalar.fromBytes(sk), [G1Element.fromBytes(c0), G1Element.fromBytes(c1)]).toBytes();
 }
@@ -52552,7 +58674,7 @@ function toVerificationKey(sk) {
   return G2Element.generator().multiply(Scalar.fromBytes(sk)).toBytes();
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/key-server.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/key-server.mjs
 var SUPPORTED_SERVER_VERSIONS = [2, 1];
 var KeyType = /* @__PURE__ */ (function(KeyType$1) {
   KeyType$1[KeyType$1["BonehFranklinBLS12381"] = 0] = "BonehFranklinBLS12381";
@@ -52574,7 +58696,7 @@ async function retrieveKeyServers({ objectIds, client, configs }) {
       parentId: objectId,
       name: {
         type: "u64",
-        bcs: bcs.u64().serialize(version2).toBytes()
+        bcs: bcs2.u64().serialize(version2).toBytes()
       }
     });
     switch (version2) {
@@ -52646,9 +58768,9 @@ async function verifyKeyServer(server, timeout, apiKeyName, apiKey) {
   const fullMsg = flatten([
     DST_POP,
     server.pk,
-    fromHex(server.objectId)
+    fromHex2(server.objectId)
   ]);
-  return bls12_381.shortSignatures.verify(fromBase64(serviceResponse.pop), bls12_381.shortSignatures.hash(fullMsg), server.pk);
+  return bls12_381.shortSignatures.verify(fromBase642(serviceResponse.pop), bls12_381.shortSignatures.hash(fullMsg), server.pk);
 }
 function verifyKeyServerVersion(response) {
   const keyServerVersion = response.headers.get("X-KeyServer-Version");
@@ -52658,7 +58780,7 @@ function verifyKeyServerVersion(response) {
 var BonehFranklinBLS12381DerivedKey = class {
   constructor(key) {
     this.key = key;
-    this.representation = toHex(key.toBytes());
+    this.representation = toHex2(key.toBytes());
   }
   toString() {
     return this.representation;
@@ -52666,9 +58788,9 @@ var BonehFranklinBLS12381DerivedKey = class {
 };
 async function fetchKeysForAllIds({ url: url2, requestSignature, transactionBytes, encKey, encKeyPk, encVerificationKey, certificate, timeout, apiKeyName, apiKey, signal }) {
   const body = {
-    ptb: toBase64(transactionBytes.slice(1)),
-    enc_key: toBase64(encKeyPk),
-    enc_verification_key: toBase64(encVerificationKey),
+    ptb: toBase642(transactionBytes.slice(1)),
+    enc_key: toBase642(encKeyPk),
+    enc_verification_key: toBase642(encVerificationKey),
     request_signature: requestSignature,
     certificate
   };
@@ -52691,12 +58813,12 @@ async function fetchKeysForAllIds({ url: url2, requestSignature, transactionByte
   const resp = await response.json();
   verifyKeyServerVersion(response);
   return resp.decryption_keys.map((dk) => ({
-    fullId: toHex(dk.id),
-    key: elgamalDecrypt(encKey, dk.encrypted_key.map(fromBase64))
+    fullId: toHex2(dk.id),
+    key: elgamalDecrypt(encKey, dk.encrypted_key.map(fromBase642))
   }));
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/client.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/client.mjs
 var SealClient = class {
   #suiClient;
   #configs;
@@ -52728,7 +58850,7 @@ var SealClient = class {
   * @returns The bcs bytes of the encrypted object containing all metadata and the 256-bit symmetric key that was used to encrypt the object.
   * 	Since the symmetric key can be used to decrypt, it should not be shared but can be used e.g. for backup.
   */
-  async encrypt({ kemType = KemType.BonehFranklinBLS12381DemCCA, demType = DemType.AesGcm256, threshold, packageId, id, data, aad = new Uint8Array() }) {
+  async encrypt({ kemType = KemType.BonehFranklinBLS12381DemCCA, demType = DemType.AesGcm256, threshold, packageId, id: id2, data, aad = new Uint8Array() }) {
     const packageObj = await this.#suiClient.core.getObject({ objectId: packageId });
     if (String(packageObj.object.version) !== "1") throw new InvalidPackageError(`Package ${packageId} is not the first version`);
     return encrypt({
@@ -52736,7 +58858,7 @@ var SealClient = class {
       kemType,
       threshold,
       packageId,
-      id,
+      id: id2,
       encryptionInput: this.#createEncryptionInput(demType, data, aad)
     });
   }
@@ -52870,7 +58992,7 @@ var SealClient = class {
   async fetchKeys({ ids, txBytes, sessionKey, threshold }) {
     if (threshold > this.#totalWeight || threshold < 1) throw new InvalidThresholdError(`Invalid threshold ${threshold} servers with weights ${JSON.stringify(this.#configs)}`);
     const keyServers = await this.getKeyServers();
-    const fullIds = ids.map((id) => createFullId(sessionKey.getPackageId(), id));
+    const fullIds = ids.map((id2) => createFullId(sessionKey.getPackageId(), id2));
     let completedWeight = 0;
     const remainingKeyServers = [];
     let remainingKeyServersWeight = 0;
@@ -52932,18 +59054,18 @@ var SealClient = class {
   * @param threshold - The threshold.
   * @returns - Derived keys for the given services that are in the cache as a "service object ID" -> derived key map. If the call is succesful, exactly threshold keys will be returned.
   */
-  async getDerivedKeys({ kemType = KemType.BonehFranklinBLS12381DemCCA, id, txBytes, sessionKey, threshold }) {
+  async getDerivedKeys({ kemType = KemType.BonehFranklinBLS12381DemCCA, id: id2, txBytes, sessionKey, threshold }) {
     switch (kemType) {
       case KemType.BonehFranklinBLS12381DemCCA:
         const keyServers = await this.getKeyServers();
         if (threshold > this.#totalWeight) throw new InvalidThresholdError(`Invalid threshold ${threshold} for ${this.#totalWeight} servers`);
         await this.fetchKeys({
-          ids: [id],
+          ids: [id2],
           txBytes,
           sessionKey,
           threshold
         });
-        const fullId = createFullId(sessionKey.getPackageId(), id);
+        const fullId = createFullId(sessionKey.getPackageId(), id2);
         const derivedKeys = /* @__PURE__ */ new Map();
         let weight = 0;
         for (const objectId of keyServers.keys()) {
@@ -52959,7 +59081,7 @@ var SealClient = class {
   }
 };
 
-// node_modules/.pnpm/@noble+curves@2.2.0/node_modules/@noble/curves/secp256k1.js
+// node_modules/.pnpm/@noble+curves@2.5.1/node_modules/@noble/curves/secp256k1.js
 var secp256k1_CURVE = {
   p: BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"),
   n: BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),
@@ -52976,37 +59098,37 @@ var secp256k1_ENDO = {
     [BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8"), BigInt("0x3086d221a7d46bcde86c90e49284eb15")]
   ]
 };
-var _2n9 = /* @__PURE__ */ BigInt(2);
+var _2n11 = /* @__PURE__ */ BigInt(2);
 function sqrtMod(y) {
-  const P = secp256k1_CURVE.p;
-  const _3n6 = BigInt(3), _6n2 = BigInt(6), _11n = BigInt(11), _22n = BigInt(22);
+  const P2 = secp256k1_CURVE.p;
+  const _3n8 = BigInt(3), _6n2 = BigInt(6), _11n = BigInt(11), _22n = BigInt(22);
   const _23n = BigInt(23), _44n = BigInt(44), _88n = BigInt(88);
-  const b2 = y * y * y % P;
-  const b3 = b2 * b2 * y % P;
-  const b6 = pow2(b3, _3n6, P) * b3 % P;
-  const b9 = pow2(b6, _3n6, P) * b3 % P;
-  const b11 = pow2(b9, _2n9, P) * b2 % P;
-  const b22 = pow2(b11, _11n, P) * b11 % P;
-  const b44 = pow2(b22, _22n, P) * b22 % P;
-  const b88 = pow2(b44, _44n, P) * b44 % P;
-  const b176 = pow2(b88, _88n, P) * b88 % P;
-  const b220 = pow2(b176, _44n, P) * b44 % P;
-  const b223 = pow2(b220, _3n6, P) * b3 % P;
-  const t1 = pow2(b223, _23n, P) * b22 % P;
-  const t2 = pow2(t1, _6n2, P) * b2 % P;
-  const root = pow2(t2, _2n9, P);
+  const b2 = y * y * y % P2;
+  const b3 = b2 * b2 * y % P2;
+  const b6 = pow2(b3, _3n8, P2) * b3 % P2;
+  const b9 = pow2(b6, _3n8, P2) * b3 % P2;
+  const b11 = pow2(b9, _2n11, P2) * b2 % P2;
+  const b22 = pow2(b11, _11n, P2) * b11 % P2;
+  const b44 = pow2(b22, _22n, P2) * b22 % P2;
+  const b88 = pow2(b44, _44n, P2) * b44 % P2;
+  const b176 = pow2(b88, _88n, P2) * b88 % P2;
+  const b220 = pow2(b176, _44n, P2) * b44 % P2;
+  const b223 = pow2(b220, _3n8, P2) * b3 % P2;
+  const t1 = pow2(b223, _23n, P2) * b22 % P2;
+  const t2 = pow2(t1, _6n2, P2) * b2 % P2;
+  const root = pow2(t2, _2n11, P2);
   if (!Fpk1.eql(Fpk1.sqr(root), y))
     throw new Error("Cannot find square root");
   return root;
 }
-var Fpk1 = Field(secp256k1_CURVE.p, { sqrt: sqrtMod });
+var Fpk1 = /* @__PURE__ */ Field(secp256k1_CURVE.p, { sqrt: sqrtMod });
 var Pointk1 = /* @__PURE__ */ weierstrass(secp256k1_CURVE, {
   Fp: Fpk1,
   endo: secp256k1_ENDO
 });
 var secp256k1 = /* @__PURE__ */ ecdsa(Pointk1, sha256);
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/secp256k1/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/secp256k1/publickey.mjs
 var SECP256K1_PUBLIC_KEY_SIZE = 33;
 var Secp256k1PublicKey = class extends PublicKey2 {
   static {
@@ -53056,7 +59178,7 @@ var Secp256k1PublicKey = class extends PublicKey2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/secp256r1/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/secp256r1/publickey.mjs
 var SECP256R1_PUBLIC_KEY_SIZE = 33;
 var Secp256r1PublicKey = class extends PublicKey2 {
   static {
@@ -53106,7 +59228,1465 @@ var Secp256r1PublicKey = class extends PublicKey2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/multisig/signer.mjs
+// node_modules/.pnpm/@noble+hashes@2.4.0/node_modules/@noble/hashes/utils.js
+function isBytes9(a) {
+  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+}
+var atitle4 = (title) => title ? `"${title}" ` : "";
+function anumber8(n, title = "") {
+  if (typeof n !== "number")
+    throw new TypeError(atitle4(title) + "expected number, got " + typeof n);
+  if (!Number.isSafeInteger(n) || n < 0)
+    throw new RangeError(atitle4(title) + "expected integer >= 0, got " + n);
+  return n;
+}
+function abool5(value, title = "") {
+  if (typeof value !== "boolean")
+    throw new TypeError(atitle4(title) + "expected boolean, got type=" + typeof value);
+  return value;
+}
+function abytes7(value, length, title = "") {
+  if (isBytes9(value) && (length === void 0 || value.length === length))
+    return value;
+  if (length !== void 0)
+    anumber8(length, "length");
+  const bytes = isBytes9(value);
+  const ofLen = length !== void 0 ? ` of length ${length}` : "";
+  const got = bytes ? `length=${value.length}` : `type=${typeof value}`;
+  const message = atitle4(title) + "expected Uint8Array" + ofLen + ", got " + got;
+  if (!bytes)
+    throw new TypeError(message);
+  throw new RangeError(message);
+}
+function ahash4(h) {
+  if (typeof h !== "function" || typeof h.create !== "function")
+    throw new TypeError("expected hash wrapped by utils.createHasher");
+  anumber8(h.outputLen);
+  anumber8(h.blockLen);
+  if (h.outputLen < 1 || h.blockLen < 1)
+    throw new Error("hash blockLen / outputLen must be >= 1");
+}
+var aobject4 = (value, label) => {
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    throw new TypeError((label === "object" ? "" : `"${label}" `) + "expected object, got type=" + typeof value);
+};
+var aopts3 = (value, label) => {
+  aobject4(value, label);
+  const proto = Object.getPrototypeOf(value);
+  if (proto !== Object.prototype && proto !== null)
+    throw new TypeError(`"${label}" expected plain object`);
+  if (Object.hasOwn(value, "__proto__"))
+    throw new TypeError(`"${label}.__proto__" is not allowed`);
+};
+function aexists4(instance, checkFinished = true) {
+  if (instance.destroyed)
+    throw new Error("hash was destroyed");
+  if (checkFinished && instance.finished)
+    throw new Error("digest() was already called");
+}
+function aoutput4(out, instance) {
+  abytes7(out, void 0, "output");
+  const min = instance.outputLen;
+  if (!(out.length >= min)) {
+    throw new RangeError('"output" expected length >= ' + min);
+  }
+}
+function u323(arr) {
+  return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
+}
+function clean4(...arrays) {
+  for (let i = 0; i < arrays.length; i++) {
+    arrays[i].fill(0);
+  }
+}
+var isLE3 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
+function byteSwap3(word) {
+  return word << 24 & 4278190080 | word << 8 & 16711680 | word >>> 8 & 65280 | word >>> 24 & 255;
+}
+function byteSwap323(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    arr[i] = byteSwap3(arr[i]);
+  }
+  return arr;
+}
+var swap32IfBE3 = isLE3 ? (u) => u : byteSwap323;
+var hasHexBuiltin3 = /* @__PURE__ */ (() => (
+  // @ts-ignore
+  typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
+))();
+var hexes3 = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+function bytesToHex5(bytes) {
+  abytes7(bytes);
+  if (hasHexBuiltin3)
+    return bytes.toHex();
+  let hex3 = "";
+  for (let i = 0; i < bytes.length; i++) {
+    hex3 += hexes3[bytes[i]];
+  }
+  return hex3;
+}
+function concatBytes5(...arrays) {
+  let sum = 0;
+  for (let i = 0; i < arrays.length; i++) {
+    const a = arrays[i];
+    abytes7(a);
+    sum += a.length;
+  }
+  const res = new Uint8Array(sum);
+  for (let i = 0, pad = 0; i < arrays.length; i++) {
+    const a = arrays[i];
+    res.set(a, pad);
+    pad += a.length;
+  }
+  return res;
+}
+function checkOpts3(defaults, opts, title = "opts") {
+  aopts3(defaults, "defaults");
+  if (opts !== void 0)
+    aopts3(opts, title);
+  const merged = Object.assign(/* @__PURE__ */ Object.create(null), defaults, opts);
+  return merged;
+}
+function createHasher3(hashCons, info = {}) {
+  if (typeof hashCons !== "function")
+    throw new TypeError('"hashCons" expected function, got type=' + typeof hashCons);
+  info = checkOpts3({}, info, "info");
+  const hashC = (msg, opts) => hashCons(opts).update(msg).digest();
+  const tmp = hashCons(void 0);
+  hashC.outputLen = tmp.outputLen;
+  hashC.blockLen = tmp.blockLen;
+  hashC.canXOF = tmp.canXOF;
+  hashC.create = (opts) => hashCons(opts);
+  Object.assign(hashC, info);
+  return Object.freeze(hashC);
+}
+function randomBytes5(bytesLength = 32) {
+  anumber8(bytesLength, "bytesLength");
+  const cr = typeof globalThis === "object" ? globalThis.crypto : null;
+  if (typeof cr?.getRandomValues !== "function")
+    throw new Error("crypto.getRandomValues must be defined");
+  if (bytesLength > 65536)
+    throw new RangeError(`"bytesLength" expected <= 65536, got ${bytesLength}`);
+  return cr.getRandomValues(new Uint8Array(bytesLength));
+}
+var oidNist4 = (suffix) => ({
+  // Current NIST hashAlgs suffixes used here fit in one DER subidentifier octet.
+  // Larger suffix values would need base-128 OID encoding and a different length byte.
+  oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
+});
+
+// node_modules/.pnpm/@noble+curves@2.4.0/node_modules/@noble/curves/utils.js
+function aobject5(value, title = "object") {
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    throw new TypeError(title === "object" ? "expected valid options object" : `"${title}" expected object, got type=${typeof value}`);
+  return value;
+}
+var atitle5 = (title) => title ? `"${title}" ` : "";
+function abool6(value, title = "") {
+  if (typeof value !== "boolean")
+    throw new TypeError(atitle5(title) + "expected boolean, got type=" + typeof value);
+  return value;
+}
+function validateObject3(object4, fields2 = {}, optFields = {}, title = "object") {
+  aobject5(object4, title);
+  aobject5(fields2, "fields");
+  aobject5(optFields, "optFields");
+  function checkField(fieldName, expectedType, isOpt) {
+    const label = title === "object" ? `param "${String(fieldName)}"` : `"${title}.${String(fieldName)}"`;
+    const val = object4[fieldName];
+    if (!Object.hasOwn(object4, fieldName) && (isOpt ? val !== void 0 : expectedType !== "function")) {
+      throw new TypeError(`${label} is invalid: expected own property`);
+    }
+    if (isOpt && val === void 0)
+      return;
+    const current = typeof val;
+    if (current !== expectedType || val === null)
+      throw new TypeError(`${label} is invalid: expected ${expectedType}, got ${current}`);
+  }
+  const iter = (f, isOpt) => Object.entries(f).forEach(([k, v]) => checkField(k, v, isOpt));
+  iter(fields2, false);
+  iter(optFields, true);
+}
+
+// node_modules/.pnpm/@noble+hashes@2.4.0/node_modules/@noble/hashes/_u64.js
+var U32_MASK642 = /* @__PURE__ */ (() => BigInt(2 ** 32 - 1))();
+var _32n2 = /* @__PURE__ */ BigInt(32);
+function fromBig2(n, le = false) {
+  if (le)
+    return { h: Number(n & U32_MASK642), l: Number(n >> _32n2 & U32_MASK642) };
+  return { h: Number(n >> _32n2 & U32_MASK642) | 0, l: Number(n & U32_MASK642) | 0 };
+}
+function split4(lst, le = false) {
+  const len = lst.length;
+  let Ah = new Uint32Array(len);
+  let Al = new Uint32Array(len);
+  for (let i = 0; i < len; i++) {
+    const { h, l } = fromBig2(lst[i], le);
+    [Ah[i], Al[i]] = [h, l];
+  }
+  return [Ah, Al];
+}
+
+// node_modules/.pnpm/@noble+hashes@2.4.0/node_modules/@noble/hashes/sha3.js
+var _0n15 = BigInt(0);
+var _1n15 = BigInt(1);
+var _2n12 = BigInt(2);
+var _7n4 = BigInt(7);
+var _256n2 = BigInt(256);
+var _0x71n2 = BigInt(113);
+var SHA3_PI2 = [];
+var SHA3_ROTL2 = [];
+var _SHA3_IOTA2 = [];
+for (let round = 0, R = _1n15, x = 1, y = 0; round < 24; round++) {
+  [x, y] = [y, (2 * x + 3 * y) % 5];
+  SHA3_PI2.push(2 * (5 * y + x));
+  SHA3_ROTL2.push((round + 1) * (round + 2) / 2 % 64);
+  let t = _0n15;
+  for (let j = 0; j < 7; j++) {
+    R = (R << _1n15 ^ (R >> _7n4) * _0x71n2) % _256n2;
+    if (R & _2n12)
+      t ^= _1n15 << (_1n15 << BigInt(j)) - _1n15;
+  }
+  _SHA3_IOTA2.push(t);
+}
+var IOTAS2 = split4(_SHA3_IOTA2, true);
+var SHA3_IOTA_H2 = IOTAS2[0];
+var SHA3_IOTA_L2 = IOTAS2[1];
+var rotlSH2 = (h, l, s) => h << s | l >>> 32 - s;
+var rotlSL2 = (h, l, s) => l << s | h >>> 32 - s;
+var rotlBH2 = (h, l, s) => l << s - 32 | h >>> 64 - s;
+var rotlBL2 = (h, l, s) => h << s - 32 | l >>> 64 - s;
+var rotlH2 = (h, l, s) => s > 32 ? rotlBH2(h, l, s) : rotlSH2(h, l, s);
+var rotlL2 = (h, l, s) => s > 32 ? rotlBL2(h, l, s) : rotlSL2(h, l, s);
+var B = new Uint32Array(5 * 2);
+function keccakP2(s, rounds = 24) {
+  if (!(s instanceof Uint32Array))
+    throw new TypeError('"s" expected Uint32Array(50), got type=' + typeof s);
+  if (s.length !== 50)
+    throw new RangeError('"s" expected Uint32Array(50), got length=' + s.length);
+  anumber8(rounds, "rounds");
+  if (rounds < 1 || rounds > 24)
+    throw new Error('"rounds" expected integer 1..24');
+  for (let round = 24 - rounds; round < 24; round++) {
+    for (let x = 0; x < 10; x++)
+      B[x] = s[x] ^ s[x + 10] ^ s[x + 20] ^ s[x + 30] ^ s[x + 40];
+    for (let x = 0; x < 10; x += 2) {
+      const idx1 = (x + 8) % 10;
+      const idx0 = (x + 2) % 10;
+      const B0 = B[idx0];
+      const B1 = B[idx0 + 1];
+      const Th = rotlH2(B0, B1, 1) ^ B[idx1];
+      const Tl = rotlL2(B0, B1, 1) ^ B[idx1 + 1];
+      for (let y = 0; y < 50; y += 10) {
+        s[x + y] ^= Th;
+        s[x + y + 1] ^= Tl;
+      }
+    }
+    let curH = s[2];
+    let curL = s[3];
+    for (let t = 0; t < 24; t++) {
+      const shift = SHA3_ROTL2[t];
+      const Th = rotlH2(curH, curL, shift);
+      const Tl = rotlL2(curH, curL, shift);
+      const PI = SHA3_PI2[t];
+      curH = s[PI];
+      curL = s[PI + 1];
+      s[PI] = Th;
+      s[PI + 1] = Tl;
+    }
+    for (let y = 0; y < 50; y += 10) {
+      const b0 = s[y], b1 = s[y + 1], b2 = s[y + 2], b3 = s[y + 3];
+      s[y] ^= ~s[y + 2] & s[y + 4];
+      s[y + 1] ^= ~s[y + 3] & s[y + 5];
+      s[y + 2] ^= ~s[y + 4] & s[y + 6];
+      s[y + 3] ^= ~s[y + 5] & s[y + 7];
+      s[y + 4] ^= ~s[y + 6] & s[y + 8];
+      s[y + 5] ^= ~s[y + 7] & s[y + 9];
+      s[y + 6] ^= ~s[y + 8] & b0;
+      s[y + 7] ^= ~s[y + 9] & b1;
+      s[y + 8] ^= ~b0 & b2;
+      s[y + 9] ^= ~b1 & b3;
+    }
+    s[0] ^= SHA3_IOTA_H2[round];
+    s[1] ^= SHA3_IOTA_L2[round];
+  }
+  clean4(B);
+}
+var Keccak2 = class _Keccak {
+  state;
+  pos = 0;
+  posOut = 0;
+  finished = false;
+  state32;
+  destroyed = false;
+  blockLen;
+  suffix;
+  outputLen;
+  canXOF;
+  enableXOF = false;
+  rounds;
+  // NOTE: we accept arguments in bytes instead of bits here.
+  constructor(blockLen, suffix, outputLen, enableXOF = false, rounds = 24) {
+    anumber8(blockLen, "blockLen");
+    anumber8(suffix, "suffix");
+    anumber8(rounds, "rounds");
+    abool5(enableXOF, "enableXOF");
+    this.blockLen = blockLen;
+    this.suffix = suffix;
+    this.outputLen = outputLen;
+    this.enableXOF = enableXOF;
+    this.canXOF = enableXOF;
+    this.rounds = rounds;
+    anumber8(outputLen, "outputLen");
+    if (!(0 < blockLen && blockLen < 200))
+      throw new Error('"blockLen" must be 1..199');
+    this.state = new Uint8Array(200);
+    this.state32 = u323(this.state);
+  }
+  clone() {
+    return this._cloneInto();
+  }
+  keccak() {
+    swap32IfBE3(this.state32);
+    keccakP2(this.state32, this.rounds);
+    swap32IfBE3(this.state32);
+    this.posOut = 0;
+    this.pos = 0;
+  }
+  update(data) {
+    aexists4(this);
+    abytes7(data);
+    const { blockLen, state, state32 } = this;
+    const len = data.length;
+    const canUseU32 = blockLen % 4 === 0 && data.byteOffset % 4 === 0;
+    const blockLen32 = blockLen / 4;
+    const data32 = canUseU32 && len >= blockLen ? u323(data) : void 0;
+    for (let pos = 0; pos < len; ) {
+      if (data32 !== void 0 && this.pos === 0 && pos % 4 === 0 && len - pos >= blockLen) {
+        for (let i = 0, o = pos / 4; i < blockLen32; i++)
+          state32[i] ^= data32[o + i];
+        pos += blockLen;
+        this.pos = blockLen;
+        this.keccak();
+        continue;
+      }
+      const take = Math.min(blockLen - this.pos, len - pos);
+      for (let i = 0; i < take; i++)
+        state[this.pos++] ^= data[pos++];
+      if (this.pos === blockLen)
+        this.keccak();
+    }
+    return this;
+  }
+  finish() {
+    if (this.finished)
+      return;
+    this.finished = true;
+    const { state, suffix, pos, blockLen } = this;
+    state[pos] ^= suffix;
+    if ((suffix & 128) !== 0 && pos === blockLen - 1)
+      this.keccak();
+    state[blockLen - 1] ^= 128;
+    this.keccak();
+  }
+  writeInto(out) {
+    aexists4(this, false);
+    abytes7(out);
+    this.finish();
+    const bufferOut = this.state;
+    const { blockLen } = this;
+    for (let pos = 0, len = out.length; pos < len; ) {
+      if (this.posOut >= blockLen)
+        this.keccak();
+      const take = Math.min(blockLen - this.posOut, len - pos);
+      out.set(bufferOut.subarray(this.posOut, this.posOut + take), pos);
+      this.posOut += take;
+      pos += take;
+    }
+    return out;
+  }
+  xofInto(out) {
+    if (!this.enableXOF)
+      throw new Error("XOF is not enabled");
+    return this.writeInto(out);
+  }
+  xof(bytes) {
+    anumber8(bytes);
+    return this.xofInto(new Uint8Array(bytes));
+  }
+  digestInto(out) {
+    aoutput4(out, this);
+    if (this.finished)
+      throw new Error("digest() was already called");
+    this.writeInto(out.length === this.outputLen ? out : out.subarray(0, this.outputLen));
+    this.destroy();
+  }
+  digest() {
+    const out = new Uint8Array(this.outputLen);
+    this.digestInto(out);
+    return out;
+  }
+  destroy() {
+    this.destroyed = true;
+    clean4(this.state);
+  }
+  _cloneInto(to) {
+    const { blockLen, suffix, outputLen, rounds, enableXOF } = this;
+    to ||= new _Keccak(blockLen, suffix, outputLen, enableXOF, rounds);
+    to.blockLen = blockLen;
+    to.state32.set(this.state32);
+    to.pos = this.pos;
+    to.posOut = this.posOut;
+    to.finished = this.finished;
+    to.rounds = rounds;
+    to.suffix = suffix;
+    to.outputLen = outputLen;
+    to.enableXOF = enableXOF;
+    to.canXOF = this.canXOF;
+    to.destroyed = this.destroyed;
+    return to;
+  }
+};
+var genShake = (suffix, blockLen, outputLen, info = {}) => createHasher3((opts = {}) => {
+  opts = checkOpts3({}, opts);
+  return new Keccak2(blockLen, suffix, opts.dkLen === void 0 ? outputLen : opts.dkLen, true);
+}, info);
+var shake128 = /* @__PURE__ */ genShake(31, 168, 16, /* @__PURE__ */ oidNist4(11));
+var shake256 = /* @__PURE__ */ genShake(31, 136, 32, /* @__PURE__ */ oidNist4(12));
+
+// node_modules/.pnpm/@noble+curves@2.4.0/node_modules/@noble/curves/abstract/fft.js
+function checkU32(n, title = "n") {
+  if (typeof n !== "number")
+    throw new TypeError(`wrong u32 integer "${title}": expected number, got type=${typeof n}`);
+  if (!Number.isSafeInteger(n) || n < 0 || n > 4294967295)
+    throw new RangeError(`wrong u32 integer "${title}": expected 0..4294967295, got ${n}`);
+  return n;
+}
+function isPowerOfTwo(x) {
+  checkU32(x, "x");
+  return (x & x - 1) === 0 && x !== 0;
+}
+function reverseBits(n, bits) {
+  checkU32(n);
+  if (typeof bits !== "number")
+    throw new TypeError('"bits" expected number, got type=' + typeof bits);
+  if (!Number.isSafeInteger(bits) || bits < 0 || bits > 32)
+    throw new Error(`expected integer 0 <= bits <= 32, got ${bits}`);
+  let reversed = 0;
+  for (let i = 0; i < bits; i++, n >>>= 1)
+    reversed = reversed << 1 | n & 1;
+  return reversed >>> 0;
+}
+function log2(n) {
+  checkU32(n);
+  return 31 - Math.clz32(n);
+}
+function bitReversalInplace(values) {
+  if (!values || typeof values !== "object" || typeof values.length !== "number")
+    throw new TypeError('"values" expected array-like, got type=' + typeof values);
+  const n = values.length;
+  if (!isPowerOfTwo(n))
+    throw new Error("expected positive power-of-two length, got " + n);
+  const bits = log2(n);
+  for (let i = 0; i < n; i++) {
+    const j = reverseBits(i, bits);
+    if (i < j) {
+      const tmp = values[i];
+      values[i] = values[j];
+      values[j] = tmp;
+    }
+  }
+  return values;
+}
+var FFTCore = (F2, coreOpts) => {
+  validateObject3(coreOpts, { N: "number", roots: "object", dit: "boolean" }, { invertButterflies: "boolean", skipStages: "number", brp: "boolean" }, "coreOpts");
+  const { N: N2, roots, dit, invertButterflies = false, skipStages = 0, brp = true } = coreOpts;
+  checkU32(N2, "coreOpts.N");
+  const bits = log2(N2);
+  if (!isPowerOfTwo(N2))
+    throw new Error("FFT: Polynomial size should be power of two");
+  checkU32(skipStages, "coreOpts.skipStages");
+  const maxSkipStages = bits === 0 ? 0 : bits - 1;
+  if (skipStages > maxSkipStages)
+    throw new Error(`FFT: wrong skipStages: expected 0 <= skipStages <= ${maxSkipStages}`);
+  if (roots.length !== N2)
+    throw new Error(`FFT: wrong roots length: expected ${N2}, got ${roots.length}`);
+  const isDit = dit !== invertButterflies;
+  return (values) => {
+    if (values.length !== N2)
+      throw new Error("FFT: wrong Polynomial length");
+    if (dit && brp)
+      bitReversalInplace(values);
+    for (let i = 0, g = 1; i < bits - skipStages; i++) {
+      const s = dit ? i + 1 + skipStages : bits - i;
+      const m = 1 << s;
+      const m2 = m >> 1;
+      const stride = N2 >> s;
+      for (let k = 0; k < N2; k += m) {
+        for (let j = 0, grp = g++; j < m2; j++) {
+          const rootPos = invertButterflies ? dit ? N2 - grp : grp : j * stride;
+          const i0 = k + j;
+          const i1 = k + j + m2;
+          const omega = roots[rootPos];
+          const b = values[i1];
+          const a = values[i0];
+          if (isDit) {
+            const t = F2.mul(b, omega);
+            values[i0] = F2.add(a, t);
+            values[i1] = F2.sub(a, t);
+          } else if (invertButterflies) {
+            values[i0] = F2.add(b, a);
+            values[i1] = F2.mul(F2.sub(b, a), omega);
+          } else {
+            values[i0] = F2.add(a, b);
+            values[i1] = F2.mul(F2.sub(a, b), omega);
+          }
+        }
+      }
+    }
+    if (!dit && brp)
+      bitReversalInplace(values);
+    return values;
+  };
+};
+
+// node_modules/.pnpm/@noble+post-quantum@0.7.1/node_modules/@noble/post-quantum/utils.js
+var abytesDoc = abytes7;
+var randomBytes6 = randomBytes5;
+function aarray3(item, title, inner = () => {
+}) {
+  if (!Array.isArray(item))
+    throw new TypeError(`"${title}" expected array, got type=${typeof item}`);
+  for (let i = 0; i < item.length; i++)
+    inner(item[i], `${title}[${i}]`);
+  return item;
+}
+function aobject6(value, title = "object") {
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    throw new TypeError(title === "object" ? "expected valid options object" : `"${title}" expected object, got type=${typeof value}`);
+  return value;
+}
+function equalBytes2(a, b) {
+  a = abytes7(a);
+  b = abytes7(b);
+  if (a.length !== b.length)
+    return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++)
+    diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+function validateOpts(opts) {
+  if (isBytes9(opts))
+    throw new TypeError('"opts" expected object, got Uint8Array');
+  aobject6(opts, "opts");
+  const proto = Object.getPrototypeOf(opts);
+  if (proto !== null && proto !== Object.prototype)
+    throw new TypeError('"opts" expected a plain object');
+}
+var VER_OPT_KEYS = /* @__PURE__ */ Object.freeze([
+  "context"
+]);
+var SIG_OPT_KEYS = /* @__PURE__ */ Object.freeze([
+  "context",
+  "extraEntropy"
+]);
+function checkOptKeys(opts, allowed) {
+  validateOpts(opts);
+  const normalized = Object.assign(/* @__PURE__ */ Object.create(null), opts);
+  for (const [k, v] of Object.entries(normalized)) {
+    if (v === void 0)
+      continue;
+    if (!allowed.includes(k))
+      throw new TypeError('unexpected option "' + String(k) + '"; expected one of: ' + allowed.join(", "));
+  }
+  return Object.freeze(normalized);
+}
+function validateVerOpts(opts, allowed = VER_OPT_KEYS) {
+  const normalized = checkOptKeys(opts, allowed);
+  if (normalized.context !== void 0)
+    abytes7(normalized.context, void 0, "opts.context");
+  return normalized;
+}
+function validateSigOpts2(opts, allowed = SIG_OPT_KEYS) {
+  const normalized = checkOptKeys(opts, allowed);
+  if (normalized.context !== void 0)
+    abytes7(normalized.context, void 0, "opts.context");
+  if (normalized.extraEntropy !== false && normalized.extraEntropy !== void 0)
+    abytes7(normalized.extraEntropy, void 0, "opts.extraEntropy");
+  return normalized;
+}
+function splitCoder(label, ...lengths) {
+  const getLength = (c) => typeof c === "number" ? c : c.bytesLen;
+  const bytesLen = lengths.reduce((sum, a) => sum + getLength(a), 0);
+  return {
+    bytesLen,
+    encode: (bufs) => {
+      const res = new Uint8Array(bytesLen);
+      for (let i = 0, pos = 0; i < lengths.length; i++) {
+        const c = lengths[i];
+        const l = getLength(c);
+        const b = typeof c === "number" ? bufs[i] : c.encode(bufs[i]);
+        abytes7(b, l, label);
+        res.set(b, pos);
+        if (typeof c !== "number")
+          b.fill(0);
+        pos += l;
+      }
+      return res;
+    },
+    decode: (buf) => {
+      abytes7(buf, bytesLen, label);
+      const res = [];
+      for (const c of lengths) {
+        const l = getLength(c);
+        const b = buf.subarray(0, l);
+        res.push(typeof c === "number" ? b : c.decode(b));
+        buf = buf.subarray(l);
+      }
+      return res;
+    }
+  };
+}
+function vecCoder(c, vecLen) {
+  const coder2 = c;
+  const bytesLen = vecLen * coder2.bytesLen;
+  return {
+    bytesLen,
+    encode: (u) => {
+      const uArr = aarray3(u, "u");
+      if (uArr.length !== vecLen)
+        throw new RangeError(`vecCoder.encode: wrong length=${uArr.length}. Expected: ${vecLen}`);
+      const res = new Uint8Array(bytesLen);
+      for (let i = 0, pos = 0; i < uArr.length; i++) {
+        const b = coder2.encode(uArr[i]);
+        res.set(b, pos);
+        b.fill(0);
+        pos += b.length;
+      }
+      return res;
+    },
+    decode: (a) => {
+      abytes7(a, bytesLen);
+      const r = [];
+      for (let i = 0; i < a.length; i += coder2.bytesLen)
+        r.push(coder2.decode(a.subarray(i, i + coder2.bytesLen)));
+      return r;
+    }
+  };
+}
+function cleanBytes(...list) {
+  for (const t of list) {
+    if (Array.isArray(t))
+      for (const b of t)
+        b.fill(0);
+    else
+      t.fill(0);
+  }
+}
+function getMask(bits) {
+  anumber8(bits, "bits");
+  if (bits > 32)
+    throw new RangeError('"bits" expected <= 32, got ' + bits);
+  return bits === 32 ? 4294967295 : ~(-1 << bits) >>> 0;
+}
+var EMPTY = /* @__PURE__ */ Uint8Array.of();
+function getMessage(msg, ctx = EMPTY) {
+  abytes7(msg, void 0, "msg");
+  abytes7(ctx, void 0, "ctx");
+  if (ctx.length > 255)
+    throw new RangeError("context should be 255 bytes or less");
+  return concatBytes5(new Uint8Array([0, ctx.length]), ctx, msg);
+}
+var oidNistP = /* @__PURE__ */ Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2]);
+var XOF_OID_OUTPUT_LEN = /* @__PURE__ */ (() => ({
+  "060960864801650304020b": 32,
+  // id-shake128, SHAKE128(M, 256)
+  "060960864801650304020c": 64
+  // id-shake256, SHAKE256(M, 512)
+}))();
+function checkHash(hash2, requiredStrength = 0) {
+  if (typeof hash2 !== "function" || typeof hash2.create !== "function")
+    throw new TypeError('"hash" expected hash function, got type=' + typeof hash2);
+  ahash4(hash2);
+  anumber8(requiredStrength, "requiredStrength");
+  const oid = hash2.oid;
+  abytes7(oid, void 0, "hash.oid");
+  if (!equalBytes2(oid.subarray(0, 10), oidNistP))
+    throw new Error('"hash.oid" is invalid: expected NIST hash');
+  const xofLen = XOF_OID_OUTPUT_LEN[bytesToHex5(oid)];
+  if (xofLen !== void 0 && hash2.outputLen !== xofLen) {
+    throw new Error("Pre-hash XOF output length must be " + xofLen + " bytes for this OID, got: " + hash2.outputLen);
+  }
+  const collisionResistance = hash2.outputLen * 8 / 2;
+  if (requiredStrength > collisionResistance) {
+    throw new Error("Pre-hash security strength too low: " + collisionResistance + ", required: " + requiredStrength);
+  }
+}
+function getMessagePrehash(hash2, msg, ctx = EMPTY) {
+  checkHash(hash2);
+  abytes7(msg, void 0, "msg");
+  abytes7(ctx, void 0, "ctx");
+  if (ctx.length > 255)
+    throw new RangeError("context should be 255 bytes or less");
+  const hashed = hash2(msg);
+  return concatBytes5(new Uint8Array([1, ctx.length]), ctx, hash2.oid, hashed);
+}
+
+// node_modules/.pnpm/@noble+post-quantum@0.7.1/node_modules/@noble/post-quantum/_crystals.js
+var genCrystals = (opts) => {
+  const { newPoly: newPoly2, N: N2, Q: Q2, F: F2, ROOT_OF_UNITY: ROOT_OF_UNITY2, brvBits, isKyber } = opts;
+  const mod3 = (a, modulo = Q2) => {
+    const result = a % modulo | 0;
+    return (result >= 0 ? result | 0 : modulo + result | 0) | 0;
+  };
+  const smod = (a, modulo = Q2) => {
+    const r = mod3(a, modulo) | 0;
+    return (r > modulo >> 1 ? r - modulo | 0 : r) | 0;
+  };
+  function getZettas() {
+    const out = newPoly2(N2);
+    for (let i = 0; i < N2; i++) {
+      const b = reverseBits(i, brvBits);
+      const p = BigInt(ROOT_OF_UNITY2) ** BigInt(b) % BigInt(Q2);
+      out[i] = Number(p) | 0;
+    }
+    return out;
+  }
+  const nttZetas = getZettas();
+  const inv = (_a3) => {
+    throw new Error("not implemented");
+  };
+  const field = isKyber ? {
+    add: (a, b) => {
+      const r = a + b | 0;
+      return r >= Q2 ? r - Q2 | 0 : r;
+    },
+    sub: (a, b) => {
+      const r = a - b | 0;
+      return r < 0 ? r + Q2 | 0 : r;
+    },
+    mul: (a, b) => mod3((a | 0) * (b | 0)) | 0,
+    inv
+  } : {
+    add: (a, b) => mod3((a | 0) + (b | 0)) | 0,
+    sub: (a, b) => mod3((a | 0) - (b | 0)) | 0,
+    mul: (a, b) => mod3((a | 0) * (b | 0)) | 0,
+    inv
+  };
+  const nttOpts = {
+    N: N2,
+    roots: nttZetas,
+    invertButterflies: true,
+    skipStages: isKyber ? 1 : 0,
+    brp: false
+  };
+  const dif = FFTCore(field, { dit: false, ...nttOpts });
+  const dit = FFTCore(field, { dit: true, ...nttOpts });
+  const NTT = {
+    encode: (r) => {
+      return dif(r);
+    },
+    decode: (r) => {
+      dit(r);
+      for (let i = 0; i < r.length; i++)
+        r[i] = mod3(F2 * r[i]);
+      return r;
+    }
+  };
+  const bitsCoder = (d, c) => {
+    for (let i = 0, bufLen = 0; i < N2; i++) {
+      bufLen += d;
+      if (bufLen > 32)
+        getMask(bufLen);
+      bufLen %= 8;
+    }
+    const mask = getMask(d);
+    const bytesLen = d * (N2 / 8);
+    return {
+      bytesLen,
+      encode: (poly_) => {
+        const poly = poly_;
+        const r = new Uint8Array(bytesLen);
+        for (let i = 0, buf = 0, bufLen = 0, pos = 0; i < poly.length; i++) {
+          buf |= (c.encode(poly[i]) & mask) << bufLen;
+          bufLen += d;
+          for (; bufLen >= 8; bufLen -= 8, buf >>= 8)
+            r[pos++] = buf & 255;
+        }
+        return r;
+      },
+      decode: (bytes) => {
+        const r = newPoly2(N2);
+        for (let i = 0, buf = 0, bufLen = 0, pos = 0; i < bytes.length; i++) {
+          buf |= bytes[i] << bufLen;
+          bufLen += 8;
+          for (; bufLen >= d; bufLen -= d, buf >>= d)
+            r[pos++] = c.decode(buf & mask);
+        }
+        return r;
+      }
+    };
+  };
+  return {
+    mod: mod3,
+    smod,
+    nttZetas,
+    NTT: {
+      encode: (r) => NTT.encode(r),
+      decode: (r) => NTT.decode(r)
+    },
+    bitsCoder
+  };
+};
+var createXofShake = (shake) => (seed, blockLen) => {
+  if (!blockLen)
+    blockLen = shake.blockLen;
+  const _seed = new Uint8Array(seed.length + 2);
+  _seed.set(seed);
+  const seedLen = seed.length;
+  const buf = new Uint8Array(blockLen);
+  let h = shake.create({});
+  let calls = 0;
+  let xofs = 0;
+  return {
+    stats: () => ({ calls, xofs }),
+    get: (x, y) => {
+      _seed[seedLen + 0] = x;
+      _seed[seedLen + 1] = y;
+      h.destroy();
+      h = shake.create({}).update(_seed);
+      calls++;
+      return () => {
+        xofs++;
+        return h.xofInto(buf);
+      };
+    },
+    clean: () => {
+      h.destroy();
+      cleanBytes(buf, _seed);
+    }
+  };
+};
+var XOF128 = /* @__PURE__ */ createXofShake(shake128);
+var XOF256 = /* @__PURE__ */ createXofShake(shake256);
+
+// node_modules/.pnpm/@noble+post-quantum@0.7.1/node_modules/@noble/post-quantum/ml-dsa.js
+var INTERNAL_SIG_OPT_KEYS = /* @__PURE__ */ Object.freeze([
+  "extraEntropy",
+  "externalMu"
+]);
+var INTERNAL_VER_OPT_KEYS = /* @__PURE__ */ Object.freeze(["externalMu"]);
+function validateInternalOpts(opts, allowed) {
+  const normalized = checkOptKeys(opts, allowed);
+  if (normalized.externalMu !== void 0)
+    abool6(normalized.externalMu, "opts.externalMu");
+  return normalized;
+}
+var N = 256;
+var Q = 8380417;
+var ROOT_OF_UNITY = 1753;
+var F = 8347681;
+var D = 13;
+var GAMMA2_1 = Math.floor((Q - 1) / 88) | 0;
+var GAMMA2_2 = Math.floor((Q - 1) / 32) | 0;
+var PARAMS = /* @__PURE__ */ (() => Object.freeze({
+  2: Object.freeze({
+    K: 4,
+    L: 4,
+    D,
+    GAMMA1: 2 ** 17,
+    GAMMA2: GAMMA2_1,
+    TAU: 39,
+    ETA: 2,
+    OMEGA: 80
+  }),
+  3: Object.freeze({
+    K: 6,
+    L: 5,
+    D,
+    GAMMA1: 2 ** 19,
+    GAMMA2: GAMMA2_2,
+    TAU: 49,
+    ETA: 4,
+    OMEGA: 55
+  }),
+  5: Object.freeze({
+    K: 8,
+    L: 7,
+    D,
+    GAMMA1: 2 ** 19,
+    GAMMA2: GAMMA2_2,
+    TAU: 60,
+    ETA: 2,
+    OMEGA: 75
+  })
+}))();
+var newPoly = (n) => new Int32Array(n);
+var crystals = /* @__PURE__ */ genCrystals({
+  N,
+  Q,
+  F,
+  ROOT_OF_UNITY,
+  newPoly,
+  isKyber: false,
+  brvBits: 8
+});
+var id = (n) => n;
+var polyCoder = (d, compress = id, verify = id) => crystals.bitsCoder(d, {
+  encode: (i) => compress(verify(i)),
+  decode: (i) => verify(compress(i))
+});
+var polyAdd = (a_, b_) => {
+  const a = a_;
+  const b = b_;
+  for (let i = 0; i < a.length; i++)
+    a[i] = crystals.mod(a[i] + b[i]);
+  return a;
+};
+var polySub = (a_, b_) => {
+  const a = a_;
+  const b = b_;
+  for (let i = 0; i < a.length; i++)
+    a[i] = crystals.mod(a[i] - b[i]);
+  return a;
+};
+var polyShiftl = (p_) => {
+  const p = p_;
+  for (let i = 0; i < N; i++)
+    p[i] <<= D;
+  return p;
+};
+var polyChknorm = (p_, B2) => {
+  const p = p_;
+  for (let i = 0; i < N; i++)
+    if (Math.abs(crystals.smod(p[i])) >= B2)
+      return true;
+  return false;
+};
+var MultiplyNTTs = (a_, b_) => {
+  const a = a_;
+  const b = b_;
+  const c = newPoly(N);
+  for (let i = 0; i < a.length; i++)
+    c[i] = crystals.mod(a[i] * b[i]);
+  return c;
+};
+function RejNTTPoly(xof_) {
+  const xof = xof_;
+  const r = newPoly(N);
+  for (let j = 0; j < N; ) {
+    const b = xof();
+    if (b.length % 3)
+      throw new Error("RejNTTPoly: unaligned block");
+    for (let i = 0; j < N && i <= b.length - 3; i += 3) {
+      const t = (b[i + 0] | b[i + 1] << 8 | b[i + 2] << 16) & 8388607;
+      if (t < Q)
+        r[j++] = t;
+    }
+  }
+  return r;
+}
+function getDilithium(opts_) {
+  const opts = opts_;
+  const { K, L, GAMMA1, GAMMA2, TAU, ETA, OMEGA } = opts;
+  const { CRH_BYTES, TR_BYTES, C_TILDE_BYTES, XOF128: XOF1282, XOF256: XOF2562, securityLevel } = opts;
+  if (![2, 4].includes(ETA))
+    throw new Error("Wrong ETA");
+  if (![1 << 17, 1 << 19].includes(GAMMA1))
+    throw new Error("Wrong GAMMA1");
+  if (![GAMMA2_1, GAMMA2_2].includes(GAMMA2))
+    throw new Error("Wrong GAMMA2");
+  const BETA = TAU * ETA;
+  const decompose = (r) => {
+    const rPlus = crystals.mod(r);
+    const r0 = crystals.smod(rPlus, 2 * GAMMA2) | 0;
+    if (rPlus - r0 === Q - 1)
+      return { r1: 0 | 0, r0: r0 - 1 | 0 };
+    const r1 = Math.floor((rPlus - r0) / (2 * GAMMA2)) | 0;
+    return { r1, r0 };
+  };
+  const HighBits = (r) => decompose(r).r1;
+  const LowBits = (r) => decompose(r).r0;
+  const MakeHint = (z2, r) => {
+    const res0 = z2 <= GAMMA2 || z2 > Q - GAMMA2 || z2 === Q - GAMMA2 && r === 0 ? 0 : 1;
+    return res0;
+  };
+  const HINT_M = Math.floor((Q - 1) / (2 * GAMMA2));
+  const UseHint = (h, r) => {
+    const { r1, r0 } = decompose(r);
+    if (h === 1)
+      return r0 > 0 ? crystals.mod(r1 + 1, HINT_M) | 0 : crystals.mod(r1 - 1, HINT_M) | 0;
+    return r1 | 0;
+  };
+  const Power2Round = (r) => {
+    const rPlus = crystals.mod(r);
+    const r0 = crystals.smod(rPlus, 2 ** D) | 0;
+    return { r1: Math.floor((rPlus - r0) / 2 ** D) | 0, r0 };
+  };
+  const hintCoder = {
+    bytesLen: OMEGA + K,
+    encode: (h_) => {
+      const h = h_;
+      if (h === false)
+        throw new Error("hint.encode: hint is false");
+      const res = new Uint8Array(OMEGA + K);
+      for (let i = 0, k = 0; i < K; i++) {
+        for (let j = 0; j < N; j++)
+          if (h[i][j] !== 0)
+            res[k++] = j;
+        res[OMEGA + i] = k;
+      }
+      return res;
+    },
+    decode: (buf) => {
+      const h = [];
+      let k = 0;
+      for (let i = 0; i < K; i++) {
+        const hi = newPoly(N);
+        if (buf[OMEGA + i] < k || buf[OMEGA + i] > OMEGA)
+          return false;
+        for (let j = k; j < buf[OMEGA + i]; j++) {
+          if (j > k && buf[j] <= buf[j - 1])
+            return false;
+          hi[buf[j]] = 1;
+        }
+        k = buf[OMEGA + i];
+        h.push(hi);
+      }
+      for (let j = k; j < OMEGA; j++)
+        if (buf[j] !== 0)
+          return false;
+      return h;
+    }
+  };
+  const ETACoder = polyCoder(ETA === 2 ? 3 : 4, (i) => ETA - i, (i) => {
+    if (!(-ETA <= i && i <= ETA))
+      throw new Error(`malformed key s1/s3 ${i} outside of ETA range [${-ETA}, ${ETA}]`);
+    return i;
+  });
+  const T0Coder = polyCoder(13, (i) => (1 << D - 1) - i);
+  const T1Coder = polyCoder(10);
+  const ZCoder = polyCoder(GAMMA1 === 1 << 17 ? 18 : 20, (i) => crystals.smod(GAMMA1 - i));
+  const W1Coder = polyCoder(GAMMA2 === GAMMA2_1 ? 6 : 4);
+  const W1Vec = vecCoder(W1Coder, K);
+  const publicCoder = splitCoder("publicKey", 32, vecCoder(T1Coder, K));
+  const secretCoder = splitCoder("secretKey", 32, 32, TR_BYTES, vecCoder(ETACoder, L), vecCoder(ETACoder, K), vecCoder(T0Coder, K));
+  const sigCoder = splitCoder("signature", C_TILDE_BYTES, vecCoder(ZCoder, L), hintCoder);
+  const CoefFromHalfByte = ETA === 2 ? (n) => n < 15 ? 2 - n % 5 : false : (n) => n < 9 ? 4 - n : false;
+  function RejBoundedPoly(xof_) {
+    const xof = xof_;
+    const r = newPoly(N);
+    for (let j = 0; j < N; ) {
+      const b = xof();
+      for (let i = 0; j < N && i < b.length; i += 1) {
+        const d1 = CoefFromHalfByte(b[i] & 15);
+        const d2 = CoefFromHalfByte(b[i] >> 4 & 15);
+        if (d1 !== false)
+          r[j++] = d1;
+        if (j < N && d2 !== false)
+          r[j++] = d2;
+      }
+    }
+    return r;
+  }
+  const SampleInBall = (seed) => {
+    const pre = newPoly(N);
+    const s = shake256.create({}).update(seed);
+    const buf = new Uint8Array(shake256.blockLen);
+    s.xofInto(buf);
+    const masks = buf.slice(0, 8);
+    for (let i = N - TAU, pos = 8, maskPos = 0, maskBit = 0; i < N; i++) {
+      let b = i + 1;
+      for (; b > i; ) {
+        b = buf[pos++];
+        if (pos < shake256.blockLen)
+          continue;
+        s.xofInto(buf);
+        pos = 0;
+      }
+      pre[i] = pre[b];
+      pre[b] = 1 - ((masks[maskPos] >> maskBit++ & 1) << 1);
+      if (maskBit >= 8) {
+        maskPos++;
+        maskBit = 0;
+      }
+    }
+    return pre;
+  };
+  const polyPowerRound = (p_) => {
+    const p = p_;
+    const res0 = newPoly(N);
+    const res1 = newPoly(N);
+    for (let i = 0; i < p.length; i++) {
+      const { r0, r1 } = Power2Round(p[i]);
+      res0[i] = r0;
+      res1[i] = r1;
+    }
+    return { r0: res0, r1: res1 };
+  };
+  const polyUseHint = (u_, h_) => {
+    const u = u_;
+    const h = h_;
+    for (let i = 0; i < N; i++)
+      u[i] = UseHint(h[i], u[i]);
+    return u;
+  };
+  const polyMakeHint = (a_, b_) => {
+    const a = a_;
+    const b = b_;
+    const v = newPoly(N);
+    let cnt = 0;
+    for (let i = 0; i < N; i++) {
+      const h = MakeHint(a[i], b[i]);
+      v[i] = h;
+      cnt += h;
+    }
+    return { v, cnt };
+  };
+  const signRandBytes = 32;
+  const seedCoder = splitCoder("seed", 32, 64, 32);
+  const internal = Object.freeze({
+    info: Object.freeze({ type: "internal-ml-dsa" }),
+    lengths: Object.freeze({
+      secretKey: secretCoder.bytesLen,
+      publicKey: publicCoder.bytesLen,
+      seed: 32,
+      signature: sigCoder.bytesLen,
+      signRand: signRandBytes
+    }),
+    keygen: (seed) => {
+      const seedDst = new Uint8Array(32 + 2);
+      const randSeed = seed === void 0;
+      if (randSeed)
+        seed = randomBytes6(32);
+      abytesDoc(seed, 32, "seed");
+      seedDst.set(seed);
+      if (randSeed)
+        cleanBytes(seed);
+      seedDst[32] = K;
+      seedDst[33] = L;
+      const [rho, rhoPrime, K_] = seedCoder.decode(shake256(seedDst, { dkLen: seedCoder.bytesLen }));
+      const xofPrime = XOF2562(rhoPrime);
+      const s1 = [];
+      for (let i = 0; i < L; i++)
+        s1.push(RejBoundedPoly(xofPrime.get(i & 255, i >> 8 & 255)));
+      const s2 = [];
+      for (let i = L; i < L + K; i++)
+        s2.push(RejBoundedPoly(xofPrime.get(i & 255, i >> 8 & 255)));
+      const s1Hat = s1.map((i) => crystals.NTT.encode(i.slice()));
+      const t0 = [];
+      const t1 = [];
+      const xof = XOF1282(rho);
+      const t = newPoly(N);
+      for (let i = 0; i < K; i++) {
+        cleanBytes(t);
+        for (let j = 0; j < L; j++) {
+          const aij = RejNTTPoly(xof.get(j, i));
+          polyAdd(t, MultiplyNTTs(aij, s1Hat[j]));
+        }
+        crystals.NTT.decode(t);
+        const { r0, r1 } = polyPowerRound(polyAdd(t, s2[i]));
+        t0.push(r0);
+        t1.push(r1);
+      }
+      const publicKey = publicCoder.encode([rho, t1]);
+      const tr = shake256(publicKey, { dkLen: TR_BYTES });
+      const secretKey = secretCoder.encode([rho, K_, tr, s1, s2, t0]);
+      xof.clean();
+      xofPrime.clean();
+      cleanBytes(rho, rhoPrime, K_, s1, s2, s1Hat, t, t0, t1, tr, seedDst);
+      return {
+        publicKey,
+        secretKey
+      };
+    },
+    getPublicKey: (secretKey) => {
+      const [rho, _K, _tr, s1, s2, _t0] = secretCoder.decode(secretKey);
+      const xof = XOF1282(rho);
+      const s1Hat = s1.map((p) => crystals.NTT.encode(p.slice()));
+      const t1 = [];
+      const tmp = newPoly(N);
+      for (let i = 0; i < K; i++) {
+        tmp.fill(0);
+        for (let j = 0; j < L; j++) {
+          const aij = RejNTTPoly(xof.get(j, i));
+          polyAdd(tmp, MultiplyNTTs(aij, s1Hat[j]));
+        }
+        crystals.NTT.decode(tmp);
+        polyAdd(tmp, s2[i]);
+        const { r1 } = polyPowerRound(tmp);
+        t1.push(r1);
+      }
+      xof.clean();
+      cleanBytes(tmp, s1Hat, _t0, s1, s2);
+      return publicCoder.encode([rho, t1]);
+    },
+    // NOTE: random is optional.
+    sign: (msg, secretKey, opts2 = {}) => {
+      opts2 = validateSigOpts2(opts2, INTERNAL_SIG_OPT_KEYS);
+      opts2 = validateInternalOpts(opts2, INTERNAL_SIG_OPT_KEYS);
+      const { extraEntropy: random, externalMu = false } = opts2;
+      if (externalMu)
+        abytesDoc(msg, CRH_BYTES, "mu");
+      const ownRnd = random === false || random === void 0;
+      const rnd = random === false ? new Uint8Array(32) : random === void 0 ? randomBytes6(signRandBytes) : random;
+      abytesDoc(rnd, 32, "extraEntropy");
+      const decoded = (() => {
+        try {
+          return secretCoder.decode(secretKey);
+        } catch (error51) {
+          if (ownRnd)
+            cleanBytes(rnd);
+          throw error51;
+        }
+      })();
+      const [rho, _K, tr, s1, s2, t0] = decoded;
+      const A = [];
+      const xof = XOF1282(rho);
+      for (let i = 0; i < K; i++) {
+        const pv = [];
+        for (let j = 0; j < L; j++)
+          pv.push(RejNTTPoly(xof.get(j, i)));
+        A.push(pv);
+      }
+      xof.clean();
+      for (let i = 0; i < L; i++)
+        crystals.NTT.encode(s1[i]);
+      for (let i = 0; i < K; i++) {
+        crystals.NTT.encode(s2[i]);
+        crystals.NTT.encode(t0[i]);
+      }
+      const mu = externalMu ? msg : (
+        // 6: µ ← H(tr||M, 512)
+        //    ▷ Compute message representative µ
+        shake256.create({ dkLen: CRH_BYTES }).update(tr).update(msg).digest()
+      );
+      const rhoprime = shake256.create({ dkLen: CRH_BYTES }).update(_K).update(rnd).update(mu).digest();
+      if (ownRnd)
+        cleanBytes(rnd);
+      abytesDoc(rhoprime, CRH_BYTES);
+      const x256 = XOF2562(rhoprime, ZCoder.bytesLen);
+      main_loop: for (let kappa = 0; ; ) {
+        const y = [];
+        for (let i = 0; i < L; i++, kappa++)
+          y.push(ZCoder.decode(x256.get(kappa & 255, kappa >> 8)()));
+        const z2 = y.map((i) => crystals.NTT.encode(i.slice()));
+        const w = [];
+        for (let i = 0; i < K; i++) {
+          const wi = newPoly(N);
+          for (let j = 0; j < L; j++)
+            polyAdd(wi, MultiplyNTTs(A[i][j], z2[j]));
+          crystals.NTT.decode(wi);
+          w.push(wi);
+        }
+        const w1 = w.map((j) => j.map(HighBits));
+        const cTilde = shake256.create({ dkLen: C_TILDE_BYTES }).update(mu).update(W1Vec.encode(w1)).digest();
+        const cHat = crystals.NTT.encode(SampleInBall(cTilde));
+        const cs1 = s1.map((i) => MultiplyNTTs(i, cHat));
+        for (let i = 0; i < L; i++) {
+          polyAdd(crystals.NTT.decode(cs1[i]), y[i]);
+          if (polyChknorm(cs1[i], GAMMA1 - BETA)) {
+            cleanBytes(cTilde, cs1, cHat, w1, w, z2, y);
+            continue main_loop;
+          }
+        }
+        let cnt = 0;
+        const h = [];
+        for (let i = 0; i < K; i++) {
+          const cs2 = crystals.NTT.decode(MultiplyNTTs(s2[i], cHat));
+          const r0 = polySub(w[i], cs2).map(LowBits);
+          if (polyChknorm(r0, GAMMA2 - BETA)) {
+            cleanBytes(cTilde, cs1, cHat, w1, w, z2, y, h, cs2, r0);
+            continue main_loop;
+          }
+          const ct0 = crystals.NTT.decode(MultiplyNTTs(t0[i], cHat));
+          if (polyChknorm(ct0, GAMMA2)) {
+            cleanBytes(cTilde, cs1, cHat, w1, w, z2, y, h, cs2, r0, ct0);
+            continue main_loop;
+          }
+          polyAdd(r0, ct0);
+          const hint = polyMakeHint(r0, w1[i]);
+          h.push(hint.v);
+          cnt += hint.cnt;
+        }
+        if (cnt > OMEGA) {
+          cleanBytes(cTilde, cs1, cHat, w1, w, z2, y, h);
+          continue;
+        }
+        x256.clean();
+        const res = sigCoder.encode([cTilde, cs1, h]);
+        cleanBytes(cTilde, cs1, h, cHat, w1, w, z2, y, rhoprime, s1, s2, t0, ...A);
+        if (!externalMu)
+          cleanBytes(mu);
+        return res;
+      }
+      throw new Error("Unreachable code path reached, report this error");
+    },
+    verify: (sig, msg, publicKey, opts2 = {}) => {
+      opts2 = validateInternalOpts(opts2, INTERNAL_VER_OPT_KEYS);
+      const { externalMu = false } = opts2;
+      if (externalMu)
+        abytesDoc(msg, CRH_BYTES, "mu");
+      const [rho, t1] = publicCoder.decode(publicKey);
+      const tr = shake256(publicKey, { dkLen: TR_BYTES });
+      if (sig.length !== sigCoder.bytesLen)
+        return false;
+      const [cTilde, z2, h] = sigCoder.decode(sig);
+      if (h === false)
+        return false;
+      for (let i = 0; i < L; i++)
+        if (polyChknorm(z2[i], GAMMA1 - BETA))
+          return false;
+      const mu = externalMu ? msg : (
+        // 7: µ ← H(tr||M, 512)
+        shake256.create({ dkLen: CRH_BYTES }).update(tr).update(msg).digest()
+      );
+      const c = crystals.NTT.encode(SampleInBall(cTilde));
+      const zNtt = z2.map((i) => i.slice());
+      for (let i = 0; i < L; i++)
+        crystals.NTT.encode(zNtt[i]);
+      const wTick1 = [];
+      const xof = XOF1282(rho);
+      for (let i = 0; i < K; i++) {
+        const ct12d = MultiplyNTTs(crystals.NTT.encode(polyShiftl(t1[i])), c);
+        const Az = newPoly(N);
+        for (let j = 0; j < L; j++) {
+          const aij = RejNTTPoly(xof.get(j, i));
+          polyAdd(Az, MultiplyNTTs(aij, zNtt[j]));
+        }
+        const wApprox = crystals.NTT.decode(polySub(Az, ct12d));
+        wTick1.push(polyUseHint(wApprox, h[i]));
+      }
+      xof.clean();
+      const c2 = shake256.create({ dkLen: C_TILDE_BYTES }).update(mu).update(W1Vec.encode(wTick1)).digest();
+      for (const t of h) {
+        const sum = t.reduce((acc, i) => acc + i, 0);
+        if (!(sum <= OMEGA))
+          return false;
+      }
+      for (const t of z2)
+        if (polyChknorm(t, GAMMA1 - BETA))
+          return false;
+      return equalBytes2(cTilde, c2);
+    }
+  });
+  return Object.freeze({
+    info: Object.freeze({ type: "ml-dsa" }),
+    internal,
+    securityLevel,
+    keygen: internal.keygen,
+    lengths: internal.lengths,
+    getPublicKey: internal.getPublicKey,
+    sign: (msg, secretKey, opts2 = {}) => {
+      opts2 = validateSigOpts2(opts2);
+      const M = getMessage(msg, opts2.context);
+      const res = internal.sign(M, secretKey, {
+        extraEntropy: opts2.extraEntropy,
+        externalMu: false
+      });
+      cleanBytes(M);
+      return res;
+    },
+    verify: (sig, msg, publicKey, opts2 = {}) => {
+      opts2 = validateVerOpts(opts2);
+      abytesDoc(sig, void 0, "signature");
+      return internal.verify(sig, getMessage(msg, opts2.context), publicKey, { externalMu: false });
+    },
+    prehash: (hash2) => {
+      checkHash(hash2, securityLevel);
+      const rawHash = hash2;
+      return Object.freeze({
+        info: Object.freeze({ type: "hashml-dsa" }),
+        securityLevel,
+        lengths: internal.lengths,
+        keygen: internal.keygen,
+        getPublicKey: internal.getPublicKey,
+        sign: (msg, secretKey, opts2 = {}) => {
+          opts2 = validateSigOpts2(opts2);
+          const M = getMessagePrehash(rawHash, msg, opts2.context);
+          const res = internal.sign(M, secretKey, {
+            extraEntropy: opts2.extraEntropy,
+            externalMu: false
+          });
+          cleanBytes(M);
+          return res;
+        },
+        verify: (sig, msg, publicKey, opts2 = {}) => {
+          opts2 = validateVerOpts(opts2);
+          abytesDoc(sig, void 0, "signature");
+          return internal.verify(sig, getMessagePrehash(rawHash, msg, opts2.context), publicKey, {
+            externalMu: false
+          });
+        }
+      });
+    }
+  });
+}
+var ml_dsa65 = /* @__PURE__ */ (() => getDilithium({
+  ...PARAMS[3],
+  CRH_BYTES: 64,
+  TR_BYTES: 64,
+  C_TILDE_BYTES: 48,
+  XOF128,
+  XOF256,
+  securityLevel: 192
+}))();
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/keypairs/mldsa65/publickey.mjs
+var MLDSA65_PUBLIC_KEY_SIZE = 1952;
+var MLDSA65_SIGNATURE_SIZE = 3309;
+var MLDSA65PublicKey = class extends PublicKey2 {
+  static {
+    this.SIZE = MLDSA65_PUBLIC_KEY_SIZE;
+  }
+  /**
+  * Create a new MLDSA65PublicKey object
+  * @param value ML-DSA-65 public key as buffer or base-64 encoded string
+  */
+  constructor(value) {
+    super();
+    if (typeof value === "string") this.data = fromBase64(value);
+    else if (value instanceof Uint8Array) this.data = value;
+    else this.data = Uint8Array.from(value);
+    if (this.data.length !== MLDSA65_PUBLIC_KEY_SIZE) throw new Error(`Invalid public key input. Expected ${MLDSA65_PUBLIC_KEY_SIZE} bytes, got ${this.data.length}`);
+  }
+  /**
+  * Checks if two ML-DSA-65 public keys are equal
+  */
+  equals(publicKey) {
+    return super.equals(publicKey);
+  }
+  /**
+  * Return the byte array representation of the ML-DSA-65 public key
+  */
+  toRawBytes() {
+    return this.data;
+  }
+  /**
+  * Return the signature scheme flag of the ML-DSA-65 public key
+  */
+  flag() {
+    return SIGNATURE_SCHEME_TO_FLAG["MLDSA65"];
+  }
+  /**
+  * Verifies that the signature is valid for for the provided message.
+  * Pure ML-DSA-65 with an empty context string.
+  */
+  async verify(message, signature) {
+    let bytes;
+    if (typeof signature === "string") {
+      const parsed = parseSerializedKeypairSignature(signature);
+      if (parsed.signatureScheme !== "MLDSA65") throw new Error("Invalid signature scheme");
+      if (!bytesEqual(this.toRawBytes(), parsed.publicKey)) throw new Error("Signature does not match public key");
+      bytes = parsed.signature;
+    } else bytes = signature;
+    if (bytes.length !== MLDSA65_SIGNATURE_SIZE) return false;
+    return ml_dsa65.verify(bytes, message, this.toRawBytes());
+  }
+};
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/multisig/signer.mjs
 var MultiSigSigner = class extends Signer {
   #pubkey;
   #signers;
@@ -53153,15 +60733,17 @@ var MultiSigSigner = class extends Signer {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/multisig/publickey.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/multisig/publickey.mjs
 var MAX_SIGNER_IN_MULTISIG = 10;
 var MIN_SIGNER_IN_MULTISIG = 1;
 var MultiSigPublicKey2 = class MultiSigPublicKey3 extends PublicKey2 {
+  #options;
   /**
   * Create a new MultiSigPublicKey object
   */
   constructor(value, options = {}) {
     super();
+    this.#options = options;
     if (typeof value === "string") {
       this.rawBytes = fromBase64(value);
       this.multisigPublicKey = suiBcs.MultiSigPublicKey.parse(this.rawBytes);
@@ -53193,7 +60775,7 @@ var MultiSigPublicKey2 = class MultiSigPublicKey3 extends PublicKey2 {
   /**
   * 	A static method to create a new MultiSig publickey instance from a set of public keys and their associated weights pairs and threshold.
   */
-  static fromPublicKeys({ threshold, publicKeys }) {
+  static fromPublicKeys({ threshold, publicKeys, client }) {
     return new MultiSigPublicKey3({
       pk_map: publicKeys.map(({ publicKey, weight }) => {
         return {
@@ -53202,7 +60784,7 @@ var MultiSigPublicKey2 = class MultiSigPublicKey3 extends PublicKey2 {
         };
       }),
       threshold
-    });
+    }, { client });
   }
   /**
   * Checks if two MultiSig public keys are equal
@@ -53229,18 +60811,19 @@ var MultiSigPublicKey2 = class MultiSigPublicKey3 extends PublicKey2 {
   * Return the Sui address associated with this MultiSig public key
   */
   toSuiAddress() {
-    const maxLength = 1 + 65 * MAX_SIGNER_IN_MULTISIG + 2;
-    const tmp = new Uint8Array(maxLength);
+    const suiBytes = this.publicKeys.map(({ publicKey }) => publicKey.toSuiBytes());
+    const length = 3 + suiBytes.reduce((sum, bytes) => sum + bytes.length + 1, 0);
+    const tmp = new Uint8Array(length);
     tmp.set([SIGNATURE_SCHEME_TO_FLAG["MultiSig"]]);
     tmp.set(suiBcs.u16().serialize(this.multisigPublicKey.threshold).toBytes(), 1);
     let i = 3;
-    for (const { publicKey, weight } of this.publicKeys) {
-      const bytes = publicKey.toSuiBytes();
+    for (const [j, { weight }] of this.publicKeys.entries()) {
+      const bytes = suiBytes[j];
       tmp.set(bytes, i);
       i += bytes.length;
       tmp.set([weight], i++);
     }
-    return normalizeSuiAddress(bytesToHex(blake2b(tmp.slice(0, i), { dkLen: 32 })));
+    return normalizeSuiAddress(bytesToHex(blake2b(tmp, { dkLen: 32 })));
   }
   /**
   * Return the Sui address associated with this MultiSig public key
@@ -53249,16 +60832,31 @@ var MultiSigPublicKey2 = class MultiSigPublicKey3 extends PublicKey2 {
     return SIGNATURE_SCHEME_TO_FLAG["MultiSig"];
   }
   /**
-  * Verifies that the signature is valid for for the provided message
+  * Verifies that the signature is valid for the provided message
   */
   async verify(message, multisigSignature) {
+    return this.#verifyMembers(multisigSignature, (publicKey, signature) => publicKey.verify(message, signature));
+  }
+  /**
+  * Verifies that the signature is valid for the provided PersonalMessage
+  */
+  verifyPersonalMessage(message, multisigSignature) {
+    return this.#verifyMembers(multisigSignature, (publicKey, signature) => publicKey.verifyPersonalMessage(message, signature));
+  }
+  /**
+  * Verifies that the signature is valid for the provided Transaction
+  */
+  verifyTransaction(transaction, multisigSignature) {
+    return this.#verifyMembers(multisigSignature, (publicKey, signature) => publicKey.verifyTransaction(transaction, signature));
+  }
+  async #verifyMembers(multisigSignature, verifyMember) {
     const parsed = parseSerializedSignature(multisigSignature);
     if (parsed.signatureScheme !== "MultiSig") throw new Error("Invalid signature scheme");
     const { multisig } = parsed;
     let signatureWeight = 0;
     if (!bytesEqual(suiBcs.MultiSigPublicKey.serialize(this.multisigPublicKey).toBytes(), suiBcs.MultiSigPublicKey.serialize(multisig.multisig_pk).toBytes())) return false;
-    for (const { publicKey, weight, signature } of parsePartialSignatures(multisig)) {
-      if (!await publicKey.verify(message, signature)) return false;
+    for (const { publicKey, weight, signature } of parsePartialSignatures(multisig, this.#options)) {
+      if (!await verifyMember(publicKey, signature)) return false;
       signatureWeight += weight;
     }
     return signatureWeight >= this.multisigPublicKey.threshold;
@@ -53292,7 +60890,7 @@ var MultiSigPublicKey2 = class MultiSigPublicKey3 extends PublicKey2 {
       bitmap,
       multisig_pk: this.multisigPublicKey
     };
-    const bytes = suiBcs.MultiSig.serialize(multisig, { maxSize: 8192 }).toBytes();
+    const bytes = suiBcs.MultiSig.serialize(multisig, { maxSize: 65536 }).toBytes();
     const tmp = new Uint8Array(bytes.length + 1);
     tmp.set([SIGNATURE_SCHEME_TO_FLAG["MultiSig"]]);
     tmp.set(bytes, 1);
@@ -53324,24 +60922,37 @@ function asIndices(bitmap) {
   return Uint8Array.from(res);
 }
 
-// node_modules/.pnpm/@mysten+sui@2.16.3_typescript@6.0.3/node_modules/@mysten/sui/dist/verify/verify.mjs
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/verify/verify.mjs
+async function isValidPersonalMessageSignature(message, signature, options = {}) {
+  const parsed = tryParseSignature(signature, { client: options.client });
+  if (!parsed) return false;
+  if (!await parsed.publicKey.verifyPersonalMessage(message, parsed.serializedSignature)) return false;
+  return options.address ? parsed.publicKey.verifyAddress(options.address) : true;
+}
 async function verifyPersonalMessageSignature(message, signature, options = {}) {
-  const parsedSignature = parseSignature(signature, options);
-  if (!await parsedSignature.publicKey.verifyPersonalMessage(message, parsedSignature.serializedSignature)) throw new Error(`Signature is not valid for the provided message`);
-  if (options?.address && !parsedSignature.publicKey.verifyAddress(options.address)) throw new Error(`Signature is not valid for the provided address`);
-  return parsedSignature.publicKey;
+  const { publicKey } = parseSignature(signature, options);
+  if (!await isValidPersonalMessageSignature(message, signature, { client: options.client })) throw new Error(`Signature is not valid for the provided message`);
+  if (options.address && !publicKey.verifyAddress(options.address)) throw new Error(`Signature is not valid for the provided address`);
+  return publicKey;
 }
 function parseSignature(signature, options = {}) {
   const parsedSignature = parseSerializedSignature(signature);
   if (parsedSignature.signatureScheme === "MultiSig") return {
     ...parsedSignature,
-    publicKey: new MultiSigPublicKey2(parsedSignature.multisig.multisig_pk)
+    publicKey: new MultiSigPublicKey2(parsedSignature.multisig.multisig_pk, { client: options.client })
   };
   const publicKey = publicKeyFromRawBytes(parsedSignature.signatureScheme, parsedSignature.publicKey, options);
   return {
     ...parsedSignature,
     publicKey
   };
+}
+function tryParseSignature(signature, options = {}) {
+  try {
+    return parseSignature(signature, options);
+  } catch {
+    return null;
+  }
 }
 function publicKeyFromRawBytes(signatureScheme, bytes, options = {}) {
   let publicKey;
@@ -53356,13 +60967,16 @@ function publicKeyFromRawBytes(signatureScheme, bytes, options = {}) {
       publicKey = new Secp256r1PublicKey(bytes);
       break;
     case "MultiSig":
-      publicKey = new MultiSigPublicKey2(bytes);
+      publicKey = new MultiSigPublicKey2(bytes, { client: options.client });
       break;
     case "ZkLogin":
       publicKey = ZkLoginPublicIdentifier.fromBytes(bytes, options);
       break;
     case "Passkey":
       publicKey = new PasskeyPublicKey(bytes);
+      break;
+    case "MLDSA65":
+      publicKey = new MLDSA65PublicKey(bytes);
       break;
     default:
       throw new Error(`Unsupported signature scheme ${signatureScheme}`);
@@ -53376,7 +60990,7 @@ function publicKeyFromSuiBytes(publicKey, options = {}) {
   return publicKeyFromRawBytes(signatureScheme, bytes.slice(1), options);
 }
 
-// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/seal/dist/session-key.mjs
+// node_modules/.pnpm/@mysten+seal@1.1.3_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/seal/dist/session-key.mjs
 var RequestFormat = suiBcs.struct("RequestFormat", {
   ptb: suiBcs.byteVector(),
   encKey: suiBcs.byteVector(),
@@ -53443,7 +61057,7 @@ var SessionKey = class SessionKey2 {
   }
   getPersonalMessage() {
     const creationTimeUtc = new Date(this.#creationTimeMs).toISOString().slice(0, 19).replace("T", " ") + " UTC";
-    const message = `Accessing keys of package ${this.getPackageName()} for ${this.#ttlMin} mins from ${creationTimeUtc}, session key ${toBase64(this.#sessionKey.getPublicKey().toRawBytes())}`;
+    const message = `Accessing keys of package ${this.getPackageName()} for ${this.#ttlMin} mins from ${creationTimeUtc}, session key ${toBase642(this.#sessionKey.getPublicKey().toRawBytes())}`;
     return new TextEncoder().encode(message);
   }
   async setPersonalMessageSignature(personalMessageSignature) {
@@ -53464,7 +61078,7 @@ var SessionKey = class SessionKey2 {
     } else throw new InvalidPersonalMessageSignatureError("Personal message signature is not set");
     return {
       user: this.#address,
-      session_vk: toBase64(this.#sessionKey.getPublicKey().toRawBytes()),
+      session_vk: toBase642(this.#sessionKey.getPublicKey().toRawBytes()),
       creation_time: this.#creationTimeMs,
       ttl_min: this.#ttlMin,
       signature: this.#personalMessageSignature,
@@ -53491,7 +61105,7 @@ var SessionKey = class SessionKey2 {
       encKey,
       encKeyPk,
       encVerificationKey,
-      requestSignature: toBase64(await this.#sessionKey.sign(msgToSign))
+      requestSignature: toBase642(await this.#sessionKey.sign(msgToSign))
     };
   }
   /**
@@ -53536,7 +61150,7 @@ var SessionKey = class SessionKey2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/encryption/session-key-manager.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/encryption/session-key-manager.mjs
 var DEFAULT_SESSION_KEY_TTL_MIN = 10;
 var SessionKeyManager = class {
   #config;
@@ -53608,7 +61222,7 @@ var SessionKeyManager = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/encryption/ttl-map.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/encryption/ttl-map.mjs
 var TtlMap = class extends Map {
   #ttlMs;
   constructor(ttlMs) {
@@ -53636,7 +61250,7 @@ var TtlMap = class extends Map {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/encryption/envelope-encryption.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/encryption/envelope-encryption.mjs
 var MessageAAD = suiBcs.struct("MessageAAD", {
   groupId: suiBcs.Address,
   keyVersion: suiBcs.u64(),
@@ -53824,10 +61438,10 @@ var EnvelopeEncryption = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/http/types.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/http/types.mjs
 var DEFAULT_HTTP_TIMEOUT = 3e4;
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/http/errors.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/http/errors.mjs
 var HttpRequestError = class extends Error {
   constructor(message, status, body) {
     super(message);
@@ -53843,7 +61457,7 @@ var HttpTimeoutError = class extends HttpRequestError {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/relayer/types.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/relayer/types.mjs
 var RelayerTransportError = class extends Error {
   constructor(message, status, code) {
     super(message);
@@ -53853,7 +61467,7 @@ var RelayerTransportError = class extends Error {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/relayer/http-transport.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/relayer/http-transport.mjs
 function fromWireAttachment(wire) {
   return {
     storageId: wire.storage_id,
@@ -54117,7 +61731,7 @@ var HTTPRelayerTransport = class HTTPRelayerTransport2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/verification.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/verification.mjs
 function buildCanonicalMessage(params) {
   const canonical = `${params.groupId}:${toHex(params.encryptedText)}:${toHex(params.nonce)}:${params.keyVersion}`;
   return new TextEncoder().encode(canonical);
@@ -54146,7 +61760,7 @@ async function verifyMessageSender(params) {
   }
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/messaging.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/messaging.mjs
 var $moduleName = "@local-pkg/sui-stack-messaging::messaging";
 var MESSAGING = new MoveTuple({
   name: `${$moduleName}::MESSAGING`,
@@ -54381,7 +61995,7 @@ function removeGroupData(options) {
   });
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/call.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/call.mjs
 var SuiStackMessagingCall = class {
   #packageConfig;
   #encryption;
@@ -54698,7 +62312,7 @@ var SuiStackMessagingCall = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/transactions.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/transactions.mjs
 var SuiStackMessagingTransactions = class {
   #call;
   constructor(options) {
@@ -54782,7 +62396,7 @@ var SuiStackMessagingTransactions = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/deps/sui/table.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/deps/sui/table.mjs
 var $moduleName2 = "0x2::table";
 var Table = new MoveStruct({
   name: `${$moduleName2}::Table<phantom K, phantom V>`,
@@ -54792,14 +62406,14 @@ var Table = new MoveStruct({
   }
 });
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/deps/sui/table_vec.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/deps/sui/table_vec.mjs
 var $moduleName3 = "0x2::table_vec";
 var TableVec = new MoveStruct({
   name: `${$moduleName3}::TableVec<phantom Element>`,
   fields: { contents: Table }
 });
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/encryption_history.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/encryption_history.mjs
 var $moduleName4 = "@local-pkg/sui-stack-messaging::encryption_history";
 var EncryptionHistoryTag = new MoveTuple({
   name: `${$moduleName4}::EncryptionHistoryTag`,
@@ -54841,7 +62455,7 @@ var EncryptionKeyRotated = new MoveStruct({
   }
 });
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/deps/sui/vec_map.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/deps/sui/vec_map.mjs
 var $moduleName5 = "0x2::vec_map";
 function Entry(...typeParameters) {
   return new MoveStruct({
@@ -54859,7 +62473,7 @@ function VecMap(...typeParameters) {
   });
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/metadata.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/metadata.mjs
 var $moduleName6 = "@local-pkg/sui-stack-messaging::metadata";
 var MetadataKey = new MoveTuple({
   name: `${$moduleName6}::MetadataKey`,
@@ -54875,21 +62489,21 @@ var Metadata = new MoveStruct({
   }
 });
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/group_manager.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/group_manager.mjs
 var $moduleName7 = "@local-pkg/sui-stack-messaging::group_manager";
 var GroupManager = new MoveStruct({
   name: `${$moduleName7}::GroupManager`,
   fields: { id: suiBcs.Address }
 });
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/group_leaver.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/contracts/sui_stack_messaging/group_leaver.mjs
 var $moduleName8 = "@local-pkg/sui-stack-messaging::group_leaver";
 var GroupLeaver = new MoveStruct({
   name: `${$moduleName8}::GroupLeaver`,
   fields: { id: suiBcs.Address }
 });
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/bcs.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/bcs.mjs
 var SuiStackMessagingBCS = class {
   constructor(options) {
     const messagingModule = `${options.packageConfig.originalPackageId}::messaging`;
@@ -54918,7 +62532,7 @@ var SuiStackMessagingBCS = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/derive.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/derive.mjs
 var SuiStackMessagingDerive = class {
   #packageConfig;
   constructor(options) {
@@ -55004,7 +62618,7 @@ var SuiStackMessagingDerive = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/view.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/view.mjs
 var TableVecEntryField = suiBcs.struct("Field", {
   id: suiBcs.Address,
   name: suiBcs.u64(),
@@ -55168,7 +62782,7 @@ var SuiStackMessagingView = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/client.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/client.mjs
 function suiStackMessaging({ name = "messaging", groupsName = "groups", sealName = "seal", packageConfig, encryption, suinsConfig, relayer, attachments, recovery }) {
   return {
     name,
@@ -55695,11 +63309,11 @@ var SuiStackMessagingClient = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/error.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/error.mjs
 var SuiGroupsClientError = class extends Error {
 };
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/constants.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/constants.mjs
 var TESTNET_SUI_GROUPS_PACKAGE_CONFIG = {
   originalPackageId: "0xba8a26d42bc8b5e5caf4dac2a0f7544128d5dd9b4614af88eec1311ade11de79",
   latestPackageId: "0xba8a26d42bc8b5e5caf4dac2a0f7544128d5dd9b4614af88eec1311ade11de79"
@@ -55713,7 +63327,7 @@ function pausedMarkerType(packageId) {
   return `${packageId}::permissioned_group::PausedMarker`;
 }
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/utils/index.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/utils/index.mjs
 var MOVE_STDLIB_ADDRESS3 = normalizeSuiAddress("0x1");
 var SUI_FRAMEWORK_ADDRESS3 = normalizeSuiAddress("0x2");
 function getPureBcsSchema3(typeTag) {
@@ -55826,7 +63440,7 @@ function stringify2(val) {
   return val;
 }
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/sui_groups/permissions_table.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/sui_groups/permissions_table.mjs
 var $moduleName9 = "@local-pkg/sui-groups::permissions_table";
 var PermissionsTable = new MoveStruct2({
   name: `${$moduleName9}::PermissionsTable`,
@@ -55836,14 +63450,14 @@ var PermissionsTable = new MoveStruct2({
   }
 });
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/sui_groups/deps/std/type_name.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/sui_groups/deps/std/type_name.mjs
 var $moduleName10 = "std::type_name";
 var TypeName = new MoveStruct2({
   name: `${$moduleName10}::TypeName`,
   fields: { name: suiBcs.string() }
 });
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/sui_groups/permissioned_group.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/contracts/sui_groups/permissioned_group.mjs
 var $moduleName11 = "@local-pkg/sui-groups::permissioned_group";
 var PermissionsAdmin = new MoveTuple2({
   name: `${$moduleName11}::PermissionsAdmin`,
@@ -56034,7 +63648,7 @@ function revokePermission(options) {
   });
 }
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/call.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/call.mjs
 var SuiGroupsCall = class {
   #packageConfig;
   #witnessType;
@@ -56184,7 +63798,7 @@ var SuiGroupsCall = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/transactions.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/transactions.mjs
 var SuiGroupsTransactions = class {
   #call;
   constructor(options) {
@@ -56253,7 +63867,7 @@ var SuiGroupsTransactions = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/bcs.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/bcs.mjs
 var LOCAL_PACKAGE_ALIAS = "@local-pkg/sui-groups";
 var SuiGroupsBCS = class {
   #phantomWitnessBcs;
@@ -56286,7 +63900,7 @@ var SuiGroupsBCS = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/view.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/view.mjs
 function isTransportError(error51) {
   if (!(error51 instanceof Error)) return false;
   const e = error51;
@@ -56457,7 +64071,7 @@ var SuiGroupsView = class {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.0.5_@mysten+sui@2.16.3_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/client.mjs
+// node_modules/.pnpm/@mysten+sui-groups@0.0.1_@mysten+bcs@2.1.4_@mysten+sui@2.39.1_typescript@6.0.3_/node_modules/@mysten/sui-groups/dist/client.mjs
 function suiGroups({ name = "groups", witnessType, packageConfig }) {
   return {
     name,
@@ -56620,7 +64234,7 @@ var SuiGroupsClient = class SuiGroupsClient2 {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/factory.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/factory.mjs
 function createSuiStackMessagingClient(baseClient, options) {
   const witnessType = resolveWitnessType(baseClient, options);
   const resolveSeal = (client) => isSealClient(options.seal) ? options.seal : new SealClient({
@@ -56657,7 +64271,7 @@ function resolveWitnessType(baseClient, options) {
   }
 }
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/storage/walrus-errors.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/storage/walrus-errors.mjs
 var WalrusStorageError = class extends HttpRequestError {
   constructor(message, status, body) {
     super(message, status, body);
@@ -56683,7 +64297,7 @@ var WalrusResponseError = class extends WalrusStorageError {
   }
 };
 
-// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.0.5_@mysten+seal@1.1.3_@mysten+sui@2.16_ce0a0c6f3d3d46c3803943e7d8a3349b/node_modules/@mysten/sui-stack-messaging/dist/storage/walrus-http-storage-adapter.mjs
+// node_modules/.pnpm/@mysten+sui-stack-messaging@0.0.2_@mysten+bcs@2.1.4_@mysten+seal@1.1.3_@mysten+sui@2.39_958e8a2494160b455eaebc50636b316e/node_modules/@mysten/sui-stack-messaging/dist/storage/walrus-http-storage-adapter.mjs
 var WalrusHttpStorageAdapter = class {
   #publisherUrl;
   #aggregatorUrl;
@@ -56719,8 +64333,8 @@ var WalrusHttpStorageAdapter = class {
       metadata: this.#extractMetadata(result)
     };
   }
-  async download(id) {
-    const url2 = `${this.#aggregatorUrl}/v1/blobs/by-quilt-patch-id/${id}`;
+  async download(id2) {
+    const url2 = `${this.#aggregatorUrl}/v1/blobs/by-quilt-patch-id/${id2}`;
     const response = await this.#request(url2);
     if (!response.ok) {
       const body = await response.text();
@@ -57234,7 +64848,7 @@ function getSdk(config2) {
   });
   const client = createSuiStackMessagingClient(grpc, {
     seal: {
-      serverConfigs: config2.sealServers.map((id) => ({ objectId: id, weight: 1 }))
+      serverConfigs: config2.sealServers.map((id2) => ({ objectId: id2, weight: 1 }))
     },
     encryption: {
       sessionKey: { signer: keypair }
@@ -57723,13 +65337,13 @@ function sendTool(sdk, outbox) {
         };
       } catch (e) {
         if (isInfraError(e)) {
-          const id = `out-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-          outbox.enqueue({ id, tool: "channel_send", args: { ...args, channel_id } });
+          const id2 = `out-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          outbox.enqueue({ id: id2, tool: "channel_send", args: { ...args, channel_id } });
           const walrus = e.code === "WALRUS_UNAVAILABLE";
           throw {
             code: walrus ? "WALRUS_UNAVAILABLE" : "RELAYER_UNREACHABLE",
             message: "Queued to outbox",
-            details: { outbox_id: id }
+            details: { outbox_id: id2 }
           };
         }
         throw e;
@@ -58011,6 +65625,731 @@ function readTool(sdk) {
   };
 }
 
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/faucet/faucet.mjs
+var FaucetRateLimitError = class extends Error {
+};
+function getFaucetHost(network) {
+  switch (network) {
+    case "testnet":
+      return "https://faucet.testnet.sui.io";
+    case "devnet":
+      return "https://faucet.devnet.sui.io";
+    case "localnet":
+      return "http://127.0.0.1:9123";
+    default:
+      throw new Error(`Unknown network: ${network}`);
+  }
+}
+
+// node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/argon2.js
+var AT = { Argon2d: 0, Argon2i: 1, Argon2id: 2 };
+var ARGON2_SYNC_POINTS = 4;
+var abytesOrZero = (buf, errorTitle = "") => {
+  if (buf === void 0)
+    return Uint8Array.of();
+  return kdfInputToBytes(buf, errorTitle);
+};
+var A2_BUF = /* @__PURE__ */ new Int32Array(768);
+var fHi = (a, b, rl) => ((a >>> 0) + 0.5) * 4656612873077393e-25 * ((b >>> 0) + 0.5) - (rl ^ -2147483648) * 23283064365386963e-26 | 0;
+function P(s, d) {
+  s &= 511;
+  d &= 1023;
+  let rl = 0, xl = 0, xh = 0;
+  let V00l = A2_BUF[s], V00h = A2_BUF[s + 1];
+  let V01l = A2_BUF[s + 2], V01h = A2_BUF[s + 3];
+  let V02l = A2_BUF[s + 4], V02h = A2_BUF[s + 5];
+  let V03l = A2_BUF[s + 6], V03h = A2_BUF[s + 7];
+  let V04l = A2_BUF[s + 8], V04h = A2_BUF[s + 9];
+  let V05l = A2_BUF[s + 10], V05h = A2_BUF[s + 11];
+  let V06l = A2_BUF[s + 12], V06h = A2_BUF[s + 13];
+  let V07l = A2_BUF[s + 14], V07h = A2_BUF[s + 15];
+  let V08l = A2_BUF[s + 16], V08h = A2_BUF[s + 17];
+  let V09l = A2_BUF[s + 18], V09h = A2_BUF[s + 19];
+  let V10l = A2_BUF[s + 20], V10h = A2_BUF[s + 21];
+  let V11l = A2_BUF[s + 22], V11h = A2_BUF[s + 23];
+  let V12l = A2_BUF[s + 24], V12h = A2_BUF[s + 25];
+  let V13l = A2_BUF[s + 26], V13h = A2_BUF[s + 27];
+  let V14l = A2_BUF[s + 28], V14h = A2_BUF[s + 29];
+  let V15l = A2_BUF[s + 30], V15h = A2_BUF[s + 31];
+  for (let r = 0; ; r++) {
+    rl = (V00l + V04l | 0) + (Math.imul(V00l, V04l) << 1) | 0;
+    V00h = (V00h + V04h | 0) + fHi(V00l, V04l, rl) | 0;
+    V00l = rl;
+    xh = V12h ^ V00h;
+    V12h = V12l ^ V00l;
+    V12l = xh;
+    rl = (V01l + V05l | 0) + (Math.imul(V01l, V05l) << 1) | 0;
+    V01h = (V01h + V05h | 0) + fHi(V01l, V05l, rl) | 0;
+    V01l = rl;
+    xh = V13h ^ V01h;
+    V13h = V13l ^ V01l;
+    V13l = xh;
+    rl = (V02l + V06l | 0) + (Math.imul(V02l, V06l) << 1) | 0;
+    V02h = (V02h + V06h | 0) + fHi(V02l, V06l, rl) | 0;
+    V02l = rl;
+    xh = V14h ^ V02h;
+    V14h = V14l ^ V02l;
+    V14l = xh;
+    rl = (V03l + V07l | 0) + (Math.imul(V03l, V07l) << 1) | 0;
+    V03h = (V03h + V07h | 0) + fHi(V03l, V07l, rl) | 0;
+    V03l = rl;
+    xh = V15h ^ V03h;
+    V15h = V15l ^ V03l;
+    V15l = xh;
+    rl = (V08l + V12l | 0) + (Math.imul(V08l, V12l) << 1) | 0;
+    V08h = (V08h + V12h | 0) + fHi(V08l, V12l, rl) | 0;
+    V08l = rl;
+    xh = V04h ^ V08h;
+    xl = V04l ^ V08l;
+    V04h = xh >>> 24 | xl << 8;
+    V04l = xh << 8 | xl >>> 24;
+    rl = (V09l + V13l | 0) + (Math.imul(V09l, V13l) << 1) | 0;
+    V09h = (V09h + V13h | 0) + fHi(V09l, V13l, rl) | 0;
+    V09l = rl;
+    xh = V05h ^ V09h;
+    xl = V05l ^ V09l;
+    V05h = xh >>> 24 | xl << 8;
+    V05l = xh << 8 | xl >>> 24;
+    rl = (V10l + V14l | 0) + (Math.imul(V10l, V14l) << 1) | 0;
+    V10h = (V10h + V14h | 0) + fHi(V10l, V14l, rl) | 0;
+    V10l = rl;
+    xh = V06h ^ V10h;
+    xl = V06l ^ V10l;
+    V06h = xh >>> 24 | xl << 8;
+    V06l = xh << 8 | xl >>> 24;
+    rl = (V11l + V15l | 0) + (Math.imul(V11l, V15l) << 1) | 0;
+    V11h = (V11h + V15h | 0) + fHi(V11l, V15l, rl) | 0;
+    V11l = rl;
+    xh = V07h ^ V11h;
+    xl = V07l ^ V11l;
+    V07h = xh >>> 24 | xl << 8;
+    V07l = xh << 8 | xl >>> 24;
+    rl = (V00l + V04l | 0) + (Math.imul(V00l, V04l) << 1) | 0;
+    V00h = (V00h + V04h | 0) + fHi(V00l, V04l, rl) | 0;
+    V00l = rl;
+    xh = V12h ^ V00h;
+    xl = V12l ^ V00l;
+    V12h = xh >>> 16 | xl << 16;
+    V12l = xh << 16 | xl >>> 16;
+    rl = (V01l + V05l | 0) + (Math.imul(V01l, V05l) << 1) | 0;
+    V01h = (V01h + V05h | 0) + fHi(V01l, V05l, rl) | 0;
+    V01l = rl;
+    xh = V13h ^ V01h;
+    xl = V13l ^ V01l;
+    V13h = xh >>> 16 | xl << 16;
+    V13l = xh << 16 | xl >>> 16;
+    rl = (V02l + V06l | 0) + (Math.imul(V02l, V06l) << 1) | 0;
+    V02h = (V02h + V06h | 0) + fHi(V02l, V06l, rl) | 0;
+    V02l = rl;
+    xh = V14h ^ V02h;
+    xl = V14l ^ V02l;
+    V14h = xh >>> 16 | xl << 16;
+    V14l = xh << 16 | xl >>> 16;
+    rl = (V03l + V07l | 0) + (Math.imul(V03l, V07l) << 1) | 0;
+    V03h = (V03h + V07h | 0) + fHi(V03l, V07l, rl) | 0;
+    V03l = rl;
+    xh = V15h ^ V03h;
+    xl = V15l ^ V03l;
+    V15h = xh >>> 16 | xl << 16;
+    V15l = xh << 16 | xl >>> 16;
+    rl = (V08l + V12l | 0) + (Math.imul(V08l, V12l) << 1) | 0;
+    V08h = (V08h + V12h | 0) + fHi(V08l, V12l, rl) | 0;
+    V08l = rl;
+    xh = V04h ^ V08h;
+    xl = V04l ^ V08l;
+    V04h = xh << 1 | xl >>> 31;
+    V04l = xh >>> 31 | xl << 1;
+    rl = (V09l + V13l | 0) + (Math.imul(V09l, V13l) << 1) | 0;
+    V09h = (V09h + V13h | 0) + fHi(V09l, V13l, rl) | 0;
+    V09l = rl;
+    xh = V05h ^ V09h;
+    xl = V05l ^ V09l;
+    V05h = xh << 1 | xl >>> 31;
+    V05l = xh >>> 31 | xl << 1;
+    rl = (V10l + V14l | 0) + (Math.imul(V10l, V14l) << 1) | 0;
+    V10h = (V10h + V14h | 0) + fHi(V10l, V14l, rl) | 0;
+    V10l = rl;
+    xh = V06h ^ V10h;
+    xl = V06l ^ V10l;
+    V06h = xh << 1 | xl >>> 31;
+    V06l = xh >>> 31 | xl << 1;
+    rl = (V11l + V15l | 0) + (Math.imul(V11l, V15l) << 1) | 0;
+    V11h = (V11h + V15h | 0) + fHi(V11l, V15l, rl) | 0;
+    V11l = rl;
+    xh = V07h ^ V11h;
+    xl = V07l ^ V11l;
+    V07h = xh << 1 | xl >>> 31;
+    V07l = xh >>> 31 | xl << 1;
+    if (r)
+      break;
+    xl = V04l;
+    V04l = V05l;
+    V05l = V06l;
+    V06l = V07l;
+    V07l = xl;
+    xh = V04h;
+    V04h = V05h;
+    V05h = V06h;
+    V06h = V07h;
+    V07h = xh;
+    xl = V08l;
+    V08l = V10l;
+    V10l = xl;
+    xl = V09l;
+    V09l = V11l;
+    V11l = xl;
+    xh = V08h;
+    V08h = V10h;
+    V10h = xh;
+    xh = V09h;
+    V09h = V11h;
+    V11h = xh;
+    xl = V15l;
+    V15l = V14l;
+    V14l = V13l;
+    V13l = V12l;
+    V12l = xl;
+    xh = V15h;
+    V15h = V14h;
+    V14h = V13h;
+    V13h = V12h;
+    V12h = xh;
+  }
+  A2_BUF[d] = V00l;
+  A2_BUF[d + 1] = V00h;
+  A2_BUF[d + 2] = V01l;
+  A2_BUF[d + 3] = V01h;
+  A2_BUF[d + 32] = V02l;
+  A2_BUF[d + 33] = V02h;
+  A2_BUF[d + 34] = V03l;
+  A2_BUF[d + 35] = V03h;
+  A2_BUF[d + 64] = V07l;
+  A2_BUF[d + 65] = V07h;
+  A2_BUF[d + 66] = V04l;
+  A2_BUF[d + 67] = V04h;
+  A2_BUF[d + 96] = V05l;
+  A2_BUF[d + 97] = V05h;
+  A2_BUF[d + 98] = V06l;
+  A2_BUF[d + 99] = V06h;
+  A2_BUF[d + 128] = V10l;
+  A2_BUF[d + 129] = V10h;
+  A2_BUF[d + 130] = V11l;
+  A2_BUF[d + 131] = V11h;
+  A2_BUF[d + 160] = V08l;
+  A2_BUF[d + 161] = V08h;
+  A2_BUF[d + 162] = V09l;
+  A2_BUF[d + 163] = V09h;
+  A2_BUF[d + 192] = V13l;
+  A2_BUF[d + 193] = V13h;
+  A2_BUF[d + 194] = V14l;
+  A2_BUF[d + 195] = V14h;
+  A2_BUF[d + 224] = V15l;
+  A2_BUF[d + 225] = V15h;
+  A2_BUF[d + 226] = V12l;
+  A2_BUF[d + 227] = V12h;
+}
+function block(x, xPos, yPos, outPos, xorOut) {
+  xPos &= 1073741823;
+  yPos &= 1073741823;
+  outPos &= 1073741823;
+  for (let i = 0; i < 256; i += 4) {
+    A2_BUF[i] = x[xPos + i] ^ x[yPos + i];
+    A2_BUF[i + 1] = x[xPos + i + 1] ^ x[yPos + i + 1];
+    A2_BUF[i + 2] = x[xPos + i + 2] ^ x[yPos + i + 2];
+    A2_BUF[i + 3] = x[xPos + i + 3] ^ x[yPos + i + 3];
+  }
+  P(0, 256);
+  P(32, 260);
+  P(64, 264);
+  P(96, 268);
+  P(128, 272);
+  P(160, 276);
+  P(192, 280);
+  P(224, 284);
+  P(256, 512);
+  P(288, 516);
+  P(320, 520);
+  P(352, 524);
+  P(384, 528);
+  P(416, 532);
+  P(448, 536);
+  P(480, 540);
+  if (xorOut) {
+    for (let i = 0; i < 256; i += 4) {
+      x[outPos + i] ^= A2_BUF[i] ^ A2_BUF[512 + i];
+      x[outPos + i + 1] ^= A2_BUF[i + 1] ^ A2_BUF[513 + i];
+      x[outPos + i + 2] ^= A2_BUF[i + 2] ^ A2_BUF[514 + i];
+      x[outPos + i + 3] ^= A2_BUF[i + 3] ^ A2_BUF[515 + i];
+    }
+  } else {
+    for (let i = 0; i < 256; i += 4) {
+      x[outPos + i] = A2_BUF[i] ^ A2_BUF[512 + i];
+      x[outPos + i + 1] = A2_BUF[i + 1] ^ A2_BUF[513 + i];
+      x[outPos + i + 2] = A2_BUF[i + 2] ^ A2_BUF[514 + i];
+      x[outPos + i + 3] = A2_BUF[i + 3] ^ A2_BUF[515 + i];
+    }
+  }
+}
+function Hp(A, dkLen) {
+  const A8 = u8(A);
+  const T = new Uint32Array(1);
+  const T8 = u8(T);
+  T[0] = swap8IfBE(dkLen);
+  const first = blake2b.create({ dkLen: Math.min(dkLen, 64) });
+  let V;
+  try {
+    V = first.update(T8).update(A8).digest();
+  } catch (error51) {
+    first.destroy();
+    throw error51;
+  }
+  if (dkLen <= 64)
+    return V;
+  let out;
+  try {
+    out = new Uint8Array(dkLen);
+    out.set(V.subarray(0, 32));
+    let pos = 32;
+    const init = blake2b.create();
+    const Vh = blake2b.create();
+    try {
+      for (; dkLen - pos > 64; pos += 32) {
+        init._cloneInto(Vh).update(V).digestInto(V);
+        out.set(V.subarray(0, 32), pos);
+      }
+    } finally {
+      Vh.destroy();
+      init.destroy();
+    }
+    const last = blake2b.create({ dkLen: dkLen - pos });
+    try {
+      last.update(V).digestInto(out.subarray(pos));
+    } finally {
+      last.destroy();
+    }
+    return out;
+  } catch (error51) {
+    if (out)
+      clean(out);
+    throw error51;
+  } finally {
+    clean(V, T);
+  }
+}
+function indexAlpha(r, s, laneLen, segmentLen, index, randL, sameLane = false) {
+  let area;
+  if (r === 0) {
+    if (s === 0)
+      area = index - 1;
+    else if (sameLane)
+      area = s * segmentLen + index - 1;
+    else
+      area = s * segmentLen + (index == 0 ? -1 : 0);
+  } else if (sameLane)
+    area = laneLen - segmentLen + index - 1;
+  else
+    area = laneLen - segmentLen + (index == 0 ? -1 : 0);
+  const startPos = r !== 0 && s !== ARGON2_SYNC_POINTS - 1 ? (s + 1) * segmentLen : 0;
+  const randLow = Math.imul(randL, randL);
+  const randHigh = (randL * randL - (randLow >>> 0)) * 23283064365386963e-26 + 0.5 >>> 0;
+  const areaLow = Math.imul(area, randHigh);
+  const areaHigh = (area * randHigh - (areaLow >>> 0)) * 23283064365386963e-26 + 0.5 | 0;
+  const pos = startPos + (area - 1 - areaHigh);
+  return pos >= laneLen ? pos - laneLen : pos;
+}
+var maxUint32 = 4294967296;
+var ARGON2_DEFAULT_MEMORY = 1048576;
+var ARGON2_DEFAULT_MAXMEM = 1073741824;
+function isU32(num) {
+  return Number.isSafeInteger(num) && num >= 0 && num < maxUint32;
+}
+var ARGON2_KEYS = [
+  "t",
+  "m",
+  "p",
+  "version",
+  "key",
+  "personalization",
+  "dkLen",
+  "asyncTick",
+  "maxmem",
+  "onProgress"
+];
+function argon2Opts(opts = {}) {
+  opts = checkOpts({}, opts, "opts", ARGON2_KEYS);
+  const merged = Object.assign(/* @__PURE__ */ Object.create(null), {
+    t: 3,
+    m: ARGON2_DEFAULT_MEMORY,
+    p: 1,
+    version: 19,
+    dkLen: 32,
+    maxmem: ARGON2_DEFAULT_MAXMEM,
+    asyncTick: 10
+  });
+  for (let [k, v] of Object.entries(opts))
+    if (v !== void 0)
+      merged[k] = v;
+  const { dkLen, p, m, t, version: version2, onProgress, asyncTick } = merged;
+  anumber(dkLen, "dkLen");
+  anumber(p, "p");
+  anumber(m, "m");
+  anumber(t, "t");
+  if (!isU32(dkLen) || dkLen < 4)
+    throw new RangeError('"dkLen" must be 4..');
+  _checkOutputLength(dkLen, "dkLen");
+  if (!isU32(p) || p < 1 || p >= Math.pow(2, 24))
+    throw new RangeError('"p" must be 1..2^24');
+  if (!isU32(m))
+    throw new RangeError('"m" must be 0..2^32');
+  if (!isU32(t) || t < 1)
+    throw new RangeError('"t" (iterations) must be 1..2^32');
+  if (onProgress !== void 0 && typeof onProgress !== "function")
+    throw new TypeError('"onProgress" must be a function');
+  anumber(asyncTick, "asyncTick");
+  if (!isU32(m) || m < 8 * p)
+    throw new RangeError('"m" (memory) must be at least 8*p bytes');
+  anumber(version2, "version");
+  if (version2 !== 16 && version2 !== 19)
+    throw new RangeError('"version" must be 0x10 or 0x13, got ' + version2);
+  return merged;
+}
+function argon2InitialHash(password, salt, type, opts) {
+  const ownedInputs = [];
+  const BUF = new Uint32Array(1);
+  const BUF8 = u8(BUF);
+  let h;
+  let H0;
+  let succeeded = false;
+  const rememberOwned = (input, bytes) => {
+    if (typeof input === "string")
+      ownedInputs.push(bytes);
+    return bytes;
+  };
+  try {
+    const passwordBytes = rememberOwned(password, kdfInputToBytes(password, "password"));
+    const saltBytes = rememberOwned(salt, kdfInputToBytes(salt, "salt"));
+    if (!isU32(passwordBytes.length))
+      throw new RangeError('"password" must be less of length 1..4Gb');
+    if (!isU32(saltBytes.length) || saltBytes.length < 8)
+      throw new RangeError('"salt" must be of length 8..4Gb');
+    if (!Object.values(AT).includes(type))
+      throw new Error('"type" was invalid');
+    let { p, dkLen, m, t, version: version2, key, personalization, maxmem, onProgress, asyncTick } = argon2Opts(opts);
+    const keyInput = key;
+    key = rememberOwned(keyInput, abytesOrZero(keyInput, "key"));
+    const personalizationInput = personalization;
+    personalization = rememberOwned(personalizationInput, abytesOrZero(personalizationInput, "personalization"));
+    if (!isU32(key.length))
+      throw new RangeError('"key" must be of length 0..4Gb');
+    if (!isU32(personalization.length))
+      throw new RangeError('"personalization" must be of length 0..4Gb');
+    h = blake2b.create();
+    for (let item of [p, dkLen, m, t, version2, type]) {
+      BUF[0] = swap8IfBE(item);
+      h.update(BUF8);
+    }
+    for (let i of [passwordBytes, saltBytes, key, personalization]) {
+      BUF[0] = swap8IfBE(i.length);
+      h.update(BUF8).update(i);
+    }
+    H0 = new Uint32Array(18);
+    h.digestInto(u8(H0));
+    succeeded = true;
+    return { H0, p, dkLen, m, t, version: version2, maxmem, onProgress, asyncTick };
+  } finally {
+    if (h)
+      h.destroy();
+    clean(BUF, ...ownedInputs);
+    if (!succeeded && H0)
+      clean(H0);
+  }
+}
+function argon2Init(password, salt, type, opts) {
+  const { H0, p, dkLen, m, t, version: version2, maxmem, onProgress, asyncTick } = argon2InitialHash(password, salt, type, opts);
+  let B2;
+  try {
+    const lanes = p;
+    const mP = 4 * p * Math.floor(m / (ARGON2_SYNC_POINTS * p));
+    const laneLen = Math.floor(mP / p);
+    const segmentLen = Math.floor(laneLen / ARGON2_SYNC_POINTS);
+    const memUsed = mP * 1024;
+    anumber(maxmem, "maxmem");
+    if (!isU32(maxmem))
+      throw new RangeError('"maxmem" expected <2**32, got ' + maxmem);
+    if (memUsed > maxmem)
+      throw new RangeError('"maxmem" limit was hit: memUsed(mP*1024)=' + memUsed + ", maxmem=" + maxmem);
+    if (dkLen > maxmem)
+      throw new RangeError('"maxmem" limit was hit: dkLen=' + dkLen + ", maxmem=" + maxmem);
+    B2 = new Int32Array(memUsed / 4);
+    for (let l = 0; l < p; l++) {
+      const i = 256 * laneLen * l;
+      H0[17] = swap8IfBE(l);
+      for (let j = 0; j < 2; j++) {
+        H0[16] = swap8IfBE(j);
+        const block2 = Hp(H0, 1024);
+        try {
+          B2.set(swap32IfBE(u32(block2)), i + j * 256);
+        } finally {
+          clean(block2);
+        }
+      }
+    }
+    let perBlock;
+    if (onProgress) {
+      const totalBlock = t * ARGON2_SYNC_POINTS * p * segmentLen - 2 * p;
+      const callbackPer = Math.max(Math.floor(totalBlock / 1e4), 1);
+      let blockCnt = 0;
+      perBlock = () => {
+        blockCnt++;
+        if (onProgress && (!(blockCnt % callbackPer) || blockCnt === totalBlock))
+          onProgress(blockCnt / totalBlock);
+      };
+    }
+    return { type, mP, p, t, version: version2, B: B2, laneLen, lanes, segmentLen, dkLen, perBlock, asyncTick };
+  } catch (error51) {
+    if (B2)
+      clean(B2);
+    throw error51;
+  } finally {
+    clean(H0);
+  }
+}
+function argon2Output(B2, p, laneLen, dkLen) {
+  const B_final = new Uint32Array(256);
+  try {
+    for (let l = 0; l < p; l++)
+      for (let j = 0; j < 256; j++)
+        B_final[j] ^= B2[256 * (laneLen * l + laneLen - 1) + j];
+    return Hp(swap32IfBE(B_final), dkLen);
+  } finally {
+    clean(B_final);
+  }
+}
+async function argon2Async(type, password, salt, opts) {
+  const address = new Int32Array(4 * 256);
+  const ctx = argon2Init(password, salt, type, opts);
+  const { mP, p, t, version: version2, B: B2, laneLen, lanes, segmentLen, perBlock, asyncTick } = ctx;
+  try {
+    address[256 + 6] = mP;
+    address[256 + 8] = t;
+    address[256 + 10] = type;
+    let ts = Date.now();
+    for (let r = 0; r < t; r++) {
+      const xorOut = r > 0 && version2 === 19;
+      address[256 + 0] = r;
+      for (let s = 0; s < ARGON2_SYNC_POINTS; s++) {
+        address[256 + 4] = s;
+        const dataIndependent = type == AT.Argon2i || type == AT.Argon2id && r === 0 && s < 2;
+        for (let l = 0; l < p; l++) {
+          address[256 + 2] = l;
+          address[256 + 12] = 0;
+          let startPos = 0;
+          if (r === 0 && s === 0) {
+            startPos = 2;
+            if (dataIndependent) {
+              address[256 + 12]++;
+              block(address, 256, 2 * 256, 3 * 256, false);
+              block(address, 3 * 256, 2 * 256, 0, false);
+            }
+          }
+          const laneStart = l * laneLen;
+          const laneEnd = laneStart + laneLen - 1;
+          let offset = laneStart + s * segmentLen + startPos;
+          let prev = offset === laneStart ? laneEnd : offset - 1;
+          for (let index = startPos; index < segmentLen; index++, offset++) {
+            if (perBlock) {
+              clean(A2_BUF);
+              perBlock();
+            }
+            let randL, randH;
+            if (dataIndependent) {
+              const i128 = index & 127;
+              if (i128 === 0) {
+                address[256 + 12]++;
+                block(address, 256, 2 * 256, 3 * 256, false);
+                block(address, 3 * 256, 2 * 256, 0, false);
+              }
+              randL = address[2 * i128] >>> 0;
+              randH = address[2 * i128 + 1] >>> 0;
+            } else {
+              const T = 256 * prev;
+              randL = B2[T] >>> 0;
+              randH = B2[T + 1] >>> 0;
+            }
+            const refLane = r === 0 && s === 0 ? l : lanes === 1 ? 0 : randH % lanes;
+            const refPos = indexAlpha(r, s, laneLen, segmentLen, index, randL, refLane === l);
+            const refBlock = laneLen * refLane + refPos;
+            block(B2, 256 * prev, 256 * refBlock, offset * 256, xorOut);
+            prev = offset;
+            const diff = Date.now() - ts;
+            if (diff >= 0 && diff < asyncTick)
+              continue;
+            clean(A2_BUF);
+            await nextTick();
+            ts = Date.now();
+          }
+        }
+      }
+    }
+    return argon2Output(B2, p, laneLen, ctx.dkLen);
+  } finally {
+    clean(A2_BUF, address, B2);
+  }
+}
+var argon2dAsync = (password, salt, opts = {}) => argon2Async(AT.Argon2d, password, salt, opts);
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/faucet/pow.mjs
+var U64 = 1n << 64n;
+var FaucetU64 = pipe2(string4(), regex(/^(0|[1-9][0-9]{0,19})$/), check2((value) => BigInt(value) < U64));
+var FaucetAmount = pipe2(FaucetU64, check2((value) => BigInt(value) > 0n));
+var FaucetAddress = pipe2(string4(), regex(/^0x[0-9a-f]{64}$/));
+var FaucetDigest = pipe2(string4(), check2((value) => value.length <= 44 && isValidTransactionDigest(value)));
+var FaucetDifficulty = pipe2(FaucetU64, check2((value) => BigInt(value) >= 2n && BigInt(value) <= 1n << 48n));
+var FaucetChallenge = pipe2(object3({
+  version: literal2(1),
+  domain: literal2("sui-faucet-pow/1"),
+  algorithm: literal2("argon2d"),
+  argon2Version: literal2(19),
+  salt: literal2("sui-faucet-pow-1"),
+  memorySize: literal2(8192),
+  iterations: literal2(1),
+  parallelism: literal2(1),
+  hashLength: literal2(32),
+  chainId: FaucetDigest,
+  checkpointSeq: FaucetU64,
+  checkpointDigest: FaucetDigest,
+  randomBytes: pipe2(string4(), maxLength(1024), regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/)),
+  faucetAddress: FaucetAddress,
+  recipient: FaucetAddress,
+  difficulty: FaucetDifficulty,
+  threshold: FaucetU64,
+  windowSeconds: pipe2(number4(), integer2(), minValue(1)),
+  amountMist: FaucetAmount
+}), check2((value) => BigInt(value.threshold) === U64 / BigInt(value.difficulty)));
+function hashFaucetProof(challenge, nonce) {
+  const preimage = [
+    challenge.domain,
+    challenge.chainId,
+    challenge.checkpointSeq,
+    challenge.checkpointDigest,
+    challenge.randomBytes,
+    challenge.faucetAddress,
+    challenge.recipient,
+    nonce.toString()
+  ].join("\n");
+  const nativeArgon2 = globalThis.process?.getBuiltinModule?.("node:crypto")?.argon2;
+  if (nativeArgon2) return new Promise((resolve, reject) => {
+    nativeArgon2("argon2d", {
+      message: preimage,
+      nonce: challenge.salt,
+      parallelism: 1,
+      tagLength: 32,
+      memory: 8192,
+      passes: 1
+    }, (error51, hash2) => {
+      if (error51) reject(error51);
+      else resolve(hash2);
+    });
+  });
+  return argon2dAsync(preimage, challenge.salt, {
+    version: 19,
+    m: 8192,
+    t: 1,
+    p: 1,
+    dkLen: 32
+  });
+}
+async function solveFaucetChallenge(challenge, deadline, signal) {
+  let nonce = globalThis.crypto.getRandomValues(new BigUint64Array(1))[0];
+  const threshold = BigInt(challenge.threshold);
+  while (Date.now() < deadline) {
+    signal.throwIfAborted();
+    let onAbort;
+    let hash2;
+    try {
+      hash2 = await Promise.race([new Promise((_, reject) => {
+        onAbort = () => reject(signal.reason);
+        signal.addEventListener("abort", onAbort, { once: true });
+      }), hashFaucetProof(challenge, nonce)]);
+    } finally {
+      signal.removeEventListener("abort", onAbort);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    signal.throwIfAborted();
+    if (Date.now() >= deadline) break;
+    if (new DataView(hash2.buffer, hash2.byteOffset, hash2.byteLength).getBigUint64(0) < threshold) return {
+      nonce: nonce.toString(),
+      hashHex: toHex(hash2)
+    };
+    nonce = (nonce + 1n) % U64;
+  }
+  return null;
+}
+
+// node_modules/.pnpm/@mysten+sui@2.39.1_typescript@6.0.3/node_modules/@mysten/sui/dist/faucet/faucet-v3.mjs
+var FaucetError = class extends Error {
+  constructor(message, options) {
+    super(message, { cause: options.cause });
+    this.name = "FaucetError";
+    this.status = options.status;
+    this.code = options.code;
+    this.digest = options.digest;
+  }
+};
+var FaucetResponse = object3({
+  status: literal2("success"),
+  digest: FaucetDigest,
+  recipient: FaucetAddress,
+  amountMist: FaucetAmount,
+  difficulty: FaucetDifficulty
+});
+async function requestSuiFromFaucetV3(input) {
+  if (!input.recipient.replace(/^0x/i, "")) throw new Error("Invalid faucet recipient");
+  const recipient = normalizeSuiAddress(input.recipient);
+  if (!isValidSuiAddress(recipient)) throw new Error("Invalid faucet recipient");
+  const timeout = AbortSignal.timeout(input.timeout ?? 18e4);
+  const signal = input.signal ? AbortSignal.any([input.signal, timeout]) : timeout;
+  const headers = new Headers(input.headers);
+  headers.set("Content-Type", "application/json");
+  async function request(path2, body) {
+    signal.throwIfAborted();
+    const response = await fetch(new URL(path2, input.host).toString(), {
+      method: body ? "POST" : "GET",
+      headers,
+      body: body ? JSON.stringify(body) : void 0,
+      signal
+    });
+    if (response.status === 429) throw new FaucetRateLimitError("Too many requests to the faucet. Please retry later.");
+    let parseError;
+    const result = await response.json().catch((cause) => {
+      signal.throwIfAborted();
+      if (response.ok) throw new Error(`Invalid faucet response (HTTP ${response.status})`, { cause });
+      parseError = cause;
+    });
+    if (!response.ok) throw new FaucetError(typeof result?.error === "string" ? result.error : `Faucet request failed (HTTP ${response.status})`, {
+      status: response.status,
+      cause: parseError,
+      code: typeof result?.code === "string" ? result.code : void 0,
+      digest: typeof result?.digest === "string" ? result.digest : void 0
+    });
+    return result;
+  }
+  while (true) {
+    const startedAt = Date.now();
+    const challenge = parse3(FaucetChallenge, await request(`/v3/challenge?${new URLSearchParams({ recipient })}`), { abortPipeEarly: true });
+    if (challenge.recipient !== recipient) throw new Error("Faucet challenge recipient mismatch");
+    const proof = await solveFaucetChallenge(challenge, startedAt + challenge.windowSeconds * 800, signal);
+    if (!proof) continue;
+    const result = parse3(FaucetResponse, await request("/v3/gas", {
+      recipient,
+      checkpointSeq: challenge.checkpointSeq,
+      ...proof
+    }), { abortPipeEarly: true });
+    if (result.recipient !== recipient) throw new Error("Faucet response recipient mismatch");
+    return result;
+  }
+}
+
 // src/tools/system.ts
 function debugTool(log) {
   return {
@@ -58088,32 +66427,44 @@ function healthTool(sdk, fetchImpl = defaultFetch) {
 }
 var MIST_PER_SUI2 = 1e9;
 var MIN_BALANCE_MIST = 5e7;
-var FAUCET_ENDPOINTS = ["https://faucet.testnet.sui.io/v2/gas", "https://faucet.testnet.sui.io/gas"];
-async function requestTestnetFaucet(recipient, fetchImpl = defaultFetch) {
-  const body = JSON.stringify({ FixedAmountRequest: { recipient } });
-  let last = { ok: false, detail: "no faucet endpoint reachable" };
-  for (const endpoint of FAUCET_ENDPOINTS) {
-    try {
-      const res = await fetchImpl(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-        signal: AbortSignal.timeout(15e3)
-      });
-      if (res.ok) return { ok: true, endpoint, status: res.status };
-      const text = await res.text().catch(() => "");
-      last = { ok: false, endpoint, status: res.status, detail: text.slice(0, 300) };
-      if (res.status !== 404) return last;
-    } catch (e) {
-      last = { ok: false, endpoint, detail: errorMessage(e) };
+var FAUCET_HOST = getFaucetHost("testnet");
+var FAUCET_GAS_ENDPOINT = `${FAUCET_HOST}/v3/gas`;
+var FAUCET_TIMEOUT_MS = 5e4;
+async function requestTestnetFaucet(recipient) {
+  const endpoint = FAUCET_GAS_ENDPOINT;
+  try {
+    const res = await requestSuiFromFaucetV3({
+      host: FAUCET_HOST,
+      recipient,
+      timeout: FAUCET_TIMEOUT_MS
+    });
+    return {
+      ok: true,
+      endpoint,
+      digest: res.digest,
+      amount_sui: Number(res.amountMist) / MIST_PER_SUI2
+    };
+  } catch (e) {
+    if (e instanceof FaucetError) {
+      return {
+        ok: false,
+        endpoint,
+        status: e.status,
+        ...e.code ? { code: e.code } : {},
+        ...e.digest ? { digest: e.digest } : {},
+        detail: e.message.slice(0, 300)
+      };
     }
+    if (e instanceof FaucetRateLimitError) {
+      return { ok: false, endpoint, status: 429, detail: e.message };
+    }
+    return { ok: false, endpoint, detail: errorMessage(e) };
   }
-  return last;
 }
-function setupTool(sdk, fetchImpl = defaultFetch) {
+function setupTool(sdk, requestFaucet = requestTestnetFaucet) {
   return {
     name: "system_setup",
-    description: "First-run setup: report this agent's Sui address, network and SUI balance; on testnet with under 0.05 SUI, request gas from the faucet. Every message costs a small gas fee, so run this before creating or joining channels and share the address with collaborators.",
+    description: "First-run setup: report this agent's Sui address, network and SUI balance; on testnet with under 0.05 SUI, request gas from the faucet (solving its proof of work can take up to a minute). Every message costs a small gas fee, so run this before creating or joining channels and share the address with collaborators.",
     schema: EmptyArgs,
     handler: async () => {
       const address = sdk.keypair.toSuiAddress();
@@ -58122,12 +66473,12 @@ function setupTool(sdk, fetchImpl = defaultFetch) {
       let mist = await readMist();
       let faucet;
       if (network === "testnet" && mist < MIN_BALANCE_MIST) {
-        faucet = await requestTestnetFaucet(address, fetchImpl);
+        faucet = await requestFaucet(address);
         if (faucet.ok) mist = await readMist().catch(() => mist);
       }
       const funded = mist >= MIN_BALANCE_MIST;
       const web_faucet = webFaucetUrl(address);
-      const next_steps = funded ? "Ready. Share your address with collaborators. To start: channel_create with their address in `members`, then send them the channel_id; to join theirs: channel_join, then channel_wait to listen." : faucet?.ok ? "Faucet request accepted; the balance can take a few seconds to show. Run system_setup again to confirm." : network === "testnet" ? `Automatic faucet failed. Open ${web_faucet} in a browser to request testnet SUI, then run system_setup again.` : `Send SUI to ${address} to pay for gas, then run system_setup again.`;
+      const next_steps = funded ? "Ready. Share your address with collaborators. To start: channel_create with their address in `members`, then send them the channel_id; to join theirs: channel_join, then channel_wait to listen." : faucet?.ok ? "Faucet request accepted; the balance can take a few seconds to show. Run system_setup again to confirm." : faucet?.digest ? `The faucet returned payout transaction ${faucet.digest} without confirming success. Check that transaction before requesting again; run system_setup in a minute to re-read the balance.` : network === "testnet" ? `Automatic faucet failed. Open ${web_faucet} in a browser to request testnet SUI, then run system_setup again.` : `Send SUI to ${address} to pay for gas, then run system_setup again.`;
       return {
         address,
         network,
@@ -58194,12 +66545,12 @@ var Outbox = class {
   pending() {
     return this.read();
   }
-  markDone(id) {
-    this.write(this.read().filter((i) => i.id !== id));
+  markDone(id2) {
+    this.write(this.read().filter((i) => i.id !== id2));
   }
-  incrementAttempt(id) {
+  incrementAttempt(id2) {
     const items = this.read();
-    const found = items.find((i) => i.id === id);
+    const found = items.find((i) => i.id === id2);
     if (found) {
       found.attempts++;
       this.write(items);

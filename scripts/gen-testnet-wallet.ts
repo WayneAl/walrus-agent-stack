@@ -11,37 +11,24 @@
  */
 
 import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
+import { FaucetError, getFaucetHost, requestSuiFromFaucetV3 } from '@mysten/sui/faucet';
 
-const FAUCET_V2 = 'https://faucet.testnet.sui.io/v2/gas';
-const FAUCET_V1 = 'https://faucet.testnet.sui.io/gas';
-
+// Public faucet automation is the v3 proof-of-work API
+// (https://faucet.sui.io/how-to-use/#automation): fetch a challenge, solve it
+// locally, submit once. The legacy /v2/gas and /gas paths are not for public use.
 async function requestFaucet(recipient: string): Promise<void> {
-  const body = JSON.stringify({ FixedAmountRequest: { recipient } });
-  const endpoints = [FAUCET_V2, FAUCET_V1];
-  for (const url of endpoints) {
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-      });
-      if (res.ok) {
-        console.log(`Faucet OK via ${url} (status ${res.status})`);
-        return;
-      }
-      if (res.status === 404) {
-        console.log(`Faucet ${url} returned 404; trying next endpoint`);
-        continue;
-      }
-      const text = await res.text().catch(() => '<no body>');
-      console.log(`Faucet ${url} returned ${res.status}: ${text}`);
-      return;
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      console.log(`Faucet ${url} threw: ${msg}; trying next endpoint`);
+  try {
+    const res = await requestSuiFromFaucetV3({ host: getFaucetHost('testnet'), recipient });
+    console.log(`Faucet OK: ${Number(res.amountMist) / 1e9} SUI, tx ${res.digest}`);
+  } catch (err) {
+    if (err instanceof FaucetError) {
+      const digest = err.digest ? ` (tx ${err.digest}: check it before requesting again)` : '';
+      console.log(`Faucet ${err.status} ${err.code ?? ''}: ${err.message}${digest}`);
+    } else {
+      console.log(`Faucet request failed: ${err instanceof Error ? err.message : String(err)}`);
     }
+    console.log(`Fall back to the web faucet: https://faucet.sui.io/?address=${recipient}`);
   }
-  console.log('Faucet request failed on all known endpoints (testnet may be rate-limiting).');
 }
 
 async function main(): Promise<void> {
@@ -59,7 +46,7 @@ async function main(): Promise<void> {
   console.log();
 
   if (!skipFaucet) {
-    console.log('Requesting faucet funds...');
+    console.log('Requesting faucet funds (solving the faucet proof of work)...');
     await requestFaucet(address);
   } else {
     console.log('Skipping faucet (--no-faucet).');

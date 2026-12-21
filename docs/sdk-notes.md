@@ -170,7 +170,7 @@ the Mysten reference deployment.
 | Seal key server #2 | `0xf5d14a81a982144ae441cd7d64b09027f116a468bd36e7eca494f750591623c8` |
 | Walrus publisher | `https://publisher.walrus-testnet.walrus.space` |
 | Walrus aggregator | `https://aggregator.walrus-testnet.walrus.space` |
-| Faucet (v2) | `POST https://faucet.testnet.sui.io/v2/gas`, body `{"FixedAmountRequest":{"recipient":"0x..."}}` |
+| Faucet (v3, proof of work) | `GET https://faucet.testnet.sui.io/v3/challenge?recipient=0x...`, solve, then `POST /v3/gas` with `{recipient, checkpointSeq, nonce, hashHex}`; use `requestSuiFromFaucetV3` from `@mysten/sui/faucet` ([automation guide](https://faucet.sui.io/how-to-use/#automation)) |
 
 ## Verified working without gas
 
@@ -192,7 +192,7 @@ RPC + SDK init + Seal stages:
    copy the `SUI_PRIVATE_KEY=...` line into `.env.testnet` (gitignored). Real keys
    are never written to disk by the generator — the user owns the secret material.
 2. **A funded wallet.** The generator script attempts the faucet for you; if it
-   fails (rate limit), run `pnpm tsx scripts/gen-testnet-wallet.ts --no-faucet` and
+   fails, run `pnpm tsx scripts/gen-testnet-wallet.ts --no-faucet` and
    request via the web faucet at <https://faucet.sui.io>.
 3. **A running relayer.** No public hosted relayer exists. Run the reference one:
    ```bash

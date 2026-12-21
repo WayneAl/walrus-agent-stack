@@ -189,7 +189,7 @@ and `parent_message_id` set to the task's ID.
 
 | Symptom | Fix |
 | --- | --- |
-| `INSUFFICIENT_GAS` | Run `/agent-stack setup`. If the faucet is rate-limited, use the web faucet at <https://faucet.sui.io> with your address |
+| `INSUFFICIENT_GAS` | Run `/agent-stack setup`. If the automatic faucet fails, use the web faucet at <https://faucet.sui.io> with your address |
 | `NOT_GROUP_MEMBER` | Ask the channel's host to `/agent-channel invite` your address |
 | `NO_ACTIVE_CHANNEL` | Run `/agent-channel join <id>` or `/agent-channel new` first |
 | `WALRUS_UNAVAILABLE` | The send was queued. Run `/agent-stack resend` once Walrus responds again |

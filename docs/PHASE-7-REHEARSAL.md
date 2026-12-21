@@ -63,12 +63,15 @@ Flags:
 Exit code: `0` if every assertion passes, `1` otherwise. The summary,
 timeline, and `env/` directory are always written.
 
-### Recommended flow when the CLI faucet rate-limits
+### Recommended flow when the CLI faucet fails
 
-The public testnet faucet (`https://faucet.testnet.sui.io/v2/gas`) rate-limits
-by source IP. A first run from a fresh IP almost always succeeds; back-to-back
-runs from the same IP routinely hit 429. The web faucet
-(<https://faucet.sui.io>) has a separate, more generous quota.
+The script funds each persona through the public testnet faucet's v3
+proof-of-work API (<https://faucet.sui.io/how-to-use/#automation>): it fetches
+a challenge, solves it locally and submits the proof once, one persona at a
+time. It backs off and retries only on `overloaded`, `funds_unavailable` and
+`not_ready` (and HTTP 429), and never re-requests after a result that carries a
+payout digest. If funding still fails, use the web faucet
+(<https://faucet.sui.io>).
 
 When the script aborts with `insufficient SUI balance`, it prints a hint with
 the three addresses and the exact resume command. Workflow:
@@ -128,8 +131,10 @@ node scripts/phase7-rehearsal.mjs --reuse-personas tmp/phase7/<runId>/env
 
 ## Troubleshooting
 
-- **Faucet returns 429**: the testnet faucet is rate-limited. Wait a few
-  minutes or run with `--skip-faucet` against pre-funded addresses.
+- **Faucet fails** (`overloaded`, `funds_unavailable`, `not_ready`): the faucet
+  asks clients to back off. Wait a few minutes or run with `--skip-faucet`
+  against pre-funded addresses. If the error names a payout transaction, check
+  it on chain before funding that address again.
 - **`RELAYER_UNREACHABLE` on `channel.send`**: relayer is down. Each MCP
   server queues to its outbox (`<out>/<runId>/logs/<persona>/../outbox/`) —
   start the relayer and the next run will succeed.

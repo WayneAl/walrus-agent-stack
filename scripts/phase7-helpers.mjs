@@ -5,11 +5,17 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
 import { decodeSuiPrivateKey } from '@mysten/sui/cryptography';
+import {
+  FaucetError,
+  FaucetRateLimitError,
+  getFaucetHost,
+  requestSuiFromFaucetV3,
+} from '@mysten/sui/faucet';
 import { appendFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const FAUCET_V2 = 'https://faucet.testnet.sui.io/v2/gas';
-const FAUCET_V1 = 'https://faucet.testnet.sui.io/gas';
+const FAUCET_HOST = getFaucetHost('testnet');
+const FAUCET_ENDPOINT = `${FAUCET_HOST}/v3/gas`;
 
 export function mintPersona(label) {
   const kp = new Ed25519Keypair();
@@ -44,49 +50,40 @@ export function loadPersonasFromEnvDir(envDir, labels) {
   });
 }
 
-// Best-effort: parse the testnet faucet's "Wait for Ns" hint from a 429 body
-// so we sleep the right amount instead of guessing. Falls back to 10s.
-function parseRetryAfterSeconds(text) {
-  const m = /Wait for (\d+)s/i.exec(text ?? '');
-  return m ? Math.min(Number(m[1]), 30) : 10;
-}
+// Faucet codes where the server released the reservation and asks clients to
+// back off (https://faucet.sui.io/how-to-use/#automation). Anything else,
+// and any error carrying a payout digest, is not retried automatically.
+const BACKOFF_CODES = new Set(['overloaded', 'funds_unavailable', 'not_ready']);
 
-export async function fundPersona(address, log = console.log, { maxRetries = 10 } = {}) {
-  const body = JSON.stringify({ FixedAmountRequest: { recipient: address } });
+// Fund one address over the faucet's public v3 proof-of-work API. Proof of
+// work replaced the old per-IP rate limit; each attempt fetches and solves a
+// fresh challenge, and the payout itself is submitted once per attempt.
+export async function fundPersona(address, log = console.log, { maxRetries = 5 } = {}) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    for (const url of [FAUCET_V2, FAUCET_V1]) {
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body,
-        });
-        if (res.ok) {
-          log(`  faucet ok via ${url} -> ${address}`);
-          return { ok: true, endpoint: url };
-        }
-        if (res.status === 404) continue;
-        const text = await res.text().catch(() => '<no body>');
-        if (res.status === 429 && attempt < maxRetries) {
-          // The faucet's "Wait for Ns" hint is often misleading right after a
-          // burst (it reports "0s" while the bucket is still empty). Use a
-          // linear ramp keyed on attempt count, taking the larger of the
-          // hint or the ramp.
-          const hint = parseRetryAfterSeconds(text);
-          const ramp = 5 + attempt * 5; // 10s, 15s, 20s, 25s, ...
-          const wait = Math.max(hint, ramp);
-          log(`  faucet 429 for ${address.slice(0, 10)}…; sleeping ${wait}s (attempt ${attempt}/${maxRetries}, hint=${hint}s)`);
-          await sleep(wait * 1000);
-          break; // retry from V2 again
-        }
-        log(`  faucet ${url} ${res.status}: ${text}`);
-        return { ok: false, endpoint: url, status: res.status, body: text };
-      } catch (err) {
-        log(`  faucet ${url} threw: ${err?.message ?? String(err)}`);
+    try {
+      const res = await requestSuiFromFaucetV3({ host: FAUCET_HOST, recipient: address });
+      log(`  faucet ok -> ${address} (tx ${res.digest})`);
+      return { ok: true, endpoint: FAUCET_ENDPOINT, digest: res.digest };
+    } catch (err) {
+      const retryable =
+        err instanceof FaucetRateLimitError ||
+        (err instanceof FaucetError && !err.digest && BACKOFF_CODES.has(err.code));
+      const status = err instanceof FaucetRateLimitError ? 429 : err?.status;
+      const body =
+        err instanceof FaucetError
+          ? `${err.code ?? 'error'}: ${err.message}${err.digest ? ` (tx ${err.digest}: check before retrying)` : ''}`
+          : (err?.message ?? String(err));
+      if (retryable && attempt < maxRetries) {
+        const wait = 5 + attempt * 5; // 10s, 15s, 20s, ...
+        log(`  faucet ${status} for ${address.slice(0, 10)}…: ${body}; backing off ${wait}s (attempt ${attempt}/${maxRetries})`);
+        await sleep(wait * 1000);
+        continue;
       }
+      log(`  faucet ${status ?? 'error'}: ${body}`);
+      return { ok: false, endpoint: FAUCET_ENDPOINT, status, body };
     }
   }
-  return { ok: false, endpoint: null };
+  return { ok: false, endpoint: FAUCET_ENDPOINT };
 }
 
 export function personaEnv(persona, baseEnv, logDir) {

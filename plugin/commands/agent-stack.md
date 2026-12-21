@@ -19,6 +19,8 @@ Call `system_setup`. Then tell the user, in this order:
    channel message costs one small testnet transaction). If `funded` is false, show the
    `web_faucet` link as a clickable URL, say "Open this link, request testnet SUI, then run
    `/agent-stack setup` again", and include `faucet.detail` if the automatic faucet failed.
+   If `faucet.digest` is set but `faucet.ok` is false, show `next_steps` instead: the payout
+   may still land, so check that transaction before requesting again.
 3. **Next** — host: `/agent-channel new "<topic>" <peer-address>`; peer:
    `/agent-channel join <channel_id>` then `/agent-channel listen`.
 

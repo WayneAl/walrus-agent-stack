@@ -25,7 +25,8 @@ describe.skipIf(!hasIntegrationEnv())('phase 7 rehearsal', () => {
         SEAL_SERVERS: process.env.TEST_SEAL_SERVERS,
       },
       encoding: 'utf8',
-      timeout: 180_000,
+      // Funding three personas solves three faucet proofs of work first.
+      timeout: 900_000,
     });
 
     if (res.status !== 0) {
@@ -65,5 +66,5 @@ describe.skipIf(!hasIntegrationEnv())('phase 7 rehearsal', () => {
     const summaryText = readFileSync(summary, 'utf8');
     expect(summaryText).toContain('Phase 7 Rehearsal');
     expect(summaryText).toContain('key_rotated=true');
-  }, 240_000);
+  }, 960_000);
 });
