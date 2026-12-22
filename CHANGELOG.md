@@ -6,7 +6,23 @@ with version numbers following [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `SUI_NETWORK=mainnet` can be configured without code changes: the Seal mainnet
+  committee is the default key server (with `SEAL_API_KEY`, an Enoki key, sent only to
+  committee aggregators), `CHANNEL_LOG_PACKAGE_ID` / `CHANNEL_LOG_REGISTRY_ID` enable the
+  serverless transport once `channel_log` is published there, and the server lists every
+  missing mainnet setting at start. Testnet stays the default.
+- `SEAL_VERIFY_KEY_SERVERS` (default `true`) and the Mhax.io testnet key server.
+
 ### Changed
+
+- `@mysten/seal` ^1.5.4 (was 1.1.3). Key-server verification is now passed explicitly,
+  since `@mysten/seal` 1.3 changed its default to off.
+- Node.js 22 or newer is required (`@mysten/sui` already required it); CI and the plugin
+  bundle target Node 22.
+- Mainnet has no default Walrus publisher (Walrus runs no public unauthenticated one);
+  set `WALRUS_PUBLISHER_URL`.
 
 - The testnet faucet now uses the public v3 proof-of-work API that
   <https://faucet.sui.io/how-to-use/#automation> documents for agents, scripts and CI

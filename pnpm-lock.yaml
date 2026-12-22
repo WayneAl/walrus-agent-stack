@@ -12,8 +12,8 @@ importers:
         specifier: ^1.29.0
         version: 1.29.0(zod@4.4.3)
       '@mysten/seal':
-        specifier: ^1.1.3
-        version: 1.1.3(@mysten/sui@2.39.1(typescript@6.0.3))
+        specifier: ^1.5.4
+        version: 1.5.4(@mysten/sui@2.39.1(typescript@6.0.3))
       '@mysten/sui':
         specifier: ^2.39.1
         version: 2.39.1(typescript@6.0.3)
@@ -22,7 +22,7 @@ importers:
         version: 0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3))
       '@mysten/sui-stack-messaging':
         specifier: ^0.0.2
-        version: 0.0.2(@mysten/bcs@2.1.4)(@mysten/seal@1.1.3(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui-groups@0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui@2.39.1(typescript@6.0.3))
+        version: 0.0.2(@mysten/bcs@2.1.4)(@mysten/seal@1.5.4(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui-groups@0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui@2.39.1(typescript@6.0.3))
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -336,16 +336,13 @@ packages:
       '@cfworker/json-schema':
         optional: true
 
-  '@mysten/bcs@2.0.5':
-    resolution: {integrity: sha512-Dop9Xq36DPLlsmIDQZvUg4uJeBBxIGirgp2OXGaEff+mtLKFBoW2HnE3aSTSSpiMQH9XRhjwtiM16zFJhFqz0Q==}
-
   '@mysten/bcs@2.1.4':
     resolution: {integrity: sha512-ksfm0HGy82iDcuLaf4kAduaeTNqALH8D8WCdxxwU/L2Gpk4SnqoC7D8R4qMoMpCSkh56CFVG3Tme343Iz2P8PA==}
 
-  '@mysten/seal@1.1.3':
-    resolution: {integrity: sha512-HS54mkWEkd6ENl4U94jorwYzahTSSxWiFiDKbYFw+SFEIc4HoqSg2dULKI1WUi6nw8eWYcw/XobeNOlm3Ss5CQ==}
+  '@mysten/seal@1.5.4':
+    resolution: {integrity: sha512-WYE51o3ZbnThkii9QuI+eEBbkbCAJL/fVjViQlUAWrOYYlqkEa7BAtHpyGZ0whIq3RZtuKzF51MwhjmKzWu4bw==}
     peerDependencies:
-      '@mysten/sui': ^2.16.2
+      '@mysten/sui': ^2.39.1
 
   '@mysten/sui-groups@0.0.1':
     resolution: {integrity: sha512-6yck5UQjAtApWUXvgPc0WaMNatTTUxINBU92XrgawYTWZry/PAxGLvU1XjFFW+DAKbQWpkOMqu8yiuwcBybXfA==}
@@ -365,9 +362,6 @@ packages:
     resolution: {integrity: sha512-cFhIn7WJcT6thzKlBO2OtqyLX5uigY/1IK0PRTa6o50Bcy0qLhacu+fjhqY7uHeXlXGrjc/kIsXs5o4KtPcieg==}
     engines: {node: '>=22'}
 
-  '@mysten/utils@0.3.3':
-    resolution: {integrity: sha512-gVHn5toh24eXXLEyBknwwM2F/tbDgqPX0yj77KtHjuoYUallcQ9vSwGfGsAy39IcTB259Yprt/ZOEwdup+zrpA==}
-
   '@mysten/utils@0.4.2':
     resolution: {integrity: sha512-K/5eBuYKxUFCrYcic1lvYvWE9OVSH581cjVjwsSJGUqPit91nZq2acUwes+B4lo98VE/CILIUeBcyEIvuNxMhA==}
 
@@ -381,10 +375,6 @@ packages:
     resolution: {integrity: sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==}
     engines: {node: '>= 20.19.0'}
 
-  '@noble/curves@2.2.0':
-    resolution: {integrity: sha512-T/BoHgFXirb0ENSPBquzX0rcjXeM6Lo892a2jlYJkqk83LqZx0l1Of7DzlKJ6jkpvMrkHSnAcgb5JegL8SeIkQ==}
-    engines: {node: '>= 20.19.0'}
-
   '@noble/curves@2.4.0':
     resolution: {integrity: sha512-P4/62zrgfH33CneE3Dn4WhJVA22YUU0eR51wKIan4NVRvwsA0YnPTwWGpNbpuacSujmSFLvyzpyuR30+fbq2Ew==}
     engines: {node: '>= 20.19.0'}
@@ -395,10 +385,6 @@ packages:
 
   '@noble/curves@2.5.1':
     resolution: {integrity: sha512-1FShlPp+nntgIrpGmAShGLiF/hOJGFV7oP99Wckc1VQEXnt9NURZQqXwdAe9f/1lC3tbYs30ca3tiGI/Kg0wdQ==}
-    engines: {node: '>= 20.19.0'}
-
-  '@noble/hashes@2.2.0':
-    resolution: {integrity: sha512-IYqDGiTXab6FniAgnSdZwgWbomxpy9FtYvLKs7wCUs2a8RkITG+DFGO1DM9cr+E3/RgADRpFjrKVaJ1z6sjtEg==}
     engines: {node: '>= 20.19.0'}
 
   '@noble/hashes@2.4.0':
@@ -520,9 +506,6 @@ packages:
 
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
-
-  '@scure/base@2.2.0':
-    resolution: {integrity: sha512-b8XEupJibegiXV+tDUseI8oLQc8ei3d/4Jkb2RpbHh3MfE054ov3uIz2dhFkB3FI8iwYkEh0gGCApkrYggkPNg==}
 
   '@scure/base@2.5.1':
     resolution: {integrity: sha512-pi38Cjk4fPUzffos11L3gf7w5WQMcY1PUG96T7FNb7OOdUxpvJaKg/SCSU/O8xaDqoJdcfDj1w3bz75wYW6fqQ==}
@@ -1700,32 +1683,27 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mysten/bcs@2.0.5':
-    dependencies:
-      '@mysten/utils': 0.3.3
-      '@scure/base': 2.2.0
-
   '@mysten/bcs@2.1.4':
     dependencies:
       '@mysten/utils': 0.4.2
       '@scure/base': 2.5.1
 
-  '@mysten/seal@1.1.3(@mysten/sui@2.39.1(typescript@6.0.3))':
+  '@mysten/seal@1.5.4(@mysten/sui@2.39.1(typescript@6.0.3))':
     dependencies:
-      '@mysten/bcs': 2.0.5
+      '@mysten/bcs': 2.1.4
       '@mysten/sui': 2.39.1(typescript@6.0.3)
-      '@noble/curves': 2.2.0
-      '@noble/hashes': 2.2.0
+      '@noble/curves': 2.5.1
+      '@noble/hashes': 2.5.1
 
   '@mysten/sui-groups@0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3))':
     dependencies:
       '@mysten/bcs': 2.1.4
       '@mysten/sui': 2.39.1(typescript@6.0.3)
 
-  '@mysten/sui-stack-messaging@0.0.2(@mysten/bcs@2.1.4)(@mysten/seal@1.1.3(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui-groups@0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui@2.39.1(typescript@6.0.3))':
+  '@mysten/sui-stack-messaging@0.0.2(@mysten/bcs@2.1.4)(@mysten/seal@1.5.4(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui-groups@0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3)))(@mysten/sui@2.39.1(typescript@6.0.3))':
     dependencies:
       '@mysten/bcs': 2.1.4
-      '@mysten/seal': 1.1.3(@mysten/sui@2.39.1(typescript@6.0.3))
+      '@mysten/seal': 1.5.4(@mysten/sui@2.39.1(typescript@6.0.3))
       '@mysten/sui': 2.39.1(typescript@6.0.3)
       '@mysten/sui-groups': 0.0.1(@mysten/bcs@2.1.4)(@mysten/sui@2.39.1(typescript@6.0.3))
 
@@ -1752,10 +1730,6 @@ snapshots:
       - '@gql.tada/vue-support'
       - typescript
 
-  '@mysten/utils@0.3.3':
-    dependencies:
-      '@scure/base': 2.2.0
-
   '@mysten/utils@0.4.2': {}
 
   '@napi-rs/wasm-runtime@1.1.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
@@ -1766,10 +1740,6 @@ snapshots:
     optional: true
 
   '@noble/ciphers@2.4.0': {}
-
-  '@noble/curves@2.2.0':
-    dependencies:
-      '@noble/hashes': 2.2.0
 
   '@noble/curves@2.4.0':
     dependencies:
@@ -1782,8 +1752,6 @@ snapshots:
   '@noble/curves@2.5.1':
     dependencies:
       '@noble/hashes': 2.5.1
-
-  '@noble/hashes@2.2.0': {}
 
   '@noble/hashes@2.4.0': {}
 
@@ -1860,8 +1828,6 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.0.1': {}
-
-  '@scure/base@2.2.0': {}
 
   '@scure/base@2.5.1': {}
 

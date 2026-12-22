@@ -7,7 +7,11 @@ import {
   bootstrapConfig,
   loadConfig,
   parseEnvFile,
+  sealServerConfigs,
+  CHANNEL_LOG_TESTNET,
   KNOWN_SEAL_SERVERS_TESTNET,
+  SEAL_MAINNET_COMMITTEE_AGGREGATOR,
+  SEAL_TESTNET_COMMITTEE_AGGREGATOR,
 } from '../../src/config.js';
 
 // Every case points WAS_HOME at a fresh tmp dir — never the real ~/.
@@ -81,19 +85,144 @@ describe('loadConfig', () => {
     expect(loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key }).network).toBe('testnet');
   });
 
-  it('accepts mainnet with a relayer', () => {
+  it('uses the published channel_log, testnet Walrus and key-server verification by default', () => {
+    const cfg = loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key });
+    expect(cfg.channelLog).toEqual(CHANNEL_LOG_TESTNET);
+    expect(cfg.walrusPublisherUrl).toBe('https://publisher.walrus-testnet.walrus.space');
+    expect(cfg.sealVerifyKeyServers).toBe(true);
+    expect(cfg.sealApiKey).toBeUndefined();
+  });
+
+  it('SEAL_VERIFY_KEY_SERVERS=false turns key-server verification off', () => {
+    const cfg = loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key, SEAL_VERIFY_KEY_SERVERS: 'false' });
+    expect(cfg.sealVerifyKeyServers).toBe(false);
+  });
+
+  it('rejects an unknown SUI_NETWORK', () => {
+    expect(() => loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key, SUI_NETWORK: 'devnet' })).toThrowError(
+      /SUI_NETWORK/,
+    );
+  });
+
+  const MAINNET_BASE = {
+    SUI_NETWORK: 'mainnet',
+    WALRUS_PUBLISHER_URL: 'https://publisher.example.com',
+    SEAL_API_KEY: 'enoki-test-key',
+  };
+
+  it('accepts mainnet with a relayer, defaulting to mainnet endpoints and the Seal committee', () => {
+    const cfg = loadConfig({
+      WAS_HOME: home,
+      SUI_PRIVATE_KEY: key,
+      ...MAINNET_BASE,
+      RELAYER_URL: 'https://relayer.example.com',
+    });
+    expect(cfg.network).toBe('mainnet');
+    expect(cfg.rpcUrls).toEqual(['https://fullnode.mainnet.sui.io:443']);
+    expect(cfg.walrusAggregatorUrl).toBe('https://aggregator.walrus-mainnet.walrus.space');
+    expect(cfg.walrusPublisherUrl).toBe('https://publisher.example.com');
+    expect(cfg.sealServers).toEqual([SEAL_MAINNET_COMMITTEE_AGGREGATOR]);
+    expect(cfg.channelLog).toBeUndefined();
+  });
+
+  it('accepts serverless mainnet once channel_log IDs are configured', () => {
+    const cfg = loadConfig({
+      WAS_HOME: home,
+      SUI_PRIVATE_KEY: key,
+      ...MAINNET_BASE,
+      CHANNEL_LOG_PACKAGE_ID: '0xpkg',
+      CHANNEL_LOG_REGISTRY_ID: '0xreg',
+    });
+    expect(cfg.relayerUrl).toBeUndefined();
+    expect(cfg.channelLog).toEqual({ packageId: '0xpkg', registryId: '0xreg' });
+  });
+
+  it('rejects mainnet with no relayer and no channel_log package', () => {
+    expect(() => loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key, ...MAINNET_BASE })).toThrowError(
+      /RELAYER_URL.*CHANNEL_LOG_PACKAGE_ID/,
+    );
+  });
+
+  it('rejects mainnet without a Walrus publisher or a committee API key, naming both', () => {
+    let message = '';
+    try {
+      loadConfig({
+        WAS_HOME: home,
+        SUI_PRIVATE_KEY: key,
+        SUI_NETWORK: 'mainnet',
+        RELAYER_URL: 'https://relayer.example.com',
+      });
+    } catch (e) {
+      message = (e as Error).message;
+    }
+    expect(message).toMatch(/WALRUS_PUBLISHER_URL/);
+    expect(message).toMatch(/SEAL_API_KEY/);
+  });
+
+  it('needs no SEAL_API_KEY on mainnet when SEAL_SERVERS names your own key servers', () => {
     const cfg = loadConfig({
       WAS_HOME: home,
       SUI_PRIVATE_KEY: key,
       SUI_NETWORK: 'mainnet',
       RELAYER_URL: 'https://relayer.example.com',
+      WALRUS_PUBLISHER_URL: 'https://publisher.example.com',
+      SEAL_SERVERS: '0xmine1,0xmine2',
     });
-    expect(cfg.network).toBe('mainnet');
+    expect(cfg.sealServers).toEqual(['0xmine1', '0xmine2']);
   });
 
-  it('rejects mainnet without a relayer (no serverless package on mainnet)', () => {
+  it('rejects testnet Seal servers left in config.env after switching to mainnet', () => {
+    bootstrapConfig({ WAS_HOME: home });
     expect(() =>
-      loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key, SUI_NETWORK: 'mainnet' }),
-    ).toThrowError(/RELAYER_URL/);
+      loadConfig({ WAS_HOME: home, ...MAINNET_BASE, RELAYER_URL: 'https://relayer.example.com' }),
+    ).toThrowError(/SEAL_SERVERS lists testnet key servers/);
+  });
+
+  it('a first start with SUI_NETWORK=mainnet writes no testnet Seal servers', () => {
+    const { config, configFile } = bootstrapConfig({
+      WAS_HOME: home,
+      ...MAINNET_BASE,
+      RELAYER_URL: 'https://relayer.example.com',
+    });
+    const file = parseEnvFile(readFileSync(configFile, 'utf-8'));
+    expect(file.SUI_NETWORK).toBe('mainnet');
+    expect(file.SEAL_SERVERS).toBeUndefined();
+    expect(config.sealServers).toEqual([SEAL_MAINNET_COMMITTEE_AGGREGATOR]);
+  });
+
+  it('requires both CHANNEL_LOG IDs together', () => {
+    expect(() =>
+      loadConfig({ WAS_HOME: home, SUI_PRIVATE_KEY: key, CHANNEL_LOG_PACKAGE_ID: '0xpkg' }),
+    ).toThrowError(/CHANNEL_LOG_REGISTRY_ID/);
+  });
+});
+
+describe('sealServerConfigs', () => {
+  it('adds the aggregator URL and API key to committee servers only', () => {
+    expect(
+      sealServerConfigs({
+        sealServers: ['0xind', SEAL_MAINNET_COMMITTEE_AGGREGATOR],
+        sealApiKey: 'k',
+      }),
+    ).toEqual([
+      { objectId: '0xind', weight: 1 },
+      {
+        objectId: SEAL_MAINNET_COMMITTEE_AGGREGATOR,
+        weight: 1,
+        aggregatorUrl: 'https://seal-aggregator-mainnet.mystenlabs.com',
+        apiKeyName: 'X-API-Key',
+        apiKey: 'k',
+      },
+    ]);
+  });
+
+  it('leaves the API key off when none is configured', () => {
+    expect(sealServerConfigs({ sealServers: [SEAL_TESTNET_COMMITTEE_AGGREGATOR] })).toEqual([
+      {
+        objectId: SEAL_TESTNET_COMMITTEE_AGGREGATOR,
+        weight: 1,
+        aggregatorUrl: 'https://seal-aggregator-testnet.mystenlabs.com',
+      },
+    ]);
   });
 });

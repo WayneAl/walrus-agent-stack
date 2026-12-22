@@ -10,6 +10,12 @@ export const ConfigSchema = z.object({
   // Absent → serverless transport (Sui `channel_log` + Walrus); set → HTTP relayer.
   relayerUrl: z.string().url().optional(),
   sealServers: z.array(z.string()),
+  // Sent as `X-API-Key` to Seal committee aggregators only (mainnet needs an
+  // Enoki key). Never sent to independent key servers.
+  sealApiKey: z.string().min(1).optional(),
+  // Check each independent key server's /service endpoint before using it.
+  // @mysten/seal >=1.3 defaults this to false; we keep the stricter default.
+  sealVerifyKeyServers: z.boolean(),
   rpcUrls: z.array(z.string().url()).min(1),
   // $WAS_HOME: holds config.env, session.json, log/ and outbox/.
   home: z.string(),
@@ -17,6 +23,8 @@ export const ConfigSchema = z.object({
   walrusPublisherUrl: z.string().url(),
   walrusAggregatorUrl: z.string().url(),
   walrusStorageEpochs: z.number().int().positive(),
+  // Serverless message index; absent → RELAYER_URL must be set.
+  channelLog: z.object({ packageId: z.string().min(1), registryId: z.string().min(1) }).optional(),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;
@@ -28,7 +36,8 @@ const DEFAULT_RPC_MAINNET = 'https://fullnode.mainnet.sui.io:443';
 
 const DEFAULT_WALRUS_PUBLISHER_TESTNET = 'https://publisher.walrus-testnet.walrus.space';
 const DEFAULT_WALRUS_AGGREGATOR_TESTNET = 'https://aggregator.walrus-testnet.walrus.space';
-const DEFAULT_WALRUS_PUBLISHER_MAINNET = 'https://publisher.walrus-mainnet.walrus.space';
+// Mainnet has no public unauthenticated publisher (docs.wal.app network
+// reference), so WALRUS_PUBLISHER_URL must be set there.
 const DEFAULT_WALRUS_AGGREGATOR_MAINNET = 'https://aggregator.walrus-mainnet.walrus.space';
 
 // Seal Move package IDs (verified from https://seal-docs.wal.app/UsingSeal).
@@ -39,7 +48,8 @@ export const SEAL_PACKAGE_ID_MAINNET =
 
 // `channel_log` Move package (move/channel_log): the serverless message index
 // the SuiWalrusTransport posts to. Published on testnet 2026-09-23, digest
-// 8ohK5NxBBsuqWgBZbLJ9cLiky8gaPRkUMXEdsGtbn3o9. Not yet on mainnet.
+// 8ohK5NxBBsuqWgBZbLJ9cLiky8gaPRkUMXEdsGtbn3o9. Not yet on mainnet: after
+// publishing it there, set CHANNEL_LOG_PACKAGE_ID + CHANNEL_LOG_REGISTRY_ID.
 export const CHANNEL_LOG_TESTNET = {
   packageId: '0x04d4a5ff8e98fc8eb51f946b46cb07c2152d0f142e62be312e19425094e913f1',
   registryId: '0xab7abf4bdc9f1374dc2ae65b295e0e01d54912525e96e76db807ff1016066a64',
@@ -74,6 +84,8 @@ export const KNOWN_SEAL_SERVERS_TESTNET = {
     '0x4cded1abeb52a22b6becb42a91d3686a4c901cf52eee16234214d0b5b2da4c46',
   'natsai':
     '0x3c93ec1474454e1b47cf485a4e5361a5878d722b9492daf10ef626a76adc3dad',
+  'mhax-io':
+    '0x6a0726a1ea3d62ba2f2ae51104f2c3633c003fb75621d06fde47f04dc930ba06',
 } as const;
 
 // Decentralized committee aggregator (testnet): a single object ID that fronts
@@ -83,15 +95,23 @@ export const KNOWN_SEAL_SERVERS_TESTNET = {
 export const SEAL_TESTNET_COMMITTEE_AGGREGATOR =
   '0xb012378c9f3799fb5b1a7083da74a4069e3c3f1c93de0b27212a5799ce1e1e98';
 
-// Mainnet:
-//   • Independent key servers — exist, but EVERY provider issues permissioned
-//     (per-customer) object IDs; there is NO public open-mode mainnet server.
-//     Providers: Enoki (Mysten Labs), Ruby Nodes, NodeInfra, Overclock, Studio
-//     Mirai, H2O Nodes, Triton One, Natsai. Sign up + receive an object ID.
-//   • Decentralized mainnet committee — "Available soon" per Seal docs as of
-//     2026-05-17; not yet deployed.
-// So we cannot hardcode a mainnet default. See docs/MAINNET.md.
-export const KNOWN_SEAL_SERVERS_MAINNET: readonly string[] = [];
+// Decentralized committee (mainnet): 5-of-8 (Mysten Labs / Natsai / NodeInfra /
+// Ruby Nodes / Overclock / H2O Nodes / Triton One / one more). Needs an Enoki
+// API key in the `X-API-Key` header (SEAL_API_KEY). Source:
+// https://docs.sui.io/sui-stack/seal/pricing (read 2026-12-22).
+export const SEAL_MAINNET_COMMITTEE_AGGREGATOR =
+  '0x686098f1439237fff9f36b99c7329683c22979d2005c2465cb891acb012a7595';
+
+// Committee object ID → the aggregator that every fetch-key call goes through.
+export const SEAL_COMMITTEE_AGGREGATOR_URLS: Readonly<Record<string, string>> = {
+  [SEAL_TESTNET_COMMITTEE_AGGREGATOR]: 'https://seal-aggregator-testnet.mystenlabs.com',
+  [SEAL_MAINNET_COMMITTEE_AGGREGATOR]: 'https://seal-aggregator-mainnet.mystenlabs.com',
+};
+
+// Mainnet independent key servers are all permissioned (per-customer object
+// IDs from Enoki, Ruby Nodes, NodeInfra, Overclock, Studio Mirai, H2O Nodes,
+// Triton One, Natsai), so the mainnet default is the committee. See docs/MAINNET.md.
+export const KNOWN_SEAL_SERVERS_MAINNET: readonly string[] = [SEAL_MAINNET_COMMITTEE_AGGREGATOR];
 
 export function wasHome(env: ConfigEnv = process.env): string {
   return env.WAS_HOME ?? join(homedir(), '.walrus-agent-stack');
@@ -134,13 +154,19 @@ export function bootstrapConfig(env: ConfigEnv = process.env): BootstrapResult {
 
   let created = false;
   if (!merged.SUI_PRIVATE_KEY) {
-    const generated = {
+    // A first start with SUI_NETWORK=mainnet in env gets no testnet Seal servers.
+    const firstNetwork = parseNetwork(merged.SUI_NETWORK);
+    const generated: Record<string, string> = {
       SUI_PRIVATE_KEY: Ed25519Keypair.generate().getSecretKey(),
-      SUI_NETWORK: 'testnet',
-      SEAL_SERVERS: [
-        KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-1'],
-        KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-2'],
-      ].join(','),
+      SUI_NETWORK: firstNetwork,
+      ...(firstNetwork === 'testnet'
+        ? {
+            SEAL_SERVERS: [
+              KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-1'],
+              KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-2'],
+            ].join(','),
+          }
+        : {}),
     };
     mkdirSync(home, { recursive: true, mode: 0o700 });
     const lines = [
@@ -156,33 +182,106 @@ export function bootstrapConfig(env: ConfigEnv = process.env): BootstrapResult {
     for (const [k, v] of Object.entries(generated)) if (!env[k]) merged[k] = v;
   }
 
-  const network = (merged.SUI_NETWORK ?? 'testnet') as 'mainnet' | 'testnet';
-  if (network === 'mainnet' && !merged.RELAYER_URL) {
-    throw new Error(
-      'SUI_NETWORK=mainnet needs RELAYER_URL: the serverless channel_log package is published on testnet only',
-    );
+  const network = parseNetwork(merged.SUI_NETWORK);
+  const relayerUrl = merged.RELAYER_URL || undefined;
+  const sealServers = merged.SEAL_SERVERS
+    ? merged.SEAL_SERVERS.split(',').map((id) => id.trim()).filter(Boolean)
+    : network === 'testnet'
+      ? [KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-1'], KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-2']]
+      : [...KNOWN_SEAL_SERVERS_MAINNET];
+  const sealApiKey = merged.SEAL_API_KEY || undefined;
+  const channelLog = resolveChannelLog(merged, network);
+
+  if (network === 'mainnet') {
+    const problems: string[] = [];
+    if (!relayerUrl && !channelLog) {
+      problems.push(
+        'set RELAYER_URL, or publish move/channel_log on mainnet and set CHANNEL_LOG_PACKAGE_ID + CHANNEL_LOG_REGISTRY_ID',
+      );
+    }
+    const testnetSeal = new Set<string>([
+      ...Object.values(KNOWN_SEAL_SERVERS_TESTNET),
+      SEAL_TESTNET_COMMITTEE_AGGREGATOR,
+    ]);
+    if (sealServers.some((id) => testnetSeal.has(id))) {
+      problems.push(
+        'SEAL_SERVERS lists testnet key servers (config.env was generated for testnet); remove that line to use the mainnet committee, or list mainnet servers',
+      );
+    }
+    if (!merged.WALRUS_PUBLISHER_URL) {
+      problems.push('set WALRUS_PUBLISHER_URL (Walrus runs no public unauthenticated publisher on mainnet)');
+    }
+    if (!sealApiKey && sealServers.includes(SEAL_MAINNET_COMMITTEE_AGGREGATOR)) {
+      problems.push('set SEAL_API_KEY (Enoki API key for the mainnet Seal committee), or SEAL_SERVERS with your own key servers');
+    }
+    if (problems.length > 0) {
+      throw new Error(`SUI_NETWORK=mainnet: ${problems.join('; ')}. See docs/MAINNET.md.`);
+    }
   }
+
   const config = ConfigSchema.parse({
     privateKey: merged.SUI_PRIVATE_KEY,
     network,
-    relayerUrl: merged.RELAYER_URL || undefined,
-    sealServers: merged.SEAL_SERVERS
-      ? merged.SEAL_SERVERS.split(',').filter(Boolean)
-      : network === 'testnet'
-        ? [KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-1'], KNOWN_SEAL_SERVERS_TESTNET['mysten-testnet-2']]
-        : [],
+    relayerUrl,
+    sealServers,
+    sealApiKey,
+    sealVerifyKeyServers: parseBool(merged.SEAL_VERIFY_KEY_SERVERS, true),
     rpcUrls: (merged.SUI_RPC_URLS ?? (network === 'mainnet' ? DEFAULT_RPC_MAINNET : DEFAULT_RPC_TESTNET)).split(','),
     home,
     logDir: merged.LOG_DIR ?? join(home, 'log'),
-    walrusPublisherUrl:
-      merged.WALRUS_PUBLISHER_URL ??
-      (network === 'mainnet' ? DEFAULT_WALRUS_PUBLISHER_MAINNET : DEFAULT_WALRUS_PUBLISHER_TESTNET),
+    walrusPublisherUrl: merged.WALRUS_PUBLISHER_URL ?? DEFAULT_WALRUS_PUBLISHER_TESTNET,
     walrusAggregatorUrl:
       merged.WALRUS_AGGREGATOR_URL ??
       (network === 'mainnet' ? DEFAULT_WALRUS_AGGREGATOR_MAINNET : DEFAULT_WALRUS_AGGREGATOR_TESTNET),
     walrusStorageEpochs: merged.WALRUS_STORAGE_EPOCHS ? Number(merged.WALRUS_STORAGE_EPOCHS) : 30,
+    channelLog,
   });
   return { config, configFile, created };
+}
+
+function parseNetwork(value: string | undefined): 'mainnet' | 'testnet' {
+  const v = (value ?? 'testnet').trim().toLowerCase();
+  if (v === 'testnet' || v === 'mainnet') return v;
+  throw new Error(`SUI_NETWORK must be "testnet" or "mainnet", got "${value}"`);
+}
+
+function parseBool(value: string | undefined, fallback: boolean): boolean {
+  if (value === undefined || value.trim() === '') return fallback;
+  const v = value.trim().toLowerCase();
+  if (['1', 'true', 'yes', 'on'].includes(v)) return true;
+  if (['0', 'false', 'no', 'off'].includes(v)) return false;
+  throw new Error(`expected a boolean, got "${value}"`);
+}
+
+/** CHANNEL_LOG_* override both IDs together; testnet falls back to the published package. */
+function resolveChannelLog(
+  merged: Record<string, string | undefined>,
+  network: 'mainnet' | 'testnet',
+): { packageId: string; registryId: string } | undefined {
+  const packageId = merged.CHANNEL_LOG_PACKAGE_ID || undefined;
+  const registryId = merged.CHANNEL_LOG_REGISTRY_ID || undefined;
+  if (packageId && registryId) return { packageId, registryId };
+  if (packageId || registryId) {
+    throw new Error('CHANNEL_LOG_PACKAGE_ID and CHANNEL_LOG_REGISTRY_ID must be set together');
+  }
+  return network === 'testnet' ? { ...CHANNEL_LOG_TESTNET } : undefined;
+}
+
+/** Seal `serverConfigs`: committee IDs get their aggregator URL and the API key. */
+export function sealServerConfigs(config: Pick<Config, 'sealServers' | 'sealApiKey'>): Array<{
+  objectId: string;
+  weight: number;
+  aggregatorUrl?: string;
+  apiKeyName?: string;
+  apiKey?: string;
+}> {
+  return config.sealServers.map((objectId) => {
+    const aggregatorUrl = SEAL_COMMITTEE_AGGREGATOR_URLS[objectId];
+    if (!aggregatorUrl) return { objectId, weight: 1 };
+    return config.sealApiKey
+      ? { objectId, weight: 1, aggregatorUrl, apiKeyName: 'X-API-Key', apiKey: config.sealApiKey }
+      : { objectId, weight: 1, aggregatorUrl };
+  });
 }
 
 export function loadConfig(env: ConfigEnv = process.env): Config {

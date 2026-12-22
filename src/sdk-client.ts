@@ -4,7 +4,7 @@ import {
   WalrusHttpStorageAdapter,
 } from '@mysten/sui-stack-messaging';
 import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
-import { CHANNEL_LOG_TESTNET, type Config } from './config.js';
+import { sealServerConfigs, type Config } from './config.js';
 import { loadKeypair } from './wallet.js';
 import { SuiWalrusTransport } from './transport/sui-walrus-transport.js';
 
@@ -35,20 +35,20 @@ export function getSdk(config: Config): SdkContext {
   });
   const client = createSuiStackMessagingClient(grpc, {
     seal: {
-      serverConfigs: config.sealServers.map((id) => ({ objectId: id, weight: 1 })),
+      serverConfigs: sealServerConfigs(config),
+      verifyKeyServers: config.sealVerifyKeyServers,
     },
     encryption: {
       sessionKey: { signer: keypair },
     },
     // RELAYER_URL set → HTTP relayer; otherwise the serverless Sui + Walrus
-    // transport (loadConfig rejects mainnet without a relayer).
+    // transport (loadConfig guarantees channelLog is set when there is no relayer).
     relayer: config.relayerUrl
       ? { relayerUrl: config.relayerUrl }
       : {
           transport: new SuiWalrusTransport({
             grpc,
-            packageId: CHANNEL_LOG_TESTNET.packageId,
-            registryId: CHANNEL_LOG_TESTNET.registryId,
+            ...requireChannelLog(config),
             walrus: {
               publisherUrl: config.walrusPublisherUrl,
               aggregatorUrl: config.walrusAggregatorUrl,
@@ -66,6 +66,13 @@ export function getSdk(config: Config): SdkContext {
   });
   cached = { client, keypair, config };
   return cached;
+}
+
+function requireChannelLog(config: Config): NonNullable<Config['channelLog']> {
+  if (!config.channelLog) {
+    throw new Error('No channel_log package for this network: set RELAYER_URL or CHANNEL_LOG_PACKAGE_ID + CHANNEL_LOG_REGISTRY_ID');
+  }
+  return config.channelLog;
 }
 
 /** Drop the cached context so the next `getSdk` rebuilds from a fresh config. */

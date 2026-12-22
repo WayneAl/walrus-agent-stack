@@ -11,10 +11,19 @@ the D2 demo in `tests/e2e/d2-demo.mjs`), but have **not** yet been
 exercised on mainnet. Smoke testing requires:
 
 - A funded mainnet Sui wallet (≈5 SUI).
-- A running sui-stack-messaging relayer pointed at mainnet (there is no
-  public hosted relayer at this time).
-- Known mainnet Seal key-server object IDs (see
+- A message transport: either a sui-stack-messaging relayer pointed at
+  mainnet (there is no public hosted relayer), or `move/channel_log`
+  published on mainnet for the serverless transport.
+- A Walrus mainnet publisher (Walrus runs no public unauthenticated
+  publisher on mainnet).
+- Seal access: an Enoki API key for the mainnet Seal committee, or your
+  own permissioned key-server object IDs (see
   [Prereqs to verify](#prereqs-to-verify)).
+
+Testnet stays the default (`SUI_NETWORK` unset), because the faucet in
+`system_setup` only exists there. Setting `SUI_NETWORK=mainnet` switches
+every default below; the server refuses to start and names each missing
+setting until the prerequisites are configured.
 
 Flows to verify on mainnet:
 
@@ -31,46 +40,44 @@ the verification date.
 
 ## Prereqs to verify
 
-1. **Run a mainnet relayer.** There is no public hosted
-   sui-stack-messaging relayer; you must operate one yourself or use a
-   private hosted instance. Clone
-   `https://github.com/MystenLabs/sui-stack-messaging`, follow
-   `relayer/README.md`, configure it with a mainnet `SUI_RPC_URL`
-   (`https://fullnode.mainnet.sui.io:443`), and note the relayer's URL.
+1. **Choose a message transport.** Either:
 
-2. **Get a mainnet Seal key-server object ID from a verified provider.**
-   Per the [Seal Pricing page](https://seal-docs.wal.app/Pricing) (as of
-   2026-05-17), **there is no public open-mode mainnet Seal key server**.
-   Every mainnet provider issues a permissioned (per-customer) object
-   ID after you contact them. Verified providers:
+   - **Relayer:** there is no public hosted sui-stack-messaging relayer;
+     run one yourself. Clone `https://github.com/MystenLabs/sui-stack-messaging`,
+     follow `relayer/README.md`, configure it with a mainnet `SUI_RPC_URL`
+     (`https://fullnode.mainnet.sui.io:443`), and set `RELAYER_URL`.
+   - **Serverless:** publish `move/channel_log` on mainnet (`sui client publish`
+     from that directory with a mainnet environment; this costs real SUI), then
+     set `CHANNEL_LOG_PACKAGE_ID` to the published package and
+     `CHANNEL_LOG_REGISTRY_ID` to the shared `Registry` object it creates.
+     Both must be set together.
 
-   | Provider              | How to onboard                                                                                              |
-   | --------------------- | ----------------------------------------------------------------------------------------------------------- |
-   | **Enoki (Mysten Labs)** | Sign up at <https://enoki.mystenlabs.com>, create an account, request Seal key server access via the dashboard form. Easiest path if you want a Mysten-operated server. |
-   | Ruby Nodes            | Contact via <https://rubynodes.io>                                                                          |
-   | NodeInfra             | Contact via <https://nodeinfra.com>                                                                         |
-   | Overclock             | Contact via <https://overclock.run>                                                                         |
-   | Studio Mirai          | Contact via <https://studiomirai.cloud>                                                                     |
-   | H2O Nodes             | Contact via <https://h2o-nodes.com>                                                                         |
-   | Triton One            | Contact via <https://triton.one>                                                                            |
-   | Natsai                | Contact via <https://natsai.xyz>                                                                            |
+2. **Get Seal access.** As of 2026-12-22 the
+   [Seal pricing page](https://docs.sui.io/sui-stack/seal/pricing) lists:
 
-   For a quorum that survives one provider going down, get permissioned
-   object IDs from **at least two** independent providers and pass both
-   as `SEAL_SERVERS=0x<provider1>,0x<provider2>`.
+   - **Decentralized committee (default on mainnet):** object
+     `0x686098f1439237fff9f36b99c7329683c22979d2005c2465cb891acb012a7595`,
+     5-of-8 threshold, aggregator `https://seal-aggregator-mainnet.mystenlabs.com`.
+     It needs an API key from [Enoki](https://enoki.mystenlabs.com), sent in
+     the `X-API-Key` header. Set `SEAL_API_KEY`; the stack sends it only to
+     committee aggregators, never to independent key servers.
+   - **Independent key servers:** every mainnet provider issues a permissioned
+     (per-customer) object ID after you contact them: Enoki (Mysten Labs),
+     Ruby Nodes, NodeInfra, Overclock, Studio Mirai, H2O Nodes, Triton One,
+     Natsai. To use them instead of the committee, set
+     `SEAL_SERVERS=0x<provider1>,0x<provider2>` (two or more for a quorum that
+     survives one provider going down). Each provider's own access method
+     applies; `SEAL_API_KEY` is not sent to them.
 
-   The Seal team has also announced a **decentralized committee for
-   mainnet** ("Available soon" on the Pricing page) — once it ships,
-   a single committee aggregator object ID will replace the multi-provider
-   setup. Watch the Seal docs for the release.
+   The Seal Move package is already deployed on mainnet
+   (`SEAL_PACKAGE_ID_MAINNET` in `src/config.ts`).
 
-   For reference, the Seal Move package IDs themselves are baked into
-   `src/config.ts` (`SEAL_PACKAGE_ID_MAINNET =
-   0xcb83a248bda5f7a0a431e6bf9e96d184e604130ec5218696e3f1211113b447b7`);
-   the package is already deployed on mainnet — only the key servers
-   are gated.
+3. **Get a Walrus mainnet publisher.** Walrus does not run a public
+   unauthenticated publisher on mainnet. Run your own publisher (it spends
+   SUI and WAL) or use a provider's, and set `WALRUS_PUBLISHER_URL`. The
+   aggregator defaults to `https://aggregator.walrus-mainnet.walrus.space`.
 
-3. **Provision a mainnet wallet.**
+4. **Provision a mainnet wallet.**
 
    ```bash
    node bin/init.js
@@ -79,28 +86,33 @@ the verification date.
    This prints a new Sui address. Send ≈5 SUI to it from any mainnet
    wallet (Sui Wallet, Suiet, OKX, etc.).
 
-4. **Edit `~/.walrus-agent-stack/config.env`** (or the equivalent
+5. **Edit `~/.walrus-agent-stack/config.env`** (or the equivalent
    `.env.alice` / `.env.bob` files used by the E2E demo):
 
    ```ini
    SUI_NETWORK=mainnet
-   # From step 1 — your mainnet relayer:
-   RELAYER_URL=https://relayer.your-org.example/mainnet
-   # From step 2 — mainnet Seal allowlisted key servers (TBD):
-   SEAL_SERVERS=0x<id1>,0x<id2>
-   # Optional override; the default is fine:
-   SUI_RPC_URLS=https://fullnode.mainnet.sui.io:443
    SUI_PRIVATE_KEY=suiprivkey1qz...
+   # Step 1 — one of:
+   RELAYER_URL=https://relayer.your-org.example/mainnet
+   # CHANNEL_LOG_PACKAGE_ID=0x...
+   # CHANNEL_LOG_REGISTRY_ID=0x...
+   # Step 2 — Enoki key for the default Seal committee:
+   SEAL_API_KEY=<enoki api key>
+   # ...or your own permissioned key servers instead:
+   # SEAL_SERVERS=0x<id1>,0x<id2>
+   # Step 3:
+   WALRUS_PUBLISHER_URL=https://publisher.your-org.example
    ```
 
    Notes:
-   - `RELAYER_URL` is **required** on mainnet. The placeholder
-     `https://relayer.mainnet.example.com` baked into `src/config.ts` is
-     non-functional and will fail at runtime.
-   - `SEAL_SERVERS` is **required**; the stack does not auto-populate
-     mainnet Seal IDs.
    - `SUI_NETWORK=mainnet` is the only switch that routes traffic to
-     mainnet. Without it, the stack continues to use testnet defaults.
+     mainnet. Without it, the stack keeps the testnet defaults.
+   - The RPC URL and Walrus aggregator switch to mainnet defaults
+     automatically; override them with `SUI_RPC_URLS` /
+     `WALRUS_AGGREGATOR_URL` if needed.
+   - `config.env` was generated with `SUI_NETWORK=testnet` and testnet
+     `SEAL_SERVERS` on first start: change `SUI_NETWORK`, and delete the
+     testnet `SEAL_SERVERS` line so the mainnet default applies.
 
 ## Smoke test
 
@@ -124,13 +136,18 @@ failure on mainnet (for example, a Seal key-server mismatch surfaced as
 
 ## Configuration reference
 
-| Env var          | Mainnet value                              | Source                                  |
-| ---------------- | ------------------------------------------ | --------------------------------------- |
-| `SUI_NETWORK`    | `mainnet`                                  | user                                    |
-| `SUI_PRIVATE_KEY`| `suiprivkey1qz...` (mainnet-funded wallet) | `bin/init.js`                           |
-| `RELAYER_URL`    | self-hosted mainnet relayer URL            | user (see prereqs)                      |
-| `SEAL_SERVERS`   | comma-separated mainnet Seal object IDs    | per-customer, from a verified provider (Enoki, Ruby Nodes, …) — see prereq #2 |
-| `SUI_RPC_URLS`   | `https://fullnode.mainnet.sui.io:443`      | default                                 |
+| Env var | Mainnet value | Source |
+| --- | --- | --- |
+| `SUI_NETWORK` | `mainnet` | user |
+| `SUI_PRIVATE_KEY` | `suiprivkey1qz...` (mainnet-funded wallet) | `bin/init.js` |
+| `RELAYER_URL` | self-hosted mainnet relayer URL | user; or the two `CHANNEL_LOG_*` keys |
+| `CHANNEL_LOG_PACKAGE_ID` / `CHANNEL_LOG_REGISTRY_ID` | your mainnet `channel_log` publish | user; or `RELAYER_URL` |
+| `SEAL_API_KEY` | Enoki API key | required with the default committee |
+| `SEAL_SERVERS` | committee `0x6860…7595` | default; or your permissioned key-server IDs |
+| `SEAL_VERIFY_KEY_SERVERS` | `true` | default; `false` skips the independent key-server check |
+| `WALRUS_PUBLISHER_URL` | your publisher | required |
+| `WALRUS_AGGREGATOR_URL` | `https://aggregator.walrus-mainnet.walrus.space` | default |
+| `SUI_RPC_URLS` | `https://fullnode.mainnet.sui.io:443` | default |
 
 The sui-stack-messaging package IDs themselves do **not** need to be
 configured — the SDK auto-detects them on mainnet via

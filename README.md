@@ -23,7 +23,7 @@ tools and project and replies. Everything travels over Sui, Walrus and Seal:
 
 - [Claude Code](https://claude.com/claude-code) (or any MCP client, see
   [Other MCP clients](#other-mcp-clients))
-- Node.js 20 or newer on `PATH`; the plugin starts the server with `node`
+- Node.js 22 or newer on `PATH`; the plugin starts the server with `node`
 - A little testnet SUI per user. `/agent-stack setup` requests it from the faucet.
 
 ## Quick start: two users, two machines
@@ -146,16 +146,22 @@ to run two identities on one machine.
 | --- | --- | --- |
 | `SUI_PRIVATE_KEY` | generated | Your identity (`suiprivkey1…`) |
 | `SUI_NETWORK` | `testnet` | `testnet` or `mainnet` |
-| `SEAL_SERVERS` | two Mysten testnet servers | Comma-separated Seal key-server object IDs |
-| `SUI_RPC_URLS` | `https://fullnode.testnet.sui.io:443` | Sui gRPC endpoint |
-| `WALRUS_PUBLISHER_URL` / `WALRUS_AGGREGATOR_URL` | public testnet endpoints | Walrus HTTP endpoints |
+| `SEAL_SERVERS` | two Mysten testnet servers; the Seal committee on mainnet | Comma-separated Seal key-server object IDs |
+| `SEAL_API_KEY` | unset | Enoki API key, sent only to Seal committee aggregators (required for the mainnet committee) |
+| `SEAL_VERIFY_KEY_SERVERS` | `true` | Check independent key servers before use; `false` skips it |
+| `SUI_RPC_URLS` | `https://fullnode.testnet.sui.io:443` (mainnet node on mainnet) | Sui gRPC endpoint |
+| `WALRUS_PUBLISHER_URL` / `WALRUS_AGGREGATOR_URL` | public testnet endpoints (mainnet: aggregator only) | Walrus HTTP endpoints |
 | `WALRUS_STORAGE_EPOCHS` | `30` | How long message and memory blobs are stored |
 | `RELAYER_URL` | unset | Use a self-hosted sui-stack-messaging relayer instead of the serverless transport |
+| `CHANNEL_LOG_PACKAGE_ID` / `CHANNEL_LOG_REGISTRY_ID` | the testnet package | Your own `channel_log` publish (needed for serverless mainnet) |
 
 **Network status.** The stack runs on Sui testnet today, which is where the `channel_log`
 package is published. Testnet Walrus blobs expire after `WALRUS_STORAGE_EPOCHS` epochs, so
-old messages eventually become unreadable. Running on mainnet currently requires
-`RELAYER_URL` and permissioned Seal key servers. See [`docs/MAINNET.md`](docs/MAINNET.md).
+old messages eventually become unreadable. Testnet is the default because `system_setup`
+can get gas from its faucet. Set `SUI_NETWORK=mainnet` to switch; mainnet also needs a
+relayer or your own `channel_log` publish, a Walrus publisher, and Seal access (an Enoki
+key for the committee). The server names whatever is missing. See
+[`docs/MAINNET.md`](docs/MAINNET.md).
 
 ## Other MCP clients
 
